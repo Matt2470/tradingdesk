@@ -76,7 +76,7 @@ export function monthRow(a: Accountant, d: string): MonthRow {
 export function countTrade(a: Accountant, d: string, pnl: number, last: boolean, whole = pnl) { const r = monthRow(a, d); r.pnl += pnl; if (last) { r.trades++; a.weekTrades = (a.weekTrades ?? 0) + 1; if (whole > 0) r.wins++; } }
 function log(a: Accountant, e: AccountantEvent) { a.events.push(e); if (a.events.length > 500) a.events.shift(); }
 
-export type Decision = { kind: "milestone" | "save" | "fired"; why?: "strikes" } | null;
+export type Decision = { kind: "milestone" | "save" | "fired"; why?: "strikes" | "owner" } | null;
 /** What the accountant does at this account value: nothing, a milestone, a save from the award, or firing the bot. */
 export function decide(a: Accountant, equity: number, rules: AccountantRules = DEFAULT_RULES): Decision {
   if (rules.maxStrikes && (a.strikes ?? 0) >= rules.maxStrikes) return { kind: "fired", why: "strikes" };
@@ -112,7 +112,7 @@ export function settle(a: Accountant, d: string, equity: number, dec: NonNullabl
   a.streak = 0; const pool = equity + a.award; const back = Math.min(pool, a.debt);
   a.recovered = back; a.repaid += back; monthRow(a, d).repaid += back; a.debt -= back; a.writtenOff = a.debt; a.award = 0; a.debt = 0;
   a.returned = pool - back;
-  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +back.toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : `Stopped: ${money(equity)} is half the grant and the award could not refill it`}. ${money(back + a.returned)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}. A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.` });
+  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +back.toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : dec.why === "owner" ? "Fired by the owner" : `Stopped: ${money(equity)} is half the grant and the award could not refill it`}. ${money(back + a.returned)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}.${dec.why === "owner" ? "" : ` A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.`}` });
   a.lastEquity = 0; return 0;
 }
 

@@ -114,3 +114,29 @@ describe("paper bot", () => {
   test("settings refuse leverage of 3 or more", () => { expect(st.bot.maxLeverage).toBeLessThan(3); });
   test("no strategy assigned means no trades", () => { const s = newState(10000, "2000-01-01"); for (let n = 400; n <= 700; n += 10) step(s, view(n), { AAA: [] }, st); expect(s.trades).toHaveLength(0); expect(s.cash).toBe(10000); });
 });
+
+describe("genes in the step", () => {
+  test("Second opinion: with two strategies on a chart it enters only when both signal; fewer trades, all agreed", () => {
+    const one = newState(10000, "2000-01-01"), two = newState(10000, "2000-01-01");
+    for (let n = 400; n <= 900; n += 5) { step(one, view(n), { AAA: ["rsi2_dip"] }, st); step(two, view(n), { AAA: ["rsi2_dip", "ema_pullback"] }, st, { agree: true }); }
+    expect(two.trades.length).toBeLessThan(one.trades.length);
+    expect(two.log.some(l => /second opinion did not agree/.test(l.msg))).toBe(true);
+  });
+  test("Pyramid: adds once after the first take-profit, never over the exposure limit", () => {
+    const s = newState(10000, "2000-01-01"); let added = false;
+    for (let n = 400; n <= 900; n += 2) { step(s, view(n), { AAA: ["ema_pullback"] }, st, { pyramid: true }); for (const p of Object.values(s.positions)) if (p.added) added = true; expect(exposureOf(s, k => s.positions[k]?.entry)).toBeLessThanOrEqual(st.bot.maxLeverage * equityOf(s, k => s.positions[k]?.entry) * 1.05 + 1); }
+    expect(added || s.log.some(l => /pyramid, added/.test(l.msg))).toBe(true);
+  });
+});
+
+describe("fired by the owner", () => {
+  test("closes everything, settles the loan with the accountant, and stops", async () => {
+    const { newAccountant } = await import("../src/bot/accountant");
+    const d0 = view(598).AAA.complete.at(-1)!.d; const s = { ...newState(250, d0), accountant: newAccountant(250, d0) };
+    s.last.AAA = view(598).AAA.complete.at(-1)!.d; step(s, view(600), { AAA: ["ema_pullback"] }, st);
+    step(s, view(601), { AAA: ["ema_pullback"] }, st, { fire: true });
+    expect(s.fired?.reason).toMatch(/Fired by the owner/); expect(Object.keys(s.positions)).toHaveLength(0); expect(s.cash).toBe(0);
+    expect(s.accountant.debt).toBe(0);
+  });
+});
+

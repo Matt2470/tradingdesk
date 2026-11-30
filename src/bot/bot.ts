@@ -15,7 +15,7 @@ import { decide, settle, track, countTrade, accrue, inWeekendPause, madridDay, D
 import { DEFAULT_EXITS, openLegs, onBar, onClose, nextTarget, nextStop, type Legs } from "../core/exits";
 
 export interface BotPosition { side: "long" | "short"; qty: number; entry: number; entryDate: string; stop: number; target?: number | null; strategyId: string; held: number;
-  /** Size at entry; qty shrinks as take-profits fill. */ qty0?: number; /** Profit of the parts already closed. */ realized?: number; /** Funding paid (+) or received (-) so far, and when it was last charged (ms). */ funding?: number; fundingAt?: number; /** Next price where part of it closes at a loss, and its name (SL1, SL2, SL3, rising stop). */ nextStop?: { px: number; name: string }; /** Exit engine state (stop, take-profits filled, trailing). */ legs?: Legs }
+  /** Size at entry; qty shrinks as take-profits fill. */ qty0?: number; /** Profit of the parts already closed. */ realized?: number; /** Funding paid (+) or received (-) so far, and when it was last charged (ms). */ funding?: number; fundingAt?: number; /** Next price where part of it closes at a loss, and its name (SL1, SL2, SL3, rising stop). */ nextStop?: { px: number; name: string }; /** Exit engine state (stop, take-profits filled, trailing). */ legs?: Legs; /** Pyramid gene: already added to once. */ added?: boolean }
 export interface BotPending { type: "entry" | "exit"; signalDate: string; strategyId: string; stopDist?: number; stopPrice?: number; reason?: string; /** Entry signals: the signal bar's close and ATR (14), for the slippage cap. */ signalPx?: number; atr?: number }
 export interface BotTrade { symbol: string; side: "long" | "short"; strategyId: string; entryDate: string; exitDate: string; entry: number; exit: number; qty: number; pnl: number; retPct: number; reason: string; /** Funding paid over the whole trade (on its last part only); already in cash, not in pnl. */ funding?: number; /** In words: why it closed (ready-made bots write their own). */ explain?: string }
 export interface BotState {
@@ -51,6 +51,8 @@ export interface BotState {
     past: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; ended: string; how: "liquidated" | "hired"; resultPct: number; trades: number; id?: string }[] };
   /** The Madrid day of the last moment looked at (the day-end rule on borrowed money). */
   day?: string;
+  /** Quant lab gene: the playbook it chose today from a replay of the last 7 days. */
+  quant?: { day: string; picks: { key: string; id: string }[]; note: string };
   /** The evil twin it faces (src/bot/evil.ts): a Pionex-style bot replayed on one market from the hire. */ evil?: import("./evil").EvilSpec;
 }
 export interface MarketView { cls: AssetClass; group?: string; tf?: Timeframe; complete: Bar[]; partial: Bar | null; /** "utc": around-the-clock bars (Lighter): daily bars close at midnight UTC. */ clock?: "utc" }
@@ -58,7 +60,10 @@ export interface BotOpts { costBps?: number | ((key: string) => number); now?: n
   /** Funding per hour for a chart key, as a fraction of the position's value (Lighter: positive = longs pay shorts). */ funding?: (key: string) => number; /** Strategies that are not in the list (the random twin's). */ lookup?: (id: string) => Strategy | undefined;
   /** Why a new entry may not open on this chart and side (the desk's correlation cap), or null. */ blocked?: (key: string, side: "long" | "short") => string | null;
   /** Close every position with this reason and open nothing (the desk's daily loss limit). */ flatten?: string;
-  /** Cancel an entry when the open is more than this many ATRs from the signal bar's close (the price ran away). */ maxSlipAtr?: number }
+  /** Cancel an entry when the open is more than this many ATRs from the signal bar's close (the price ran away). */ maxSlipAtr?: number;
+  /** Second opinion gene: on a chart with two strategies, enter only when both signal on the same bar. */ agree?: boolean;
+  /** Pyramid gene: add once to a winning trade after its first take-profit (as much as was sold), the stop staying at break-even. */ pyramid?: boolean;
+  /** The owner fired this bot: at its next bar everything is closed and the accountant settles the loan. */ fire?: boolean }
 type Px = (key: string) => number | undefined;
 const sign = (p: { side: "long" | "short" }) => (p.side === "short" ? -1 : 1);
 const findStrategy = strategyById;
@@ -178,14 +183,20 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     const p = s.positions[k];
     if (p) {
       const strat = strategyById(p.strategyId); const dir = sign(p); const L = p.legs!; const q0 = p.qty0 ?? p.qty;
-      for (const f of onBar(L, plan, x.o[i], x.h[i], x.l[i])) { closePos(k, d, f.px, f.reason, cost, L.left === 0 ? undefined : f.frac * q0); if (!s.positions[k]) break; }
+      for (const f of onBar(L, plan, x.o[i], x.h[i], x.l[i])) { closePos(k, d, f.px, f.reason, cost, L.left === 0 ? undefined : f.frac * q0); if (!s.positions[k]) break;
+        if (o.pyramid && f.reason === "tp1" && !p.added) { // Pyramid: buy back what was sold, at the take-profit price, if the exposure limit allows
+          const fillAdd = f.px * (1 + dir * cost); const room = st.bot.maxLeverage * equityOf(s, px) - exposureOf(s, px); const add = Math.min(f.frac * q0, room / fillAdd);
+          if (add * fillAdd >= 20) { p.entry = (p.qty * p.entry + add * fillAdd) / (p.qty + add); p.qty += add; p.added = true; note(d, `${label(k)}: pyramid, added ${add.toFixed(4)} at ${fillAdd.toFixed(2)} after the first take-profit (new average ${p.entry.toFixed(2)}).`); } } }
       if (s.positions[k]) { p.held++; const before = p.stop; onClose(L, plan, x.c[i], I.atr(x, 14)[i]); p.stop = L.stop; p.target = nextTarget(L, plan); p.nextStop = nextStop(L, plan);
         if (p.stop !== before) note(d, `${label(k)}: stop moved to ${p.stop.toFixed(2)}${L.hits ? " (protecting the profit)" : ""}.`);
         if (strat?.exit(x, i, p.held)) s.pending[k] = { type: "exit", signalDate: d, strategyId: p.strategyId, reason: "rule" };
         else if (st.backtest.maxLosingBars > 0 && p.held >= st.backtest.maxLosingBars && L.hits === 0 && dir * (x.c[i] - p.entry) < 0) s.pending[k] = { type: "exit", signalDate: d, strategyId: p.strategyId, reason: "time-stop" };
       }
     } else if (!s.pending[k] && !s.halted && !o.flatten && events[e].end >= hired - 30 * 60e3) { // never act on a bar that closed before the bot was hired
-      for (const id of allowed[k] ?? []) {
+      const ids = allowed[k] ?? []; const firing = o.agree && ids.length >= 2 ? ids.filter(id => { const q = strategyById(id); return q && i >= q.warmup && q.entry(x, i); }) : null;
+      const agreed = !firing || (firing.length >= 2 && new Set(firing.map(id => strategyById(id)!.side)).size === 1);
+      if (firing && firing.length === 1) note(d, `${label(k)}: ${strategyById(firing[0])!.name} signalled, but the second opinion did not agree; no trade.`);
+      for (const id of agreed ? ids : []) {
         const strat = strategyById(id);
         if (strat && i >= strat.warmup && strat.entry(x, i)) { const atr = I.atr(x, 14)[i]; s.pending[k] = { type: "entry", signalDate: d, strategyId: strat.id, stopDist: strat.stopAtr * atr, signalPx: x.c[i], ...(atr > 0 ? { atr } : {}), ...(strat.stopPrice ? { stopPrice: strat.stopPrice(x, i) } : {}) }; break; }
       }
@@ -212,12 +223,12 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     if (s.accountant) {
       // Decide on what the account would really hold after closing everything (closing costs taken off), not on the marked value.
       const liq = eq - Object.entries(s.positions).reduce((t, [q, p]) => t + p.qty * (px(q) ?? p.entry) * (market[q] ? costOf(q) : 0), 0);
-      const a = s.accountant; track(a, d, eq); accrue(a, d, rules); const dec = decide(a, liq, rules);
+      const a = s.accountant; track(a, d, eq); accrue(a, d, rules); const dec: ReturnType<typeof decide> = o.fire ? { kind: "fired", why: "owner" } : decide(a, liq, rules);
       if (dec) {
-        for (const q of Object.keys(s.positions)) closePos(q, d, lastPx[q] ?? s.positions[q].entry, dec.kind === "milestone" ? "milestone" : "bust", market[q] ? costOf(q) : 0);
+        for (const q of Object.keys(s.positions)) closePos(q, d, lastPx[q] ?? s.positions[q].entry, dec.kind === "milestone" ? "milestone" : dec.why === "owner" ? "fired" : "bust", market[q] ? costOf(q) : 0);
         s.pending = {}; eq = equityOf(s, px); track(a, d, eq);
         // Closing costs a little: a save or a firing is decided again on the money actually left.
-        const final = dec.kind === "milestone" || dec.why === "strikes" ? dec : { kind: a.award >= a.grant - eq ? "save" as const : "fired" as const };
+        const final = dec.kind === "milestone" || dec.why === "strikes" || dec.why === "owner" ? dec : { kind: a.award >= a.grant - eq ? "save" as const : "fired" as const };
         s.cash = settle(a, d, eq, final); const ev = a.events.at(-1)!; note(d, ev.msg);
         if (ev.kind === "fired") { s.fired = { at: d, reason: ev.msg }; s.equityCurve.push({ d: new Date(events[e].end).toISOString().slice(0, 16), equity: +eq.toFixed(2) }); break; }
         eq = s.cash; s.peak = eq;
@@ -231,6 +242,14 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     }
     s.equityCurve.push({ d: new Date(events[e].end).toISOString().slice(0, 16), equity: +eq.toFixed(2) });
     if (s.equityCurve.length > 3000) s.equityCurve.splice(0, s.equityCurve.length - 3000);
+  }
+  // Fired by the owner and no new bar came in this check: close at the latest prices and settle now.
+  if (o.fire && !s.fired && s.accountant) {
+    const when = new Date(o.now ?? Date.now()).toISOString().slice(0, 16);
+    for (const q of Object.keys(s.positions)) closePos(q, when, px(q) ?? s.positions[q].entry, "fired", market[q] ? costOf(q) : 0);
+    s.pending = {}; const eq = equityOf(s, px); track(s.accountant, when, eq);
+    s.cash = settle(s.accountant, when, eq, { kind: "fired", why: "owner" }); const ev = s.accountant.events.at(-1)!; note(when, ev.msg);
+    s.fired = { at: when, reason: ev.msg }; s.equityCurve.push({ d: when, equity: +eq.toFixed(2) });
   }
   // The desk's daily loss limit: close everything at the latest prices and cancel every order.
   if (o.flatten && !s.fired) {

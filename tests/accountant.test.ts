@@ -185,6 +185,23 @@ describe("competition rules, second round", () => {
     expect(d.current!.pairs.map(p => [p.a, p.b])).toEqual([["a", "c"], ["b", "d"]]);
     expect(d.table.find(x => x.id === "a")).toMatchObject({ points: 3, won: 1 }); expect(d.table.find(x => x.id === "c")).toMatchObject({ points: 1, drawn: 1 });
   });
+  test("guild hires join the duels from the week they are hired; everyone plays, nobody twice a week", () => {
+    const mk = (id: string, hiredAt = "2026-11-02T08:00") => ({ id, name: id, index: 100, daily: {}, hiredAt });
+    const six = [mk("a"), mk("b"), mk("c"), mk("d"), mk("e", "2026-11-30T18:18"), mk("f", "2026-11-30T18:18")];
+    const d = duelsOf(six, Date.parse("2026-12-01T12:00:00Z"));
+    for (const w of d.past) expect(w.pairs.flatMap(p => [p.a, p.b]).sort()).toEqual(["a", "b", "c", "d"]); // earlier weeks unchanged
+    const now = d.current!.pairs.flatMap(p => [p.a, p.b]); expect(now.sort()).toEqual(["a", "b", "c", "d", "e", "f"]);
+    const five = duelsOf(six.slice(0, 5), Date.parse("2026-12-01T12:00:00Z")).current!.pairs.flatMap(p => [p.a, p.b]);
+    expect(five).toHaveLength(4); expect(new Set(five).size).toBe(4); // one sits the week out
+  });
+});
+import { builderStyle } from "../src/pipeline";
+describe("guild bot builders join as participants", () => {
+  test("their style comes from their engine", () => {
+    expect(builderStyle({ kind: "trailing" }, "crypto")).toMatchObject({ family: "trend", side: "both", world: "crypto" });
+    expect(builderStyle({ kind: "neutral-grid" }, "crypto")).toMatchObject({ family: "mean-reversion", side: "both" });
+    expect(builderStyle({ kind: "dca-short" }, "market")).toMatchObject({ family: "mean-reversion", side: "short", world: "market" });
+  });
 });
 const DEFAULT_RULES_T = { graceDays: 7, tiers: [4, 8, 12], minTradesPerWeek: 5, maxStrikes: 3 };
 

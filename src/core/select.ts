@@ -61,13 +61,16 @@ export interface PlaybookPair { key: string; id: string; name: string; testTrade
  *  One chart per symbol. `banned` ("SYMBOL@tf|strategy") are pairs a fired bot of the same seat already used:
  *  a recruit must try something different. An empty playbook is valid: the bot then trades nothing that week. */
 export function pickPlaybook(sl: Shortlist, maxCharts: number, banned: Set<string> = new Set(), minTrades = 5): PlaybookPair[] {
+  const out: PlaybookPair[] = []; const syms = new Set<string>();
+  for (const p of rankPairs(sl, banned, minTrades)) { const sym = p.key.split("@")[0]; if (syms.has(sym)) continue; syms.add(sym); out.push(p); if (out.length >= maxCharts) break; }
+  return out;
+}
+/** Every chart-and-strategy pair of a short list that passed (several per chart), best first. */
+export function rankPairs(sl: Shortlist, banned: Set<string> = new Set(), minTrades = 5): PlaybookPair[] {
   const pairs: PlaybookPair[] = [];
   for (const c of sl.candidates.filter(x => x.chosen)) for (const ch of c.charts ?? []) {
     if (ch.testTrades < minTrades || ch.testPF <= 1 || banned.has(`${ch.key}|${c.id}`)) continue;
     pairs.push({ key: ch.key, id: c.id, name: c.name, testTrades: ch.testTrades, testPF: ch.testPF, testAvgPct: ch.testAvgPct, score: Math.min(ch.testPF, 5) * Math.log10(ch.testTrades + 1), rate: ch.testBars ? ch.testTrades / ch.testBars : 0 });
   }
-  pairs.sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : 1));
-  const out: PlaybookPair[] = []; const syms = new Set<string>();
-  for (const p of pairs) { const sym = p.key.split("@")[0]; if (syms.has(sym)) continue; syms.add(sym); out.push(p); if (out.length >= maxCharts) break; }
-  return out;
+  return pairs.sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : 1));
 }

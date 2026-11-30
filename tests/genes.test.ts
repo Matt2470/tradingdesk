@@ -53,5 +53,6 @@ test("an angel's try-outs are its genes and genomes one change away, all valid",
 test("what genes do when they trade", () => {
   const x = expression(["second-screen", "market-reader", "cool-head", "compounding"]);
   expect(x.extraCharts).toBe(2); expect(x.adx).toBe(true); expect(x.coolHead).toBe(true); expect(x.letRun).toBe(true); expect(x.hotHand).toBe(false);
-  expect(GENES.filter(g => g.built === false).map(g => g.id)).toContain("pyramid");
+  expect(GENES.every(g => g.built !== false)).toBe(true); // every gene trades now (owner, 2026-11-29)
+  const every = expression(GENES.map(g => g.id)); expect(Object.entries(every).filter(([, v]) => !v)).toEqual([]); // and each one switches something on
 });

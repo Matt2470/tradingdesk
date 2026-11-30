@@ -94,7 +94,7 @@ see "Stop and ask".
 | `src/pipeline.ts` | `refresh()` when a 15-minute bar closes, `tick()` every minute, `writeBoard()` for Today. | everything above |
 | `src/server.ts` | HTTP server: JSON routes, static files in `web/`, and the minute loop. | pipeline, feedback |
 | `web/index.html`, `web/app.js`, `web/app.css` | The dashboard. Plain JS, no libraries, works offline. | the API only |
-| `web/portraits.js` | The participants' portraits: original chibi "Silicon Valley tech kids" (owner, 2026-11-27) drawn as SVG in code, each with a gadget (recruit variations, evil twins in a black hood with horns); a picture the owner puts in `web/portraits/` (named `stocks-bull.jpg`, `crypto-bear-evil.png`, `stocks-bull-2.webp`, ...) replaces the drawing. | nothing |
+| `web/portraits.js` | The participants' portraits: original chibi "Silicon Valley tech kids" (owner, 2026-11-27) drawn as SVG in code, redrawn after the owner's reference sheet (2026-11-29: "redesign them all; the kids must have these dimensions and style"): the build of a squat satyr (a huge boxy head as wide as the body, no neck, a short square body with a belt, very short legs, short arms at the sides, dot eyes under one heavy scowl) on plain parchment, the kids are new designs on the satyr template (owner: "use the satyr as the template ... not your original pictures"): wild spiky hair, pointed ears, sideburns, a sleeveless tunic in the seat colour, a leather cross-strap, a studded belt, wristbands, ragged fur shorts; a devil is a red demon (curled black horns, pointed ears, a bat wing, a tail), a hired devil (`hired: true`) a succubus (lilac skin, white ponytail, red horns, tiara), an angel a griffin (feathered head, yellow beak, tan wing, talons); no weapons or gadgets; a picture the owner puts in `web/portraits/` (named `stocks-bull.jpg`, `crypto-bear-evil.png`, `stocks-bull-2.webp`, ...) replaces the drawing. | nothing |
 | `scripts/engine.ts` | Headless run for GitHub Actions: one tick and one refresh, then copies the bots' public files for the bot-data branch. | pipeline |
 | `.github/workflows/bots.yml` | The GitHub workflow: every 15 minutes, restore state and prices, `bun run engine`, publish to `bot-data`. | — |
 | `scripts/doctor.ts`, `scripts/smoke.ts`, `scripts/check-claude-md.ts`, `scripts/make-fixtures.ts`, `scripts/research.ts`, `scripts/compare-exits.ts` | Checks, synthetic test data, and research scripts that only print. | src |
@@ -373,9 +373,15 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    participant + mutations, the owner presses Hire, weekly gene tests, Pionex bots removed for participants).
    `state.lineage` (stepped in the bot loop by `lineage()` in `src/pipeline.ts`): each participant (not a hired devil or
    angel) has one devil or angel alive, 250 to start, trading its participant's charts (its short list, +2/+4 charts for
-   Second screen/Satellite feed) with its own genes (`expression`, `geneAllowed`, `geneSettings`: Market reader = ADX
-   versions, Spread sense = no chart over 15 bps, Funding sense = no trade the funding works against, Cool head, Hot hand,
-   Safe exit, Let it run = no TP3, Iron nerves). Genes marked `built: false` are drawn but do nothing yet. A devil's genes
+   Second screen/Satellite feed) with its own genes. Every gene trades (owner, 2026-11-29: "make all genes working"):
+   `genePlan` in `src/pipeline.ts` (charts: Second screen +2, Satellite feed +4, Scalper's keyboard = 1m/5m charts allowed
+   (left out without it), Global terminal = the other world's charts and seats' short lists, Hedge fund = both sides (the
+   other seats' short lists), Quant lab = once a Madrid day replays the last 7 days of its best pairs and keeps the best
+   (`state.quant`); per chart: Market reader = ADX versions, Regime master = ADX 25+ trend strategies / under 20
+   mean-reversion ones, Second opinion = a second strategy and `BotOpts.agree` (both must signal), Spread sense = no chart
+   over 15 bps, Funding sense = no trade the funding works against) and `geneSettings` (Cool head, Hot hand, Award investor
+   = risk x(1 + award/4 / account), Safe exit, Let it run = no TP3, Iron nerves), plus `BotOpts.pyramid` (Pyramid: adds once
+   after TP1, under the leverage limit). A devil's genes
    = `mutate(participant's genes)` (seeded by seat, recruit and generation, same DNA). Liquidated at half its 250, the next
    devil is born with new changes. The owner's Hire (`hire-devil-<seat>-<recruit>-<gen>`, `/api/hire`) makes it a player
    (`roster.guild` with `kin`, `of`; it keeps its account and genome in `genes.json` and trades with its genome), and the
@@ -392,6 +398,19 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    reason `day-end`, winners first (biggest profit), then losers (biggest loss), until it holds no more than its account;
    the ready-made bots (one position each) close everything. It may trade again. The replays are recomputed from their
    start, so past results changed; grids built at 3x suffer most.
+8u. **Guild hires are participants; firing; strategies in profiles** (owner, 2026-11-30: "I hired two new recruits, Omar
+   and Gala, but they are not in the week's duels and not marked as participants ... we should know which strategy every
+   bot is following or trending to follow in their profiles ... a button to fire a participant").
+   A bot builder hired from the guild now joins `roster.guild` like a strategist (`builderStyle`: a trailing engine trades
+   trend strategies both ways, a grid range strategies both ways, a reverse grid or martingale range strategies short;
+   `builder` remembers its engine); earlier builder hires in `roster.evil` (of "guild") are moved over at the next trading
+   check, keeping their names, loans and books. So they get a random twin, a devil/angel, genes and duels. Duels
+   (`duelsOf`, participants only): four players keep the old three-week rotation; more play a round robin among those hired
+   by that week, one sitting out when the number is odd. Profiles show `strategyOf` (its playbook with each strategy's
+   trades, wins and profit, the strategy it leans on in its last 20 trades, the next pairs on its short list; an engine
+   says what it does). The Fire button (`POST /api/fire {bot, recruit, yes}`, kept as `fire-<seat>-<recruit>` in the
+   owner's answers) makes the next trading check close its positions (reason `fired`), settle the loan
+   (`Decision.why: "owner"`), and hire a recruit at once (a guild seat leaves). Hired evil twins have no Fire button.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

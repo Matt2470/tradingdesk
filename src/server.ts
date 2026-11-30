@@ -52,6 +52,12 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
     if (!b || typeof b.bot !== "string" || !participants(settings()).some(p => p.id === b.bot) || typeof b.gene !== "string" || !GENES.some(g => g.id === b.gene) || typeof b.yes !== "boolean") return { error: "send {bot, gene, yes}" };
     const key = `gene-${b.bot}-${b.gene}`; const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); if (b.yes) answers[key] = { answer: "yes", at: new Date().toISOString().slice(0, 16) }; else delete answers[key];
     writeJson(ANSWERS(), answers); writeCompetition(); return { ok: true, key, planned: b.yes }; },
+  // The owner fires a participant (or takes it back before the next check). Kept with the owner's answers on this PC as
+  // fire-<seat>-<recruit>; the next trading check closes its positions, settles its loan and hires a recruit.
+  "/api/fire": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { bot?: string; recruit?: number; yes?: boolean } | null;
+    if (!b || typeof b.bot !== "string" || !participants(settings()).some(p => p.id === b.bot) || !Number.isInteger(b.recruit) || typeof b.yes !== "boolean") return { error: "send {bot, recruit, yes}" };
+    const key = `fire-${b.bot}-${b.recruit}`; const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); if (b.yes) answers[key] = { answer: "yes", at: new Date().toISOString().slice(0, 16) }; else delete answers[key];
+    writeJson(ANSWERS(), answers); writeCompetition(); return { ok: true, key, fire: b.yes }; },
   "/api/approve": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { id?: string; yes?: boolean } | null;
     if (!b || typeof b.id !== "string" || typeof b.yes !== "boolean") return { error: "send {id, yes}" }; const a = answer(b.id, b.yes); return a ? { ok: true, approval: a } : { error: "no such decision" }; },
   "/api/resume": (u, req) => (req.method === "POST" ? { resumed: resumeBot(botById(u.searchParams.get("bot")).id) } : { error: "use POST" }),

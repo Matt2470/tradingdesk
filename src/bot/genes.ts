@@ -21,23 +21,23 @@ export const BRANCHES: { id: Branch; name: string; text: string }[] = [
 ];
 export const GENES: Gene[] = [
   { id: "second-screen", branch: "gadgets", name: "Second screen", text: "Trades 2 more charts each week (10 instead of 8).", era: 0, needs: [], cost: 1 },
-  { id: "scalper-keys", built: false, branch: "gadgets", name: "Scalper's keyboard", text: "Adds the 1- and 5-minute charts.", era: 0, needs: ["second-screen"], cost: 1 },
-  { id: "global-terminal", built: false, branch: "gadgets", name: "Global terminal", text: "Can trade the other world too: crypto for a stocks bot, Lighter stocks for a crypto bot.", era: 1, needs: ["scalper-keys"], cost: 2 },
+  { id: "scalper-keys", branch: "gadgets", name: "Scalper's keyboard", text: "Adds the 1- and 5-minute charts (without it a gene-driven player leaves them out).", era: 0, needs: ["second-screen"], cost: 1 },
+  { id: "global-terminal", branch: "gadgets", name: "Global terminal", text: "Can also trade the other world's charts: crypto for a stocks bot, stocks and gold for a crypto bot.", era: 1, needs: ["scalper-keys"], cost: 2 },
   { id: "satellite-feed", branch: "gadgets", name: "Satellite feed", text: "Trades 4 more charts (14).", era: 2, needs: ["global-terminal"], cost: 3 },
   { id: "market-reader", branch: "techniques", name: "Market reader", text: "Trades the ADX-filtered version of its strategies: it enters only when the market really trends.", era: 0, needs: [], cost: 1 },
   { id: "safe-exit", branch: "techniques", name: "Safe exit", text: "Takes half the position at the first take-profit (a third otherwise); the stop still moves to break-even.", era: 0, needs: ["market-reader"], cost: 1 },
-  { id: "second-opinion", built: false, branch: "techniques", name: "Second opinion", text: "Enters only when two strategies agree on the same chart.", era: 1, needs: ["safe-exit"], cost: 2 },
-  { id: "regime-master", built: false, branch: "techniques", name: "Regime master", text: "Switches its strategies when the market changes from trend to range.", era: 2, needs: ["second-opinion"], cost: 3 },
+  { id: "second-opinion", branch: "techniques", name: "Second opinion", text: "Watches the next-best strategy on each chart too; when there are two, it enters only when both signal together.", era: 1, needs: ["safe-exit"], cost: 2 },
+  { id: "regime-master", branch: "techniques", name: "Regime master", text: "Reads each chart's trend strength (ADX): in a strong trend it uses trend strategies, in a flat market dip-buying ones.", era: 2, needs: ["second-opinion"], cost: 3 },
   { id: "cool-head", branch: "skills", name: "Cool head", text: "Half the size after 3 losing trades in a row, until a winner.", era: 0, needs: [], cost: 1 },
   { id: "spread-sense", branch: "skills", name: "Spread sense", text: "Skips markets where spread and slippage cost more than 0.15% a side.", era: 0, needs: ["cool-head"], cost: 1 },
   { id: "funding-sense", branch: "skills", name: "Funding sense", text: "Skips a trade when the funding would make it pay to hold it (longs when longs pay, shorts when shorts pay).", era: 1, needs: ["spread-sense"], cost: 2 },
   { id: "iron-nerves", branch: "skills", name: "Iron nerves", text: "Tighter stepped stops: smaller losses before the full stop.", era: 2, needs: ["funding-sense"], cost: 3 },
   { id: "compounding", branch: "fortune", name: "Let it run", text: "The last third of a winning trade has no take-profit: it rides the rising stop for a bigger win.", era: 0, needs: [], cost: 1 },
   { id: "hot-hand", branch: "fortune", name: "Hot hand", text: "Risks 2.5% a trade while on a winning streak (2% otherwise).", era: 0, needs: ["compounding"], cost: 1 },
-  { id: "pyramid", built: false, branch: "fortune", name: "Pyramid", text: "Adds once to a winning trade after its first take-profit.", era: 1, needs: ["hot-hand"], cost: 2 },
-  { id: "award-investor", built: false, branch: "fortune", name: "Award investor", text: "Lets the locked award earn on the side (a small share traded with the account).", era: 2, needs: ["pyramid"], cost: 3 },
-  { id: "quant-lab", built: false, branch: "capstone", name: "Quant lab", text: "Every gadget and technique working together: tests and changes its playbook every day.", era: 3, needs: ["satellite-feed", "regime-master"], cost: 4 },
-  { id: "hedge-fund", built: false, branch: "capstone", name: "Hedge fund", text: "Discipline and fortune together: runs a long and a short book at once.", era: 3, needs: ["iron-nerves", "award-investor"], cost: 4 },
+  { id: "pyramid", branch: "fortune", name: "Pyramid", text: "Adds once to a winning trade after its first take-profit.", era: 1, needs: ["hot-hand"], cost: 2 },
+  { id: "award-investor", branch: "fortune", name: "Award investor", text: "Sizes its trades on the account plus a quarter of its locked award (only players with an award).", era: 2, needs: ["pyramid"], cost: 3 },
+  { id: "quant-lab", branch: "capstone", name: "Quant lab", text: "Every day it replays the last 7 days of its best chart-and-strategy pairs and trades the ones working now.", era: 3, needs: ["satellite-feed", "regime-master"], cost: 4 },
+  { id: "hedge-fund", branch: "capstone", name: "Hedge fund", text: "Trades both directions: adds the other side's best charts, a long book and a short book at once.", era: 3, needs: ["iron-nerves", "award-investor"], cost: 4 },
 ];
 /** Devils and angels (owner, 2026-11-27: "strategist, devil and angel are the evolutions of the trader that take better
  *  decisions about trading ... it is all about genes"). A devil is grown from its participant's genes with a few random
@@ -76,8 +76,9 @@ export function neighbours(ids: string[], total: number, era: number, seed: stri
 /** How a set of genes trades (src/pipeline.ts applies it): extra charts, exits, sizing, which charts and strategies. */
 export function expression(ids: string[]) {
   const has = (id: string) => ids.includes(id);
-  return { extraCharts: (has("second-screen") ? 2 : 0) + (has("satellite-feed") ? 4 : 0), adx: has("market-reader"), safeExit: has("safe-exit"), letRun: has("compounding"),
-    hotHand: has("hot-hand"), coolHead: has("cool-head"), spreadSense: has("spread-sense"), fundingSense: has("funding-sense"), ironNerves: has("iron-nerves") };
+  return { extraCharts: (has("second-screen") ? 2 : 0) + (has("satellite-feed") ? 4 : 0), scalp: has("scalper-keys"), global: has("global-terminal"), adx: has("market-reader"), safeExit: has("safe-exit"),
+    agree: has("second-opinion"), regime: has("regime-master"), letRun: has("compounding"), hotHand: has("hot-hand"), pyramid: has("pyramid"), award: has("award-investor"),
+    coolHead: has("cool-head"), spreadSense: has("spread-sense"), fundingSense: has("funding-sense"), ironNerves: has("iron-nerves"), quant: has("quant-lab"), hedge: has("hedge-fund") };
 }
 
 export interface GeneStats { badges: number; tiersReached: number; deeds: number; greenWeeks: number; tradesPerWeek: number; winRate: number; worstDropPct: number; minTrades: number }
