@@ -27,7 +27,7 @@ import { syncPull, syncPush } from "./data/sync";
 import { newDesk, deskCheck, correlation, correlationBlock, tierBps, type DeskState } from "./bot/desk";
 import { readApprovals, mergeAnswers, ask, weeklyReports, dailyReports, mondayOf, APPROVALS, ANSWERS, type Approval, type ReportBot } from "./bot/office";
 import { lighterFile, type LighterSnapshot } from "./data/lighter";
-import { runEvil, runAngel, angelName, evilMarket, evilName, hireKey, EVIL_FOR, EVIL_PLAIN, EVIL_NAMES, type EvilSpec, type EvilResult, type EvilKind } from "./bot/evil";
+import { runEvil, runAngel, runRandom, angelName, evilMarket, evilName, hireKey, EVIL_FOR, EVIL_PLAIN, EVIL_NAMES, type EvilSpec, type EvilResult, type EvilKind } from "./bot/evil";
 import { thoughtOf, tauntOf, characterOf, CHARACTER_TEXT } from "./bot/voice";
 import { erasOf, deedsOf, DEED_FAME } from "./bot/fame";
 import { DEVIL_TEXT, ANGEL_TEXT, BRANCHES, builtGene, mutate, neighbours, expression, evolve, pointsOf, spentOf, preference, canTake, GENES, type Genome, type GeneStats, type GeneStore } from "./bot/genes";
@@ -47,14 +47,19 @@ export const files = (v: View) => ({
 export const botFiles = (id: string) => ({ state: join(P.bot, `state-${id}.json`), view: join(P.derived, `bot-${id}.json`), shortlist: join(P.derived, `shortlist-${id}.json`) });
 export const COMPETITION = () => join(P.derived, "competition.json");
 /** Traders hired from the Players Guild with their own seat (owner, 2026-11-27), kept in data/bot/roster.json. */
-export interface GuildHire { id: string; key: string; cand: string; name: string; genes: StrategistGenes; hiredAt: string; firedAt?: string; /** A hired devil or angel (src/bot/genes.ts): it trades with its genome; `of` is its participant. */ kin?: "devil" | "angel"; of?: string;
+export interface GuildHire { id: string; key: string; cand: string; name: string; genes: StrategistGenes; hiredAt: string; firedAt?: string; /** A hired devil or angel (src/bot/genes.ts): it trades with its genome; `of` is its participant. */ kin?: "devil" | "angel" | "good"; of?: string;
+  /** A Good: a hired devil and its angel joined their forces (their genes together, the devil's account). */ good?: { at: string; from: string; angel: string };
   /** Hired as a bot builder: the ready-made engine it was bred with (it trades strategies like everyone now). */ builder?: { kind: EvilKind; sym: string } }
+const GOOD_WORD: Record<EvilKind, string> = { trailing: "Trailing", "neutral-grid": "Grids", "short-grid": "Reverse Grids", "dca-short": "Martingales" };
+const animalOf = (seat: string) => (/bear/.test(seat) ? "Bears" : /bull/.test(seat) ? "Bulls" : "Traders");
+/** A Good's name: "The Good of Trailing Bulls" (a hired evil twin's engine and its participant's animal). */
+export const goodName = (kind: EvilKind, seat: string) => `The Good of ${GOOD_WORD[kind]} ${animalOf(seat)}`;
 /** A bot builder hired from the guild joins as a participant (owner, 2026-11-30: "Omar and Gala ... are not in the duels
  *  and not marked as participants"): its trading style comes from its engine (a trailing bot follows trends; a grid trades
  *  ranges, both ways; a reverse grid or a martingale short trades ranges short). */
 export const builderStyle = (g: { kind: EvilKind }, world: StrategistGenes["world"]): StrategistGenes => g.kind === "trailing" ? { side: "both", family: "trend", adx: "any", speed: "intraday", world }
   : g.kind === "neutral-grid" ? { side: "both", family: "mean-reversion", adx: "any", speed: "intraday", world } : { side: "short", family: "mean-reversion", adx: "any", speed: "intraday", world };
-const guildBot = (h: GuildHire): CompetitionBot => ({ id: h.id, name: h.name, view: h.genes.world, side: h.genes.side, motto: h.kin ? `A ${h.kin} grown from a participant's genes, hired by the owner: it trades with its own genes.` : describeStrategist(h.genes), ...(h.genes.world === "crypto" ? { lighterCrypto: true } : { allLighter: true }), guild: h.genes, ...(h.kin ? { kin: h.kin, kinOf: h.of } : {}) });
+const guildBot = (h: GuildHire): CompetitionBot => ({ id: h.id, name: h.name, view: h.genes.world, side: h.genes.side, motto: h.good ? `The Good of ${h.good.from} and ${h.good.angel}: their genes together, on ${h.good.from}'s account.` : h.kin ? `A ${h.kin} grown from a participant's genes, hired by the owner: it trades with its own genes.` : describeStrategist(h.genes), ...(h.genes.world === "crypto" ? { lighterCrypto: true } : { allLighter: true }), guild: h.genes, ...(h.kin ? { kin: h.kin, kinOf: h.of } : {}) });
 /** The seats that trade with our strategy library: the four from config/settings.json (each with its recruits), then the guild's. */
 export const participants = (st: Settings = settings()) => [...st.competition.bots, ...(readRoster().guild ?? []).filter(h => !h.firedAt).map(guildBot)];
 export const GUILD = () => join(P.bot, "guild.json");
@@ -63,7 +68,7 @@ export const GENOMES = () => join(P.bot, "genes.json");
 /** Evil twins the owner hired (owner, 2026-11-26): extra players with their own loan, kept in data/bot/roster.json. */
 export const activeHires = () => (readRoster().evil ?? []).filter(h => !h.firedAt);
 const evilBot = (h: EvilHire, st: Settings): CompetitionBot => { const of = st.competition.bots.find(b => b.id === h.of);
-  return { id: h.id, name: h.name, view: h.view ?? of?.view ?? "crypto", side: h.kind === "short-grid" || h.kind === "dca-short" ? "short" : "both", motto: EVIL_PLAIN[h.kind], evil: { kind: h.kind, sym: h.sym, of: h.of } }; };
+  return { id: h.id, name: h.name, view: h.view ?? of?.view ?? "crypto", side: h.kind === "short-grid" || h.kind === "dca-short" ? "short" : "both", motto: h.good ? `The Good of ${h.good.from} and ${h.good.angel}: the angel's improved ${EVIL_NAMES[h.kind].toLowerCase()} engine, re-tuned every week, on ${h.sym}.` : EVIL_PLAIN[h.kind], evil: { kind: h.kind, sym: h.sym, of: h.of, good: !!h.good } }; };
 /** Everyone with a loan: the participants, then the hired evil twins. */
 export const competitors = (st: Settings = settings()) => [...participants(st), ...activeHires().map(h => evilBot(h, st))];
 export const botById = (id: string | null, st: Settings = settings()) => competitors(st).find(b => b.id === id) ?? competitors(st)[0];
@@ -145,7 +150,9 @@ function leagueDuties(st: Settings, now: number): Set<string> {
   return hungry;
 }
 /** Everyone who has worked in the competition: names used, bots fired, and chart-strategy pairs each seat has already tried. */
-export interface EvilHire { id: string; key: string; of: string; kind: EvilKind; sym: string; name: string; hiredAt: string; firedAt?: string; /** "angel": a guild bot builder (the improved, weekly re-tuned bot). */ style?: "angel"; view?: View; /** When its account started (with its participant, or after the previous twin was hired): a hired twin keeps its account. */ since?: string; gen?: number }
+export interface EvilHire { id: string; key: string; of: string; kind: EvilKind; sym: string; name: string; hiredAt: string; firedAt?: string; /** "angel": a guild bot builder (the improved, weekly re-tuned bot). */ style?: "angel"; view?: View; /** When its account started (with its participant, or after the previous twin was hired): a hired twin keeps its account. */ since?: string; gen?: number;
+  /** The owner's orders (close, payout, fire), applied by every replay at their time. */ actions?: { at: string; kind: "close" | "payout" | "fire" }[];
+  /** A Good: this hired evil twin and its angel joined their forces (owner, 2026-11-30); from `at` it trades the angel's improved engine. */ good?: { at: string; from: string; angel: string } }
 export interface Roster { used: string[]; fired: FiredRecord[]; banned: Record<string, string[]>; /** Hired evil twins and guild bot builders. */ evil?: EvilHire[]; /** Traders hired from the guild with their own seat. */ guild?: GuildHire[] }
 export interface FiredRecord { slot: string; name: string; recruit: number; hiredAt: string; firedAt: string; badges: number; bestStreak: number; tier: string; trades: number; returnPct: number;
   /** Paid back over its whole time (including what was recovered when it was fired). */ repaid: number; /** Loan the accountant lost. */ debtLeft: number; recovered?: number; interestCharged?: number; prizes?: number; /** Money above the loan handed back when replaced. */ returned?: number; file: string }
@@ -281,7 +288,7 @@ export function explainTrade(t: { strategyId: string; reason: string; side: stri
     rule: "the strategy's own exit signal fired", "time-stop": "too long at a loss: no progress after the maximum number of bars",
     weekend: "weekend pause: everything closes from Friday 22:00 to Monday 00:00 (Madrid)", milestone: "badge: the account doubled, so everything closed and the profit was locked in the award",
     bust: "stop line: the account fell to half the grant, so everything closed for the accountant", "desk-stop": "desk stop: the whole desk hit its daily loss limit",
-    "day-end": "day-end rule: it held more than its own money at the end of the day, so this position was closed", fired: "fired by the owner: everything was closed", "circuit-breaker": "safety stop: the account fell too far from its best" };
+    "day-end": "day-end rule: it held more than its own money at the end of the day, so this position was closed", fired: "fired by the owner: everything was closed", "owner-close": "closed by the owner", "circuit-breaker": "safety stop: the account fell too far from its best" };
   return `${opened}. Why it closed: ${why[t.reason.toLowerCase()] ?? t.reason}. ${t.side === "short" ? "Sold short" : "Bought"} at ${f(t.entry)}, closed at ${f(t.exit)}${t.retPct != null ? ` (${t.retPct >= 0 ? "+" : ""}${t.retPct.toFixed(2)}%)` : ""}.`;
 }
 /** What a bot trades with (owner, 2026-11-30: "we should know which strategy every bot is following or trending to
@@ -289,7 +296,7 @@ export function explainTrade(t: { strategyId: string; reason: string; side: stri
  *  its last 20 trades), and the next pairs in line on its short list. A ready-made engine says what it does. */
 export function strategyOf(b: CompetitionBot, s: BotState, sl?: Shortlist) {
   const meta = (id: string) => { const q = STRATEGIES.find(x => x.id === id) ?? STRATEGIES.find(x => x.id === id.replace(/_adx$/, "")) as { name: string; family?: string; side?: string } | undefined; return { name: q?.name ?? id, family: q?.family ?? "", side: q?.side ?? "" }; };
-  if (b.evil) return { engine: { name: EVIL_NAMES[b.evil.kind], sym: b.evil.sym, text: EVIL_PLAIN[b.evil.kind] }, following: [], leaning: null, next: [] };
+  if (b.evil) return { engine: { name: `${EVIL_NAMES[b.evil.kind as EvilKind]}${b.evil.good ? ", improved" : ""}`, sym: b.evil.sym, text: b.evil.good ? (b.motto ?? "") : EVIL_PLAIN[b.evil.kind as EvilKind] }, following: [], leaning: null, next: [] };
   const whole = wholeTrades(s.trades);
   const following = (s.playbook ?? []).map(p => { const mine = whole.filter(t => t.strategyId === p.id && t.key === p.key); return { key: p.key, symbol: underlying(p.key), tf: tfOf(p.key), id: p.id, ...meta(p.id), trades: mine.length, wins: mine.filter(t => t.pnl > 0).length, pnl: +mine.reduce((x, t) => x + t.pnl, 0).toFixed(2) }; });
   const recent = whole.filter(t => t.strategyId).sort((x, y) => (x.exitDate < y.exitDate ? -1 : 1)).slice(-20); const count = new Map<string, { n: number; pnl: number }>();
@@ -549,6 +556,22 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
         L.past.unshift({ kind: c.kind, gen: c.gen, name: c.name, genes: c.genes, born: c.born, ended: stamp, how: "liquidated", resultPct: +((eq / grant - 1) * 100).toFixed(2), trades: wholeTrades(c.s.trades).length });
         L.past = L.past.slice(0, 20); born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} was liquidated; a new devil grown from ${who}'s genes with new changes`); return;
       }
+      // Join their forces (owner, 2026-11-30): the hired devil and this angel, grown from it, become one Good: the devil's
+      // account, both genomes together, a Good's name. The angel leaves this seat and a new devil is born.
+      if (c.kind === "angel" && c.from && answersNow[`fuse-${c.from}`]?.answer === "yes") {
+        const r = readRoster(); const hk = (r.guild ?? []).find(h => h.id === c.from && !h.firedAt && h.kin === "devil");
+        if (hk) {
+          const ds = readJson<BotState | null>(botFiles(hk.id).state, null); const fams = (ds?.playbook ?? []).map(p => (STRATEGIES.find(x => x.id === p.id) as { family?: string } | undefined)?.family);
+          const word = fams.filter(f => f === "trend").length >= fams.filter(f => f === "mean-reversion").length ? (fams.length ? "Trends" : "Genes") : "Ranges";
+          const devilName = hk.name; hk.good = { at: stamp, from: devilName, angel: c.name }; hk.kin = "good"; hk.name = `The Good of ${who}'s ${word}`;
+          const g = geneStore.genomes[hk.id] ?? { who: `${hk.id}|1`, picks: [] }; for (const gid of c.genes) if (!g.picks.some(p => p.id === gid)) g.picks.push({ id: gid, at: stamp, why: `brought by ${c.name} when they joined their forces`, by: "bot" });
+          geneStore.genomes[hk.id] = g; genesChanged = true;
+          if (ds) { ds.persona = { ...(ds.persona ?? { recruit: 1, slot: hk.id }), name: hk.name }; ds.log.push({ d: stamp, msg: `${devilName} and ${c.name} joined their forces: ${hk.name} keeps ${devilName}'s account and trades with both their genes.` }); writeJson(botFiles(hk.id).state, ds); }
+          writeJson(ROSTER(), r); delete answersNow[`fuse-${c.from}`]; writeJson(ANSWERS(), answersNow);
+          L.past.unshift({ kind: c.kind, gen: c.gen, name: c.name, genes: c.genes, born: c.born, ended: stamp, how: "joined", resultPct: +((equityOf(c.s, k => mk[k]?.complete.at(-1)?.c) / grant - 1) * 100).toFixed(2), trades: wholeTrades(c.s.trades).length, id: hk.id });
+          born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} joined ${devilName} as ${hk.name}; a new devil grown from ${who}'s genes`); return;
+        }
+      }
       // The owner hired it: it becomes a player with its account and genes; the participant gets an angel (or, after an angel, a new devil).
       const key = `hire-${c.kind}-${b.id}-${recruit}-${c.gen}`; const r = readRoster(); r.guild ??= [];
       if (answersNow[key]?.answer === "yes" && !r.guild.some(h => h.key === key) && bankOf(st).available >= grant) {
@@ -557,7 +580,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
         writeJson(botFiles(id).state, { ...c.s, accountant: newAccountant(grant, stamp, rulesOf(st)), side: b.side, persona: { name: c.name, recruit: 1, slot: id } } as BotState);
         geneStore.genomes[id] = { who: `${id}|1`, picks: c.genes.map(gid => ({ id: gid, at: c.born, why: `born with it (${c.why})`, by: "bot" as const })), total, era }; genesChanged = true;
         L.past.unshift({ kind: c.kind, gen: c.gen, name: c.name, genes: c.genes, born: c.born, ended: stamp, how: "hired", resultPct: +((eq / grant - 1) * 100).toFixed(2), trades: wholeTrades(c.s.trades).length, id });
-        if (c.kind === "devil") born("angel", c.genes, `grown from the genes of ${c.name}, hired on ${stamp.replace("T", " ")}`);
+        if (c.kind === "devil") { born("angel", c.genes, `grown from the genes of ${c.name}, hired on ${stamp.replace("T", " ")}`); L.cur!.from = id; }
         else born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} was hired; a new devil grown from ${who}'s genes`);
       }
     };
@@ -567,6 +590,11 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       // The owner fired this bot (the Fire button, kept as fire-<seat>-<recruit> in the owner's answers): it closes
       // everything at its next bar, the accountant settles the loan, and the seat gets a recruit (a guild trader leaves).
       const fireNow = !state.fired && answersNow[`fire-${b.id}-${state.persona?.recruit ?? 1}`]?.answer === "yes";
+      // The owner's other orders from the profile: close positions, send the profit above the grant to the accountant.
+      const rec = state.persona?.recruit ?? 1; const pre = `close-${b.id}-${rec}-`; const closeKeys = Object.keys(answersNow).filter(k => k.startsWith(pre) && answersNow[k].answer === "yes").map(k => k.slice(pre.length));
+      const payoutNow = answersNow[`payout-${b.id}-${rec}`]?.answer === "yes";
+      const orders: Partial<BotOpts> = { ...(fireNow ? { fire: true } : {}), ...(closeKeys.length ? { closeKeys } : {}), ...(payoutNow ? { payout: true } : {}) };
+      const used = () => { if (!closeKeys.length && !payoutNow) return; for (const k of closeKeys) delete answersNow[pre + k]; delete answersNow[`payout-${b.id}-${rec}`]; writeJson(ANSWERS(), answersNow); };
       const tradable = (key: string) => { const sy = byKey[underlying(key)]; return !!sy && (sy.lighterOnly ? wide(b) : botTrades(sy)); };
       // The bot's own choice: up to maxCharts charts, each with the strategy that did best there on data it had not seen.
       const pick = (s: BotState) => { s.hungry = hungry.has(b.id); s.playbook = pickPlaybook(shortlist, st.competition.maxCharts + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + 0, new Set([...(readRoster().banned[b.id] ?? []), ...(b.side === "both" ? taken : [])])).filter(p => (b.side === "both" || side(p.id) === b.side) && tradable(p.key)); };
@@ -574,8 +602,9 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       // The random twin trades the same charts with the same rules, entering at random as often as the real strategy did.
       const twinAllowed = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, [twinId(p.key, p.id, (p as PlaybookPair).rate ?? 0)]]));
       const newTwin = (s: BotState) => ({ ...newState(st.competition.startGrant, s.startedAt), weekends: true });
-      if (b.kin) { const gp = genePlan(b, genomeOf(b.id), state, mk, stDesk); state.playbook = gp.playbook; run(gp.settings, state, gp.mk, gp.allowed, b, { ...gp.opts, ...(fireNow ? { fire: true } : {}) }); } // a hired devil or angel trades with its genes
-      else { pick(state); run(stDesk, state, mk, allowedFor(state), b, fireNow ? { fire: true } : {}); }
+      if (b.kin) { const gp = genePlan(b, genomeOf(b.id), state, mk, stDesk); state.playbook = gp.playbook; run(gp.settings, state, gp.mk, gp.allowed, b, { ...gp.opts, ...orders }); } // a hired devil or angel trades with its genes
+      else { pick(state); run(stDesk, state, mk, allowedFor(state), b, orders); }
+      used();
       // A stopped bot (bust line, no award to rescue it) waits for the end of the week; one replaced for quiet weeks goes at
       // once. Either way a recruit is hired only if the accountant has a grant's worth of money left.
       if (state.fired && b.guild) { // a guild trader has no recruit: it leaves the desk, its record stays
@@ -623,15 +652,25 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   if (trading) {
     const roster = readRoster(); roster.evil ??= [];
     // A twin hired before 27 Nov started again from 250; it keeps the account it had built since its participant's hire.
-    for (const h of roster.evil) if (!h.since) { const ps = readJson<BotState | null>(botFiles(h.of).state, null); h.since = ps?.accountant?.hiredAt.slice(0, 16) ?? h.hiredAt; writeJson(ROSTER(), roster); } const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); let changed = false;
+    for (const h of roster.evil) if (!h.since) { const ps = readJson<BotState | null>(botFiles(h.of).state, null); h.since = ps?.accountant?.hiredAt.slice(0, 16) ?? h.hiredAt; writeJson(ROSTER(), roster); } const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); let changed = false; let answersUsed = false;
     // (Participants' Pionex-style evil twins were replaced by devils grown from genes on 27 Nov; earlier hires keep playing.)
     // Each hired twin: replayed from its hire with the accountant running its books; fired twins leave like fired recruits.
     for (const h of roster.evil.filter(x => !x.firedAt)) {
+      // The owner's orders from this PC (close, send profits, fire, join forces) are kept with the hire, so every replay
+      // (on this PC or on GitHub) applies them at the same moment.
+      if (trading) { const at = hourBars(h.sym).at(-1)?.d.slice(0, 16) ?? stamp; // from the latest bar, so it is done in this check
+        for (const [k, x] of Object.entries(answers)) { if (x.answer !== "yes") continue; let kind: "close" | "payout" | "fire" | null = null;
+          if (k.startsWith(`close-${h.id}-1-`)) kind = "close"; else if (k === `payout-${h.id}-1`) kind = "payout"; else if (k === `fire-${h.id}-1`) kind = "fire";
+          else if (k === `fuse-${h.id}` && !h.good) { h.good = { at, from: h.name, angel: angelName(h.name) }; h.name = goodName(h.kind, h.of); delete answers[k]; answersUsed = true; changed = true; continue; }
+          if (kind) { (h.actions ??= []).push({ at, kind }); delete answers[k]; answersUsed = true; changed = true; } } }
       // The account runs from when the twin started (it keeps what it built before the hire), on a 250 loan from the bank.
       const since = h.since ?? h.hiredAt; const b = evilBot(h, st); const g = st.competition.startGrant; const a = newAccountant(g, since, rulesOf(st));
       a.events.push({ d: since, kind: "hired", badges: 0, msg: since === h.hiredAt ? `${h.name} hired with a ${g} USD loan.` : `${h.name}'s account, started on ${since.replace("T", " ")} with a ${g} USD loan; hired by the owner on ${h.hiredAt.replace("T", " ")}.` });
-      const sy = allSyms[h.sym]; const r = (h.style === "angel" ? runAngel : runEvil)(hourBars(h.sym), { kind: h.kind, sym: h.sym, since, recruit: 1 }, { grant: g, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: sy ? botCost(st, sy, "1h") : 5,
-        fundingPerHour: () => (fundingRates[h.sym] ?? 0) / st.competition.fundingPeriodHours, paused: (end: number) => inWeekendPause(end - 1), accountant: { a, rules: rulesOf(st) } });
+      const sy = allSyms[h.sym]; const eo = { grant: g, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: sy ? botCost(st, sy, "1h") : 5,
+        fundingPerHour: () => (fundingRates[h.sym] ?? 0) / st.competition.fundingPeriodHours, paused: (end: number) => inWeekendPause(end - 1), accountant: { a, rules: rulesOf(st) }, actions: h.actions };
+      const spec = { kind: h.kind, sym: h.sym, since, recruit: 1 };
+      const r = h.good ? runAngel(hourBars(h.sym), spec, eo, h.good.from, h.good.at) : h.style === "angel" ? runAngel(hourBars(h.sym), spec, eo) : runEvil(hourBars(h.sym), spec, eo);
+      if (h.good) a.events.push({ d: h.good.at, kind: "active", badges: a.badges, msg: `${h.good.from} and ${h.good.angel} joined their forces: ${h.name} keeps ${h.good.from}'s account and trades ${h.good.angel}'s improved engine.` });
       const key = `${h.sym}@1h`; const s: BotState = { ...newState(g, since), cash: r.cash + r.position * r.avgEntry, accountant: a, side: b.side, persona: { name: h.name, recruit: 1, slot: h.id }, playbook: [],
         positions: Math.abs(r.position) > 1e-12 ? { [key]: { side: r.position > 0 ? "long" : "short", qty: Math.abs(r.position), entry: r.avgEntry, entryDate: r.closed.at(-1)?.exitDate ?? h.hiredAt, stop: 0, strategyId: h.kind, held: 0 } } : {},
         trades: r.closed.map(t => ({ ...t, strategyId: h.kind, retPct: t.entry > 0 ? ((t.exit / t.entry - 1) * 100 * (t.side === "short" ? -1 : 1)) : 0 })), equityCurve: r.curve, log: r.notes.map(n => ({ d: n.d, msg: n.msg })).reverse(),
@@ -643,6 +682,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
         roster.fired.push({ slot: h.id, name: h.name, recruit: 1, hiredAt: h.hiredAt, firedAt: r.fired.at, badges: a.badges, bestStreak: a.bestStreak, tier: tierName(a, rulesOf(st)), trades: r.closed.length, returnPct: +(a.index - 100).toFixed(2), repaid: +a.repaid.toFixed(2), debtLeft: +(a.writtenOff ?? a.debt).toFixed(2), recovered: +(a.recovered ?? 0).toFixed(2), prizes: 0, returned: +(a.returned ?? 0).toFixed(2) } as FiredRecord); }
     }
     if (changed) writeJson(ROSTER(), roster);
+    if (answersUsed) writeJson(ANSWERS(), answers);
   }
   writeJson(TWINS(), { at: new Date(now).toISOString(), bots: participants(st).filter(b => !b.kin).map(b => {
     const s = readJson<BotState | null>(botFiles(b.id).state, null); const v = readJson<any>(botFiles(b.id).view, null); if (!s || !v) return null;
@@ -650,7 +690,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     const tw = s.twin; const twCurve = (tw?.equityCurve ?? []).slice(-600); const L = s.lineage; const c = L?.cur; const ans = readJson<Record<string, { answer: string }>>(ANSWERS(), {});
     const kin = c ? (() => { const cpx = (key: string) => live.prices[underlying(key)]?.price; const eq = equityOf(c.s, cpx); const w = wholeTrades(c.s.trades); const curve = c.s.equityCurve.slice(-600); const key = `hire-${c.kind}-${b.id}-${L!.recruit}-${c.gen}`;
       return { kind: c.kind, gen: c.gen, name: c.name, plain: c.kind === "devil" ? DEVIL_TEXT : ANGEL_TEXT, why: c.why, genes: c.genes, since: c.born, equity: +eq.toFixed(2), resultPct: +((eq / c.s.startEquity - 1) * 100).toFixed(2), trades: w.length, wins: w.filter(t => t.pnl > 0).length, badges: 0, stops: 0, worstDropPct: drop(curve), curve,
-        lessons: c.lessons, log: c.s.log.slice(-15).reverse(),
+        lessons: c.lessons, log: c.s.log.slice(-15).reverse(), from: c.from ?? null, fuseOrdered: c.from ? ans[`fuse-${c.from}`]?.answer === "yes" : false,
         closedList: c.s.trades.slice(-150).map(t => ({ ...t, key: t.symbol, symbol: underlying(t.symbol), tf: tfOf(t.symbol), explain: explainTrade(t) })), open: Object.entries(c.s.positions).map(([k, p]) => ({ symbol: underlying(k), tf: tfOf(k), side: p.side, entry: p.entry, entryDate: p.entryDate, stop: p.stop, qty: p.qty, now: cpx(k) ?? null })),
         hire: { key, ordered: ans[key]?.answer === "yes", bank: bankOf(st).available, grant: st.competition.startGrant } }; })() : null;
     return { id: b.id, name: v.name, recruit: v.recruit, side: b.side, view: b.view, fired: v.fired ?? null,
@@ -659,7 +699,15 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       kin, past: L?.past ?? [] };
   }).filter(Boolean),
     // Each hired evil twin against its angel twin: the same bot on the same market, improved and re-tuned every week.
-    hires: activeHires().filter(h => h.style !== "angel").map(h => {
+    // Each Good against its random twin (luck check), from when the forces joined.
+    goods: activeHires().filter(h => h.good).map(h => { const v = readJson<any>(botFiles(h.id).view, null); if (!v) return null; const sy = allSyms[h.sym];
+      const rnd = runRandom(hourBars(h.sym), h.good!.at, { grant: st.competition.startGrant, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: sy ? botCost(st, sy, "1h") : 5, paused: (end: number) => inWeekendPause(end - 1) }, h.id);
+      const mine = (v.equityCurve ?? []).filter((p: { d: string }) => p.d >= h.good!.at);
+      return { id: h.id, name: h.name, from: h.good!.from, angel: h.good!.angel, at: h.good!.at, of: h.of, kind: h.kind, sym: h.sym, equity: +v.equity.toFixed(2), resultPct: +v.resultPct.toFixed(2), curve: mine.slice(-600), random: rnd }; })
+      .concat((readRoster().guild ?? []).filter(h => h.kin === "good" && h.good && !h.firedAt).map(h => { const v = readJson<any>(botFiles(h.id).view, null); const s = readJson<BotState | null>(botFiles(h.id).state, null); if (!v || !s) return null;
+        const tw = s.twin; return { id: h.id, name: h.name, from: h.good!.from, angel: h.good!.angel, at: h.good!.at, of: h.of ?? "", kind: "genes", sym: `${(s.playbook ?? []).length} charts`, equity: +v.equity.toFixed(2), resultPct: +v.resultPct.toFixed(2), curve: (v.equityCurve ?? []).slice(-600),
+          random: tw ? { equity: +v.twin.equity.toFixed(2), resultPct: +v.twin.indexPct.toFixed(2), trades: v.twin.trades, wins: wholeTrades(tw.trades).filter(t => t.pnl > 0).length, curve: tw.equityCurve.slice(-600) } : { equity: 250, resultPct: 0, trades: 0, wins: 0, curve: [] } }; }) as never[]).filter(Boolean),
+    hires: activeHires().filter(h => h.style !== "angel" && !h.good).map(h => {
       const s = readJson<BotState | null>(botFiles(h.id).state, null); const v = readJson<any>(botFiles(h.id).view, null); if (!s || !v) return null;
       const sy = allSyms[h.sym]; const since = h.since ?? h.hiredAt;
       const angel = runAngel(hourBars(h.sym), { kind: h.kind, sym: h.sym, since, recruit: 1 }, { grant: st.competition.startGrant, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: sy ? botCost(st, sy, "1h") : 5,
@@ -807,7 +855,9 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
     const v = readJson<ReturnType<typeof botView> | null>(botFiles(c.id).view, null);
     const a: Accountant = v?.accountant && "debt" in v.accountant ? v.accountant : newAccountant(st.competition.startGrant, new Date(now).toISOString().slice(0, 16), rules);
     const equity = v?.equity ?? a.grant; const live = a.lastEquity > 0 ? a.index * equity / a.lastEquity : a.index; const m = a.months[month];
-    return { id: c.id, name: v?.name ?? c.name, recruit: v?.recruit ?? 1, view: c.view, side: c.side, motto: c.motto ?? "", started: !!v, evilHire: c.evil ?? null, fireOrdered: readJson<Record<string, { answer: string }>>(ANSWERS(), {})[`fire-${c.id}-${v?.recruit ?? 1}`]?.answer === "yes", builder: readRoster().guild?.find(h => h.id === c.id)?.builder ?? null, kin: c.kin ?? null, kinOf: c.kinOf ?? null, hiredAt: a.hiredAt, checkedAt: v?.checked?.at ?? null,
+    return { id: c.id, name: v?.name ?? c.name, recruit: v?.recruit ?? 1, view: c.view, side: c.side, motto: c.motto ?? "", started: !!v, evilHire: c.evil ?? null, fireOrdered: readJson<Record<string, { answer: string }>>(ANSWERS(), {})[`fire-${c.id}-${v?.recruit ?? 1}`]?.answer === "yes",
+      orders: (() => { const an = readJson<Record<string, { answer: string }>>(ANSWERS(), {}); const pre = `close-${c.id}-${v?.recruit ?? 1}-`; return { close: Object.keys(an).filter(k => k.startsWith(pre) && an[k].answer === "yes").map(k => k.slice(pre.length)), payout: an[`payout-${c.id}-${v?.recruit ?? 1}`]?.answer === "yes", fuse: an[`fuse-${c.id}`]?.answer === "yes" }; })(),
+      good: c.evil?.good ? true : c.kin === "good", builder: readRoster().guild?.find(h => h.id === c.id)?.builder ?? null, kin: c.kin ?? null, kinOf: c.kinOf ?? null, hiredAt: a.hiredAt, checkedAt: v?.checked?.at ?? null,
       tier: tierOf(a, rules), tierName: tierName(a, rules), streak: a.streak, bestStreak: a.bestStreak, toNext: toNextTier(a, rules),
       grant: a.grant, badges: a.badges, saves: a.saves, award: +a.award.toFixed(2), debt: +a.debt.toFixed(2), repaid: +a.repaid.toFixed(2), interestPaid: +a.interestPaid.toFixed(2), nextInterestAt: a.nextInterestAt,
       equity, bustLine: a.grant / 2, target: 2 * a.grant, index: +live.toFixed(3), totalReturnPct: +(live - 100).toFixed(2),
@@ -825,7 +875,7 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
   // The ladder: highest tier first, then the longest streak, then badges, then the trading result.
   const ladder = [...bots].sort((a, b) => b.tier - a.tier || b.streak - a.streak || b.badges - a.badges || b.index - a.index).map((b, i) => ({ id: b.id, rank: i + 1 }));
   const tw0 = readJson<{ hires?: { id: string; angelId: string; angelName: string; since: string; angel: { index: number; daily: Record<string, number>; resultPct: number; name: string; lessons: { d: string; text: string }[] } }[] } | null>(TWINS(), null);
-  const duels = duelsOf(bots.filter(b => !b.evilHire), now, (tw0?.hires ?? []).map(h => ({ evil: h.id, id: h.angelId, name: h.angelName, index: h.angel.index, daily: h.angel.daily, hiredAt: h.since })));
+  const duels = duelsOf(bots.filter(b => !b.evilHire || b.evilHire.good), now, (tw0?.hires ?? []).map(h => ({ evil: h.id, id: h.angelId, name: h.angelName, index: h.angel.index, daily: h.angel.daily, hiredAt: h.since })));
   const locker = lockerRoom(bots, duels, roster);
   // Each participant's thought about this week, and its evil twin's taunt (flavour, src/bot/voice.ts).
   const twins = readJson<{ bots: { id: string; kin: { kind: string; name: string; resultPct: number; trades: number; stops: number; badges: number; genes: string[] } | null }[] } | null>(TWINS(), null);
@@ -845,7 +895,8 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
       rank: order.findIndex(x => x.b.id === b.id) + 1, of: order.length, leader: order[0]?.b.name, equity: b.equity, grant: b.grant, minTrades: st.competition.minTradesPerWeek, badges: b.badges, streak: b.streak,
       best: wk[0] ? { sym: underlying(wk[0].key), pnl: wk[0].pnl } : null, worst: wk.at(-1) ? { sym: underlying(wk.at(-1)!.key), pnl: wk.at(-1)!.pnl } : null,
       evil: ev ? { name: ev.name, resultPct: ev.resultPct, kind: ev.kind } : (() => { const h = tw0?.hires?.find(x => x.id === b.id); return h ? { name: h.angelName, resultPct: h.angel.resultPct, kind: "angel" } : null; })(), resultPct: b.totalReturnPct, stopped: !!b.stopped, weekend: inWeekendPause(now), graced: now - Date.parse(b.hiredAt + ":00Z") < st.competition.graceDays * 864e5 });
-    return [b.id, { thought, character: characterOf(b.id), characterText: CHARACTER_TEXT[characterOf(b.id)],
+    const isGood = !!(b.evilHire?.good || b.kin === "good");
+    return [b.id, { thought, character: characterOf(b.id), characterText: isGood ? "Two bots that proved themselves, joined into one: the account of the evil, the better habits of the angel. Unique on the desk; its only twin is a random one, to check luck." : CHARACTER_TEXT[characterOf(b.id)],
       evil: ev ? { name: ev.name, kind: ev.kind, genes: ev.genes.length, resultPct: ev.resultPct, taunt: tauntOf(ev, { name: b.name, resultPct: b.totalReturnPct }, `${b.id}|${mon}`) } : null,
       angel: (() => { const h = tw0?.hires?.find(x => x.id === b.id); return h ? { name: h.angelName, resultPct: h.angel.resultPct, lesson: h.angel.lessons[0]?.text ?? null } : null; })() }];
   }));

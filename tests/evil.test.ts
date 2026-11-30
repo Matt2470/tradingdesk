@@ -157,3 +157,31 @@ test("day-end rule: over its own money at the end of a Madrid day, it closes eve
   expect(one.closed.some(t => t.reason === "day-end")).toBe(false);
 });
 
+
+import { runAngel, runRandom } from "../src/bot/evil";
+import { newAccountant, payOut, DEFAULT_RULES } from "../src/bot/accountant";
+describe("the owner's orders and the Goods (owner, 2026-11-30)", () => {
+  test("payOut sends what is above the grant from cash, against the loan, without moving the index", () => {
+    const a = newAccountant(250, "2026-11-01T00:00"); a.lastEquity = 300; const before = a.index;
+    expect(payOut(a, "2026-11-02T00:00", 300, 300)).toBeCloseTo(50); expect(a.debt).toBeCloseTo(200); expect(a.repaid).toBeCloseTo(50); expect(a.lastEquity).toBeCloseTo(250); expect(a.index).toBe(before);
+    expect(payOut(a, "2026-11-02T00:00", 240, 240)).toBe(0); // nothing above the grant
+    const paid = newAccountant(250, "2026-11-01T00:00"); paid.debt = 0; expect(payOut(paid, "2026-11-02T00:00", 400, 400)).toBe(0); // loan repaid: nothing to send
+  });
+  test("replayed orders: close, payout and fire happen at their time, every replay the same", () => {
+    const bars = hours(700, wave); const a = newAccountant(250, "2026-11-15T04:00", DEFAULT_RULES);
+    const acts = [{ at: "2026-11-20T10:00", kind: "close" as const }, { at: "2026-11-22T10:00", kind: "fire" as const }];
+    const r = runEvil(bars, spec("neutral-grid"), { ...O, leverage: 1, accountant: { a, rules: DEFAULT_RULES }, actions: acts });
+    expect(r.fired?.reason).toMatch(/Fired by the owner/); expect(r.fired!.at >= "2026-11-22T10:00").toBe(true);
+    expect(r.closed.some(t => t.reason === "owner-close")).toBe(true);
+    const again = runEvil(bars, spec("neutral-grid"), { ...O, leverage: 1, accountant: { a: newAccountant(250, "2026-11-15T04:00", DEFAULT_RULES), rules: DEFAULT_RULES }, actions: acts });
+    expect(again.cash).toBeCloseTo(r.cash, 6);
+  });
+  test("a Good: the evil engine until it joins its angel, the angel's engine after, on one account", () => {
+    const bars = hours(900, up); const evil = runEvil(bars, spec("trailing"), O);
+    const good = runAngel(bars, spec("trailing"), O, "Evil X", "2026-11-28T00:00");
+    const before = (r: typeof evil) => r.closed.filter(t => t.exitDate < "2026-11-28T00:00").map(t => t.pnl.toFixed(4)).join();
+    expect(before(good)).toBe(before(evil)); // same history before joining
+    expect(good.notes.some(n => /Lesson of the week/.test(n.msg) && n.d >= "2026-11-28T00:00")).toBe(true);
+    const rnd = runRandom(bars, "2026-11-28T00:00", O, "seed"); expect(rnd.equity).toBeGreaterThan(0); expect(runRandom(bars, "2026-11-28T00:00", O, "seed").equity).toBe(rnd.equity);
+  });
+});

@@ -411,6 +411,20 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    says what it does). The Fire button (`POST /api/fire {bot, recruit, yes}`, kept as `fire-<seat>-<recruit>` in the
    owner's answers) makes the next trading check close its positions (reason `fired`), settle the loan
    (`Decision.why: "owner"`), and hire a recruit at once (a guild seat leaves). Hired evil twins have no Fire button.
+8v. **The owner's orders and the Goods** (owner, 2026-11-30). Every click starts a check at once (`checkSoon` in
+   `src/server.ts`; done in this check when the PC holds the lease). `POST /api/act {key, yes}`: `close-<bot>-<recruit>-<chart>`
+   (closes that position at the latest price, reason `owner-close`), `payout-<bot>-<recruit>` ("Send profits to the
+   accountant": while the loan is not repaid, everything above the grant, from its cash, goes against the loan and the rest
+   to the bank; `payOut` in `src/bot/accountant.ts`, the index does not move), `fuse-<id>` (join forces). Stepped bots apply
+   them through `BotOpts.closeKeys/payout/fire`; replayed hires keep them in `EvilHire.actions` (copied from the owner's
+   answers by the PC, at the latest bar), so every replay, on the PC or GitHub, applies them the same way. Firing a
+   participant does not fire the devils hired from it (they are the first evolution and stay). A **Good**: the owner's call
+   on a hired evil twin and its angel (`EvilHire.good`: the evil engine until then, the angel's improved, weekly re-tuned
+   engine after, `runAngel(..., from)`, on the same account; named by `goodName`, "The Good of Trailing Bulls"), or on a hired
+   devil and the angel grown from it (`lineage.cur.from`; the devil's seat becomes `kin: "good"` with both genomes, its
+   account kept; the parent seat gets a new devil). A Good duels like a participant and has only a random twin
+   (`runRandom` for an engine Good; the usual twin for a gene Good). Its picture: `web/portraits/<good id>.png`, else the
+   angel drawing with a golden crown.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

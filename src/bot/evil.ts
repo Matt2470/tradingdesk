@@ -13,7 +13,7 @@
 // on), the weekend pause, hourly funding and the same Lighter costs. Replayed from the participant's hire on hourly
 // bars, so the result is the same on the PC and on GitHub. Paper only: an evil twin never sends an order.
 import type { Bar } from "../core/strategies";
-import { track, accrue, decide, settle, countTrade, madridDay, type Accountant, type AccountantRules } from "./accountant";
+import { track, accrue, decide, settle, payOut, countTrade, madridDay, type Accountant, type AccountantRules } from "./accountant";
 import { ema as emaOf, adx as adxOf } from "../core/indicators";
 
 export type EvilKind = "neutral-grid" | "short-grid" | "trailing" | "dca-short";
@@ -45,6 +45,9 @@ export interface EvilOpts {
   trendFilter?: boolean; adxMax?: number; dcaStop?: number;
   /** Called at the start of each bar: new settings from then on (the angel's weekly lesson), or null. */
   tune?: (i: number) => (Partial<EvilParams> & { lesson?: string }) | null;
+  /** The owner's orders, applied at the first bar from their time (owner, 2026-11-30): close the position, send the profit
+   *  above the grant to the accountant, or fire. Kept with the hire so every replay applies them the same way. */
+  actions?: { at: string; kind: "close" | "payout" | "fire" }[];
   rangeBars?: number; grids?: number; rebound?: number; trail?: number; dcaStep?: number; dcaScale?: number; dcaOrders?: number; dcaTp?: number;
 }
 export type EvilParams = Pick<EvilOpts, "grids" | "rangeBars" | "rebound" | "trail" | "dcaStep" | "dcaTp" | "dcaOrders" | "trendFilter" | "adxMax" | "dcaStop">;
@@ -154,8 +157,17 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
     prevEq = cash;
   };
   let wasPaused = false;
+  const acts = [...(o.actions ?? [])].sort((x, y) => (x.at < y.at ? -1 : 1)); let ai = 0;
+  const ownerAct = (ac: { kind: string }, b: Bar) => {
+    if (ac.kind === "close" && u !== 0) { why = "owner-close"; explain = "Closed by the owner."; fill(0, b.o); why = "grid"; explain = ""; built = false; dcaBase = 0; lo = hi = best = b.o; note(b.d, "The owner closed the position."); }
+    if (ac.kind === "payout" && A) { const paid = payOut(A.a, b.d, eq(b.o), cash); if (paid > 0) { cash -= paid; prevEq -= paid; note(b.d, A.a.events.at(-1)!.msg); } }
+    if (ac.kind === "fire" && A) { if (u !== 0) { why = "fired"; explain = "Fired by the owner: everything was closed."; fill(0, b.o); why = "grid"; explain = ""; }
+      const e = eq(b.o); track(A.a, b.d, e); cash = settle(A.a, b.d, e, { kind: "fired", why: "owner" }); const ev = A.a.events.at(-1)!; note(b.d, ev.msg); firedAt = { at: b.d, reason: ev.msg }; }
+  };
   for (let i = Math.max(first, 0); first >= 0 && i < bars.length; i++) {
     const b = bars[i]; const end = startMs(b.d) + 3600_000; curD = b.d; if (firedAt) break;
+    while (ai < acts.length && startMs(acts[ai].at) <= startMs(b.d)) ownerAct(acts[ai++], b);
+    if (firedAt) break;
     if (o.paused?.(end)) { if (!wasPaused) { if (u !== 0) note(b.d, "Weekend pause: everything closed."); why = "weekend"; fill(0, b.o); why = "grid"; built = false; dcaBase = 0; lo = hi = 0; } wasPaused = true; curve.push({ d: b.d, equity: +eq(b.c).toFixed(2) }); continue; }
     wasPaused = false;
     const t = o.tune?.(i);
@@ -222,9 +234,11 @@ const ANGEL_PLAIN: Record<EvilKind, string> = { "neutral-grid": "pauses and clos
   trailing: "trades only in the direction of the trend", "dca-short": "starts shorts only in a downtrend, adds at most 4 times and has a 12% stop" };
 export interface AngelResult extends EvilResult { lessons: { d: string; text: string }[] }
 /** Replay an angel twin: the evil twin's bot, improved, with a weekly lesson from the last 14 days. */
-export function runAngel(bars: Bar[], spec: EvilSpec, o: EvilOpts, evilName = "the evil twin"): AngelResult {
+/** `from`: a Good (owner, 2026-11-30: a hired evil twin and its angel "join their forces"): the evil twin's engine until
+ *  then, the angel's improved and weekly re-tuned engine from then on, on the same account. */
+export function runAngel(bars: Bar[], spec: EvilSpec, o: EvilOpts, evilName = "the evil twin", from?: string): AngelResult {
   const base = { ...ANGEL_BASE[spec.kind] }; const tries = ANGEL_TRIES[spec.kind].map(t => ({ ...base, ...t })); const lessons: { d: string; text: string }[] = [];
-  let nextAt = startMs(spec.since);
+  let nextAt = startMs(from ?? spec.since);
   const tune = (i: number) => {
     const t = startMs(bars[i].d); if (t < nextAt) return null; nextAt = t + 7 * 864e5;
     const from = bars.findIndex(b => startMs(b.d) >= t - 14 * 864e5); if (from < 0 || i - from < 72) return null;
@@ -234,8 +248,27 @@ export function runAngel(bars: Bar[], spec: EvilSpec, o: EvilOpts, evilName = "t
     const text = `Lesson of the week: copied ${evilName}'s ${EVIL_NAMES[spec.kind].toLowerCase()} and tested ${tries.length} versions on the last 14 days. Best: ${describe(spec.kind, best)}.`;
     lessons.push({ d: bars[i].d, text }); return { ...best, lesson: text };
   };
-  const r = runEvil(bars, spec, { ...o, ...base, tune });
+  const r = from ? runEvil(bars, spec, { ...o, tune }) : runEvil(bars, spec, { ...o, ...base, tune });
   return { ...r, name: `${EVIL_NAMES[spec.kind]}, improved`, plain: `Copies ${evilName}'s ${EVIL_NAMES[spec.kind].toLowerCase()} on the same market and improves it: it ${ANGEL_PLAIN[spec.kind]}. Every week it tests ${tries.length} settings on the last 14 days (only data it could have seen) and keeps the best.`, lessons: lessons.reverse() };
 }
 /** The angel's name: "Angel Catalina" for "Evil Catalina". */
 export const angelName = (evil: string) => evil.replace(/^Evil /, "Angel ");
+
+/** A Good's random twin (owner, 2026-11-30: the Good "doesn't need another twin, just the random one to check luck"): the
+ *  same money, market and rules, entering at random hours (about one a day) in a random direction, closing after a 3% move
+ *  either way or two days. Seeded, so every replay gives the same random twin. */
+export function runRandom(bars: Bar[], since: string, o: EvilOpts, seed: string): { equity: number; resultPct: number; trades: number; wins: number; curve: { d: string; equity: number }[] } {
+  let h = 2166136261; for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); } let a = h >>> 0;
+  const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const lev = Math.min(o.leverage, 3), cost = o.costBps / 1e4; let cash = o.grant, u = 0, entry = 0, at = 0, trades = 0, wins = 0; const curve: { d: string; equity: number }[] = [];
+  const t0 = startMs(since);
+  for (let i = 0; i < bars.length; i++) { const b = bars[i]; if (startMs(b.d) < t0) continue; const end = startMs(b.d) + 3600_000;
+    if (o.paused?.(end)) { if (u) { const x = b.o * (1 - Math.sign(u) * cost); const p = u * (x - entry); cash += p; trades++; if (p > 0) wins++; u = 0; } curve.push({ d: b.d, equity: +cash.toFixed(2) }); continue; }
+    if (u) { const move = (b.c / entry - 1) * Math.sign(u); if (Math.abs(move) >= 0.03 || i - at >= 48) { const x = b.c * (1 - Math.sign(u) * cost); const p = u * (x - entry); cash += p; trades++; if (p > 0) wins++; u = 0; } }
+    else if (rnd() < 1 / 24) { const dir = rnd() < 0.5 ? 1 : -1; entry = b.c * (1 + dir * cost); u = dir * (cash * lev) / entry; at = i; }
+    if (cash + u * (b.c - entry) <= o.grant / 2 && u) { const p = u * (b.c - entry); cash += p; trades++; u = 0; }
+    curve.push({ d: b.d, equity: +(cash + u * (b.c - entry)).toFixed(2) }); }
+  const last = bars.at(-1)?.c ?? entry; const eqv = cash + u * (last - entry);
+  return { equity: +eqv.toFixed(2), resultPct: +((eqv / o.grant - 1) * 100).toFixed(2), trades, wins, curve: curve.slice(-600) };
+}
+

@@ -189,6 +189,12 @@
 
   /** The portrait as an SVG string (or an <img> when the owner supplied a picture). opts: evil, angel, hired, label. */
   window.portrait = function (id, recruit = 1, opts = {}) {
+    // A Good: the owner's picture web/portraits/<good id>.png (for example evil-crypto-bull-1.png) when there is one,
+    // otherwise the angel drawing with a golden crown and a gold card.
+    const files = window.PORTRAIT_FILES || []; const gpic = opts.good && opts.goodId ? files.find(f => f.replace(/\.(png|jpe?g|webp)$/i, "") === opts.goodId) : null;
+    if (gpic) return `<img class="portrait-img" src="portraits/${encodeURIComponent(gpic)}" alt="${opts.label ?? "portrait"}">`;
+    if (opts.good) { const svg = window.portrait(id, recruit, { ...opts, good: false, angel: true });
+      return svg.replace("</svg>", `<rect y="20" width="300" height="380" fill="#F2C94C" opacity=".12"/><g transform="translate(150 54)"><path d="M-40 18 L-46 -14 L-22 2 L0 -22 L22 2 L46 -14 L40 18Z" fill="#F2C94C" stroke="#2A1A10" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="-22" r="5" fill="#C8283C" stroke="#2A1A10" stroke-width="3"/><circle cx="-46" cy="-14" r="4" fill="#3E6FB0" stroke="#2A1A10" stroke-width="2.5"/><circle cx="46" cy="-14" r="4" fill="#3E6FB0" stroke="#2A1A10" stroke-width="2.5"/></g></svg>`); }
     const pic = opts.angel ? null : custom(id, recruit, !!opts.evil); if (pic) return `<img class="portrait-img" src="portraits/${encodeURIComponent(pic)}" alt="${opts.label ?? "portrait"}">`;
     const L = look(id, recruit, opts); const u = `p${hash(`${id}|${recruit}|${L.kind}|${opts.label ?? ""}`).toString(36)}`;
     return `<svg viewBox="0 20 300 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${opts.label ?? "portrait"}" preserveAspectRatio="xMidYMid slice">${card(u)}

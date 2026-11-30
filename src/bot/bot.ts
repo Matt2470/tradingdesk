@@ -11,7 +11,7 @@
 import { buildCtx, I, strategyById, type Bar, type Strategy } from "../core/strategies";
 import { barEndMs, type Timeframe } from "../data/prices";
 import type { Settings, AssetClass } from "../config";
-import { decide, settle, track, countTrade, accrue, inWeekendPause, madridDay, DEFAULT_RULES, type Accountant } from "./accountant";
+import { decide, settle, track, countTrade, accrue, inWeekendPause, madridDay, payOut, DEFAULT_RULES, type Accountant } from "./accountant";
 import { DEFAULT_EXITS, openLegs, onBar, onClose, nextTarget, nextStop, type Legs } from "../core/exits";
 
 export interface BotPosition { side: "long" | "short"; qty: number; entry: number; entryDate: string; stop: number; target?: number | null; strategyId: string; held: number;
@@ -47,8 +47,8 @@ export interface BotState {
    *  light genes switched on. Paper previews of what the genes would do; reset when the bot is replaced. */
   clones?: { evil?: BotState; angel?: BotState };
   /** Its devils and angels (src/bot/genes.ts): the one alive now and the ones before (liquidated or hired). */
-  lineage?: { recruit: number; gen: number; cur?: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; why: string; s: BotState; lessons: { d: string; text: string }[]; tuned?: string };
-    past: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; ended: string; how: "liquidated" | "hired"; resultPct: number; trades: number; id?: string }[] };
+  lineage?: { recruit: number; gen: number; cur?: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; why: string; s: BotState; lessons: { d: string; text: string }[]; tuned?: string; /** An angel grown from a hired devil: that player's id (they can join their forces). */ from?: string };
+    past: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; ended: string; how: "liquidated" | "hired" | "joined"; resultPct: number; trades: number; id?: string }[] };
   /** The Madrid day of the last moment looked at (the day-end rule on borrowed money). */
   day?: string;
   /** Quant lab gene: the playbook it chose today from a replay of the last 7 days. */
@@ -63,7 +63,9 @@ export interface BotOpts { costBps?: number | ((key: string) => number); now?: n
   /** Cancel an entry when the open is more than this many ATRs from the signal bar's close (the price ran away). */ maxSlipAtr?: number;
   /** Second opinion gene: on a chart with two strategies, enter only when both signal on the same bar. */ agree?: boolean;
   /** Pyramid gene: add once to a winning trade after its first take-profit (as much as was sold), the stop staying at break-even. */ pyramid?: boolean;
-  /** The owner fired this bot: at its next bar everything is closed and the accountant settles the loan. */ fire?: boolean }
+  /** The owner fired this bot: at its next bar everything is closed and the accountant settles the loan. */ fire?: boolean;
+  /** The owner closes these positions (chart keys) at the latest prices. */ closeKeys?: string[];
+  /** The owner sends the profit above the grant to the accountant (while the loan is not repaid). */ payout?: boolean }
 type Px = (key: string) => number | undefined;
 const sign = (p: { side: "long" | "short" }) => (p.side === "short" ? -1 : 1);
 const findStrategy = strategyById;
@@ -242,6 +244,13 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     }
     s.equityCurve.push({ d: new Date(events[e].end).toISOString().slice(0, 16), equity: +eq.toFixed(2) });
     if (s.equityCurve.length > 3000) s.equityCurve.splice(0, s.equityCurve.length - 3000);
+  }
+  // The owner's orders from the profile: close positions, then send the profit above the grant to the accountant.
+  if (!s.fired && (o.closeKeys?.length || o.payout)) {
+    const when = new Date(o.now ?? Date.now()).toISOString().slice(0, 16);
+    for (const q of o.closeKeys ?? []) if (s.positions[q]) { closePos(q, when, px(q) ?? s.positions[q].entry, "owner-close", market[q] ? costOf(q) : 0); note(when, `${label(q)}: closed by the owner.`); }
+    if (o.payout && s.accountant) { const paid = payOut(s.accountant, when, equityOf(s, px), s.cash); if (paid > 0) { s.cash -= paid; s.peak = Math.max(0, s.peak - paid); note(when, s.accountant.events.at(-1)!.msg); } }
+    const eq = equityOf(s, px); if (s.accountant) track(s.accountant, when, eq); s.equityCurve.push({ d: when, equity: +eq.toFixed(2) });
   }
   // Fired by the owner and no new bar came in this check: close at the latest prices and settle now.
   if (o.fire && !s.fired && s.accountant) {

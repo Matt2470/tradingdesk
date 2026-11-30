@@ -12,6 +12,8 @@ import { lighterFile, readiness, type LighterSnapshot } from "./data/lighter";
 const offline = process.argv.includes("--offline");
 const st = settings(); const port = Number(process.env.TD_PORT ?? st.port); const url = `http://127.0.0.1:${port}`;
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+/** Start a check now for an order from the owner (or right after the one already running). */
+function checkSoon() { const go = () => refresh({ fetch: !offline }).catch(() => null); const busy = checkingSince(); setTimeout(() => { if (busy) refresh({ fetch: false }).finally(go); else go(); }, 50); }
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
 
 function openWindow() {
@@ -55,9 +57,19 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   // The owner fires a participant (or takes it back before the next check). Kept with the owner's answers on this PC as
   // fire-<seat>-<recruit>; the next trading check closes its positions, settles its loan and hires a recruit.
   "/api/fire": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { bot?: string; recruit?: number; yes?: boolean } | null;
-    if (!b || typeof b.bot !== "string" || !participants(settings()).some(p => p.id === b.bot) || !Number.isInteger(b.recruit) || typeof b.yes !== "boolean") return { error: "send {bot, recruit, yes}" };
+    if (!b || typeof b.bot !== "string" || !competitors(settings()).some(p => p.id === b.bot) || !Number.isInteger(b.recruit) || typeof b.yes !== "boolean") return { error: "send {bot, recruit, yes}" };
     const key = `fire-${b.bot}-${b.recruit}`; const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); if (b.yes) answers[key] = { answer: "yes", at: new Date().toISOString().slice(0, 16) }; else delete answers[key];
-    writeJson(ANSWERS(), answers); writeCompetition(); return { ok: true, key, fire: b.yes }; },
+    writeJson(ANSWERS(), answers); writeCompetition(); if (b.yes) checkSoon(); return { ok: true, key, fire: b.yes }; },
+  // The owner's other orders from the profiles and the Twins screen (owner, 2026-11-30): close a position
+  // (close-<bot>-<recruit>-<chart>), send the profit above the grant to the accountant (payout-<bot>-<recruit>), or join a
+  // hired evil twin or devil with its angel (fuse-<id>). Kept with the owner's answers; a check starts at once to do it.
+  "/api/act": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { key?: string; yes?: boolean } | null;
+    if (!b || typeof b.key !== "string" || typeof b.yes !== "boolean") return { error: "send {key, yes}" };
+    const ids = new Set(competitors(settings()).map(p => p.id)); const m = /^(close|payout|fuse)-(.+)$/.exec(b.key); if (!m) return { error: "unknown order" };
+    const ok = m[1] === "fuse" ? ids.has(m[2]) : m[1] === "payout" ? /-\d+$/.test(m[2]) && ids.has(m[2].replace(/-\d+$/, "")) : [...ids].some(id => m[2].startsWith(`${id}-`) && /^\d+-\S+@[0-9a-z]+$/.test(m[2].slice(id.length + 1)));
+    if (!ok) return { error: "unknown player or chart" };
+    const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); if (b.yes) answers[b.key] = { answer: "yes", at: new Date().toISOString().slice(0, 16) }; else delete answers[b.key];
+    writeJson(ANSWERS(), answers); writeCompetition(); if (b.yes) checkSoon(); return { ok: true, key: b.key, ordered: b.yes }; },
   "/api/approve": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { id?: string; yes?: boolean } | null;
     if (!b || typeof b.id !== "string" || typeof b.yes !== "boolean") return { error: "send {id, yes}" }; const a = answer(b.id, b.yes); return a ? { ok: true, approval: a } : { error: "no such decision" }; },
   "/api/resume": (u, req) => (req.method === "POST" ? { resumed: resumeBot(botById(u.searchParams.get("bot")).id) } : { error: "use POST" }),

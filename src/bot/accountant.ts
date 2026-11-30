@@ -124,6 +124,17 @@ export function repay(a: Accountant, d: string) {
   if (pay >= 0.005) log(a, { d, kind: "repay", amount: +pay.toFixed(2), badges: a.badges, msg: a.debt === 0 ? `Loan repaid in full (${money(pay)} from the award).` : `Repaid ${money(pay)} of the loan from the award; ${money(a.debt)} still owed.` });
 }
 
+/** The owner sends a bot's profits to the accountant (owner, 2026-11-30: "if they didn't repay the loan, everything
+ *  above"): what is above the grant, from its cash, pays the loan; anything above the loan goes to the bank too. The
+ *  trading index does not move (it is money taken out, not a loss). Returns what was paid. */
+export function payOut(a: Accountant, d: string, equity: number, cash: number): number {
+  if (!(a.debt > 0.005)) return 0; const amount = Math.min(Math.max(0, equity - a.grant), Math.max(0, cash)); if (!(amount >= 0.01)) return 0;
+  const toLoan = Math.min(amount, a.debt); a.debt -= toLoan; a.repaid += toLoan; monthRow(a, d).repaid += toLoan; if (a.debt < 1e-9) a.debt = 0;
+  const extra = amount - toLoan; a.returned = (a.returned ?? 0) + extra; if (a.lastEquity > 0) a.lastEquity -= amount;
+  log(a, { d, kind: "repay", amount: +amount.toFixed(2), badges: a.badges, msg: `The owner sent ${money(amount)} of profit to the accountant: ${money(toLoan)} against the loan${extra > 0.005 ? ` and ${money(extra)} to the bank` : ""}; ${a.debt > 0 ? `${money(a.debt)} still owed` : "the loan is repaid"}.` });
+  return amount;
+}
+
 /** Weekly activity check (from graceDays after hiring): a week with fewer than minTradesPerWeek closed trades is a strike;
  *  a busy week clears the strikes. The debt never grows. Then repay what the award allows. */
 export function accrue(a: Accountant, d: string, rules: AccountantRules = DEFAULT_RULES) {
