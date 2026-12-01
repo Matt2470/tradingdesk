@@ -15,7 +15,7 @@ Each gene needs the one before it in its branch. Era = the earliest era it can b
 | Branch | Gene (era, cost) | What it does |
 |---|---|---|
 | Gadgets | Second screen (I, 1) | 2 more charts a week (10 instead of 8) |
-| | Scalper's keyboard (I, 1) | adds the 1- and 5-minute charts |
+| | Scalper's keyboard (I, 1) | 2 more charts, kept for 1- and 5-minute scalping (everyone may scalp; this adds room) |
 | | Global terminal (II, 2) | also trades the other world's charts |
 | | Satellite feed (III, 3) | 4 more charts (14) |
 | Techniques | Market reader (I, 1) | trades the ADX-filtered version of its strategies |

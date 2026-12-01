@@ -36,7 +36,7 @@ export function answer(id: string, yes: boolean, now = Date.now()): Approval | n
 // ---- Reports ----
 export interface ReportTrade { key: string; side: string; entryDate: string; exitDate: string; pnl: number }
 export interface ReportBot { id: string; name: string; hiredAt: string; index: number; daily: Record<string, number>; trades: ReportTrade[]; events: AccountantEvent[];
-  equity: number; grant: number; award: number; debt: number; strikes: number; tierName: string; streak: number; badges: number; stopped: unknown }
+  equity: number; grant: number; award: number; delivered?: number; debt: number; strikes: number; tierName: string; streak: number; badges: number; stopped: unknown }
 export interface WeekReport { week: string; live: boolean; trades: number; wins: number; pnl: number; returnPct: number; badges: number; saves: number; strike: boolean; bot: string; accountant: string }
 
 const dayAdd = (d: string, n: number) => new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);

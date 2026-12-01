@@ -18,3 +18,5 @@ Back to [[00 TradingDesk - Home]]
 | 2026-11-29 | All genes trade. Portraits on the satyr template. |
 | 2026-11-30 | Guild hires are participants (Omar, Gala); strategy panel in profiles; Fire; close a position; send profits; Join their forces (Goods); every click starts a check. |
 | 2026-12-01 | Profits delivered to the bank, no locked award, fired at 125 with no refill; the wick guard; rehire fired players with a good record from the guild. Safety copy; audit (see [[30 Audit 2026-12-01]]). |
+| 2026-12-01 (later) | Everyone may scalp 1m/5m; fast exit on the 5-minute chart; pipeline split into modules; Paper bots folded into profiles; grouped menu; "While you were away"; no-check alerts; pages fit small windows. |
+| 2026-12-01 (test day) | Free trading day until midnight: desk stop, risk halving, correlation and slippage caps off, 4 more charts each. The morning's desk stop came from correcting Evil Catalina's history, not from losses; the desk's best was reset. |

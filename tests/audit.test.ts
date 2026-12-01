@@ -70,3 +70,33 @@ describe("bugs found by the banking audit", () => {
     expect(s.positions["BBB@1h"]).toBeTruthy(); expect(s.trades.some(t => t.reason === "weekend")).toBe(false);
   });
 });
+
+describe("scalping and fast exits for everyone (owner, 2026-12-01)", () => {
+  const fiveMin = (closes: number[]) => { const t0 = Date.parse("2026-12-01T00:00:00Z"); return closes.map((c, i) => ({ d: new Date(t0 + i * 300e3).toISOString().slice(0, 16), o: closes[Math.max(0, i - 1)], h: Math.max(c, closes[Math.max(0, i - 1)]) * 1.001, l: Math.min(c, closes[Math.max(0, i - 1)]) * 0.999, c, v: 1 })); };
+  const holder = () => { const s = newState(250, "2026-11-25T00:00");
+    s.positions["AAA@1h"] = { side: "long", qty: 1, qty0: 1, entry: 100, entryDate: "2026-11-30T20:00", stop: 96, strategyId: "rsi2_dip", held: 3, legs: { risk: 2, left: 3, hits: 0, stop: 96, best: 100 } } as never;
+    s.accountant = undefined as never; return s; };
+  test("a trade 1R in profit closes at the next 5-minute open when the 5-minute chart turns", () => {
+    const up = Array.from({ length: 300 }, (_, i) => 100 + i * 0.03); const closes = [...up, up.at(-1)! - 1.5, up.at(-1)! - 1.6, up.at(-1)! - 1.7];
+    const bars = fiveMin(closes); const s = holder();
+    s.last["AAA@5m"] = bars[298].d;
+    step(s, { "AAA@5m": { cls: "crypto", tf: "5m", complete: bars, partial: null, clock: "utc" } as never }, {}, settings(), { fastExit: true, now: Date.parse(bars.at(-1)!.d + ":00Z") + 600e3 });
+    expect(s.positions["AAA@1h"]).toBeUndefined(); const t = s.trades.at(-1)!; expect(t.reason).toBe("fast-exit"); expect(t.exitDate).toBe(bars[301].d); expect(t.pnl).toBeGreaterThan(0);
+  });
+  test("no fast exit while the trade is less than 1R in profit", () => {
+    const flat = Array.from({ length: 300 }, (_, i) => 100 + i * 0.003); const closes = [...flat, flat.at(-1)! - 0.5, flat.at(-1)! - 0.6];
+    const bars = fiveMin(closes); const s = holder(); s.last["AAA@5m"] = bars[298].d;
+    step(s, { "AAA@5m": { cls: "crypto", tf: "5m", complete: bars, partial: null, clock: "utc" } as never }, {}, settings(), { fastExit: true, now: Date.parse(bars.at(-1)!.d + ":00Z") + 600e3 });
+    expect(s.positions["AAA@1h"]).toBeTruthy();
+  });
+});
+
+describe("free trading day (owner, 2026-12-01)", () => {
+  test("it lasts until the owner's time and not a minute more", async () => {
+    const { freeTrading } = await import("../src/pipeline");
+    const st = { ...settings(), competition: { ...settings().competition, freeTradingUntil: "2026-12-01T23:00:00Z" } };
+    expect(freeTrading(st, Date.parse("2026-12-01T10:00:00Z"))).toBe("2026-12-01T23:00:00Z");
+    expect(freeTrading(st, Date.parse("2026-12-01T23:00:00Z"))).toBeNull();
+    expect(freeTrading({ ...st, competition: { ...st.competition, freeTradingUntil: null } }, 0)).toBeNull();
+  });
+});

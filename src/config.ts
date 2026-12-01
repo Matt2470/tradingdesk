@@ -69,6 +69,11 @@ export interface Competition {
   costTiers: { minOiUsd: number; bps: number }[];
   /** An entry is cancelled when the next open is more than this many ATRs (14) from the signal bar's close: the price ran away (0 = off). */
   maxSlipAtr: number;
+  /** Free trading day (owner, 2026-12-01: "today they can trade without limits, we will be testing their performances,
+   *  encourage them to trade more"): until this moment (ISO, UTC) the desk's daily loss stop, its drawdown halving, the
+   *  correlation cap and the slippage cap are off, and every player watches freeExtraCharts more charts. The 3:1 leverage
+   *  ceiling, stop-losses, the accountant (badge, stop line, strikes) and the weekend pause stay. Null or past = normal. */
+  freeTradingUntil?: string | null; freeExtraCharts?: number;
   /** Decisions that wait for the owner's yes or no on the Accountant screen: hiring a recruit, and a bot asking for real money. */
   approvals: { hire: boolean; realMoney: boolean };
   bots: CompetitionBot[];
@@ -135,6 +140,8 @@ export function settings(): Settings {
     throw new Error("config/settings.json: competition.desk needs dailyLossPct 0-20, drawdownPct 0-50, recoverPct below drawdownPct, maxCorrelation 0-1, corrDays at least 3");
   if (!(Array.isArray(c.costTiers) && c.costTiers.length && c.costTiers.every((t, i) => t.minOiUsd >= 0 && t.bps >= 0 && t.bps <= 200 && (i === 0 || t.minOiUsd < c.costTiers[i - 1].minOiUsd)) && c.costTiers.at(-1)!.minOiUsd === 0))
     throw new Error("config/settings.json: competition.costTiers needs falling minOiUsd values ending at 0, bps 0-200 each");
+  if (c.freeTradingUntil != null && !Number.isFinite(Date.parse(c.freeTradingUntil))) throw new Error("config/settings.json: competition.freeTradingUntil must be a date and time (ISO) or null");
+  if (c.freeExtraCharts != null && !(Number.isInteger(c.freeExtraCharts) && c.freeExtraCharts >= 0 && c.freeExtraCharts <= 8)) throw new Error("config/settings.json: competition.freeExtraCharts must be 0-8");
   if (!(c.maxSlipAtr >= 0 && c.maxSlipAtr <= 10)) throw new Error("config/settings.json: competition.maxSlipAtr must be 0-10 (0 = off)");
   if (!(Number.isInteger(c.maxPlayers) && c.maxPlayers >= c.bots.length && c.maxPlayers <= MAX_PLAYERS_CEILING)) throw new Error(`config/settings.json: competition.maxPlayers must be ${c.bots.length}-${MAX_PLAYERS_CEILING}`);
   if (!(Number.isInteger(c.maxGuild) && c.maxGuild >= 9 && c.maxGuild <= MAX_GUILD_CEILING)) throw new Error(`config/settings.json: competition.maxGuild must be 9-${MAX_GUILD_CEILING}`);

@@ -378,3 +378,24 @@ td.why{max-width:46ch}td.why .small{color:var(--muted);line-height:1.35}
 .hl-meter{display:block;height:6px;border-radius:3px;background:#22313F;margin-top:6px;overflow:hidden}
 .hl-meter i{display:block;height:100%;background:var(--gain)}
 .hire-status{border-left:4px solid #5FC7C0}.hire-status.blocked{border-left-color:var(--warn)}
+
+/* Menu groups, "While you were away", the profile's trades button, the hero number (audit follow-up, 2026-12-01). */
+.rail-group{margin:18px 25px 4px;font-size:12px;color:var(--muted)}
+.away{margin-top:24px;border:1px solid var(--g-line,#2C3B48);border-radius:8px;background:var(--g-panel,#132331);padding:12px 16px}
+.away-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.away-head h2{margin:0}
+.away ul{list-style:none;margin:10px 0 0;padding:0}
+.aw{padding:6px 0 6px 12px;border-left:3px solid var(--line);margin:4px 0;line-height:1.45}
+.aw-good{border-left-color:var(--gain)}.aw-bad{border-left-color:var(--loss)}.aw-calm{border-left-color:#5FC7C0}.aw-warn{border-left-color:var(--warn)}
+.aw-kind{display:inline-block;min-width:88px;font-size:12.5px;color:var(--muted)}
+.aw a{color:inherit}
+.aw-good .aw-kind{color:var(--gain)}
+.tradesbtn{display:inline-block;text-decoration:none;margin:4px 0 10px;padding:7px 14px;border-radius:6px}
+.hero-num{margin:6px 0 2px}.hero-num .px{font-size:30px}
+@media (max-width:900px){.aw-kind{display:block}}
+/* Small screens (audit follow-up, 2026-12-01): the page never gets wider than the window; wide tables scroll inside it. */
+main{min-width:0}
+@media (max-width:900px){.rail-group{display:none}main table{display:block;overflow-x:auto;max-width:100%}.hall{min-height:520px}}
+@media (max-width:600px){.pf{grid-template-columns:1fr}.pf>*{grid-column:auto!important}.legend,.chart-legend{flex-wrap:wrap}main svg{max-width:100%}}
+@media (max-width:600px){.switch{display:flex;flex-wrap:wrap;gap:6px}.game .hall,.game section{overflow-x:hidden}}
+.gapnote{margin:6px 0;color:var(--warn)}
+.freeday{margin:0 0 12px;padding:10px 14px;border:1px solid var(--warn);border-left:4px solid var(--warn);border-radius:6px;background:rgba(242,201,76,.08);line-height:1.5}

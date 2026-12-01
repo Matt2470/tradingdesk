@@ -151,7 +151,9 @@
         "side": "short",
         "motto": "Sells weakness in crypto."
       }
-    ]
+    ],
+    "freeTradingUntil": "2026-12-01T23:00:00Z",
+    "freeExtraCharts": 4
   },
   "remote": {
     "repo": "Matt2470/tradingdesk",

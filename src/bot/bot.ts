@@ -15,6 +15,7 @@ import { decide, settle, track, countTrade, accrue, inWeekendPause, madridDay, p
 import { DEFAULT_EXITS, openLegs, onBar, onClose, nextTarget, nextStop, type Legs } from "../core/exits";
 
 export interface BotPosition { side: "long" | "short"; qty: number; entry: number; entryDate: string; stop: number; target?: number | null; strategyId: string; held: number;
+  /** The 5-minute bar that signalled a fast exit (it closes at the next 5-minute open). */ fastAt?: string;
   /** Size at entry; qty shrinks as take-profits fill. */ qty0?: number; /** Profit of the parts already closed. */ realized?: number; /** Funding paid (+) or received (-) so far, and when it was last charged (ms). */ funding?: number; fundingAt?: number; /** Next price where part of it closes at a loss, and its name (SL1, SL2, SL3, rising stop). */ nextStop?: { px: number; name: string }; /** Exit engine state (stop, take-profits filled, trailing). */ legs?: Legs; /** Pyramid gene: already added to once. */ added?: boolean }
 export interface BotPending { type: "entry" | "exit"; signalDate: string; strategyId: string; stopDist?: number; stopPrice?: number; reason?: string; /** Entry signals: the signal bar's close and ATR (14), for the slippage cap. */ signalPx?: number; atr?: number }
 export interface BotTrade { symbol: string; side: "long" | "short"; strategyId: string; entryDate: string; exitDate: string; entry: number; exit: number; qty: number; pnl: number; retPct: number; reason: string; /** Funding paid over the whole trade (on its last part only); already in cash, not in pnl. */ funding?: number; /** In words: why it closed (ready-made bots write their own). */ explain?: string }
@@ -22,6 +23,7 @@ export interface BotState {
   startedAt: string; startEquity: number; cash: number; peak?: number; halted?: { at: string; reason: string } | null;
   positions: Record<string, BotPosition>; pending: Record<string, BotPending>; last: Record<string, string>;
   /** The latest bar moment this bot has already lived through (ms). A weekend-pause moment older than it is stale. */ clockMs?: number;
+  /** Its charts at the last check, to log when they change. */ playbookSig?: string;
   trades: BotTrade[]; equityCurve: { d: string; equity: number }[]; log: { d: string; msg: string }[];
   /** Heartbeat: when the bot last looked, and what it saw then. */
   checked?: { at: string; markets: number; withStrategy: number; newBars: number; /** "GitHub" or "PC": who ran this check. */ by?: string };
@@ -64,6 +66,9 @@ export interface BotOpts { costBps?: number | ((key: string) => number); now?: n
   /** Cancel an entry when the open is more than this many ATRs from the signal bar's close (the price ran away). */ maxSlipAtr?: number;
   /** Second opinion gene: on a chart with two strategies, enter only when both signal on the same bar. */ agree?: boolean;
   /** Pyramid gene: add once to a winning trade after its first take-profit (as much as was sold), the stop staying at break-even. */ pyramid?: boolean;
+  /** Fast exit (owner, 2026-12-01: "exit with profits taken before the drop"): a position on a slower chart that is at least
+   *  1R in profit closes at the next 5-minute open when a 5-minute close crosses its 20-bar average against it. Default:
+   *  on for every bot. */ fastExit?: boolean;
   /** The owner fired this bot: at its next bar everything is closed and the accountant settles the loan. */ fire?: boolean;
   /** The owner closes these positions (chart keys) at the latest prices. */ closeKeys?: string[];
   /** The owner sends the profit above the grant to the accountant (the loan first, then the bank). */ payout?: boolean }
@@ -206,6 +211,15 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
       for (const id of agreed ? ids : []) {
         const strat = strategyById(id);
         if (strat && i >= strat.warmup && strat.entry(x, i)) { const atr = I.atr(x, 14)[i]; s.pending[k] = { type: "entry", signalDate: d, strategyId: strat.id, stopDist: strat.stopAtr * atr, signalPx: x.c[i], ...(atr > 0 ? { atr } : {}), ...(strat.stopPrice ? { stopPrice: strat.stopPrice(x, i) } : {}) }; break; }
+      }
+    }
+    // Fast exit on the 5-minute chart of a symbol held on a slower chart (see BotOpts.fastExit).
+    if ((o.fastExit ?? true) && tfOf(k) === "5m") {
+      const q = Object.keys(s.positions).find(z => underlying(z) === underlying(k) && !/@(1m|5m)$/.test(z)); const p = q ? s.positions[q] : undefined;
+      if (q && p) {
+        if (p.fastAt && p.fastAt < d) { closePos(q, d, x.o[i], "fast-exit", market[q] ? costOf(q) : cost); note(d, `${label(q)}: fast exit at the 5-minute open, taking the profit before the drop.`); }
+        else if (!p.fastAt && i > 0 && p.legs && p.legs.risk > 0) { const dir = sign(p); const ema = I.ema(x, 20);
+          if (dir * (x.c[i] - p.entry) >= p.legs.risk && dir * (x.c[i] - ema[i]) < 0 && dir * (x.c[i - 1] - ema[i - 1]) >= 0) { p.fastAt = d; note(d, `${label(q)}: the 5-minute chart turned (close ${x.c[i].toFixed(2)} crossed its 20-bar average) with the trade 1R or more in profit; it closes at the next 5-minute open.`); } }
       }
     }
     seen(k, events[e].end, x.c[i]); s.last[k] = d; if (events[e].end > (s.clockMs ?? 0)) s.clockMs = events[e].end;

@@ -92,6 +92,10 @@ see "Stop and ask".
 | `src/journal/csv.ts`, `src/journal/lighter.ts`, `src/journal/tradingview.ts`, `src/journal/stats.ts` | Read the owner's exports, build round trips, summaries and rule checks. Not shown on any screen since 2026-11-15. | config |
 | `src/brief.ts` | Reads and validates the old morning brief file. Unused since 2026-11-22. | config |
 | `src/pipeline.ts` | `refresh()` when a 15-minute bar closes, `tick()` every minute, `writeBoard()` for Today. | everything above |
+| `src/desk/roster.ts` | Who plays: roster, participants, hires, `competitors`, `deskFull`, `bankOf` (cached per state file), file paths. Split out of pipeline.ts (2026-12-01); pipeline.ts re-exports every module. | config, bot |
+| `src/desk/views.ts` | What one bot's screen shows: `botView`, `dailyRows`, `liveCurve`, `explainTrade`, `strategyOf`, `wholeTrades`, `madridDay`. | roster |
+| `src/desk/scoreboard.ts` | `writeCompetition` (also the `feed` for "While you were away" and the `gaps` without a check), `writeOffice`, duels, league duties, locker room. | roster, views, pipeline |
+| `src/desk/board.ts` | `tick()` and `writeBoard()` for Today. | roster, views, pipeline |
 | `src/server.ts` | HTTP server: JSON routes, static files in `web/`, and the minute loop. | pipeline, feedback |
 | `web/index.html`, `web/app.js`, `web/app.css` | The dashboard. Plain JS, no libraries, works offline. | the API only |
 | `web/portraits.js` | The participants' portraits: original chibi "Silicon Valley tech kids" (owner, 2026-11-27) drawn as SVG in code, redrawn after the owner's reference sheet (2026-11-29: "redesign them all; the kids must have these dimensions and style"): the build of a squat satyr (a huge boxy head as wide as the body, no neck, a short square body with a belt, very short legs, short arms at the sides, dot eyes under one heavy scowl) on plain parchment, the kids are new designs on the satyr template (owner: "use the satyr as the template ... not your original pictures"): wild spiky hair, pointed ears, sideburns, a sleeveless tunic in the seat colour, a leather cross-strap, a studded belt, wristbands, ragged fur shorts; a devil is a red demon (curled black horns, pointed ears, a bat wing, a tail), a hired devil (`hired: true`) a succubus (lilac skin, white ponytail, red horns, tiara), an angel a griffin (feathered head, yellow beak, tan wing, talons); no weapons or gadgets; a picture the owner puts in `web/portraits/` (named `stocks-bull.jpg`, `crypto-bear-evil.png`, `stocks-bull-2.webp`, ...) replaces the drawing. | nothing |
@@ -153,7 +157,7 @@ candles). Such series carry `clock: "utc"`: their daily bars close at midnight U
 the bot comes to real life money"), so its paper results cover exactly what could go live; the others stay on Today,
 an open position on one is still managed to its exit, and a symbol joins by itself once Lighter trades it properly.
 "What the bot did" shows the account value at the end of each Madrid day, each day's closed result (bars) and a
-day-by-day table (`dailyRows` in `src/pipeline.ts`), with the action log folded under it. Each bot panel shows a live clock, a light (green: checked in the last 17 minutes,
+day-by-day table (`dailyRows` in `src/desk/views.ts`), with the action log folded under it. Each bot panel shows a live clock, a light (green: checked in the last 17 minutes,
 amber: up to 35, red: longer) and which of its charts trade 24/7. Turn Lighter prices off with `lighter.prices24h: false`.
 
 Benchmarks get daily bars only. Bar keys: daily `YYYY-MM-DD` (exchange date), intraday
@@ -376,7 +380,7 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    `state.lineage` (stepped in the bot loop by `lineage()` in `src/pipeline.ts`): each participant (not a hired devil or
    angel) has one devil or angel alive, 250 to start, trading its participant's charts (its short list, +2/+4 charts for
    Second screen/Satellite feed) with its own genes. Every gene trades (owner, 2026-11-29: "make all genes working"):
-   `genePlan` in `src/pipeline.ts` (charts: Second screen +2, Satellite feed +4, Scalper's keyboard = 1m/5m charts allowed
+   `genePlan` in `src/pipeline.ts` (charts: Second screen +2, Satellite feed +4, Scalper's keyboard = 2 more charts for 1m/5m scalping (everyone may scalp since 2026-12-01)
    (left out without it), Global terminal = the other world's charts and seats' short lists, Hedge fund = both sides (the
    other seats' short lists), Quant lab = once a Madrid day replays the last 7 days of its best pairs and keeps the best
    (`state.quant`); per chart: Market reader = ADX versions, Regime master = ADX 25+ trend strategies / under 20
@@ -456,6 +460,33 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    `deskFull()` blocks every hire and rehire; `breed` keeps at most `max` candidates (ordered ones always); the Guild lists
    rehireable players only in the room left. UI: "Today on the desk" headlines on the Competition screen (`deskHeadlines`),
    a hiring line on the Guild, "Stop line" instead of "Bust", the profile wraps below 1,420 px. Report: `docs/obsidian/30 Audit 2026-12-01.md`.
+8y. **Audit follow-up** (owner, 2026-12-01: "omar is not taking trades and lets take all recommended next" and "now all
+   of them can scalp in the 1 to 5 min if they think is going to be profitable or they need to exit with profits taken
+   before the drop"). Omar: his charts gave 6 entry signals after he was hired but he tried one; correlation skips are
+   logged and there were none, so the cause was his short list being re-picked at every check (fixed in 8x); with his
+   current charts he would have made 13 trades in the last week. `notePlaybook` now writes "Now watching N charts: ..."
+   in a player's log whenever its charts change. Scalping: every player's candidates include the 1m/5m charts (guild
+   traders' speed gene no longer removes them; gene-driven players no longer need Scalper's keyboard, which now adds 2
+   charts kept for 1m/5m); a chart is still kept only if it passes the test. Fast exit (`BotOpts.fastExit`, on by default,
+   `BotPosition.fastAt`): a position on a slower chart that is 1R or more in profit closes at the next 5-minute open when
+   a 5-minute close crosses its 20-bar average against it (only where 5m bars are downloaded: the Lighter-scalpable
+   symbols). On the last 7 days of the players' charts it fired 3 times: Nico +1.36, Lucas -0.08. pipeline.ts split into
+   `src/desk/` (roster, views, scoreboard, board), moved verbatim, outputs identical on real data. UI: "Paper bots" left
+   the menu (profiles have "Trades and charts", route `#bot/<id>`), the menu is grouped (Play / Behind the scenes),
+   "While you were away" banner from `competition.json` `feed` (last visit kept in localStorage `td-seen`), the trader
+   card leads with the account, pages fit 800px and 420px windows, the checks panel lists stretches over an hour with no
+   check (`checks.gaps`). `bankOf` reads each state file only when it changed. Downloads are now the slow part of a
+   check on the PC (50-260 s waiting on Lighter's call spacing), not the computing (about 10 s).
+8z. **Free trading day** (owner, 2026-12-01: "today they can trade without limits, we will be testing their
+   performances, encourage them to trade more"). `competition.freeTradingUntil` (ISO, UTC; set to 2026-12-01T23:00Z =
+   Madrid midnight) and `competition.freeExtraCharts` (4): while `freeTrading()` returns a time, the desk's daily loss
+   stop and drawdown halving are off (`guard`), the correlation cap (`blocked`) and the slippage cap (`maxSlipAtr`) are
+   off, and every player's playbook has freeExtraCharts more charts. Kept: the 3:1 leverage ceiling, stop-losses, the
+   accountant (badge, stop line, strikes), the day-end rule and the weekend pause. The desk log announces it once
+   (`DeskState.freeNoted`); the Competition screen shows a line. After the time passes everything is normal again with
+   no code change. Same day, one-time `DeskState.rebased = "wick-2026-12-01"`: the wick guard's correction of Evil
+   Catalina's history (index 1047 to 195) read as a 12% desk crash, stopped the desk and halved risk; the desk's best
+   and today's start were reset to its current level.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

@@ -49,6 +49,7 @@ function checksPanel(c) {
   const day = Object.entries(k.last24h ?? {}).map(([b, n]) => `${who(b)} ${n}`).join(", ");
   const note = k.sync?.note ? ` <span class="small">(${esc(k.sync.note)})</span>` : "";
   return `<div class="panel goal" data-bot-at="${esc(last.at)}"><span class="dot ${cls}" data-bot-dot></span> <strong data-bot-word>${esc(word)}</strong> · last check ${esc(clock(last.at))} by ${esc(who(last.by))}, <span data-ago="${esc(last.at)}">${agoText(age)}</span>.
+    ${(k.gaps ?? []).length ? `<p class="small gapnote"><strong>No check for ${k.gaps.length === 1 ? "one stretch" : `${k.gaps.length} stretches`} in the last day:</strong> ${k.gaps.slice(-3).map(g => `${esc(clock(g.from))} to ${esc(clock(g.to))} (${Math.floor(g.minutes / 60)} h ${g.minutes % 60} min)`).join(", ")}. The bots catch up the bars they missed at the next check, but nothing was opened or closed in between. Keep the PC awake, or check that GitHub runs.</p>` : ""}
     <span class="small">Checks in the last 24 hours: ${esc(day || "none")}. ${k.shared ? "GitHub and this PC take turns: whoever checks first saves the bots' state, so they keep trading when either one is off." : ""}</span>${note}</div>`;
 }
 function duelsPanel(c, name) {
@@ -153,6 +154,20 @@ function seatScene(b) {
 /** One participant in the hall: portrait, tier, stars, money, this week's thought and the evil twin. */
 /** "Today on the desk": the few things worth knowing at a glance, from the scoreboard's own numbers (audit, 2026-12-01).
  *  Information only: it changes nothing. */
+/** "While you were away" (audit, 2026-12-01): what happened since the owner last looked, kept in this browser only. */
+const SEEN_KEY = "td-seen";
+function seenAt() { try { return localStorage.getItem(SEEN_KEY); } catch { return null; } }
+function markSeen(at) { try { localStorage.setItem(SEEN_KEY, at); } catch { /* private window: no memory, no banner */ } }
+function awayBanner(c) {
+  const seen = seenAt(); if (!seen) { markSeen((c.at ?? new Date().toISOString()).slice(0, 16)); return ""; }
+  const news = (c.feed ?? []).filter(e => e.d.slice(0, 16) > seen.slice(0, 16)); if (!news.length) return "";
+  const tone = k => k === "milestone" || k === "repay" || k === "bonus" ? "good" : k === "fired" || k === "strike" ? "bad" : k === "hired" ? "calm" : "warn";
+  const head = { milestone: "Badge", repay: "Loan repaid", bonus: "Prize", save: "Saved", strike: "Strike", fired: "Fired", hired: "Hired", desk: "Desk" };
+  const shown = news.slice(0, 8);
+  return `<section class="away" aria-label="While you were away"><div class="away-head"><h2>While you were away</h2><button type="button" class="ghostbtn" data-seen="${esc((c.at ?? "").slice(0, 16))}">Got it</button></div>
+    <ul>${shown.map(e => `<li class="aw aw-${tone(e.kind)}"><span class="aw-kind">${head[e.kind] ?? e.kind}</span> ${e.id ? `<a href="#profile/${esc(e.id)}"><strong>${esc(e.who)}</strong></a>` : `<strong>${esc(e.who)}</strong>`}: ${esc(e.msg.replace(new RegExp("^" + e.who.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[:,]?\\s*"), ""))} <span class="small">${esc(when(e.d.length === 10 ? e.d + "T12:00:00Z" : e.d.slice(0, 16) + ":00Z"))}</span></li>`).join("")}</ul>
+    ${news.length > shown.length ? `<p class="small">and ${news.length - shown.length} more since your last visit.</p>` : ""}</section>`;
+}
 function deskHeadlines(c) {
   const live = c.bots.filter(b => !b.stopped && !b.fired && b.started !== false); if (!live.length) return "";
   const lo = b => (b.grant ?? c.startGrant) / 2, hi = b => (b.grant ?? c.startGrant) * 2;
@@ -163,7 +178,8 @@ function deskHeadlines(c) {
   const bank = c.books?.available ?? 0, grant = c.startGrant, seats = c.seats;
   const tile = (tone, label, body, go) => go ? `<a class="hl hl-${tone} click" href="#profile/${esc(go)}"><span class="hl-label">${label}</span><p>${body}</p></a>` : `<div class="hl hl-${tone}"><span class="hl-label">${label}</span><p>${body}</p></div>`;
   const pctTo = Math.max(0, Math.min(100, Math.round(toBadge(best) * 100)));
-  return `<section class="headlines" aria-label="Today on the desk"><h2>Today on the desk</h2><div class="hl-grid">
+  const freeLine = c.freeTrading ? `<div class="freeday"><strong>Free trading day until ${esc(new Date(c.freeTrading).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }))}.</strong> The desk's daily loss stop, risk halving, correlation cap and slippage cap are off, and every player watches ${c.freeExtraCharts ?? 4} more charts, so they trade more. Stop-losses, the 3:1 leverage ceiling, badges, the stop line and strikes still apply. It is paper money: this is a test of how they perform.</div>` : "";
+  return `<section class="headlines" aria-label="Today on the desk"><h2>Today on the desk</h2>${freeLine}<div class="hl-grid">
     ${tile("good", "Closest to a badge", `<strong>${esc(best.name)}</strong> ${money(best.equity, 0)} of ${money(hi(best), 0)} <span class="hl-meter"><i style="width:${pctTo}%"></i></span>`, best.id)}
     ${tile(risk.equity - lo(risk) < (hi(risk) - lo(risk)) * 0.15 ? "bad" : "calm", "Nearest the stop line", `<strong>${esc(risk.name)}</strong> is ${money(risk.equity - lo(risk), 0)} above ${money(lo(risk), 0)}`, risk.id)}
     ${tile(watch.length ? "warn" : "calm", "Strike watch", watch.length ? watch.slice(0, 3).map(b => `<strong>${esc(b.name)}</strong> needs ${need - (b.weekTrades ?? 0)} more closed trade${need - (b.weekTrades ?? 0) === 1 ? "" : "s"} by ${esc(day(b.weekCheckAt))}`).join("<br>") : "Everyone has closed enough trades this week.")}
@@ -179,11 +195,11 @@ function heroCard(b, c, lead) {
       ${b.evil ? `<span class="evilmini" title="${b.evil.kind === "angel" ? "Angel" : "Devil"}: ${esc(b.evil.name)}, ${pct(b.evil.resultPct, 1).replace(/<[^>]+>/g, "")}">${face(b.id, b.recruit, { [b.evil.kind === "angel" ? "angel" : "evil"]: true, label: b.evil.name })}</span>` : ""}
       ${b.stopped ? `<span class="ribbon">Stopped</span>` : lead ? `<span class="ribbon gold">Leads the month</span>` : ""}</div>
     <h3 class="hname">${esc(b.name)}${b.evilHire ? ` <span class="evilname">hired evil twin</span>` : ""}</h3>
-    <p class="fameline"><span class="fame-ico" aria-hidden="true">♛</span> ${num(b.fame ?? 0, 0)} fame · ${b.stars ?? 0} era stars${(b.deeds ?? []).length ? ` · ${b.deeds.length} deed${b.deeds.length === 1 ? "" : "s"}` : ""}</p>
-    <p class="role">${esc(b.tierName)} · ${esc(ROLE(b))}${b.recruit > 1 ? ` · ${ord(b.recruit)} in this seat` : ""}</p>
-    ${streakStars(b.streak, b.tier, R.tiers)}
-    <p class="purse"><span class="px">${money(b.equity, 2)}</span> <span class="small">${b.badges ? `${b.badges} badge${b.badges === 1 ? "" : "s"} · ` : ""}${b.strikes ? `${b.strikes} strike${b.strikes === 1 ? "" : "s"} · ` : ""}${pct(b.totalReturnPct, 1)} since hired</span></p>
+    <p class="purse hero-num"><span class="px">${money(b.equity, 2)}</span></p>
     ${progressBar(b.equity, b.grant)}
+    <p class="role">${esc(b.tierName)} · ${esc(ROLE(b))}${b.badges ? ` · ${b.badges} badge${b.badges === 1 ? "" : "s"}` : ""}${b.strikes ? ` · <span class="loss">${b.strikes} strike${b.strikes === 1 ? "" : "s"}</span>` : ""}</p>
+    ${streakStars(b.streak, b.tier, R.tiers)}
+    <p class="fameline small"><span class="fame-ico" aria-hidden="true">♛</span> ${num(b.fame ?? 0, 0)} fame · ${b.stars ?? 0} era stars</p>
     ${b.thought ? `<blockquote class="thought">${esc(b.thought)}</blockquote>` : ""}
     ${b.angel ? `<p class="vs small"><span class="angelname">Angel twin</span> ${esc(b.angel.name)}: ${pct(b.angel.resultPct, 1)}</p>` : ""}
     ${b.evil ? `<p class="vs small"><span class="evilname">${b.evil.kind === "angel" ? "Angel" : "Devil"}</span> ${esc(b.evil.name)}: ${pct(b.evil.resultPct, 1)}</p>` : ""}
@@ -415,14 +431,14 @@ const screens = {
     ${list.length ? `<table class="board"><thead><tr><th>Symbol</th><th class="num">Price</th><th>What to do</th>${b.timeframes.map(tf => `<th class="tf">${esc(tf)}</th>`).join("")}<th title="Whether the bots trade it: around the clock (crypto, or a Lighter perp with enough trading), or only watched">Bot trades</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="empty">Nothing to do right now. The list updates by itself every minute.</p>`}
     <p class="small legendline"><span class="cell go-long">Buy</span> or <span class="cell go-short">Short</span>: a new signal on that chart, act at the next open. <span class="cell in">In long</span>: the strategy is already in a trade. <span class="cell close">Close</span>: time to get out. <span class="cell watch">Watch</span>: a strategy with a good record is waiting. <span class="cell none">–</span>: nothing has a good record there. Hover a cell for the reason; select a row to see the tests.</p>`;
   },
-  async bot() {
-    await loadBots(); const me = BOTS.find(x => x.id === BOT) ?? BOTS[0]; BOT = me.id; VIEW = me.view === "crypto" ? "crypto" : "market";
+  async bot(arg) {
+    await loadBots(); if (arg) BOT = arg; const me = BOTS.find(x => x.id === BOT) ?? BOTS[0]; BOT = me.id; VIEW = me.view === "crypto" ? "crypto" : "market";
     const [b, comp] = await Promise.all([api(`/api/bot?bot=${encodeURIComponent(BOT)}`), api("/api/competition")]); CHECKING = b?.checkingSince ?? null;
-    if (!b) return `<h1>Paper bots</h1>${botSwitcher()}<p class="empty">This bot starts after its first price download.</p>`;
+    if (!b) return `<h1>Trades and charts</h1>${botSwitcher()}<p class="empty">This bot starts after its first price download.</p>`;
     const a = b.accountant;
     const ret = (b.equity / b.startEquity - 1) * 100; const s = b.trades; const wins = s.filter(t => t.pnl > 0).length; const c = b.checked;
     const idle = !s.length && !b.positions.length && !b.pending.length;
-    return `<h1>Paper bots</h1>${botSwitcher()}
+    return `<h1>Trades and charts</h1>${botSwitcher()}
     <div class="panel persona" style="border-left:5px solid ${botColor(b.id)}"><div class="persona-face">${b.evil && b.evil.of !== "guild" ? face(b.evil.of, 1, { label: b.name, evil: true, hired: true }) : face(b.id, b.evil ? 1 : b.recruit, { label: b.name })}</div><div style="flex:1"><h2 style="margin:0">${esc(b.name)}</h2>${comp?.bots?.find(x => x.id === b.id)?.thought ? `<p class="persona-thought">“${esc(comp.bots.find(x => x.id === b.id).thought)}”</p>` : ""}<p class="small" style="margin:2px 0 0">${esc(b.motto || ROLE(b))} ${b.side === "both" ? `Free to buy or sell short${b.lighterCrypto ? ", on any crypto that trades well on Lighter (not only the six on Today)" : ""}. It never copies a chart-and-strategy pair another bot already trades.` : `Trades only ${b.side === "short" ? "short sales (it earns when prices fall)" : "buys (it earns when prices rise)"} on ${esc(WORLD(b))}.`}</p></div>
       ${a ? `<div class="persona-score">${b.tier ? tierTag(b.tier.level, b.tier.name) : ""} ${badgeRow(a.badges)}<p class="small" style="margin:4px 0 0">${b.tier ? esc(streakText(a.streak, b.tier.toNext, b.tier.tiers, b.tier.names, b.tier.level)) : ""} · <a href="#competition">scoreboard</a></p></div>` : ""}</div>
     ${b.weekend ? `<div class="notice"><strong>Weekend pause.</strong> The competition stops from Friday 22:00 to Monday 00:00 (Madrid time). Everything was closed on Friday; trading starts again on Monday.</div>` : ""}
@@ -500,6 +516,7 @@ const screens = {
         <h3>Competitive deeds</h3><p class="pf-big">${deeds.length}</p><p class="pf-sub">deeds held</p>
         <button type="button" id="showdeeds" class="ghostbtn">Show deeds</button>
         <ul id="deedlist" class="deeds" hidden>${(c.deeds ?? []).map(d => `<li class="${d.holder === b.id ? "mine" : ""}"><strong>${esc(d.name)}</strong> <span class="small">${esc(nameOf(d.holder))}</span><br><span class="small">${esc(d.text)}</span></li>`).join("") || `<li class="small">No deeds yet: the first winning trade on the desk is one.</li>`}</ul>
+        <p><a class="goldbtn tradesbtn" href="#bot/${encodeURIComponent(b.id)}">Trades and charts</a></p>
         <h3>Account</h3><p class="pf-sub"><span class="px">${money(b.equity, 2)}</span> · delivered ${money(b.delivered ?? 0, 0)} · ${b.debt > 0.005 ? `owes ${money(b.debt, 0)}` : "its own money"}${b.strikes ? ` · ${b.strikes} strike${b.strikes === 1 ? "" : "s"}` : ""}</p>${progressBar(b.equity, b.grant)}
         ${v && v.equity > (b.grant ?? 250) + 0.01 && !b.fired ? `<div class="pf-fire">${b.orders?.payout ? `<p class="pf-sub"><strong>Sending its profit to the accountant at this check.</strong></p><button type="button" class="ghostbtn" data-act="payout-${esc(b.id)}-${b.recruit ?? 1}" data-yes="0">Cancel</button>`
           : `<button type="button" class="goldbtn" data-act="payout-${esc(b.id)}-${b.recruit ?? 1}" data-yes="1" data-confirm="Send ${esc(b.name)}'s profit above ${money(b.startGrant ?? 250, 0)} to the accountant? It is paid from its cash (close positions first to include their profit) and sets it back on its way to a badge.">Send ${money(Math.max(0, Math.min(v.equity - (b.grant ?? 250), v.cash)), 2)} to the accountant</button>`}</div>` : ""}
@@ -689,6 +706,7 @@ const screens = {
         <p class="goal-line">Experienced traders found <span class="stars big" role="img" aria-label="${found} of 4">${[0, 1, 2, 3].map(i => `<svg viewBox="0 0 20 20" class="${i < found ? "on" : ""}"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z"/></svg>`).join("")}</span> ${found} of 4 · recruits tried ${c.recruitsTried}${c.weekend ? " · weekend pause until Monday 00:00" : ""}</p></div>
       <div class="heroes">${c.bots.map(b => heroCard(b, c, b.id === leadId)).join("")}</div>
       <p class="hall-note">Click a trader to open their profile: era stars, deeds and fame. <a href="#twins">Meet the evil twins</a></p></div></section>
+    ${awayBanner(c)}
     ${deskHeadlines(c)}
     <div class="head"><div><h2 style="margin-top:26px">How the game works</h2><p class="sub">Four paper bots compete for the title of Experienced trader. Each trades a ${money(c.startGrant)} loan from the accountant. Twice the grant earns a badge: the accountant takes the profit (the loan first, the rest to the bank) and the bot starts again; ${R.tiers[0]}, ${R.tiers[1]} and ${R.tiers[2]} badges in a row make a ${esc(R.tierNames[1])}, a ${esc(R.tierNames[2])} and an ${esc(R.tierNames[3])}. Half the grant costs the bot its seat (no refill); a fired player with a good record can be rehired from the guild.</p></div></div>
     ${c.weekend ? `<div class="notice"><strong>Weekend pause.</strong> No trading from Friday 22:00 to Monday 00:00 (Madrid time). Everything was closed on Friday.</div>` : ""}
@@ -782,7 +800,7 @@ async function lighterPanel() {
 /* ---------- routing ---------- */
 async function render() {
   const parts = location.hash.slice(1).split("/"); const name = screens[parts[0]] && !["today", "feedback"].includes(parts[0]) ? parts[0] : "competition"; /* Today and Test and feedback were removed from the menu (owner, 2026-11-24) */ const arg = parts.slice(1).map(decodeURIComponent).join("/") || null;
-  document.querySelectorAll(".rail a").forEach(a => a.dataset.tab === (name === "profile" ? "competition" : name) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll(".rail a").forEach(a => a.dataset.tab === (name === "profile" ? "competition" : name === "bot" ? "players" : name) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const y = scrollY;
   let jumped = false;
   try { const html = await screens[name](arg); $main.innerHTML = html.trimStart().startsWith('<div class="game') ? html : `<div class="game plain">${html}</div>`; if (name === "bot") lighterPanel().catch(() => undefined); if (name === "strategies" && arg && JUMP) { document.getElementById("detail")?.scrollIntoView({ block: "start" }); jumped = true; } } catch (e) { $main.innerHTML = `<h1>Something went wrong</h1><div class="notice"><strong>This screen could not load.</strong> ${esc(e.message)}. If it keeps happening, run restart.bat.</div>`; }
@@ -802,11 +820,12 @@ $main.addEventListener("click", async e => {
     fireB.disabled = true; try { await api("/api/fire", { method: "POST", body: JSON.stringify({ bot: fireB.dataset.fire, recruit: Number(fireB.dataset.recruit), yes }) }); } catch (err) { alert(err.message); } render(); return; }
   const ge = t.closest("[data-goevo]"); if (ge) { location.hash = `#evolution/${ge.dataset.goevo}`; return; }
   const gn = t.closest("button[data-gene]"); if (gn) { gn.disabled = true; const bot = location.hash.split("/")[1] ? decodeURIComponent(location.hash.split("/")[1]) : document.querySelector(".ev-pick.on")?.dataset.goevo; try { await api("/api/gene", { method: "POST", body: JSON.stringify({ bot: bot ?? document.querySelector(".ev-pick.on")?.dataset.goevo, gene: gn.dataset.gene, yes: gn.dataset.yes === "1" }) }); } catch (err) { alert(err.message); } render(); return; }
+  const sn = t.closest("button[data-seen]"); if (sn) { markSeen(sn.dataset.seen); sn.closest(".away")?.remove(); return; }
   const gp = t.closest("[data-goprofile]"); if (gp) { location.hash = `#profile/${gp.dataset.goprofile}`; return; }
   const et = t.closest("button[data-era]"); if (et) { PROFILE_ERA = +et.dataset.era; const box = document.getElementById("pf-era"); if (box && PROFILE) { box.outerHTML = eraPanel(PROFILE, PROFILE_ERA); document.querySelectorAll("button[data-era]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.era === PROFILE_ERA))); } return; }
   const hb = t.closest("button[data-hire]"); if (hb) { hb.disabled = true; try { await api("/api/hire", { method: "POST", body: JSON.stringify({ key: hb.dataset.hire, yes: hb.dataset.yes === "1" }) }); } catch (err) { alert(err.message); } render(); return; }
   const dd = t.closest("#showdeeds"); if (dd) { const l = document.getElementById("deedlist"); if (l) l.hidden = !l.hidden; return; }
-  const gb = t.closest("[data-gobot]"); if (gb) { BOT = gb.dataset.gobot; if (gb.tagName !== "A") location.hash = "#bot"; return; }
+  const gb = t.closest("[data-gobot]"); if (gb) { BOT = gb.dataset.gobot; if (gb.tagName !== "A") location.hash = `#bot/${encodeURIComponent(BOT)}`; return; }
   const bb = t.closest("button[data-bot]"); if (bb) { BOT = bb.dataset.bot; render(); return; }
   const fb = t.closest("button[data-filter]"); if (fb) { FILTER = fb.dataset.filter; render(); return; }
   const tb = t.closest("button[data-tf]"); if (tb) { const sym = tb.dataset.sym ?? document.getElementById("pick")?.value; location.hash = `#strategies/${encodeURIComponent(sym)}/${tb.dataset.tf}`; return; }

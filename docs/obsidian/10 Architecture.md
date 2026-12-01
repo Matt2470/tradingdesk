@@ -26,7 +26,8 @@ flowchart LR
 | `src/data/` | Prices (`prices.ts`), Lighter read-only (`lighter.ts`), the GitHub turn-taking (`sync.ts`). |
 | `src/core/` | Pure maths: indicators, the 30 strategies, the backtester, stepped exits, selection, ranking. No files, no network, no clock. |
 | `src/bot/` | The bots (`bot.ts`), accountant, desk guard, evil/angel engines, genes, guild, fame, voices, office. Pure. |
-| `src/pipeline.ts` | The conductor: loads data, runs the checks, steps every bot, writes every screen file. |
+| `src/pipeline.ts` | The conductor: loads data, runs the checks, steps every bot. |
+| `src/desk/` | Split out of the conductor (1 Dec 2026): `roster.ts` (who plays, the bank), `views.ts` (a bot's screen), `scoreboard.ts` (competition, office, duels, the away feed), `board.ts` (the minute tick, Today). |
 | `src/server.ts` | The local web server, the owner's buttons, the minute loop. |
 | `web/` | The dashboard (`app.js`, `app.css`, `portraits.js`). |
 

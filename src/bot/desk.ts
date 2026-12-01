@@ -17,6 +17,8 @@ export interface DeskState {
   /** Risk per trade halved (desk too far under its best). */ halved?: boolean;
   /** Desk index at the end of each Madrid day. */ daily: Record<string, number>;
   log: { d: string; msg: string }[];
+  /** The free trading day already announced in the log (its end time). */ freeNoted?: string;
+  /** One-time corrections already applied to the desk's best (e.g. "wick-2026-12-01"). */ rebased?: string;
 }
 export interface DeskRules { dailyLossPct: number; drawdownPct: number; recoverPct: number }
 export const newDesk = (): DeskState => ({ index: 100, high: 100, day: "", dayStart: 100, prev: {}, stoppedDay: null, halved: false, daily: {}, log: [] });
