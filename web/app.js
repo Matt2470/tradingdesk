@@ -34,7 +34,9 @@ const twinLine = (botPct, twin) => !twin ? "" : `${signed(botPct - twin.returnPc
 async function loadBots() { const [b, pics] = await Promise.all([api("/api/bots"), window.PORTRAIT_FILES ? Promise.resolve(window.PORTRAIT_FILES) : api("/api/portraits").catch(() => [])]); BOTS = b; window.PORTRAIT_FILES = pics ?? []; return BOTS; }
 const botSwitcher = () => `<p class="switch" role="group" aria-label="Which bot">${BOTS.map(b => `<button type="button" data-bot="${esc(b.id)}" aria-pressed="${BOT === b.id}"><i class="swatch" style="background:${botColor(b.id)}"></i>${esc(b.name)} <span class="small">${esc(ROLE(b))}</span></button>`).join("")}</p>`;
 const badgeRow = (n, size = 18) => n > 0 ? `<span class="badges" aria-label="${n} badge${n === 1 ? "" : "s"}">${Array.from({ length: Math.min(n, 12) }, () => `<svg width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" fill="#C9962B" stroke="#8A6514" stroke-width="1"/></svg>`).join("")}${n > 12 ? ` ×${n}` : ""}</span>` : `<span class="small">no badges yet</span>`;
-const KIND = { milestone: ["gain", "Badge"], save: ["warn", "Saved (old rule)"], fired: ["loss", "Stopped"], interest: ["loss", "Interest"], repay: ["gain", "Repaid"], hired: ["", "Hired"], strike: ["warn", "Strike"], active: ["gain", "Busy week"], bonus: ["gain", "Prize"] };
+const KIND = { milestone: ["gain", "Badge"], level: ["gain", "Level badge"], loan: ["", "Loan"], left: ["", "Left the desk"], prize: ["loss", "Prize"], save: ["warn", "Saved (old rule)"], fired: ["loss", "Stopped"], interest: ["loss", "Interest"], repay: ["gain", "Repaid"], hired: ["", "Hired"], strike: ["warn", "Strike"], active: ["gain", "Busy week"], bonus: ["gain", "Prize"] };
+/** The latest style test of the profile shown (set by the profile before it draws the genes). */
+let STYLE_NOTE = null;
 const kindTag = k => { const [c, t] = KIND[k] ?? ["", k]; return `<span class="${c}">${esc(t)}</span>`; };
 const TIER_CLS = ["rookie", "pro", "master", "expert"];
 const tierTag = (level, name) => `<span class="tier ${TIER_CLS[level] ?? "rookie"}">${esc(name)}</span>`;
@@ -138,7 +140,7 @@ function medallion(m, big, locked) {
 }
 function eraPanel(p, era) {
   const e = p.eras[era]; const main = e.medallions.find(m => m.main); const rest = e.medallions.filter(m => !m.main);
-  return `<section class="pf-era" id="pf-era"><h3>Era stars</h3><p class="pf-sub">${esc(e.name)} era · Stars ${e.stars}/21</p>
+  return `<section class="pf-era" id="pf-era"><h3>Era stars</h3><p class="pf-sub">${esc(e.name)} era · Stars ${e.stars}/${e.medallions.length * 3}</p>
     ${!e.unlocked ? `<p class="pf-lock">Reach ${esc(e.name)} (${p.tiers[era - 1]} badges in a row) to open this era's stars.</p>` : ""}
     <div class="medmain">${medallion(main, true, !e.unlocked)}</div><div class="medgrid">${rest.map(m => medallion(m, false, !e.unlocked)).join("")}</div></section>`;
 }
@@ -283,7 +285,7 @@ function record(r) {
   return `${r.trades} past trades, ${num(r.winRate, 0)}% won${rr}.${r.evidence === "thin" ? " Few trades, so the record is thin." : ""}${checks}`;
 }
 /** One sentence that says what to do with this symbol now, and a second line with the evidence. */
-const REASON = { fired: "Fired by the owner", "owner-close": "Closed by the owner", "day-end": "Day-end rule: it held more than its own money", filter: "Angel filter: paused in a trend", "desk-stop": "Desk stop: the desk hit its daily loss limit", grid: "Grid step", bust: "Stop line: closed for the accountant", weekend: "Weekend pause", milestone: "Milestone: closed for the accountant", bust: "Bust line: closed for the accountant", weekend: "Weekend pause", tp1: "Take-profit 1", tp2: "Take-profit 2", tp3: "Take-profit 3", sl1: "Stop 1", sl2: "Stop 2", sl3: "Stop 3", trail: "Rising stop (profit kept)", stop: "Stop", target: "Target", rule: "Strategy exit", "time-stop": "Too long at a loss", "circuit-breaker": "Safety stop" };
+const REASON = { fired: "Fired by the owner", "owner-close": "Closed by the owner", "day-end": "Day-end rule: it held more than its own money", filter: "Angel filter: paused in a trend", "desk-stop": "Desk stop: the desk hit its daily loss limit", "player-stop": "Daily stop: the player hit its daily loss limit", grid: "Grid step", bust: "Stop line: closed for the accountant", weekend: "Weekend pause", milestone: "Milestone: closed for the accountant", bust: "Bust line: closed for the accountant", weekend: "Weekend pause", tp1: "Take-profit 1", tp2: "Take-profit 2", tp3: "Take-profit 3", sl1: "Stop 1", sl2: "Stop 2", sl3: "Stop 3", trail: "Rising stop (profit kept)", stop: "Stop", target: "Target", rule: "Strategy exit", "time-stop": "Too long at a loss", "circuit-breaker": "Safety stop" };
 const soldPart = p => (p.qty0 && p.qty < p.qty0 * 0.999 ? ` ${num((1 - p.qty / p.qty0) * 100, 0)}% already sold for profit.` : "");
 /** "take profit at A and B, the last third rides a rising stop" */
 function tpText(tps, stop) {
@@ -405,6 +407,110 @@ function strategyPanel(b, S) {
     ${S.following.length ? `<table><thead><tr><th>Symbol</th><th>Chart</th><th>Strategy</th><th class="num">Trades</th><th class="num">Won</th><th class="num">Profit</th></tr></thead><tbody>${S.following.map(row).join("")}</tbody></table>` : `<p class="empty">No charts picked yet: it chooses them at its next check.</p>`}
     ${S.next.length ? `<h3>Next in line</h3><p class="small">If a chart stops working, these come next on its short list: ${S.next.map(p => `<strong>${esc(p.name)}</strong> on ${esc(p.symbol)} ${esc(p.tf)}`).join(", ")}.</p>` : ""}</section>`;
 }
+// ---------------------------------------------------------------- The office (owner review 2026-12-01)
+// "In competition I will like to have a hub with a more interesting, visual and engaging room ... 2d pixelart and the
+// players getting together in an office, then an interface shows their thoughts and the day ahead. More like a game ...
+// not fancy, just like old zelda." Original pixel art drawn here in code (no downloaded pictures): a top-down office on a
+// 16-pixel grid, each player at a desk in its own colours, the board with the day's candles, the accountant by the vault.
+const OFFICE = { cols: 20, rows: 12, t: 16 };
+let OFFICE_DATA = null, OFFICE_TIMER = null;
+/** A sprite from rows of palette letters ("." is empty). */
+const spr = (rows, pal) => ({ w: rows[0].length, h: rows.length, rows, pal });
+const PERSON = [
+  "....hhhh....",
+  "...hhhhhh...",
+  "..hhhhhhhh..",
+  "..hhsssshh..",
+  "..hseesesh..",
+  "...ssssss...",
+  "....smms....",
+  "...cccccc...",
+  "..cccccccc..",
+  "..sccccccs..",
+  "..sccccccs..",
+  "...cccccc...",
+  "...pp..pp...",
+  "...pp..pp...",
+  "...bb..bb...",
+];
+const HAIR = ["#3B2A1E", "#C8452C", "#E8C15A", "#1D1D24", "#7A4A2A", "#B8B8C0", "#5B3A8C", "#2E6E5A"];
+function personSprite(i, shirt, opt = {}) {
+  const rows = PERSON.map(r => r.split("")); if (opt.horns) { rows[0][2] = "r"; rows[0][9] = "r"; }
+  if (opt.halo) { rows[0] = "...yyyyyy...".split(""); }
+  return spr(rows.map(r => r.join("")), { h: opt.bald ? "#E2B48C" : HAIR[i % HAIR.length], s: "#E8B88E", e: "#1A1A1A", m: "#B0605A", c: shirt, p: "#2B3440", b: "#14181E", r: "#FF4A3D", y: "#F2D35B" });
+}
+function drawSprite(g, sp, x, y) { for (let r = 0; r < sp.h; r++) for (let k = 0; k < sp.w; k++) { const ch = sp.rows[r][k]; if (ch === "." || !sp.pal[ch]) continue; g.fillStyle = sp.pal[ch]; g.fillRect(x + k, y + r, 1, 1); } }
+function rect(g, c, x, y, w, h) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+function drawRoom(g, frame) {
+  const { cols, rows, t } = OFFICE;
+  // Floor: wooden planks.
+  for (let y = 3; y < rows; y++) for (let x = 0; x < cols; x++) { rect(g, (x + y) % 2 ? "#8A5A2E" : "#93622F", x * t, y * t, t, t); rect(g, "#6B4321", x * t, y * t + 7, t, 1); rect(g, "#6B4321", x * t + ((y % 2) ? 4 : 11), y * t, 1, 7); rect(g, "#6B4321", x * t + ((y % 2) ? 12 : 3), y * t + 8, 1, 8); }
+  // Rug in front of the board.
+  rect(g, "#7C4452", 6 * t, 3 * t + 4, 8 * t, 2 * t - 4); rect(g, "#5B2F3A", 6 * t + 3, 3 * t + 7, 8 * t - 6, 2 * t - 10);
+  // Wall, windows, baseboard.
+  rect(g, "#3B4A5A", 0, 0, cols * t, 3 * t); rect(g, "#2A3542", 0, 0, cols * t, 3); rect(g, "#1E2832", 0, 3 * t - 3, cols * t, 3);
+  for (const wx of [1, 4]) { rect(g, "#C8B48A", wx * t - 1, 6, 2 * t + 2, 30); rect(g, "#6FB7D9", wx * t + 1, 8, 2 * t - 2, 26); rect(g, "#C8B48A", wx * t + t - 1, 8, 2, 26);
+    const sky = [5, 9, 6, 12, 8, 14, 7, 10]; for (let k = 0; k < 8; k++) rect(g, "#2D4E6A", wx * t + 1 + k * 4, 34 - sky[k], 3, sky[k]); }
+  // The board: today's candles (green up, red down), drawn from the players' results.
+  rect(g, "#6B4A2A", 7 * t - 2, 4, 6 * t + 4, 38); rect(g, "#1F4B3A", 7 * t, 6, 6 * t, 34);
+  const candles = OFFICE_DATA?.candles ?? []; candles.forEach((c, k) => { const x = 7 * t + 5 + k * 9, mid = 23, h = Math.max(2, Math.min(14, Math.round(Math.abs(c) * 3))); rect(g, "#E8E2D0", x + 1, mid - h - 2, 1, 2 * h + 4); rect(g, c >= 0 ? "#5FD39A" : "#FF7B72", x, c >= 0 ? mid - h : mid, 3, h); });
+  rect(g, "#E8E2D0", 7 * t + 4, 9, 22, 1); rect(g, "#E8E2D0", 7 * t + 4, 12, 14, 1);
+  // The bank vault and the accountant's desk.
+  rect(g, "#5E6670", 16 * t, 4, 3 * t, 3 * t - 7); rect(g, "#8A8F96", 16 * t + 4, 8, 3 * t - 8, 3 * t - 15); g.fillStyle = "#C9CDD2"; g.beginPath(); g.arc(17.5 * t, 24, 9, 0, 7); g.fill(); rect(g, "#5E6670", 17.5 * t - 1, 16, 2, 16); rect(g, "#5E6670", 17.5 * t - 8, 23, 16, 2);
+  drawSprite(g, personSprite(0, "#55606C", { bald: true }), 17 * t - 2, 3 * t + 1 + (frame % 2));
+  rect(g, "#6E4A22", 16 * t - 4, 4 * t + 4, 3 * t + 8, 10); rect(g, "#A0703C", 16 * t - 4, 4 * t + 2, 3 * t + 8, 4); rect(g, "#E8E2D0", 16 * t + 6, 4 * t, 8, 3); rect(g, "#E8E2D0", 17 * t + 8, 4 * t - 1, 6, 4);
+  // Plants and the coffee corner.
+  for (const [px, py] of [[0, 3], [19, 10], [5, 3]]) { rect(g, "#B5562E", px * t + 4, py * t + 9, 8, 7); for (const [lx, ly, c] of [[2, 2, "#3E8E41"], [6, 0, "#2E6B30"], [9, 3, "#3E8E41"], [5, 5, "#4FA352"]]) rect(g, c, px * t + lx, py * t + ly, 5, 5); }
+  rect(g, "#2B3440", 0 * t + 2, 9 * t, 12, 20); rect(g, "#C8452C", 0 * t + 4, 9 * t + 3, 8, 3); rect(g, "#E8E2D0", 0 * t + 5, 9 * t + 13, 4, 4);
+}
+function desk(g, x, y, line, frame) {
+  const t = OFFICE.t;
+  rect(g, "#6E4A22", x, y + 6, 2 * t + 4, 10); rect(g, "#A0703C", x, y + 3, 2 * t + 4, 5); // desk
+  rect(g, "#222A33", x + 1, y - 9, 18, 13); rect(g, "#0E2A33", x + 3, y - 7, 14, 9); rect(g, "#222A33", x + 8, y + 3, 4, 2); // monitor, to the left of its player
+  for (let k = 0; k < 12; k++) { const v = Math.sin((k + frame) * 0.9) * 2 + (line >= 0 ? -k * 0.25 : k * 0.25); rect(g, line >= 0 ? "#5FD39A" : "#FF7B72", x + 4 + k, Math.round(y - 3 + v), 1, 1); }
+  rect(g, "#C9B79A", x + 24, y + 4, 6, 2); // papers
+}
+const DESKS = [[1.5, 7], [5.5, 7], [9.5, 7], [13.5, 7], [1.5, 10], [5.5, 10], [9.5, 10], [13.5, 10]];
+function drawOffice() {
+  const cv = document.getElementById("office"); if (!cv || !OFFICE_DATA) return; const g = cv.getContext("2d"); g.imageSmoothingEnabled = false;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches; let frame = 0;
+  const paint = () => { if (!document.body.contains(cv)) { clearInterval(OFFICE_TIMER); OFFICE_TIMER = null; return; }
+    drawRoom(g, frame); const t = OFFICE.t;
+    OFFICE_DATA.players.forEach((p, i) => { const [dx, dy] = DESKS[i]; const x = dx * t, y = dy * t; const bob = still ? 0 : (frame + i) % 4 === 0 ? 1 : 0;
+      drawSprite(g, personSprite(i + 1, p.color, { horns: p.evil, halo: p.angel }), x + 20, y - 11 + bob); desk(g, x, y, p.day, still ? 0 : frame); });
+    frame++; };
+  paint(); clearInterval(OFFICE_TIMER); if (!still) OFFICE_TIMER = setInterval(paint, 700);
+  // One player speaks at a time (a new one every 6 seconds); hovering or focusing a player shows theirs.
+  const tags = [...document.querySelectorAll(".of-tag")]; let k = 0; const say = i => tags.forEach((el, j) => el.classList.toggle("talk", j === i));
+  say(0); if (!still && tags.length > 1) { const tick = setInterval(() => { if (!document.body.contains(cv)) return clearInterval(tick); if (!document.querySelector(".of-tag:hover,.of-tag:focus-visible")) say(k = (k + 1) % tags.length); }, 6000); }
+}
+function officeHub(c) {
+  const players = [...c.bots].sort((a, b) => b.equity - a.equity); const shown = players.slice(0, 8);
+  const today = madridToday(); const dayPnl = b => (b.daily && Object.keys(b.daily).length ? (() => { const ks = Object.keys(b.daily).sort(); const last = b.daily[ks.at(-1)], prev = ks.length > 1 ? b.daily[ks.at(-2)] : 100; return ks.at(-1) === today ? last / prev - 1 : 0; })() : 0) * 100;
+  OFFICE_DATA = { players: shown.map(b => ({ id: b.id, color: botColor(b.id), evil: !!b.evilHire && !b.good, angel: b.kin === "angel", day: dayPnl(b) })), candles: shown.slice(0, 7).map(dayPnl) };
+  const { t } = OFFICE; const W = OFFICE.cols * t, H = OFFICE.rows * t;
+  const tag = (b, i) => { const [dx, dy] = DESKS[i]; const left = ((dx * t + 18) / W * 100).toFixed(2), top = ((dy * t + 18) / H * 100).toFixed(2);
+    return `<button type="button" class="of-tag${dx < 3 ? " lft" : dx > 12 ? " rgt" : ""}" data-goprofile="${esc(b.id)}" style="left:${left}%;top:${top}%" aria-label="${esc(b.name)}: ${esc(b.thought ?? "")}"><span class="of-name">${esc(b.name)}</span><span class="of-bubble">${esc(b.thought ?? b.motto ?? "")}</span></button>`; };
+  // The day ahead: what matters today, in plain words.
+  const free = c.freeTrading ? Math.max(0, Math.ceil((Date.parse(c.freeTrading) - Date.now()) / 864e5)) : 0; const bank = c.books?.available ?? 0;
+  const near = [...players].filter(b => !b.stopped).sort((a, b) => b.equity / (2 * b.grant) - a.equity / (2 * a.grant))[0];
+  const quiet = players.filter(b => !b.stopped && b.weekTrades < (c.rules.minTradesPerWeek ?? 5)).map(b => `${b.name} (${b.weekTrades}/${c.rules.minTradesPerWeek ?? 5})`);
+  const duels = (c.duels?.current?.pairs ?? []).map(p => `${esc(c.bots.find(x => x.id === p.a)?.name ?? c.duels.names?.[p.a] ?? p.a)} ${pct(p.aPct, 1)} vs ${esc(c.bots.find(x => x.id === p.b)?.name ?? c.duels.names?.[p.b] ?? p.b)} ${pct(p.bPct, 1)}`);
+  const ahead = [
+    free ? `<li><strong>Free trading:</strong> ${free} day${free === 1 ? "" : "s"} left. No daily stops, no risk halving, 4 more charts each.</li>` : "",
+    `<li><strong>Trading 24/7:</strong> no weekend pause and no night stop.</li>`,
+    near ? `<li><strong>Closest to a badge:</strong> ${esc(near.name)}, ${money(near.equity, 0)} of ${money(near.ownMoney ? (near.level ?? 2 * near.grant) : 2 * near.grant, 0)}.</li>` : "",
+    quiet.length ? `<li><strong>Need trades this week:</strong> ${quiet.map(esc).join(", ")}.</li>` : `<li><strong>Everyone is busy enough this week.</strong></li>`,
+    duels.length ? `<li><strong>Duels:</strong> ${duels.join(" · ")}. No trades, no win.</li>` : "",
+    `<li><strong>Bank:</strong> ${money(bank, 2)} free${bank < (c.startGrant ?? 250) ? ` (a hire needs ${money(c.startGrant ?? 250, 0)})` : ""}.</li>`,
+  ].join("");
+  return `<section class="office" aria-label="The office">
+    <div class="of-room"><canvas id="office" width="${W}" height="${H}" role="img" aria-label="The trading office: ${shown.map(b => esc(b.name)).join(", ")} at their desks, the board with today's results, the accountant by the bank's vault."></canvas>${shown.map(tag).join("")}</div>
+    <div class="of-side"><h2>The day ahead</h2><ul class="of-ahead">${ahead}</ul>${players.length > 8 ? `<p class="small">${players.length - 8} more players work from home today: see Players.</p>` : ""}
+      <h3>What they are thinking</h3><ul class="of-thoughts">${players.map(b => `<li><button type="button" class="linkbtn" data-goprofile="${esc(b.id)}">${esc(b.name)}</button> <span class="small">${esc(b.thought ?? "")}</span></li>`).join("")}</ul></div></section>`;
+}
+const madridToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
 const screens = {
   async today() {
     const b = await api("/api/board");
@@ -431,13 +537,23 @@ const screens = {
     ${list.length ? `<table class="board"><thead><tr><th>Symbol</th><th class="num">Price</th><th>What to do</th>${b.timeframes.map(tf => `<th class="tf">${esc(tf)}</th>`).join("")}<th title="Whether the bots trade it: around the clock (crypto, or a Lighter perp with enough trading), or only watched">Bot trades</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="empty">Nothing to do right now. The list updates by itself every minute.</p>`}
     <p class="small legendline"><span class="cell go-long">Buy</span> or <span class="cell go-short">Short</span>: a new signal on that chart, act at the next open. <span class="cell in">In long</span>: the strategy is already in a trade. <span class="cell close">Close</span>: time to get out. <span class="cell watch">Watch</span>: a strategy with a good record is waiting. <span class="cell none">–</span>: nothing has a good record there. Hover a cell for the reason; select a row to see the tests.</p>`;
   },
-  async bot(arg) {
+  async bot(arg, embed) {
     await loadBots(); if (arg) BOT = arg; const me = BOTS.find(x => x.id === BOT) ?? BOTS[0]; BOT = me.id; VIEW = me.view === "crypto" ? "crypto" : "market";
     const [b, comp] = await Promise.all([api(`/api/bot?bot=${encodeURIComponent(BOT)}`), api("/api/competition")]); CHECKING = b?.checkingSince ?? null;
     if (!b) return `<h1>Trades and charts</h1>${botSwitcher()}<p class="empty">This bot starts after its first price download.</p>`;
     const a = b.accountant;
     const ret = (b.equity / b.startEquity - 1) * 100; const s = b.trades; const wins = s.filter(t => t.pnl > 0).length; const c = b.checked;
     const idle = !s.length && !b.positions.length && !b.pending.length;
+    if (embed) return `<section class="pf-sec" id="pf-books"><h2>Money and books</h2>
+    ${a ? `<dl class="stats">${stat("Account value", money(b.equity, 2))}${stat("Delivered to the bank", money(a.delivered ?? 0, 2))}${stat("Loan still owed", a.debt > 0 ? money(a.debt, 2) : `<span class="gain">repaid: its own money</span>`)}${stat("Interest paid", money(b.interestPaid ?? a.interestPaid ?? 0, 2))}${stat("Funding", Math.abs(b.fundingPaid ?? 0) < 0.005 ? "none yet" : `${money(Math.abs(b.fundingPaid), 2)} <span class="small">${b.fundingPaid > 0 ? "paid" : "received"}</span>`)}${b.books ? stat("Books", Math.abs(b.books.difference) < 0.01 ? `<span class="gain">balance</span>` : `<span class="loss">off by ${money(b.books.difference, 2)}</span>`) : ""}${stat("Quiet-week strikes", `${a.strikes ?? 0} <span class="small">of ${comp?.rules?.maxStrikes ?? 3}</span>`)}${b.level && a.debt <= 0.005 ? stat("Next level badge", money(b.level, 0)) : ""}${b.twin ? stat("Against its random twin", `${pct((b.resultPct ?? a.index - 100) - b.twin.indexPct, 1)} <span class="small">twin ${pct(b.twin.indexPct, 1)}, ${b.twin.trades} trades</span>`) : ""}${stat("Hired", esc(bar(a.hiredAt)))}</dl>` : ""}
+    ${a?.events?.length ? `<details class="detail"><summary>The accountant's decisions (${a.events.length})</summary><table class="compact"><tbody>${[...a.events].reverse().slice(0, 40).map(ev => `<tr><td style="white-space:nowrap">${esc(bar(ev.d))}</td><td>${kindTag(ev.kind)}</td><td>${esc(ev.msg)}</td></tr>`).join("")}</tbody></table></details>` : ""}</section>
+    <section class="pf-sec" id="pf-charts"><h2>Summary</h2>
+    ${b.equityCurve.length > 1 ? `<div class="panel">${lineChart([{ name: "Account value", short: money(b.equity), color: C.strategy, values: b.equityCurve.map(p => p.equity) }], b.equityCurve.map(p => p.d), v => money(v, 2), a ? { minSpan: a.grant * 0.04, ref: { value: a.grant, label: `Grant ${money(a.grant)}` } } : {})}</div>` : `<p class="empty">The account line appears after two checks.</p>`}
+    <h3>Day by day</h3>${dailyView(b)}
+    ${b.playbook?.length ? `<h3>The charts ${esc(b.name)} chose this week</h3><table class="compact"><thead><tr><th>Symbol</th><th>Chart</th><th>Strategy</th><th class="num">Trades in newer data</th><th class="num">Profit factor there</th></tr></thead><tbody>${b.playbook.map(p => `<tr><td class="sym">${esc(p.key.split("@")[0])}</td><td>${esc(TF_NAME[p.key.split("@")[1]] ?? p.key.split("@")[1])}</td><td>${esc(p.name ?? p.id)}</td><td class="num">${p.testTrades ?? "–"}</td><td class="num">${p.testPF != null ? pf(p.testPF) : "–"}</td></tr>`).join("")}</tbody></table>` : ""}
+    ${(b.probes ?? []).length ? `<h3>Probes: what ${esc(b.name)} is trying</h3><p class="small">Untested chart-and-strategy pairs, traded at half risk. After 3 trades a probe that made money is kept as one of its pairs; one that lost is dropped as a mistake.</p><table class="compact"><thead><tr><th>Chart</th><th>Strategy</th><th>Since</th><th class="num">Trades</th><th class="num">Result</th><th>Status</th></tr></thead><tbody>${b.probes.map(q => `<tr><td class="sym">${esc(q.key.replace("@", " "))}</td><td>${esc(q.id)}</td><td>${esc(bar(q.since))}</td><td class="num">${q.trades}</td><td class="num">${signed(q.pnl, 2)}</td><td>${q.status === "kept" ? `<span class="gain">kept</span>` : q.status === "dropped" ? `<span class="loss">dropped</span>` : q.status === "expired" ? "swapped (no trade)" : "testing"}</td></tr>`).join("")}</tbody></table>` : ""}
+    ${botClock(b)}
+    <details class="detail"><summary>Every action, one by one (${b.log.length})</summary>${b.log.length ? `<table class="compact"><tbody>${b.log.map(l => `<tr><td style="white-space:nowrap">${esc(bar(l.d))}</td><td>${esc(l.msg)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">Nothing yet.</p>`}</details></section>`;
     return `<h1>Trades and charts</h1>${botSwitcher()}
     <div class="panel persona" style="border-left:5px solid ${botColor(b.id)}"><div class="persona-face">${b.evil && b.evil.of !== "guild" ? face(b.evil.of, 1, { label: b.name, evil: true, hired: true }) : face(b.id, b.evil ? 1 : b.recruit, { label: b.name })}</div><div style="flex:1"><h2 style="margin:0">${esc(b.name)}</h2>${comp?.bots?.find(x => x.id === b.id)?.thought ? `<p class="persona-thought">“${esc(comp.bots.find(x => x.id === b.id).thought)}”</p>` : ""}<p class="small" style="margin:2px 0 0">${esc(b.motto || ROLE(b))} ${b.side === "both" ? `Free to buy or sell short${b.lighterCrypto ? ", on any crypto that trades well on Lighter (not only the six on Today)" : ""}. It never copies a chart-and-strategy pair another bot already trades.` : `Trades only ${b.side === "short" ? "short sales (it earns when prices fall)" : "buys (it earns when prices rise)"} on ${esc(WORLD(b))}.`}</p></div>
       ${a ? `<div class="persona-score">${b.tier ? tierTag(b.tier.level, b.tier.name) : ""} ${badgeRow(a.badges)}<p class="small" style="margin:4px 0 0">${b.tier ? esc(streakText(a.streak, b.tier.toNext, b.tier.tiers, b.tier.names, b.tier.level)) : ""} · <a href="#competition">scoreboard</a></p></div>` : ""}</div>
@@ -472,9 +588,9 @@ const screens = {
     const ask = a => `<article class="panel approval" data-approval="${esc(a.id)}"><p style="margin:0 0 4px"><strong>${esc(a.title)}</strong> ${a.status === "pending" ? `<span class="tag hungry">waiting for you</span>` : `<span class="tag ${a.status === "yes" ? "in" : ""}">you said ${esc(a.status)}${a.answeredAt ? ` on ${esc(when(a.answeredAt + ":00Z"))}` : ""}</span>`}</p>
       <p class="small" style="margin:0 0 8px">${esc(a.detail)} <span>Asked ${esc(when(a.at + ":00Z"))}.</span></p>
       <p style="margin:0"><button type="button" class="approve" data-yes="1">${a.status === "yes" ? "Yes (chosen)" : "Yes"}</button> <button type="button" class="approve" data-yes="0">${a.status === "no" ? "No (chosen)" : "No"}</button></p></article>`;
-    const guard = !k ? "" : k.stoppedDay ? `<span class="loss">Stopped for today</span>: the desk fell ${num(-(k.last?.dayPct ?? 0), 2)}% (limit ${R.dailyLossPct}%). No new trades until tomorrow.`
-      : k.halved ? `<span class="warn">Half risk</span>: the desk is ${num(-(k.last?.fromHighPct ?? 0), 2)}% under its best (rule at ${R.drawdownPct}%). Full risk again within ${R.recoverPct}% of the best.`
-      : `<span class="gain">Normal</span>: today ${pct(k.last?.dayPct ?? 0, 2)} (stop at −${R.dailyLossPct}%), ${num(Math.abs(k.last?.fromHighPct ?? 0), 2)}% under the desk's best (half risk at ${R.drawdownPct}%).`;
+    // Since the owner's review (2026-12-01) the guard judges each player by its tier (more room above Rookie).
+    const pg = k?.last?.players ?? {}; const guard = R.free ? `<span class="gain">Free trading</span> until ${esc(when(R.free))}: the players' daily stops, risk halving and the correlation cap are off.`
+      : Object.keys(pg).length ? Object.entries(pg).map(([id, x]) => `${esc(nameOf(id))}: ${x.stop ? `<span class="loss">stopped for today</span>` : x.halve ? `<span class="warn">half risk</span>` : `<span class="gain">normal</span>`} (today ${pct(x.dayPct, 2)})`).join(" · ") : "no check yet.";
     const dayRows = o.days.map(d => `<tr><td>${esc(dayName(d.day))}${d.live ? ` <span class="small">(today)</span>` : ""}</td><td class="num">${d.deskPct == null ? "–" : pct(d.deskPct, 2)}</td><td class="num">${d.trades} <span class="small">(${d.wins})</span></td><td class="num">${signed(d.pnl, 2)}</td>${d.bots.map(b => `<td class="num" title="${esc(b.name)}: ${b.trades} trades, ${b.pnl.toFixed(2)} USD">${pct(b.pct, 2)}</td>`).join("")}<td class="small">${esc(d.text)}</td></tr>`).join("");
     const weekRows = o.weekly.map(w => `<tr><td>${esc(dayName(w.week))}${w.live ? ` <span class="small">(this week)</span>` : ""}</td><td class="num">${w.trades}</td><td class="num">${signed(w.pnl, 2)}</td><td class="num">${w.badges}</td><td class="num">${w.saves}</td><td class="num">${w.strikes}</td><td>${w.best ? esc(w.best) : "–"}</td></tr>`).join("");
     const botWeeks = BOTS.map(b => { const ws = o.weeks[b.id] ?? []; return `<details class="detail"${ws[0]?.live ? " open" : ""}><summary>${who(b.id)} <span class="small">${ws[0] ? `${ws[0].trades} trades this week, ${ws[0].returnPct > 0 ? "+" : ""}${num(ws[0].returnPct, 2)}%` : "no report yet"}</span></summary>
@@ -484,13 +600,24 @@ const screens = {
     <h2>Waiting for your decision</h2>${open.length ? open.map(ask).join("") : `<p class="empty">Nothing to decide right now. When a bot is stopped, hiring its recruit waits here for your yes; a bot that becomes an Experienced trader asks here before any talk of real money.</p>`}
     <h2>Today's report</h2><div class="panel"><p style="margin:0 0 6px"><strong>${today ? esc(today.text) : "No report yet."}</strong></p>
       <p class="small" style="margin:0 0 6px">Desk guard: ${guard}</p>
-      <p class="small" style="margin:0">Bank: ${money(o.bank.available, 2)} available of ${money(o.bank.start, 0)}; ${money(o.bank.owed, 2)} still lent out; the most the accountant can still lose is ${money(o.bank.atRisk, 2)}; profit so far ${signed(o.bank.profit, 2)}.</p></div>
+      <p class="small" style="margin:0">Bank: ${money(o.bank.available, 2)} available of ${money(o.bank.start, 0)}; ${money(o.bank.owed, 2)} still lent out; the most the accountant can still lose is ${money(o.bank.atRisk, 2)}; profit so far ${signed(o.bank.profit, 2)}. <a href="#bank">Statements on the Bank screen</a>.</p></div>
+    <h2>What the accountant charges</h2><p class="small" style="max-width:90ch">The accountant lends each player ${money(R.grant ?? 250, 0)} from your bank and takes the responsibility for your savings and your loans. It charges <strong>interest</strong> of ${num(R.interestPctWeek ?? 0, 1)}% a week on what a player still owes (from its second week; paid to the bank, the debt never grows), the <strong>spread and slippage</strong> of every fill (by Lighter's open interest), and Lighter's <strong>funding</strong> every hour a position is open. A player that repaid its loan pays no interest and keeps its profits; you can send them to the bank from its profile at any time.</p>
     <h2>Money at risk, bot by bot</h2><table><thead><tr><th>Bot</th><th>Tier</th><th class="num">Account</th><th class="num" title="Account value above the stop line (half the grant)">Above the stop line</th><th class="num">Delivered</th><th class="num">Owes</th><th class="num" title="What the accountant itself could still lose on this bot">Accountant at risk</th><th class="num">Strikes</th></tr></thead><tbody>${riskRows}</tbody></table>
     <h2>Daily reports</h2><table class="compact"><thead><tr><th>Day</th><th class="num">Desk</th><th class="num">Trades (won)</th><th class="num">Profit</th>${(o.days[0]?.bots ?? []).map(b => `<th class="num">${esc(b.name)}</th>`).join("")}<th>Accountant</th></tr></thead><tbody>${dayRows}</tbody></table>
     <h2>Weekly reports</h2><table class="compact"><thead><tr><th>Week of</th><th class="num">Trades</th><th class="num">Profit</th><th class="num">Badges</th><th class="num">Saves</th><th class="num">Strikes</th><th>Best bot</th></tr></thead><tbody>${weekRows}</tbody></table>
     <h2>The bots' weekly reports to the accountant</h2>${botWeeks}
-    <h2>Desk rules</h2><p class="small">Daily loss limit ${R.dailyLossPct}% (everything closed, no trades until the next Madrid day). Drawdown rule: ${R.drawdownPct}% under the desk's best halves the risk per trade until it is back within ${R.recoverPct}%. Correlation cap: no two bots in the same direction on the same market, or on markets whose hourly moves correlate above ${R.maxCorrelation} (last ${R.corrDays} days). Costs per side by open interest on Lighter: ${R.costTiers.map(t => `${t.bps} bps from $${t.minOiUsd >= 1e6 ? num(t.minOiUsd / 1e6, 0) + "M" : num(t.minOiUsd / 1e3, 0) + "k"}`).join(", ")}. An entry is cancelled when the open is more than ${R.maxSlipAtr} ATR from the signal close.</p>
+    <h2>Desk rules</h2><p class="small">Trading runs 24 hours a day, every day${R.weekendPause ? " except the weekend pause" : ""}. Each player has its own guard, with more room the higher its tier: ${(R.guardByTier ?? []).map((g, i) => `${["Rookie", "Pro", "Master", "Experienced"][i]} stops for the day at −${g.daily}% and halves its risk ${g.drawdown}% under its best`).join("; ")}. Correlation cap (rookies only): no two players in the same direction on the same market, or on markets whose hourly moves correlate above ${R.maxCorrelation} (last ${R.corrDays} days). Costs per side by open interest on Lighter: ${R.costTiers.map(t => `${t.bps} bps from $${t.minOiUsd >= 1e6 ? num(t.minOiUsd / 1e6, 0) + "M" : num(t.minOiUsd / 1e3, 0) + "k"}`).join(", ")}. An entry is cancelled when the open is more than ${R.maxSlipAtr} ATR from the signal close.</p>
     ${k?.log?.length ? `<details class="detail"><summary>Desk guard log</summary><ul class="small">${k.log.map(l => `<li>${esc(when(l.d + ":00Z"))}: ${esc(l.msg)}</li>`).join("")}</ul></details>` : ""}`;
+  },
+  async bank() {
+    const c = await api("/api/competition"); const k = c?.books;
+    if (!k) return `<h1>Bank</h1><p class="empty">The bank's statements appear after the bots' first check.</p>`;
+    const S = k.statements ?? { days: [] }; const line = l => `<tr><td style="white-space:nowrap">${esc(bar(l.d))}</td><td>${kindTag(l.kind)}</td><td>${esc(l.who)}</td><td class="num">${signed(l.amount, 2)}</td><td class="small">${esc(l.text)}</td></tr>`;
+    return `<div class="head"><div><h1>Bank</h1><p class="sub">Your money. You put it in the bank; the accountant lends it to the players and charges them. Every movement is on the daily statements below.</p></div></div>
+    <dl class="stats">${stat("Balance (available)", money(k.available, 2))}${stat("Started with", money(k.start, 0))}${stat("Lent out now", money(k.owed, 2))}${stat("Profit so far", signed(k.profit, 2))}${stat("Interest earned", money(k.interest ?? 0, 2))}${stat("Loans lost", money(k.lost, 2))}${stat("Most it can still lose", money(k.atRisk, 2))}</dl>
+    <p class="small">Balance = what you started with − every loan + every repayment, profit delivered and interest − prizes. Profit = the balance plus what is still owed, minus what you started with. ${S.matches === false ? `<span class="warn">The statements below do not add up to the start exactly (older records); the balance is the accountant's.</span>` : ""}</p>
+    <h2>Daily statements</h2>${S.days.length ? S.days.map((d, i) => `<details class="detail"${i < 2 ? " open" : ""}><summary><strong>${esc(new Date(d.day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</strong> · ${signed(d.net, 2)} · balance after: ${money(d.balance, 2)}</summary><table class="compact"><tbody>${d.lines.map(line).join("")}</tbody></table></details>`).join("") : `<p class="empty">No movements yet.</p>`}
+    <p class="small">Opening balance: ${money(S.opening ?? k.start, 2)}.</p>`;
   },
   async profile(arg) {
     await loadBots(); const c = await api("/api/competition"); const b = c?.bots.find(x => x.id === arg) ?? c?.bots[0];
@@ -499,7 +626,13 @@ const screens = {
     PROFILE = { ...b, tiers: c.rules.tiers }; const reached = b.eras ? b.eras.filter(e => e.unlocked).length - 1 : 0; if (PROFILE_ERA == null || PROFILE_ERA > 3 || PROFILE.id !== PROFILE.lastId) PROFILE_ERA = reached; PROFILE.lastId = b.id;
     const goal = c.rules.tiers[b.tier] ?? null; const deeds = (c.deeds ?? []).filter(d => d.holder === b.id); const nameOf = id => c.bots.find(x => x.id === id)?.name ?? id;
     const others = c.bots.filter(x => x.id !== b.id);
-    return `<div class="game"><section class="pf">
+    // One place per player (owner review 2026-12-01): profile, stars, thoughts, genes, trades, summary charts, books, and
+    // every button for the player and its twins.
+    STYLE_NOTE = v?.styleTest?.note ?? null;
+    const [sumHtml, genesHtml, twinsHtml] = await Promise.all([screens.bot(b.id, true).catch(() => ""), c.genes?.[b.id] ? screens.evolution(b.id, true).catch(() => "") : Promise.resolve(""), screens.twins(b.id).catch(() => "")]);
+    const jumps = [["pf-trades", "Trades"], ["pf-charts", "Summary"], ["pf-books", "Money and books"], ...(genesHtml ? [["pf-genes", "Genes"]] : []), ...(twinsHtml ? [["pf-twins", "Twins"]] : [])];
+    const xp = b.xp ? `<h3>Experience</h3><p class="pf-sub">Level <strong>${b.xp.level}</strong> · ${num(b.xp.xp, 0)} XP</p><div class="meter" title="${num(b.xp.xp - b.xp.from, 0)} of ${num(b.xp.next - b.xp.from, 0)} XP to level ${b.xp.level + 1}"><i style="width:${Math.max(2, Math.min(100, (b.xp.xp - b.xp.from) / Math.max(1, b.xp.next - b.xp.from) * 100)).toFixed(1)}%"></i></div>` : "";
+    return `<div class="game"><nav class="pf-jumps" aria-label="Sections">${jumps.map(([id, t]) => `<button type="button" class="ghostbtn" data-jump="${id}">${esc(t)}</button>`).join("")}</nav><section class="pf">
       <aside class="pf-left">
         <div class="pf-banner">${emblem(b.tier, b.tierName)}<div><p class="pf-name">${esc(b.name)}</p><p class="pf-era-name">${esc(b.tierName)} era</p>${streakStars(b.streak, b.tier, c.rules.tiers)}</div></div>
         <div class="pf-portrait">${faceOf(b, { label: b.name })}</div>
@@ -516,20 +649,21 @@ const screens = {
         <h3>Competitive deeds</h3><p class="pf-big">${deeds.length}</p><p class="pf-sub">deeds held</p>
         <button type="button" id="showdeeds" class="ghostbtn">Show deeds</button>
         <ul id="deedlist" class="deeds" hidden>${(c.deeds ?? []).map(d => `<li class="${d.holder === b.id ? "mine" : ""}"><strong>${esc(d.name)}</strong> <span class="small">${esc(nameOf(d.holder))}</span><br><span class="small">${esc(d.text)}</span></li>`).join("") || `<li class="small">No deeds yet: the first winning trade on the desk is one.</li>`}</ul>
-        <p><a class="goldbtn tradesbtn" href="#bot/${encodeURIComponent(b.id)}">Trades and charts</a></p>
+        ${xp}
         <h3>Account</h3><p class="pf-sub"><span class="px">${money(b.equity, 2)}</span> · delivered ${money(b.delivered ?? 0, 0)} · ${b.debt > 0.005 ? `owes ${money(b.debt, 0)}` : "its own money"}${b.strikes ? ` · ${b.strikes} strike${b.strikes === 1 ? "" : "s"}` : ""}</p>${progressBar(b.equity, b.grant)}
         ${v && v.equity > (b.grant ?? 250) + 0.01 && !b.fired ? `<div class="pf-fire">${b.orders?.payout ? `<p class="pf-sub"><strong>Sending its profit to the accountant at this check.</strong></p><button type="button" class="ghostbtn" data-act="payout-${esc(b.id)}-${b.recruit ?? 1}" data-yes="0">Cancel</button>`
           : `<button type="button" class="goldbtn" data-act="payout-${esc(b.id)}-${b.recruit ?? 1}" data-yes="1" data-confirm="Send ${esc(b.name)}'s profit above ${money(b.startGrant ?? 250, 0)} to the accountant? It is paid from its cash (close positions first to include their profit) and sets it back on its way to a badge.">Send ${money(Math.max(0, Math.min(v.equity - (b.grant ?? 250), v.cash)), 2)} to the accountant</button>`}</div>` : ""}
         ${`<div class="pf-fire">${b.fired ? `<p class="pf-sub">${esc(b.name)} has been fired.</p>` : b.fireOrdered ? `<p class="pf-sub"><strong>Fired at the next check:</strong> its positions close, the loan is settled and ${b.id.startsWith("guild-") || b.kin || b.evilHire ? "it leaves the desk" : "a recruit takes the seat"}.</p><button type="button" class="ghostbtn" data-fire="${esc(b.id)}" data-recruit="${b.recruit ?? 1}" data-yes="0">Keep ${esc(b.name)}</button>`
           : `<button type="button" class="danger" data-fire="${esc(b.id)}" data-recruit="${b.recruit ?? 1}" data-yes="1" data-name="${esc(b.name)}">Fire ${esc(b.name)}</button>`}</div>`}
-        <p style="margin:14px 0 0"><a href="#bot" data-gobot="${esc(b.id)}">Trades and charts</a> · <a href="#twins">The twins</a>${c.genes?.[b.id] ? ` · <a href="#evolution/${esc(b.id)}">Genes (${c.genes[b.id].picks.length})</a>` : ""}</p>
+        <p style="margin:14px 0 0">${jumps.slice(1).map(([id, t]) => `<button type="button" class="linkbtn" data-jump="${id}">${esc(t)}</button>`).join(" · ")}</p>
       </aside></section>
       ${v?.strategy ? strategyPanel(b, v.strategy) : ""}
-      <section class="pf-trades"><h2>${esc(b.name)}'s trades</h2>${v ? `<h3>Open now</h3>${openTrades(v)}${v.positions.length && !b.fired ? `<p class="closebar">${v.positions.map(p => { const ord = (b.orders?.close ?? []).includes(p.key); return ord ? `<span class="small">Closing ${esc(p.symbol)} ${esc(p.tf)} at this check</span> <button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="0">Keep it</button>` : `<button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="1" data-confirm="Close ${esc(b.name)}'s ${esc(p.symbol)} ${esc(p.tf)} position at the market price now?">Close ${esc(p.symbol)} ${esc(p.tf)}</button>`; }).join(" ")}</p>` : ""}<h3>Closed trades <span class="small">(newest first, ${v.trades.length} in all)</span></h3>${closedTrades(v.trades)}` : `<p class="empty">The trades appear after the next check.</p>`}</section>
+      <section class="pf-trades" id="pf-trades"><h2>${esc(b.name)}'s trades</h2>${v ? `<h3>Open now</h3>${openTrades(v)}${v.positions.length && !b.fired ? `<p class="closebar">${v.positions.map(p => { const ord = (b.orders?.close ?? []).includes(p.key); return ord ? `<span class="small">Closing ${esc(p.symbol)} ${esc(p.tf)} at this check</span> <button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="0">Keep it</button>` : `<button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="1" data-confirm="Close ${esc(b.name)}'s ${esc(p.symbol)} ${esc(p.tf)} position at the market price now?">Close ${esc(p.symbol)} ${esc(p.tf)}</button>`; }).join(" ")}</p>` : ""}<h3>Closed trades <span class="small">(newest first, ${v.trades.length} in all)</span></h3>${closedTrades(v.trades)}` : `<p class="empty">The trades appear after the next check.</p>`}</section>
+      ${sumHtml}${genesHtml}${twinsHtml}
       <nav class="pf-nav" aria-label="Other traders">${others.map(o => `<button type="button" class="pf-other" data-goprofile="${esc(o.id)}">${faceOf(o, { label: o.name })}<span>${esc(o.name)}</span></button>`).join("")}</nav>
       <p class="small" style="max-width:90ch">Era stars, fame and deeds are a game layer counted from the ledgers. They never change the money rules: badges, tiers, loans, strikes and the monthly winner work as before. Eras follow the tiers; an era's stars count once the trader has reached it.</p></div>`;
   },
-  async evolution(arg) {
+  async evolution(arg, embed) {
     await loadBots(); const [c, TW] = await Promise.all([api("/api/competition"), api("/api/twins").catch(() => null)]);
     if (!c?.genes || !c.geneTree) return `<div class="game"><h1>Evolution</h1><p class="empty">The gene tree appears after the bots' next check.</p></div>`;
     const ids = Object.keys(c.genes); const id = ids.includes(arg) ? arg : ids[0]; const b = c.bots.find(x => x.id === id); const g = c.genes[id]; const T = c.geneTree;
@@ -540,12 +674,23 @@ const screens = {
         <header><span class="gn-ico" aria-hidden="true">${ICON[x.branch]}</span><h4>${esc(x.name)}</h4><span class="gn-cost" title="DNA points">${x.cost} DNA</span></header>
         <p>${esc(x.text)}</p>
         <footer>${st === "owned" ? `<span class="gn-tag own">${p.by === "owner" ? "Taken on your plan" : "Chosen by " + esc(b?.name ?? "the bot")}</span> <span class="small">${esc(bar(p.at))}</span>`
-          : planned ? `<span class="gn-tag plan">Planned</span> <span class="small">${esc(g.why[x.id] || "taken at the next check")}</span> <button type="button" class="ghostbtn" data-gene="${esc(x.id)}" data-yes="0">Cancel</button>`
-          : `<span class="small">${esc(st === "locked" ? g.why[x.id] : g.why[x.id] ? `${g.why[x.id]}, ${g.spare} spare` : "affordable now")}</span> <button type="button" class="ghostbtn" data-gene="${esc(x.id)}" data-yes="1">Plan it</button>`}
+          : `<span class="small">${esc(st === "locked" ? g.why[x.id] : g.why[x.id] ? `${g.why[x.id]}, ${g.spare} spare` : "affordable now")}</span>`}
           ${inKin ? `<span class="gn-clone ${kin.kind === "angel" ? "light" : "dark"}" title="${esc(kin.name)} trades with this gene">${esc(kin.name)}</span>` : ""}${x.built === false ? `<span class="gn-clone soon" title="Drawn in the tree; not traded with yet">not built yet</span>` : ""}</footer></article>`; };
     const col = br => { const list = T.genes.filter(x => x.branch === br.id); return `<div class="gt-col"><h3>${ICON[br.id]} ${esc(br.name)}</h3><p class="small">${esc(br.text)}</p>${list.map((x, i) => `${i && list[i - 1].era !== x.era ? `<p class="gt-era">Era ${ROMAN_ERA[x.era]} · ${esc(c.rules.tierNames[x.era] ?? "")}</p>` : i === 0 ? `<p class="gt-era">Era I · ${esc(c.rules.tierNames[0] ?? "")}</p>` : ""}${node(x)}`).join("")}</div>`; };
     const caps = T.genes.filter(x => x.branch === "capstone");
+    // Style genes (owner review 2026-12-01): the player's own rules, found by its weekly mutation test.
+    const GROUPS = [["risk", "Risk"], ["fast", "Fast exit"], ["trail", "Trailing stop"], ["tp", "Take-profits"], ["entry", "Entries"], ["scalp", "Scalping"]];
+    const styleBox = `<section class="gstyle"><h3>Style: ${esc(b?.name ?? "its")} own rules</h3><p class="small">No DNA needed. Every Monday ${esc(b?.name ?? "the player")} replays the last 14 days with its rules and with four one-change mutations, and keeps a mutation only when it would have done clearly better. Without a style gene a group uses the desk's default.</p>
+      <div class="gstyle-row">${GROUPS.map(([gid, gname]) => { const opts = T.genes.filter(x => x.group === gid); const cur = opts.find(x => pickOf(x.id)); return `<div class="gst"><h4>${esc(gname)}</h4><p class="${cur ? "gst-on" : "small"}">${cur ? esc(cur.name) : "Desk default"}</p><p class="small">${esc(cur ? cur.text : opts.map(o => o.name).join(" · "))}</p>${cur ? `<p class="small">${esc(pickOf(cur.id).why)}</p>` : ""}</div>`; }).join("")}</div>
+      ${STYLE_NOTE ? `<p class="small"><strong>Latest test:</strong> ${esc(STYLE_NOTE)}</p>` : ""}</section>`;
     const pts = g.points; const pick = x => `<button type="button" class="ev-pick${x === id ? " on" : ""}" data-goevo="${esc(x)}" aria-pressed="${x === id}">${faceOf(c.bots.find(y => y.id === x) ?? { id: x, recruit: 1 }, { label: c.bots.find(y => y.id === x)?.name })}<span>${esc(c.bots.find(y => y.id === x)?.name ?? x)}</span><span class="small">${c.genes[x].picks.length} genes</span></button>`;
+    const top = `<section class="ev-top one"><div>
+        <h2>${esc(b?.name ?? id)}'s genome</h2>
+        <p class="ev-dna"><strong>${pts.total}</strong> DNA earned · <strong>${g.spent}</strong> spent · <strong>${Math.max(0, g.spare)}</strong> to spend</p>
+        <p class="small">2 at birth${pts.badges ? ` + ${pts.badges} for badges` : ""}${pts.eras ? ` + ${pts.eras} for eras` : ""}${pts.deeds ? ` + ${pts.deeds} for deeds` : ""}${pts.greenWeeks ? ` + ${pts.greenWeeks} for green weeks` : ""}${pts.bigTrades ? ` + ${pts.bigTrades} for great trades` : ""}.</p>
+        <p>What it wants next: <em>${esc(g.wants)}</em>. It chooses its genes itself, and they trade.</p></div></section>`;
+    if (embed) return `<section class="pf-sec" id="pf-genes"><h2>Genes and evolution</h2>${top}${styleBox}<details class="detail"><summary>The gene tree</summary><section class="gtree">${T.branches.map(col).join("")}<div class="gt-caps"><p class="gt-era">Era IV · ${esc(c.rules.tierNames[3] ?? "")}: two branches together</p><div class="gt-caprow">${caps.map(node).join("")}</div></div></section></details>
+      <details class="detail"><summary>How the genome grew (${g.picks.length})</summary>${g.picks.length ? `<ol>${[...g.picks].reverse().map(p => { const x = T.genes.find(y => y.id === p.id); return `<li><strong>${esc(x?.name ?? p.id)}</strong> <span class="small">${esc(bar(p.at))}: ${esc(p.why)}</span></li>`; }).join("")}</ol>` : `<p class="empty">No genes yet.</p>`}</details></section>`;
     return `<div class="game"><section class="hall short">${scene()}<div class="hall-in"><div class="season"><p class="era">Era ${ROMAN_ERA[g.era]} reached · ${esc(b?.tierName ?? "")}</p><h1>Evolution</h1>
       <p class="goal-line">Every trader carries genes, and its devil and angel are grown from them. Badges, eras, deeds and green weeks give DNA; the trader spends it on the branch its own results say it needs. You can plan a gene for it instead.</p></div></div></section>
       <div class="ev-picks">${ids.map(pick).join("")}</div>
@@ -554,7 +699,7 @@ const screens = {
         <p class="ev-dna"><strong>${pts.total}</strong> DNA earned · <strong>${g.spent}</strong> spent · <strong>${Math.max(0, g.spare)}</strong> to spend${g.spare < 0 ? ` <span class="small">(it lost ${-g.spare} DNA, a deed changed hands; it keeps its genes)</span>` : ""}</p>
         <p class="small">2 at birth${pts.badges ? ` + ${pts.badges} for badges` : ""}${pts.eras ? ` + ${pts.eras} for eras` : ""}${pts.deeds ? ` + ${pts.deeds} for deeds` : ""}${pts.greenWeeks ? ` + ${pts.greenWeeks} for green weeks` : ""}.</p>
         <p>What it wants next: <em>${esc(g.wants)}</em>.</p>
-        <div class="notice ev-note"><strong>Visual first.</strong> These genes don't change how ${esc(b?.name ?? "this trader")} trades yet. ${kin ? `Its ${kin.kind}, <strong>${esc(kin.name)}</strong>, already trades with its own genes (marked in the tree): compare them on <a href="#twins">the Twins</a>.` : "Its devil is born at the next check."} Hired devils and angels trade with their genes.</div>
+        <div class="notice ev-note">These genes trade: every player trades with its own genes and style.</div>
       </div></section>
       <section class="gtree">${T.branches.map(col).join("")}<div class="gt-caps"><p class="gt-era">Era IV · ${esc(c.rules.tierNames[3] ?? "")}: two branches together</p><div class="gt-caprow">${caps.map(node).join("")}</div></div></section>
       <section class="ev-hist"><h2>How the genome grew</h2>${g.picks.length ? `<ol>${[...g.picks].reverse().map(p => { const x = T.genes.find(y => y.id === p.id); return `<li><strong>${esc(x?.name ?? p.id)}</strong> <span class="small">${esc(bar(p.at))} · ${p.by === "owner" ? "your plan" : "its own choice"}: ${esc(p.why)}</span></li>`; }).join("")}</ol>` : `<p class="empty">No genes yet: they are chosen at the next trading check.</p>`}
@@ -589,38 +734,20 @@ const screens = {
       <h2>Bot builders <span class="small">the Pionex-style bots, improved the angel way</span></h2><div class="gd-grid">${G.candidates.filter(c => c.type === "builder").map(card).join("")}</div>
       <p class="small">Hiring is paper, like everything here. A hired strategist gets its own seat and a ${money(g.grant, 0)} loan, picks its charts from its genes every week and plays under all the rules (badges, strikes, stopping); it has no recruit after it is stopped. A hired bot builder plays with its own loan like a hired evil twin. The bank has ${money(g.bank.available, 0)} to lend. A strategist's score is its playbook's result on the newer data the short lists test on (trades × average trade, weighted by profit factor); a bot builder's is its replay of the last 21 days, less half its worst drop.</p></div>`;
   },
-  async players(arg) {
-    await loadBots(); const [c, t] = await Promise.all([api("/api/competition"), api("/api/twins")]); const comp0 = c;
-    if (!c) return `<div class="game"><h1>All players</h1><p class="empty">The players appear after the bots' first check.</p></div>`;
-    // Everyone who trades: the participants, the hired evil twins, every participant's evil twin and every hired twin's angel.
-    const list = [
-      ...c.bots.filter(b => !b.evilHire).map(b => ({ id: b.id, kind: b.good ? "The Good" : b.id.startsWith("guild-") ? "Guild trader" : b.id.startsWith("devil-") ? "Hired devil" : b.id.startsWith("angel-") ? "Hired angel" : "Participant", name: b.name, img: faceOf(b, { label: b.name }), equity: b.equity, result: b.totalReturnPct, sub: `${b.tierName} · ${ROLE(b)}`, live: b.id })),
-      ...c.bots.filter(b => b.evilHire).map(b => ({ id: b.id, kind: b.good ? "The Good" : b.evilHire.of === "guild" ? "Guild bot builder" : "Hired evil twin", name: b.name, img: faceOf(b, { label: b.name }), equity: b.equity, result: b.totalReturnPct, sub: `${EVIL_LABEL[b.evilHire.kind]} on ${b.evilHire.sym} · a player`, live: b.id })),
-      ...(t?.bots ?? []).filter(x => x.kin).map(x => { const r = x.kin; const ang = r.kind === "angel"; return { id: `kin-${x.id}`, kind: ang ? "Angel" : "Devil", name: r.name, img: face(x.id, x.recruit, { [ang ? "angel" : "evil"]: true, label: r.name }), equity: r.equity, result: r.resultPct, sub: `${x.name}'s ${ang ? "angel" : "devil"}, generation ${r.gen}`, clone: r }; }),
-      ...(t?.hires ?? []).map(h => ({ id: h.angelId, kind: "Angel twin", name: h.angelName, img: face(h.of, 1, { angel: true, label: h.angelName }), equity: h.angel.equity, result: h.angel.resultPct, sub: `${h.angel.name} on ${h.sym} · ${h.name}'s angel`, replay: h.angel, sym: h.sym })),
-    ];
-    const sel = list.find(x => x.id === arg) ?? list[0];
-    const card = x => `<button type="button" class="pl-card${x.id === sel.id ? " on" : ""} k-${x.kind.split(" ")[0].toLowerCase()}" data-goplayer="${esc(x.id)}" aria-pressed="${x.id === sel.id}">${x.img}<span class="pl-kind">${esc(x.kind)}</span><span class="pl-name">${esc(x.name)}</span><span class="pl-num">${money(x.equity, 0)} · ${pct(x.result, 1)}</span></button>`;
-    let detail = "";
-    if (sel.live) { const v = await api(`/api/bot?bot=${encodeURIComponent(sel.live)}`).catch(() => null);
-      detail = v ? `<dl class="stats">${stat("Account value", money(v.equity, 2))}${stat("Result since hired", pct(v.resultPct, 2))}${stat("Closed trades", wholeCount(v.trades))}${stat("Open trades", v.positions.length)}</dl>
-        <h3>Open now</h3>${openTrades(v)}${v.positions.length && !b.fired ? `<p class="closebar">${v.positions.map(p => { const ord = (b.orders?.close ?? []).includes(p.key); return ord ? `<span class="small">Closing ${esc(p.symbol)} ${esc(p.tf)} at this check</span> <button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="0">Keep it</button>` : `<button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="1" data-confirm="Close ${esc(b.name)}'s ${esc(p.symbol)} ${esc(p.tf)} position at the market price now?">Close ${esc(p.symbol)} ${esc(p.tf)}</button>`; }).join(" ")}</p>` : ""}<h3>Closed trades <span class="small">(newest first)</span></h3>${closedTrades(v.trades)}
-        <p><a href="#profile/${esc(sel.live)}">Profile</a> · <a href="#bot" data-gobot="${esc(sel.live)}">Charts and details</a></p>` : `<p class="empty">No data yet.</p>`; }
-    else if (sel.clone) { const r = sel.clone;
-      detail = `<dl class="stats">${stat("Account value", money(r.equity, 2))}${stat("Result", pct(r.resultPct, 2))}${stat("Closed trades", `${r.trades} (${r.wins} won)`)}${stat("Worst drop", `${num(r.worstDropPct, 1)}%`)}</dl>
-        <p class="small">${esc(r.plain)} Paper only, since ${esc(bar(r.since))}. Genes: ${r.genes?.length ? r.genes.map(id => esc(comp0?.geneTree?.genes.find(g => g.id === id)?.name ?? id)).join(", ") : "none"}.</p>${r.lessons?.length ? `<p class="small"><strong>Latest lesson:</strong> ${esc(r.lessons[0].text)}</p>` : ""}
-        <h3>Open now</h3>${r.open.length ? `<table><thead><tr><th>Symbol</th><th>Chart</th><th>Direction</th><th>Opened</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Stop</th></tr></thead><tbody>${r.open.map(p => `<tr><td>${esc(p.symbol)}</td><td>${esc(p.tf)}</td><td>${p.side === "short" ? "short" : "long"}</td><td>${esc(bar(p.entryDate))}</td><td class="num">${num(p.entry, 2)}</td><td class="num">${num(p.now, 2)}</td><td class="num">${num(p.stop, 2)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">No open trades.</p>`}
-        <h3>Closed trades <span class="small">(newest first)</span></h3>${closedTrades(r.closedList)}`; }
-    else { const r = sel.replay; const tr = replayTrades(r);
-      detail = `<dl class="stats">${stat("Account value", money(r.equity, 2))}${stat("Result", pct(r.resultPct, 2))}${stat("Closed trades", `${r.trades} (${r.wins} won)`)}${stat("Badges", r.badges)}${stat("Would have been stopped", r.stops ? `${r.stops}×` : "no")}${stat("Worst drop", `${num(r.worstDropPct, 1)}%`)}</dl>
-        <p class="small">${esc(r.plain ?? "")} Paper only: replayed on hourly bars since ${esc(bar(r.since))}.</p>
-        <h3>Open now</h3>${replayOpen(r, sel.sym)}<h3>Closed trades <span class="small">(newest first)</span></h3>${closedTrades(tr)}`; }
-    return `<div class="game"><div class="head"><div><h1>All players</h1><p class="sub">Everyone who trades on the desk: the participants, the guild traders, the hired players, each participant's devil or angel, and each hired evil twin's angel. Choose one to see its trades.</p></div></div>
-      <div class="pl-grid">${list.map(card).join("")}</div>
-      <section class="pl-detail"><h2>${esc(sel.name)} <span class="small">${esc(sel.kind)} · ${esc(sel.sub)}</span></h2>${detail}</section></div>`;
+  async players() {
+    await loadBots(); const c = await api("/api/competition");
+    if (!c) return `<div class="game"><h1>Players</h1><p class="empty">The players appear after the bots' first check.</p></div>`;
+    // Owner review 2026-12-01: "In All players we should see only the participants with money from the accountant, not the
+    // devils and the angels". Each card opens the player's one page: its profile.
+    const kindOf = b => b.good ? "The Good" : b.evilHire ? "Hired evil twin" : b.kin === "devil" ? "Hired devil" : b.kin === "angel" ? "Hired angel" : b.id.startsWith("guild-") ? "Guild trader" : "Participant";
+    const cards = [...c.bots].sort((x, y) => y.equity - x.equity).map(b => `<button type="button" class="pl-card k-${kindOf(b).split(" ")[0].toLowerCase()}" data-goprofile="${esc(b.id)}">${faceOf(b, { label: b.name })}<span class="pl-kind">${esc(kindOf(b))} · ${esc(b.tierName)}</span><span class="pl-name">${esc(b.name)}</span><span class="pl-num">${money(b.equity, 0)} · ${pct(b.totalReturnPct, 1)}</span><span class="pl-sub small">${b.debt > 0.005 ? `owes ${money(b.debt, 0)}` : "its own money"} · ${b.weekTrades} trades this week${b.xp ? ` · level ${b.xp.level}` : ""}</span></button>`).join("");
+    return `<div class="game"><div class="head"><div><h1>Players</h1><p class="sub">Everyone trading with money from the accountant. Choose one to open its page: its stars, thoughts, genes, trades, charts, books and every button for it and its twins.</p></div></div>
+      <div class="pl-grid">${cards}</div>
+      ${(c.fired ?? []).length ? `<details class="detail"><summary>Players who left the desk (${c.fired.length})</summary><ul class="small">${c.fired.map(f => `<li><strong>${esc(f.name)}</strong> ${esc(bar(f.hiredAt))} to ${esc(bar(f.firedAt))}: ${pct(f.returnPct, 1)}, ${f.trades} trades${f.why ? `. ${esc(f.why)}` : ""}</li>`).join("")}</ul></details>` : ""}</div>`;
   },
-  async twins() {
+  async twins(onlyId) {
     await loadBots(); const [t, c] = await Promise.all([api("/api/twins"), api("/api/competition")]);
+    if (onlyId && !t) return "";
     if (!t || !t.bots.length) return `<div class="game"><h1>The twins</h1><p class="empty">The twins appear after the bots' first check.</p></div>`;
     const cb = id => c?.bots.find(b => b.id === id);
     const col = (title, sub, img, r, cls = "") => `<div class="tw ${cls}"><div class="tw-face">${img}</div><h4>${title}</h4><p class="small">${sub}</p>
@@ -665,7 +792,7 @@ const screens = {
         ${k ? col(`${esc(k.name)} <span class="small">${isAngel ? "angel" : "devil"}, generation ${k.gen}</span>`, esc(k.why), face(x.id, rec, { [isAngel ? "angel" : "evil"]: true, label: k.name }), k, isAngel ? "angel" : "evil") : col("Devil", "Born at the next check", face(x.id, rec, { evil: true, label: "devil" }), null, "evil")}
       </div>
       ${k ? `<div class="genes-cmp"><div><h4>${esc(x.name)}'s genes <a class="small" href="#evolution/${esc(x.id)}">tree</a></h4>${geneChips(mine)}</div><div><h4>${esc(k.name)}'s genes</h4>${geneChips(k.genes)}<p class="small">${added.length ? `Has ${added.map(GN).map(esc).join(", ")}` : ""}${added.length && dropped.length ? "; " : ""}${dropped.length ? `lacks ${dropped.map(GN).map(esc).join(", ")}` : ""}${!added.length && !dropped.length ? `The same genes as ${esc(x.name)}` : ""}.</p></div></div>
-      <p class="small">${esc(k.plain)} Paper only, 250 to start, the same rules (the day-end rule, the weekend pause, at most 3x).</p>
+      <p class="small">${esc(k.plain)} Paper only, 250 to start, the same rules (24/7, at most 3x).</p>
       <div class="hirebar">${k.hire.ordered ? `<span>Hiring at the next check (needs ${money(k.hire.grant, 0)} in the bank: ${money(k.hire.bank, 0)} available).</span> <button type="button" class="ghostbtn" data-hire="${esc(k.hire.key)}" data-yes="0">Cancel</button>`
         : `<span class="small">Hire ${esc(k.name)} as a player: it keeps its account and its genes, on a ${money(k.hire.grant, 0)} loan from the bank (${money(k.hire.bank, 0)} available), under all the rules. ${isAngel ? `${esc(x.name)} then gets a new devil.` : `${esc(x.name)} then gets an angel grown from its genes.`}</span> <button type="button" data-hire="${esc(k.hire.key)}" data-yes="1" ${k.hire.bank < k.hire.grant || k.hire.full ? `disabled title="${k.hire.full ? "The desk is full: 20 players at most" : `The bank has ${money(k.hire.bank, 0)}; a hire needs ${money(k.hire.grant, 0)}`}"` : ""}>Hire ${esc(k.name)}</button>`}</div>
       ${isAngel && k.from && cb(k.from) ? fuseBar(k.from, cb(k.from).name, k.name, k.fuseOrdered) : ""}
@@ -674,6 +801,8 @@ const screens = {
       ${curves({ ...x, evil: k ? { ...k, lessons: isAngel ? [1] : null } : null })}
       ${(x.past ?? []).length ? `<details class="detail"><summary>Earlier devils and angels (${x.past.length})</summary><ul class="small">${x.past.map(p => `<li><strong>${esc(p.name)}</strong> ${p.how === "hired" ? `was hired on ${esc(bar(p.ended))}${p.id ? ` (<a href="#profile/${esc(p.id)}">profile</a>)` : ""}` : `was liquidated on ${esc(bar(p.ended))}`}: ${pct(p.resultPct, 1)}, ${p.trades} trades. Genes: ${p.genes.map(GN).map(esc).join(", ") || "none"}.</li>`).join("")}</ul></details>` : ""}
     </section>`; };
+    if (onlyId) { const parts = [...t.bots.filter(x => x.id === onlyId).map(duel), ...(t.goods ?? []).filter(g => g.id === onlyId).map(goodDuel), ...(t.hires ?? []).filter(h => h.id === onlyId).map(angelDuel)];
+      return parts.length ? `<section class="pf-sec" id="pf-twins"><h2>Twins, devil and angel</h2><p class="small">The random twin trades the same charts at random (skill or luck?). The devil is grown from these genes with a few changes; hire one that does well and an angel grows from it. Their job is to find better strategies and genes.</p>${parts.join("")}</section>` : ""; }
     return `<div class="game"><section class="hall short">${scene()}<div class="hall-in"><div class="season"><p class="era">Our traders and their evolutions</p><h1>The Twins</h1>
       <p class="goal-line">Each participant has a <strong>random twin</strong> (same charts, random entries: is it skill or luck?) and an evolution of itself: a <strong>devil</strong>, grown from its genes with a few changes. A devil that is liquidated is replaced by a new one with new changes. Hire a devil that does well, and the participant gets an <strong>angel</strong> that starts from those genes and tests better ones every Monday.</p></div></div></section>
       ${t.bots.map(duel).join("")}
@@ -701,7 +830,7 @@ const screens = {
     const past = c.months.filter(m => m.finished);
     const feed = c.bots.flatMap(b => (b.events ?? []).map(ev => ({ ...ev, id: b.id }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
     const found = c.experienced; const leadId = lead && (lead.trades || lead.badges) ? lead.id : null;
-    return `<div class="game"><section class="hall">${scene()}<div class="hall-in">
+    return `<div class="game">${officeHub(c)}<section class="hall">${scene()}<div class="hall-in">
       <div class="season"><p class="era">The season of ${esc(monthName(c.month))}</p><h1>The Hall of Traders</h1>
         <p class="goal-line">Experienced traders found <span class="stars big" role="img" aria-label="${found} of 4">${[0, 1, 2, 3].map(i => `<svg viewBox="0 0 20 20" class="${i < found ? "on" : ""}"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z"/></svg>`).join("")}</span> ${found} of 4 · recruits tried ${c.recruitsTried}${c.weekend ? " · weekend pause until Monday 00:00" : ""}</p></div>
       <div class="heroes">${c.bots.map(b => heroCard(b, c, b.id === leadId)).join("")}</div>
@@ -799,11 +928,15 @@ async function lighterPanel() {
 
 /* ---------- routing ---------- */
 async function render() {
+  // One place per player (owner review 2026-12-01): the old Trades-and-charts, Evolution and Twins pages live in the profile now.
+  { const p0 = location.hash.slice(1).split("/"); const a0 = p0.slice(1).map(decodeURIComponent).join("/");
+    if ((p0[0] === "bot" || p0[0] === "evolution") && a0) { location.replace(`#profile/${encodeURIComponent(a0)}`); return; }
+    if (p0[0] === "bot" || p0[0] === "evolution" || p0[0] === "twins") { location.replace("#players"); return; } }
   const parts = location.hash.slice(1).split("/"); const name = screens[parts[0]] && !["today", "feedback"].includes(parts[0]) ? parts[0] : "competition"; /* Today and Test and feedback were removed from the menu (owner, 2026-11-24) */ const arg = parts.slice(1).map(decodeURIComponent).join("/") || null;
-  document.querySelectorAll(".rail a").forEach(a => a.dataset.tab === (name === "profile" ? "competition" : name === "bot" ? "players" : name) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll(".rail a").forEach(a => a.dataset.tab === (name === "profile" ? "players" : name) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const y = scrollY;
   let jumped = false;
-  try { const html = await screens[name](arg); $main.innerHTML = html.trimStart().startsWith('<div class="game') ? html : `<div class="game plain">${html}</div>`; if (name === "bot") lighterPanel().catch(() => undefined); if (name === "strategies" && arg && JUMP) { document.getElementById("detail")?.scrollIntoView({ block: "start" }); jumped = true; } } catch (e) { $main.innerHTML = `<h1>Something went wrong</h1><div class="notice"><strong>This screen could not load.</strong> ${esc(e.message)}. If it keeps happening, run restart.bat.</div>`; }
+  try { const html = await screens[name](arg); $main.innerHTML = html.trimStart().startsWith('<div class="game') ? html : `<div class="game plain">${html}</div>`; if (name === "bot") lighterPanel().catch(() => undefined); if (name === "competition") drawOffice(); if (name === "strategies" && arg && JUMP) { document.getElementById("detail")?.scrollIntoView({ block: "start" }); jumped = true; } } catch (e) { $main.innerHTML = `<h1>Something went wrong</h1><div class="notice"><strong>This screen could not load.</strong> ${esc(e.message)}. If it keeps happening, run restart.bat.</div>`; }
   JUMP = false; if (!jumped) scrollTo(0, y);
 }
 /** Set when a map cell or chip opens a chart, so the page scrolls down to it once (not on later refreshes). */
@@ -821,6 +954,7 @@ $main.addEventListener("click", async e => {
   const ge = t.closest("[data-goevo]"); if (ge) { location.hash = `#evolution/${ge.dataset.goevo}`; return; }
   const gn = t.closest("button[data-gene]"); if (gn) { gn.disabled = true; const bot = location.hash.split("/")[1] ? decodeURIComponent(location.hash.split("/")[1]) : document.querySelector(".ev-pick.on")?.dataset.goevo; try { await api("/api/gene", { method: "POST", body: JSON.stringify({ bot: bot ?? document.querySelector(".ev-pick.on")?.dataset.goevo, gene: gn.dataset.gene, yes: gn.dataset.yes === "1" }) }); } catch (err) { alert(err.message); } render(); return; }
   const sn = t.closest("button[data-seen]"); if (sn) { markSeen(sn.dataset.seen); sn.closest(".away")?.remove(); return; }
+  const jp = t.closest("[data-jump]"); if (jp) { document.getElementById(jp.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const gp = t.closest("[data-goprofile]"); if (gp) { location.hash = `#profile/${gp.dataset.goprofile}`; return; }
   const et = t.closest("button[data-era]"); if (et) { PROFILE_ERA = +et.dataset.era; const box = document.getElementById("pf-era"); if (box && PROFILE) { box.outerHTML = eraPanel(PROFILE, PROFILE_ERA); document.querySelectorAll("button[data-era]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.era === PROFILE_ERA))); } return; }
   const hb = t.closest("button[data-hire]"); if (hb) { hb.disabled = true; try { await api("/api/hire", { method: "POST", body: JSON.stringify({ key: hb.dataset.hire, yes: hb.dataset.yes === "1" }) }); } catch (err) { alert(err.message); } render(); return; }

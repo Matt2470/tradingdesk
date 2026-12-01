@@ -57,12 +57,8 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   "/api/hire": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { key?: string; yes?: boolean } | null;
     if (!b || typeof b.key !== "string" || !/^(hire-(evil-[a-z-]+-\d+(-g\d+)?|guild-g\d+-\d+|(devil|angel)-[a-z0-9-]+-\d+-\d+)|rehire-[a-z0-9-]+-\d+)$/.test(b.key) || typeof b.yes !== "boolean") return { error: "send {key, yes}" };
     const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); answers[b.key] = { answer: b.yes ? "yes" : "no", at: new Date().toISOString().slice(0, 16) }; writeJson(ANSWERS(), answers); if (b.yes) checkSoon(); return { ok: true, key: b.key, answer: answers[b.key].answer }; },
-  // The owner plans a gene for a player (or takes the plan back). Kept with the owner's answers on this PC; the next trading
-  // check copies the plans into bot/genes.json, and the player saves its DNA for it (src/bot/genes.ts).
-  "/api/gene": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { bot?: string; gene?: string; yes?: boolean } | null;
-    if (!b || typeof b.bot !== "string" || !participants(settings()).some(p => p.id === b.bot) || typeof b.gene !== "string" || !GENES.some(g => g.id === b.gene) || typeof b.yes !== "boolean") return { error: "send {bot, gene, yes}" };
-    const key = `gene-${b.bot}-${b.gene}`; const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); if (b.yes) answers[key] = { answer: "yes", at: new Date().toISOString().slice(0, 16) }; else delete answers[key];
-    writeJson(ANSWERS(), answers); writeCompetition(); return { ok: true, key, planned: b.yes }; },
+  // Planning genes was removed in the owner's review (2026-12-01): "I don't want to plan their genes, they will do it".
+  "/api/gene": async () => ({ error: "the players choose their own genes now (owner review, 2026-12-01)" }),
   // The owner fires a participant (or takes it back before the next check). Kept with the owner's answers on this PC as
   // fire-<seat>-<recruit>; the next trading check closes its positions, settles its loan and hires a recruit.
   "/api/fire": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { bot?: string; recruit?: number; yes?: boolean } | null;

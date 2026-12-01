@@ -19,6 +19,32 @@ export interface DeskState {
   log: { d: string; msg: string }[];
   /** The free trading day already announced in the log (its end time). */ freeNoted?: string;
   /** One-time corrections already applied to the desk's best (e.g. "wick-2026-12-01"). */ rebased?: string;
+  /** The guard of each player (owner review 2026-12-01: "the desk guard must evaluate the candidate position, if he is more
+   *  advanced than a rookie he can give them more chances"), keyed "seat#recruit". */ players?: Record<string, PlayerGuard>;
+}
+export interface PlayerGuard { day: string; dayStart: number; high: number; stoppedDay?: string | null; halved?: boolean }
+/** How much room the guard gives by tier (Rookie, Pro, Master, Experienced trader): the daily loss that stops a player until
+ *  the next Madrid day, the drop from its best that halves its risk (lifted back within `recover`), and whether the
+ *  correlation cap applies (rookies only). In %. */
+export const GUARD_BY_TIER = [
+  { daily: 6, drawdown: 12, recover: 6, corr: true },
+  { daily: 9, drawdown: 18, recover: 9, corr: false },
+  { daily: 12, drawdown: 24, recover: 12, corr: false },
+  { daily: 15, drawdown: 30, recover: 15, corr: false },
+];
+/** One player's guard at this check, from its performance index and tier. Notes go to the desk log with its name. */
+export function playerCheck(k: DeskState, who: string, name: string, index: number, tier: number, at: string, off = false): { stop: boolean; halve: boolean; corr: boolean; dayPct: number; fromHighPct: number } {
+  const r = GUARD_BY_TIER[Math.max(0, Math.min(3, tier))]; const day = madridDay(at); const players = (k.players ??= {});
+  const note = (msg: string) => { k.log.push({ d: at, msg }); if (k.log.length > 200) k.log.shift(); };
+  const g = (players[who] ??= { day, dayStart: index, high: index, stoppedDay: null, halved: false });
+  if (g.day !== day) { if (g.stoppedDay && g.stoppedDay !== day) note(`${name}: new day, may trade again.`); g.day = day; g.dayStart = index; if (g.stoppedDay !== day) g.stoppedDay = null; }
+  g.high = Math.max(g.high, index);
+  const dayPct = (index / g.dayStart - 1) * 100, fromHighPct = (index / g.high - 1) * 100;
+  if (off) return { stop: false, halve: false, corr: false, dayPct: +dayPct.toFixed(3), fromHighPct: +fromHighPct.toFixed(3) };
+  if (!g.stoppedDay && dayPct <= -r.daily) { g.stoppedDay = day; note(`${name}: down ${(-dayPct).toFixed(2)}% today (the limit for this tier is ${r.daily}%). Positions closed; no new trades until tomorrow.`); }
+  if (!g.halved && fromHighPct <= -r.drawdown) { g.halved = true; note(`${name}: ${(-fromHighPct).toFixed(2)}% under its best. Risk per trade halved until it is back within ${r.recover}% (limits grow with its tier).`); }
+  else if (g.halved && fromHighPct >= -r.recover) { g.halved = false; note(`${name}: back within ${r.recover}% of its best. Full risk again.`); }
+  return { stop: g.stoppedDay === day, halve: !!g.halved, corr: r.corr, dayPct: +dayPct.toFixed(3), fromHighPct: +fromHighPct.toFixed(3) };
 }
 export interface DeskRules { dailyLossPct: number; drawdownPct: number; recoverPct: number }
 export const newDesk = (): DeskState => ({ index: 100, high: 100, day: "", dayStart: 100, prev: {}, stoppedDay: null, halved: false, daily: {}, log: [] });

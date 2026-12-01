@@ -15,7 +15,7 @@
 // Money the accountant moves never counts as performance: `index` (starts at 100) moves only with trading.
 // Only paper money. Nothing here can send an order.
 
-export type EventKind = "milestone" | "save" | "fired" | "interest" | "repay" | "weekend" | "hired" | "active" | "bonus" | "strike";
+export type EventKind = "milestone" | "level" | "save" | "fired" | "interest" | "repay" | "weekend" | "hired" | "active" | "bonus" | "strike";
 export interface AccountantEvent { d: string; kind: EventKind; amount?: number; equity?: number; badges: number; msg: string }
 export interface MonthRow { badges: number; saves: number; interest: number; repaid: number; indexStart: number; indexEnd: number; trades: number; wins: number; pnl: number }
 export interface Accountant {
@@ -30,6 +30,8 @@ export interface Accountant {
   /** Trades closed since the last weekly check. */ weekTrades?: number;
   /** Prize money the accountant added to the award (monthly winner). */ bonuses?: number;
   /** Profit the bot has delivered to the bank (at its badges, or sent by the owner): its award (owner, 2026-12-01). */ delivered?: number;
+  /** Loan repaid: the next account value that earns a badge without closing anything (2x, 3x, 4x the grant ...; owner review
+   *  2026-12-01: "if they already pay the accountant the loan, they can keep the money and be more aggressive"). */ level?: number;
   hiredAt: string; /** Next weekly activity check (ISO, UTC). */ nextInterestAt: string;
   /** Performance index, 100 at the start; ignores the accountant's money moves. */ index: number;
   /** Account value right after the last check (or the last money move). */ lastEquity: number;
@@ -37,6 +39,7 @@ export interface Accountant {
   /** Index at the end of each Madrid day, for the comparison chart. */ daily: Record<string, number>;
 }
 export interface AccountantRules { /** Days after hiring before the first weekly check. */ graceDays: number; tiers: number[];
+  /** Weekly interest on the debt, % (owner review 2026-12-01); charged from the account, paid to the bank, for weekly checks from interestFrom (UTC, "YYYY-MM-DDTHH:MM") on. */ interestPctWeek?: number; interestFrom?: string;
   /** Closed trades a week needs to avoid a strike. */ minTradesPerWeek?: number;
   /** Strikes in a row that get a bot replaced. */ maxStrikes?: number }
 export const DEFAULT_RULES: AccountantRules = { graceDays: 7, tiers: [4, 8, 12], minTradesPerWeek: 5, maxStrikes: 3 };
@@ -63,6 +66,12 @@ const DAY = fmt({ year: "numeric", month: "2-digit", day: "2-digit" });
 export const madridMonth = (d: string) => DAY.format(new Date(ms(d))).slice(0, 7);
 export const madridDay = (d: string) => DAY.format(new Date(ms(d)));
 const PARTS = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", hourCycle: "h23" });
+/** Whether the weekend pause applies at moment t: always with weekendPause on; otherwise only before alwaysOpenFrom (owner
+ *  review 2026-12-01: "24/7 365 days"; histories replayed from before keep the weekends they had). */
+export function weekendPaused(t: number, c: { weekendPause?: boolean; alwaysOpenFrom?: string } = {}): boolean {
+  if (!inWeekendPause(t)) return false; if (c.weekendPause) return true;
+  const from = c.alwaysOpenFrom ? Date.parse(c.alwaysOpenFrom.slice(0, 16) + ":00Z") : 0; return t < from;
+}
 /** The weekend pause: from Friday 22:00 to Monday 00:00, Madrid time. No trading, nothing held. */
 export function inWeekendPause(t: number): boolean {
   const p = Object.fromEntries(PARTS.formatToParts(new Date(t)).map(x => [x.type, x.value])); const h = Number(p.hour);
@@ -77,11 +86,15 @@ export function monthRow(a: Accountant, d: string): MonthRow {
 export function countTrade(a: Accountant, d: string, pnl: number, last: boolean, whole = pnl) { const r = monthRow(a, d); r.pnl += pnl; if (last) { r.trades++; a.weekTrades = (a.weekTrades ?? 0) + 1; if (whole > 0) r.wins++; } }
 function log(a: Accountant, e: AccountantEvent) { a.events.push(e); if (a.events.length > 500) a.events.shift(); }
 
-export type Decision = { kind: "milestone" | "save" | "fired"; why?: "strikes" | "owner" } | null;
+export type Decision = { kind: "milestone" | "save" | "fired" | "level"; why?: "strikes" | "owner" } | null;
+/** A player that repaid its loan: the next level that earns a badge (it keeps the money). */
+export const nextLevel = (a: Pick<Accountant, "level" | "grant">) => a.level ?? 2 * a.grant;
+export const debtFree = (a: Pick<Accountant, "debt" | "badges" | "repaid" | "startGrant">) => a.debt <= 1e-9 && a.repaid >= a.startGrant - 0.01;
 /** What the accountant does at this account value: nothing, a milestone, a save from the award, or firing the bot. */
 export function decide(a: Accountant, equity: number, rules: AccountantRules = DEFAULT_RULES): Decision {
   if (rules.maxStrikes && (a.strikes ?? 0) >= rules.maxStrikes) return { kind: "fired", why: "strikes" };
-  if (equity >= 2 * a.grant) return { kind: "milestone" };
+  if (debtFree(a)) { if (equity >= nextLevel(a)) return { kind: "level" }; }
+  else if (equity >= 2 * a.grant) return { kind: "milestone" };
   if (equity <= a.grant / 2) return a.award >= a.grant - equity ? { kind: "save" } : { kind: "fired" };
   return null;
 }
@@ -98,6 +111,11 @@ export function track(a: Accountant, d: string, equity: number) {
 /** Apply a decision after every position has been closed. Returns the new cash balance (0 when fired). */
 export function settle(a: Accountant, d: string, equity: number, dec: NonNullable<Decision>): number {
   const r = monthRow(a, d);
+  if (dec.kind === "level") { // nothing closes and no money moves: a badge, and the next level 1 grant higher
+    const lv = nextLevel(a); a.badges++; a.streak++; a.bestStreak = Math.max(a.bestStreak, a.streak); r.badges++; a.level = lv + a.grant;
+    log(a, { d, kind: "level", equity: +equity.toFixed(2), badges: a.badges, msg: `Level: ${money(equity)} is ${(lv / a.grant).toFixed(0)} times the grant. Badge ${a.badges} (${a.streak} in a row); the loan is repaid, so the money stays in the account. Next level: ${money(a.level)}.` });
+    a.lastEquity = equity; return equity;
+  }
   if (dec.kind === "milestone") {
     // Owner, 2026-12-01: "the award should not lock the money; the award is given by the accountant when the bot gives its
     // profits to the bank". The profit pays the loan first, the rest goes to the bank; the bot's award is what it delivered.
@@ -116,7 +134,7 @@ export function settle(a: Accountant, d: string, equity: number, dec: NonNullabl
   a.streak = 0; const pool = equity + a.award; const back = Math.min(pool, a.debt);
   a.recovered = back; a.repaid += back; monthRow(a, d).repaid += back; a.debt -= back; a.writtenOff = a.debt; a.award = 0; a.debt = 0;
   const extra = pool - back; a.returned = (a.returned ?? 0) + extra;
-  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +back.toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : dec.why === "owner" ? "Fired by the owner" : `Stopped: ${money(equity)} is half the grant`}. ${money(back + extra)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}.${dec.why === "owner" ? "" : ` A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.`}` });
+  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +(back + extra).toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : dec.why === "owner" ? "Fired by the owner" : `Stopped: ${money(equity)} is half the grant`}. ${money(back + extra)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}.${dec.why === "owner" ? "" : ` A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.`}` });
   a.lastEquity = 0; return 0;
 }
 
@@ -143,27 +161,30 @@ export function releaseAward(a: Accountant, d: string): number {
 export function payOut(a: Accountant, d: string, equity: number, cash: number): number {
   const amount = Math.min(Math.max(0, equity - a.grant), Math.max(0, cash)); if (!(amount >= 0.01)) return 0;
   const toLoan = Math.min(amount, a.debt); a.debt -= toLoan; a.repaid += toLoan; monthRow(a, d).repaid += toLoan; if (a.debt < 1e-9) a.debt = 0;
-  const extra = amount - toLoan; a.returned = (a.returned ?? 0) + extra; a.delivered = (a.delivered ?? 0) + amount; if (a.lastEquity > 0) a.lastEquity -= amount;
+  const extra = amount - toLoan; a.returned = (a.returned ?? 0) + extra; a.delivered = (a.delivered ?? 0) + amount; if (a.lastEquity > 0) a.lastEquity -= amount; a.level = 2 * a.grant;
   log(a, { d, kind: "repay", amount: +amount.toFixed(2), badges: a.badges, msg: `The owner sent ${money(amount)} of profit to the accountant: ${money(toLoan)} against the loan${extra > 0.005 ? ` and ${money(extra)} to the bank` : ""}; ${a.debt > 0 ? `${money(a.debt)} still owed` : "the loan is repaid"}.` });
   return amount;
 }
 
 /** Weekly activity check (from graceDays after hiring): a week with fewer than minTradesPerWeek closed trades is a strike;
  *  a busy week clears the strikes. The debt never grows. Then repay what the award allows. */
-export function accrue(a: Accountant, d: string, rules: AccountantRules = DEFAULT_RULES) {
-  const now = ms(d);
+export function accrue(a: Accountant, d: string, rules: AccountantRules = DEFAULT_RULES): number {
+  const now = ms(d); let charged = 0;
   while (now >= ms(a.nextInterestAt)) {
+    // Interest on what is still owed (owner review 2026-12-01), from the account to the bank. The debt itself never grows.
+    const pct = rules.interestPctWeek ?? 0; if (pct > 0 && a.debt > 0.005 && (!rules.interestFrom || a.nextInterestAt >= rules.interestFrom)) { const fee = +(a.debt * pct / 100).toFixed(4); a.interestPaid += fee; monthRow(a, a.nextInterestAt).interest += fee; charged += fee; if (a.lastEquity > 0) a.lastEquity -= fee;
+      log(a, { d: a.nextInterestAt, kind: "interest", amount: +fee.toFixed(2), badges: a.badges, msg: `Interest: ${money(fee)} (${pct}% of the ${money(a.debt)} still owed) paid to the bank.` }); }
     const n = a.weekTrades ?? 0; a.weekTrades = 0; const need = rules.minTradesPerWeek ?? 0;
     if (n >= need) { if (a.strikes) log(a, { d: a.nextInterestAt, kind: "active", badges: a.badges, msg: `Weekly check: ${n} trades closed. Strikes cleared.` }); a.strikes = 0; }
     else { a.strikes = (a.strikes ?? 0) + 1; log(a, { d: a.nextInterestAt, kind: "strike", badges: a.badges, msg: `Weekly check: only ${n} trade${n === 1 ? "" : "s"} closed (${need} needed). Strike ${a.strikes} of ${rules.maxStrikes ?? "-"}.` }); }
     a.nextInterestAt = iso(ms(a.nextInterestAt) + WEEK);
   }
-  repay(a, d);
+  repay(a, d); return charged;
 }
 
 /** The bot's books must balance: cash + award + everything paid to the accountant = grant + profit of every closed trade.
  *  Returns the difference (0 when the books balance; a few cents of rounding at most). */
-export function reconcile(a: Accountant, cash: number, closedPnl: number, funding = 0): number { return cash + a.award + a.repaid + (a.returned ?? 0) - a.startGrant - closedPnl + funding - (a.bonuses ?? 0); }
+export function reconcile(a: Accountant, cash: number, closedPnl: number, funding = 0): number { return cash + a.award + a.repaid + (a.returned ?? 0) + (a.interestPaid ?? 0) - a.startGrant - closedPnl + funding - (a.bonuses ?? 0); }
 /** The accountant pays a prize (monthly winner): it goes into the bot's account to trade with (the caller adds it to cash). */
 export function addBonus(a: Accountant, d: string, amount: number, why: string) {
   a.bonuses = (a.bonuses ?? 0) + amount;

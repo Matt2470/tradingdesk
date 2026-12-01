@@ -149,7 +149,9 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
   let firedAt: { at: string; reason: string } | null = null;
   /** The accountant looks at the account (hired twins): nothing, a badge, a refill from the award, or the end. */
   const book = (d: string, p: number) => {
-    const a = A!.a; let e = eq(p); track(a, d, e); accrue(a, d, A!.rules); const dec = decide(a, e, A!.rules); if (!dec) return;
+    const a = A!.a; let e = eq(p); track(a, d, e); const fee = accrue(a, d, A!.rules); if (fee > 0) { cash -= fee; prevEq -= fee; note(d, a.events.at(-1)!.msg); e = eq(p); }
+    const dec = decide(a, e, A!.rules); if (!dec) return;
+    if (dec.kind === "level") { settle(a, d, e, dec); badges++; note(d, a.events.at(-1)!.msg); return; } // the loan is repaid: a badge, nothing closes
     why = dec.kind === "milestone" ? "milestone" : "bust"; explain = dec.kind === "milestone" ? `Badge: the account reached ${e.toFixed(0)} USD, twice the grant; everything closed and the profit was locked in the award.` : `Stop line: the account fell to ${e.toFixed(0)} USD, half the grant; everything closed for the accountant.`; fill(0, p); explain = ""; why = "grid"; built = false; lo = hi = best = p; dcaBase = 0; e = eq(p); track(a, d, e);
     const final = dec.kind === "milestone" || dec.why === "strikes" ? dec : { kind: a.award >= a.grant - e ? "save" as const : "fired" as const };
     cash = settle(a, d, e, final); const ev = a.events.at(-1)!; note(d, ev.msg);

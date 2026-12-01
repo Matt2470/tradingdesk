@@ -129,6 +129,7 @@ export function lighterScalpable(uni: Sym[]): Sym[] {
 }
 /** 1m or 5m bars from Lighter, once at least 1,000 are saved. */
 export function loadScalp(symbol: string, tf: "1m" | "5m"): Cached | null {
+  const bn = loadBinance(symbol, tf); if (bn) return bn; // crypto: Binance's bars when Binance lists the coin
   const c = readJson<LighterCache | null>(lighterPath(symbol, tf), null); if (!c || c.bars.length < 1000) return null;
   return { ...c, source: `lighter ${tf}`, clock: "utc" };
 }
@@ -144,8 +145,8 @@ export const LIGHTER_ONLY_MIN_BARS = 400;
 export function loadLighterOnly(symbol: string, tf: Timeframe): Cached | null {
   // 15m and 30m come from Binance's public market data when Binance lists the coin (owner, 2026-12-01: faster charts so
   // the crypto players can trade more); Lighter itself is only downloaded at 1h for these coins.
-  if (tf === "15m" || tf === "30m") { const b = readJson<BinanceCache | null>(binancePath(symbol), null); if (!b?.listed || b.bars.length < LIGHTER_ONLY_MIN_BARS) return null;
-    return { symbol, source: tf === "30m" ? "binance 30m (built from 15m)" : "binance 15m", fetchedAt: b.fetchedAt, meta: { gmtoffset: 0, regularEnd: null, price: b.bars.at(-1)?.c ?? null, currency: "USD" }, bars: tf === "30m" ? aggregateUtc(b.bars, 30) : b.bars, clock: "utc" } as Cached; }
+  // Since the review of 2026-12-01 every timeframe comes from Binance when it lists the coin; Lighter's 1h is the fallback.
+  const bn = loadBinance(symbol, tf); if (bn) return bn;
   if (tf !== "1h" && tf !== "4h") return null;
   const c = readJson<LighterCache | null>(lighterPath(symbol, "1h"), null); if (!c || c.bars.length < LIGHTER_ONLY_MIN_BARS) return null;
   return { ...c, source: tf === "4h" ? "lighter 4h (built from 1h)" : "lighter 1h", bars: tf === "4h" ? aggregateUtc(c.bars, 240) : c.bars, clock: "utc" };
@@ -169,6 +170,7 @@ const liquidSymbol = (symbol: string) => liquidOnLighter(readJson<LighterSnapsho
 export function loadCached(symbol: string, tf: Timeframe = "1d", cls: AssetClass = "stock"): Cached | null {
   // Stocks and gold trade around the clock on Lighter (perpetual futures). For a liquid Lighter market its candles
   // win: alone for intraday timeframes once enough are saved, otherwise joined after Yahoo's older history.
+  if (cls === "crypto" && tf !== "1d") { const bn = loadBinance(symbol, tf); if (bn) return bn; } // crypto: Binance first (review 2026-12-01)
   const onLighter = usesLighter(cls) && liquidSymbol(symbol);
   if (onLighter && tf !== "1d") { const l = loadLighter(symbol, tf); if (l) return l; }
   const y = loadYahoo(symbol, tf, cls);
@@ -230,23 +232,31 @@ async function fetchIntraday(s: Sym, tf: "15m" | "30m" | "1h"): Promise<FetchSta
  * Stocks and gold are not downloaded again while their market is closed if the last download was also made while it was closed.
  * Benchmarks (class "index") get daily bars only.
  */
-export async function refreshPrices(list: Sym[], force = false, now = Date.now(), extras: Sym[] = [], scalp: Sym[] = [], scalpTfs: ("1m" | "5m")[] = []): Promise<FetchStatus[]> {
+export async function refreshPrices(list: Sym[], force = false, now = Date.now(), extras: Sym[] = [], scalp: Sym[] = [], scalpTfs: ("1m" | "5m")[] = [], opt: { slowMarket?: boolean } = {}): Promise<FetchStatus[]> {
   const out: FetchStatus[] = []; const tfs = settings().timeframes.filter(t => t !== "4h") as ("15m" | "30m" | "1h" | "1d")[];
+  const useBinance = settings().binance15m !== false;
+  // Crypto from Binance first (its own, much larger request limit), 6 coins at a time: every intraday timeframe of the
+  // universe coins and of the Lighter-only coins, and the scalping timeframes of every crypto the bots may scalp.
+  const bBudget = { left: BINANCE_CALLS_PER_REFRESH }; const cryptoAll = useBinance ? [...new Map([...list, ...extras, ...scalp].filter(s => s.class === "crypto").map(s => [s.symbol, s])).values()] : [];
+  const jobs: [Sym, BinanceTf][] = []; const scalpSet = new Set(scalp.map(s => s.symbol)); const extraSet = new Set(extras.map(s => s.symbol));
+  for (const s of cryptoAll) { for (const tf of scalpTfs) if (scalpSet.has(s.symbol) || extraSet.has(s.symbol)) jobs.push([s, tf]); jobs.push([s, "15m"], [s, "1h"]); }
+  for (let i = 0; i < jobs.length; i += 6) { out.push(...await Promise.all(jobs.slice(i, i + 6).map(([s, tf]) => fetchBinance(s, tf, now, force, bBudget)))); await new Promise(r => setTimeout(r, 100)); }
+  const onBinance = (sym: string) => useBinance && !binanceUnlisted(sym);
   const ids = lighterIds(list); const budget = { left: LIGHTER_CALLS_PER_REFRESH };
-  for (const res of ["15m", "1h"] as LighterRes[]) for (const s of list) if (ids[s.symbol] != null) out.push(await fetchLighter(s, res, ids[s.symbol], now, budget, force));
-  // Scalping candles (1m, 5m) for the competition bots, then Lighter-only crypto (1h), with what is left of the request budget.
+  // With no player trading stocks and gold (slowMarket), their Lighter candles are refreshed once an hour, not every 15 minutes.
+  const slow = (s: Sym) => !!opt.slowMarket && s.class !== "crypto";
+  for (const res of ["15m", "1h"] as LighterRes[]) for (const s of list) if (ids[s.symbol] != null) out.push(await fetchLighter(s, res, ids[s.symbol], now, budget, force, slow(s) ? 3600e3 : 0));
+  // Lighter only for what Binance does not serve: scalping candles of stocks and gold and of coins Binance does not list, and the 1h bars of unlisted Lighter-only coins.
   const snap = extras.length || scalp.length ? readJson<LighterSnapshot | null>(lighterFile(), null) : null;
-  for (const res of scalpTfs) for (const s of scalp) { const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, res, m.marketId, now, budget, force)); }
-  for (const s of extras) { const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, "1h", m.marketId, now, budget, force)); }
-  // 15-minute bars of the Lighter-only crypto, from Binance (its own, much larger request limit).
-  if (settings().binance15m !== false) { const coins = extras.filter(s => s.class === "crypto");
-    for (let i = 0; i < coins.length; i += 6) { out.push(...await Promise.all(coins.slice(i, i + 6).map(s => fetchBinance15(s, now, force)))); await new Promise(r => setTimeout(r, 150)); } }
+  for (const res of scalpTfs) for (const s of scalp) { if (s.class === "crypto" && onBinance(s.symbol)) continue; const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, res, m.marketId, now, budget, force, slow(s) ? 3600e3 : 0)); }
+  for (const s of extras) { if (s.class === "crypto" && onBinance(s.symbol)) continue; const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, "1h", m.marketId, now, budget, force, slow(s) ? 3600e3 : 0)); }
   const ordered = [...list.filter(s => s.class === "crypto"), ...list.filter(s => s.class !== "crypto")];
   for (const tf of tfs) for (const s of ordered) {
     if (tf !== "1d" && s.class === "index") continue;
+    if (tf !== "1d" && s.class === "crypto" && loadBinance(s.symbol, tf)) continue; // Binance serves it
     // Yahoo's intraday bars are only needed while Lighter's are not ready yet.
     if (tf !== "1d" && ids[s.symbol] != null && loadLighter(s.symbol, tf)) continue;
-    const old = loadCached(s.symbol, tf); const age = old ? now - Date.parse(old.fetchedAt) : Infinity; const maxAge = (tf === "1d" ? 30 : TF_MINUTES[tf] - 1) * 60000;
+    const old = loadCached(s.symbol, tf); const age = old ? now - Date.parse(old.fetchedAt) : Infinity; const maxAge = Math.max(slow(s) ? 60 : 0, tf === "1d" ? 30 : TF_MINUTES[tf] - 1) * 60000;
     const quiet = old && !maybeOpen(s.class, now) && !maybeOpen(s.class, Date.parse(old.fetchedAt));
     const base = { symbol: s.symbol, tf, ok: true, source: old?.source, bars: old?.bars.length, lastBar: old?.bars.at(-1)?.d, fetchedAt: old?.fetchedAt, cached: true };
     if (!force && old && age < maxAge) { out.push(base); continue; }
@@ -257,30 +267,50 @@ export async function refreshPrices(list: Sym[], force = false, now = Date.now()
   return out;
 }
 
-// ---------------------------------------------------------------- Binance 15-minute candles for Lighter-only crypto
+// ---------------------------------------------------------------- Binance candles for crypto
 // Owner, 2026-12-01: "if you think it is better they can use coinmarketcap or trading view". TradingView has no public
 // data API and CoinMarketCap's free plan has no intraday history and 15,000 calls a month; Binance's public market data
-// needs no key and allows 6,000 request weight a minute (a candle call costs 2), so it is the source for 15-minute bars
-// of the Lighter coins Binance lists. Coins it does not list are remembered for a week. "1000PEPE"-style Lighter names
-// are Binance's PEPEUSDT with prices x1000. Prices are Binance spot, close to Lighter's but not identical.
+// needs no key and allows 6,000 request weight a minute (a candle call costs 2).
+// Owner, 2026-12-01 (review): "use binance prices instead of lighter so the bots can start to make their own experience".
+// Every crypto chart (1m, 5m, 15m, 1h; 30m and 4h built from them) now comes from Binance when Binance lists the coin;
+// Lighter (60 calls a minute, the slow part of every check) stays for stocks, gold and coins Binance does not list.
+// Coins it does not list are remembered for a week. "1000PEPE"-style Lighter names are Binance's PEPEUSDT with prices
+// x1000. Prices are Binance spot, close to Lighter's but not identical.
+export type BinanceTf = "1m" | "5m" | "15m" | "1h";
 interface BinanceCache { symbol: string; pair: string; scale: number; listed: boolean; checkedAt: string; fetchedAt: string; bars: Bar[] }
-const binancePath = (symbol: string) => join(P.bars, `${symbol}.binance.15m.json`);
-export const BINANCE_KEEP_DAYS = 60;
-export function binancePairOf(symbol: string): { pair: string; scale: number } { const m = /^1000(.+)$/.exec(symbol); return m ? { pair: `${m[1]}USDT`, scale: 1000 } : { pair: `${symbol}USDT`, scale: 1 }; }
+const binancePath = (symbol: string, tf: BinanceTf = "15m") => join(P.bars, `${symbol}.binance.${tf}.json`);
+/** Days of history kept per Binance timeframe. */
+export const BINANCE_DAYS: Record<BinanceTf, number> = { "1m": 3, "5m": 20, "15m": 60, "1h": 365 };
+export const BINANCE_KEEP_DAYS = BINANCE_DAYS["15m"];
+/** Bars a Binance file needs before its charts are used (1m/5m like Lighter's scalping files; the others like Lighter-only 1h). */
+const BINANCE_MIN: Record<BinanceTf, number> = { "1m": 1000, "5m": 1000, "15m": 400, "1h": 400 };
+export function binancePairOf(symbol: string, known?: string): { pair: string; scale: number } { if (known) return { pair: known, scale: 1 }; const m = /^1000(.+)$/.exec(symbol); return m ? { pair: `${m[1]}USDT`, scale: 1000 } : { pair: `${symbol}USDT`, scale: 1 }; }
 export function parseBinanceIntraday(rows: any, scale = 1): Bar[] {
   if (!Array.isArray(rows)) throw new Error("Binance: " + (rows?.msg ?? "unexpected klines response"));
   return rows.map((k: any[]) => ({ d: new Date(+k[0]).toISOString().slice(0, 16), o: +k[1] * scale, h: +k[2] * scale, l: +k[3] * scale, c: +k[4] * scale, v: +k[5] / scale }));
 }
-export async function fetchBinance15(s: Sym, now: number, force: boolean): Promise<FetchStatus> {
-  const { pair, scale } = binancePairOf(s.symbol); const path = binancePath(s.symbol); const tag = { symbol: s.symbol, tf: "15m" as Timeframe, source: "binance 15m" };
+/** Binance's bars for a crypto symbol and timeframe (30m from 15m, 4h from 1h), or null when Binance does not list it or too few are saved. */
+export function loadBinance(symbol: string, tf: Timeframe): Cached | null {
+  const res: BinanceTf | null = tf === "1m" || tf === "5m" || tf === "15m" || tf === "1h" ? tf : tf === "30m" ? "15m" : tf === "4h" ? "1h" : null; if (!res) return null;
+  const b = readJson<BinanceCache | null>(binancePath(symbol, res), null); if (!b?.listed || b.bars.length < BINANCE_MIN[res]) return null;
+  const bars = tf === "30m" ? aggregateUtc(b.bars, 30) : tf === "4h" ? aggregateUtc(b.bars, 240) : b.bars;
+  return { symbol, source: tf === res ? `binance ${tf}` : `binance ${tf} (built from ${res})`, fetchedAt: b.fetchedAt, meta: { gmtoffset: 0, regularEnd: null, price: b.bars.at(-1)?.c ?? null, currency: "USD" }, bars, clock: "utc" } as Cached;
+}
+/** True when Binance is known not to list this coin (checked in the last week). */
+export function binanceUnlisted(symbol: string): boolean { const b = readJson<BinanceCache | null>(binancePath(symbol, "1h"), null) ?? readJson<BinanceCache | null>(binancePath(symbol, "15m"), null); return !!b && !b.listed; }
+export async function fetchBinance15(s: Sym, now: number, force: boolean): Promise<FetchStatus> { return fetchBinance(s, "15m", now, force); }
+export async function fetchBinance(s: Sym, tf: BinanceTf, now: number, force: boolean, budget?: { left: number }): Promise<FetchStatus> {
+  const { pair, scale } = binancePairOf(s.symbol, s.binance); const path = binancePath(s.symbol, tf); const tag = { symbol: s.symbol, tf: tf as Timeframe, source: `binance ${tf}` };
   const c = readJson<BinanceCache | null>(path, null) ?? { symbol: s.symbol, pair, scale, listed: true, checkedAt: new Date(0).toISOString(), fetchedAt: new Date(0).toISOString(), bars: [] };
   if (!c.listed && now - Date.parse(c.checkedAt) < 7 * 864e5) return { ...tag, ok: false, skipped: "not listed on Binance", cached: false };
-  if (!force && c.listed && now - Date.parse(c.fetchedAt) < 14 * 60000) return { ...tag, ok: c.bars.length > 0, cached: true, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt };
-  const step = 15 * 60000, keepFrom = now - BINANCE_KEEP_DAYS * 864e5;
+  const step = TF_MINUTES[tf] * 60000, keepFrom = now - BINANCE_DAYS[tf] * 864e5;
+  if (!force && c.listed && c.bars.length && now - Date.parse(c.fetchedAt) < step - 60000) return { ...tag, ok: true, cached: true, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt };
+  if (budget && budget.left <= 0) return { ...tag, ok: c.bars.length > 0, cached: true, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt, skipped: "Binance request budget used; next check" };
   try {
     let from = c.bars.length ? Date.parse(c.bars.at(-1)!.d + ":00Z") - step : Math.ceil(keepFrom / step) * step;
-    for (let page = 0; page < 8 && from < now - step; page++) {
-      const rows = parseBinanceIntraday(await getJson(`${BINANCE}/api/v3/klines?symbol=${pair}&interval=15m&startTime=${from}&limit=1000`), scale);
+    for (let page = 0; page < 12 && from < now - step; page++) {
+      if (budget) { if (budget.left <= 0) break; budget.left--; }
+      const rows = parseBinanceIntraday(await getJson(`${BINANCE}/api/v3/klines?symbol=${pair}&interval=${tf}&startTime=${from}&limit=1000`), scale);
       if (!rows.length) break;
       const merged = new Map(c.bars.map(b => [b.d, b])); for (const b of rows) merged.set(b.d, b);
       c.bars = [...merged.values()].filter(b => Date.parse(b.d + ":00Z") >= keepFrom).sort((x, y) => (x.d < y.d ? -1 : 1));
@@ -297,6 +327,8 @@ export async function fetchBinance15(s: Sym, now: number, force: boolean): Promi
     return { ...tag, ok: false, error: msg, cached: c.bars.length > 0, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt };
   }
 }
+/** Binance calls one refresh may make (first downloads are spread over several checks; Binance allows far more). */
+export const BINANCE_CALLS_PER_REFRESH = 900;
 
 // ---------------------------------------------------------------- Lighter candles for stocks and gold
 /** Lighter calls one refresh may make (about 2.5 minutes at Lighter's pace). The first history download is spread over several refreshes. */
@@ -308,13 +340,13 @@ export function lighterIds(list: Sym[]): Record<string, number> {
   for (const s of list) { const m = snap.markets[s.symbol]; if (m && usesLighter(s.class) && Number.isFinite(m.marketId) && liquidOnLighter(m)) out[s.symbol] = m.marketId; }
   return out;
 }
-async function fetchLighter(s: Sym, res: LighterRes, marketId: number, now: number, budget: { left: number }, force: boolean): Promise<FetchStatus> {
+async function fetchLighter(s: Sym, res: LighterRes, marketId: number, now: number, budget: { left: number }, force: boolean, minAgeMs = 0): Promise<FetchStatus> {
   const path = lighterPath(s.symbol, res); const step = LIGHTER_RES_MS[res];
   const c = readJson<LighterCache | null>(path, null) ?? { symbol: s.symbol, source: "lighter " + res, fetchedAt: new Date(0).toISOString(), meta: { gmtoffset: 0, regularEnd: null, price: null, currency: "USD" }, bars: [], marketId, backfillDone: false };
   const tag = { symbol: s.symbol, tf: res as Timeframe, source: "lighter " + res };
   const keepFrom = now - LIGHTER_KEEP_DAYS[res] * 864e5;
   if (c.marketId !== marketId) { c.bars = []; c.backfillDone = false; c.marketId = marketId; }
-  const due = force || now - Date.parse(c.fetchedAt) >= step - 60000 || !c.backfillDone;
+  const due = force || now - Date.parse(c.fetchedAt) >= Math.max(step - 60000, minAgeMs) || !c.backfillDone;
   if (!due || budget.left <= 0) return { ...tag, ok: c.bars.length > 0, cached: true, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt, ...(budget.left <= 0 && due ? { skipped: "Lighter request budget used; next check" } : {}) };
   try {
     // Newest bars first (one call covers 500 bars), then older pages until the kept history is there.

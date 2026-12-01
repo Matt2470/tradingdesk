@@ -5,11 +5,11 @@ import { newAccountant, standings, madridMonth, addBonus, tierOf, tierName, toNe
 import { type PlaybookPair } from "../core/select";
 import { underlying, type BotState } from "../bot/bot";
 import { unitHash } from "../bot/bot";
-import { deskCheck, type DeskState } from "../bot/desk";
+import { deskCheck, GUARD_BY_TIER, type DeskState } from "../bot/desk";
 import { readApprovals, weeklyReports, dailyReports, mondayOf, ANSWERS, type ReportBot } from "../bot/office";
 import { angelName } from "../bot/evil";
 import { thoughtOf, tauntOf, characterOf, CHARACTER_TEXT } from "../bot/voice";
-import { erasOf, deedsOf, DEED_FAME } from "../bot/fame";
+import { xpOf, erasOf, deedsOf, DEED_FAME } from "../bot/fame";
 import { DEVIL_TEXT, ANGEL_TEXT, BRANCHES, evolve, pointsOf, spentOf, preference, canTake, GENES, type GeneStats, type GeneStore } from "../bot/genes";
 import { loadBot, refresh, timeframes, freeTrading } from "../pipeline";
 import { COMPETITION, DESK, GENOMES, LEAGUE, OFFICE, RUNS, Roster, TWINS, bankOf, botFiles, competitors, deskFull, participants, readRoster, rulesOf } from "./roster";
@@ -43,7 +43,7 @@ function weekOf(ms: number): string { const back = ["Mon", "Tue", "Wed", "Thu", 
 /** Weekly duels (owner, 2026-11-23: make the bots compete): every week two pairs, rotating so everyone meets everyone
  *  every three weeks. The better trading result of the week (index, money moves left out) wins 3 points; a draw (within
  *  0.05 points of %) gives 1 each. The current week is shown live and counts once it is over. */
-export function duelsOf(bots: { id: string; name: string; index: number; daily: Record<string, number>; hiredAt: string }[], now: number,
+export function duelsOf(bots: { id: string; name: string; index: number; daily: Record<string, number>; hiredAt: string; /** Exit moments of its whole trades (owner review 2026-12-01: "nobody can win a duel without trading"). */ closes?: string[] }[], now: number,
   /** A hired evil twin duels its angel twin every week (owner, 2026-11-27: "Evil Catalina has no duel pair"). */
   angels: { evil: string; id: string; name: string; index: number; daily: Record<string, number>; hiredAt: string }[] = []) {
   const ROUNDS = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
@@ -55,16 +55,22 @@ export function duelsOf(bots: { id: string; name: string; index: number; daily: 
   const first = weekOf(Math.min(...bots.map(b => Date.parse(b.hiredAt + ":00Z") || now))); const current = weekOf(now);
   const startIdx = (b: (typeof bots)[number], mon: string) => { const before = Object.keys(b.daily).filter(d => d < mon).sort().at(-1); return before ? b.daily[before] : 100; };
   const endIdx = (b: (typeof bots)[number], mon: string, live: boolean) => { if (live) return b.index; const sun = madridDay(new Date(Date.parse(mon + "T12:00:00Z") + 6 * 864e5).toISOString().slice(0, 16)); const last = Object.keys(b.daily).filter(d => d <= sun).sort().at(-1); return last ? b.daily[last] : 100; };
-  const weeks: { week: string; live: boolean; pairs: { a: string; b: string; aPct: number; bPct: number; winner: string | null }[] }[] = [];
+  const weeks: { week: string; live: boolean; pairs: { a: string; b: string; aPct: number; bPct: number; winner: string | null; aTrades?: number; bTrades?: number; noContest?: boolean }[] }[] = [];
+  // Trades closed in the duel's week (Madrid Monday to Sunday); unknown (no list) counts as having traded.
+  const tradesIn = (x: { closes?: string[] }, mon: string) => { if (!x.closes) return null; const sun = madridDay(new Date(Date.parse(mon + "T12:00:00Z") + 6 * 864e5).toISOString().slice(0, 16)); return x.closes.filter(d => { const md = madridDay(d.length === 10 ? d + "T12:00" : d.slice(0, 16)); return md >= mon && md <= sun; }).length; };
   for (let t = Date.parse(first + "T12:00:00Z"), n = 0; t <= Date.parse(current + "T12:00:00Z") && bots.length >= 2; t += 7 * 864e5, n++) {
     const mon = madridDay(new Date(t).toISOString().slice(0, 16)); const live = mon === current;
     const active = bots.filter(b => weekOf(Date.parse(b.hiredAt + ":00Z") || now) <= mon);
     const pairs = [...pairsFor(active, n),
       ...angels.flatMap(g => { const A = bots.find(b => b.id === g.evil); return A && weekOf(Date.parse(g.hiredAt + ":00Z") || now) <= mon ? [[A, g] as const] : []; })].map(([A, B]) => { const aPct = (endIdx(A, mon, live) / startIdx(A, mon) - 1) * 100, bPct = (endIdx(B, mon, live) / startIdx(B, mon) - 1) * 100;
-      return { a: A.id, b: B.id, aPct: +aPct.toFixed(2), bPct: +bPct.toFixed(2), winner: Math.abs(aPct - bPct) < 0.05 ? null : aPct > bPct ? A.id : B.id }; });
+      // Owner review 2026-12-01: "nobody can win a duel without trading". Neither traded: no contest, no points. Only one
+      // traded: it wins. Both traded: the better week wins (a draw within 0.05 points).
+      const at = tradesIn(A, mon), bt = tradesIn(B as { closes?: string[] }, mon); const aIn = at == null || at > 0, bIn = bt == null || bt > 0;
+      const winner = !aIn && !bIn ? null : aIn && !bIn ? A.id : bIn && !aIn ? B.id : Math.abs(aPct - bPct) < 0.05 ? null : aPct > bPct ? A.id : B.id;
+      return { a: A.id, b: B.id, aPct: +aPct.toFixed(2), bPct: +bPct.toFixed(2), winner, ...(at != null ? { aTrades: at } : {}), ...(bt != null ? { bTrades: bt } : {}), ...(!aIn && !bIn ? { noContest: true } : {}) }; });
     weeks.push({ week: mon, live, pairs });
   }
-  const table = bots.map(b => { let w = 0, d = 0, l = 0; for (const wk of weeks.filter(x => !x.live)) for (const p of wk.pairs) if (p.a === b.id || p.b === b.id) { if (!p.winner) d++; else if (p.winner === b.id) w++; else l++; } return { id: b.id, points: 3 * w + d, won: w, drawn: d, lost: l }; })
+  const table = bots.map(b => { let w = 0, d = 0, l = 0; for (const wk of weeks.filter(x => !x.live)) for (const p of wk.pairs) if ((p.a === b.id || p.b === b.id) && !p.noContest) { if (!p.winner) d++; else if (p.winner === b.id) w++; else l++; } return { id: b.id, points: 3 * w + d, won: w, drawn: d, lost: l }; })
     .sort((x, y) => y.points - x.points || y.won - x.won);
   return { current: weeks.at(-1) ?? null, past: weeks.filter(x => !x.live).reverse(), table, names: Object.fromEntries(angels.map(g => [g.id, g.name])) };
 }
@@ -95,6 +101,23 @@ function lockerRoom(bots: { id: string; name: string; allEvents: { d: string; ki
   for (const f of roster.fired) out.push({ d: f.firedAt, id: f.slot, text: `${f.name} has left the desk.` });
   return out.sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 40);
 }
+/** The bank's daily statements (owner review 2026-12-01: "the bank has my balance ... the bank has all the statements daily
+ *  so the accountant can do his job"): every loan out, every repayment, profit delivered, interest, prize and loss, by Madrid
+ *  day, newest first, with the balance after each day. Players still working are read from their accountant's events;
+ *  players who left are read from their record (their whole time on the day they left). The last balance is the bank's. */
+export function bankStatements(st: Settings, bots: { id: string; name: string; hiredAt: string; events: Accountant["events"]; grant: number }[], roster: ReturnType<typeof readRoster>, available: number) {
+  const lines: { d: string; who: string; kind: string; amount: number; text: string }[] = []; const g = st.competition.startGrant;
+  for (const b of bots) { lines.push({ d: b.hiredAt, who: b.name, kind: "loan", amount: -g, text: `Loan of ${g} USD to ${b.name}.` });
+    for (const e of b.events ?? []) { const amt = e.amount ?? 0;
+      if (e.kind === "milestone" || e.kind === "repay" || e.kind === "interest" || e.kind === "fired") { if (Math.abs(amt) >= 0.005) lines.push({ d: e.d, who: b.name, kind: e.kind, amount: amt, text: e.msg }); }
+      else if (e.kind === "bonus") lines.push({ d: e.d, who: b.name, kind: "prize", amount: -amt, text: e.msg }); } }
+  for (const f of roster.fired) { lines.push({ d: f.hiredAt, who: f.name, kind: "loan", amount: -g, text: `Loan of ${g} USD to ${f.name}.` });
+    const back = f.repaid + (f.returned ?? 0) + (f.interestCharged ?? 0); if (back >= 0.005) lines.push({ d: f.firedAt, who: f.name, kind: "left", amount: +back.toFixed(2), text: `${f.name} left the desk: over its time it paid back ${back.toFixed(2)} USD${f.debtLeft > 0.005 ? `; ${f.debtLeft.toFixed(2)} USD of its loan was lost` : ""}.` });
+    if ((f.prizes ?? 0) > 0) lines.push({ d: f.firedAt, who: f.name, kind: "prize", amount: -(f.prizes ?? 0), text: `Prizes paid to ${f.name}.` }); }
+  const days = new Map<string, typeof lines>(); for (const l of lines) { const k = madridDay(l.d.length === 10 ? l.d + "T12:00" : l.d.slice(0, 16)); (days.get(k) ?? days.set(k, []).get(k)!).push(l); }
+  let bal = available; const out = [...days.entries()].sort((x, y) => (x[0] < y[0] ? 1 : -1)).map(([day, ls]) => { const net = ls.reduce((t, l) => t + l.amount, 0); const row = { day, net: +net.toFixed(2), balance: +bal.toFixed(2), lines: ls.sort((x, y) => (x.d < y.d ? -1 : 1)).map(l => ({ ...l, amount: +l.amount.toFixed(2) })) }; bal -= net; return row; });
+  return { days: out.slice(0, 60), opening: +bal.toFixed(2), start: st.competition.bankUsd, matches: Math.abs(bal - st.competition.bankUsd) < 0.05 };
+}
 /** The scoreboard: every bot's tier, streak, badges, award and loan, this month's standings, the fired bots, the index chart. */
 export function writeCompetition(now = Date.now(), evolveGenes = false) {
   const st = settings(); const rules = rulesOf(st); const month = madridMonth(new Date(now).toISOString().slice(0, 16)); const roster = readRoster();
@@ -107,7 +130,7 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
       good: c.evil?.good ? true : c.kin === "good", builder: readRoster().guild?.find(h => h.id === c.id)?.builder ?? null, kin: c.kin ?? null, kinOf: c.kinOf ?? null, hiredAt: a.hiredAt, checkedAt: v?.checked?.at ?? null,
       tier: tierOf(a, rules), tierName: tierName(a, rules), streak: a.streak, bestStreak: a.bestStreak, toNext: toNextTier(a, rules),
       grant: a.grant, badges: a.badges, saves: a.saves, weekTrades: a.weekTrades ?? 0, weekCheckAt: a.nextInterestAt ?? null, award: +a.award.toFixed(2), delivered: +(a.delivered ?? 0).toFixed(2), debt: +a.debt.toFixed(2), repaid: +a.repaid.toFixed(2), interestPaid: +a.interestPaid.toFixed(2), nextInterestAt: a.nextInterestAt,
-      equity, bustLine: a.grant / 2, target: 2 * a.grant, index: +live.toFixed(3), totalReturnPct: +(live - 100).toFixed(2),
+      equity, bustLine: a.grant / 2, target: 2 * a.grant, level: a.level ?? null, index: +live.toFixed(3), totalReturnPct: +(live - 100).toFixed(2),
       twin: v?.twin ? { returnPct: +v.twin.indexPct.toFixed(2), trades: v.twin.trades } : null, lighterCrypto: !!c.lighterCrypto,
       positions: v?.positions.length ?? 0, pending: v?.pending.length ?? 0, playbook: (v?.playbook ?? []).map((p: PlaybookPair) => ({ key: p.key, id: p.id, name: p.name })),
       month: m ? { badges: m.badges, saves: m.saves, interest: +m.interest.toFixed(2), returnPct: +((live / m.indexStart - 1) * 100).toFixed(2), trades: m.trades, wins: m.wins, pnl: +m.pnl.toFixed(2) } : null,
@@ -122,7 +145,7 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
   // The ladder: highest tier first, then the longest streak, then badges, then the trading result.
   const ladder = [...bots].sort((a, b) => b.tier - a.tier || b.streak - a.streak || b.badges - a.badges || b.index - a.index).map((b, i) => ({ id: b.id, rank: i + 1 }));
   const tw0 = readJson<{ hires?: { id: string; angelId: string; angelName: string; since: string; angel: { index: number; daily: Record<string, number>; resultPct: number; name: string; lessons: { d: string; text: string }[] } }[] } | null>(TWINS(), null);
-  const duels = duelsOf(bots.filter(b => !b.evilHire || b.evilHire.good), now, (tw0?.hires ?? []).map(h => ({ evil: h.id, id: h.angelId, name: h.angelName, index: h.angel.index, daily: h.angel.daily, hiredAt: h.since })));
+  const duels = duelsOf(bots.filter(b => !b.evilHire || b.evilHire.good).map(b => ({ ...b, closes: b.report.trades.map(t => t.exitDate) })), now, (tw0?.hires ?? []).map(h => ({ evil: h.id, id: h.angelId, name: h.angelName, index: h.angel.index, daily: h.angel.daily, hiredAt: h.since })));
   const locker = lockerRoom(bots, duels, roster);
   // Each participant's thought about this week, and its evil twin's taunt (flavour, src/bot/voice.ts).
   const twins = readJson<{ bots: { id: string; kin: { kind: string; name: string; resultPct: number; trades: number; stops: number; badges: number; genes: string[] } | null }[] } | null>(TWINS(), null);
@@ -132,16 +155,16 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
   // Era stars, fame and the desk's deeds (src/bot/fame.ts): a game layer counted from the ledgers.
   const allWeeks = bots.map(b => weeklyReports(b.report, now, st.competition.minTradesPerWeek, 104));
   const deeds = deedsOf(bots.map((b, i) => ({ id: b.id, name: b.name, trades: b.report.trades, events: b.allEvents, bestStreak: b.bestStreak, tiers: rules.tiers, weeks: allWeeks[i].filter(w => !w.live).map(w => ({ week: w.week, pct: w.returnPct })) })));
-  const fameOf = Object.fromEntries(bots.map((b, i) => { const e = erasOf({ id: b.id, name: b.name, badges: b.badges, streak: b.streak, bestStreak: b.bestStreak, tiers: rules.tiers, trades: b.report.trades, daily: b.daily,
+  const fameOf = Object.fromEntries(bots.map((b, i) => { const e = erasOf({ id: b.id, name: b.name, badges: b.badges, streak: b.streak, bestStreak: b.bestStreak, tiers: rules.tiers, grant: b.grant, trades: b.report.trades, daily: b.daily,
     duelsWon: duels.table.find((r: { id: string; won: number }) => r.id === b.id)?.won ?? 0, weekly: allWeeks[i].filter(w => !w.live).map(w => w.returnPct) });
-    const mine = deeds.filter(d => d.holder === b.id); return [b.id, { fame: e.fame + mine.length * DEED_FAME, stars: e.stars, eras: e.eras, deeds: mine.map(d => d.id) }]; }));
+    const mine = deeds.filter(d => d.holder === b.id); return [b.id, { fame: e.fame + mine.length * DEED_FAME, stars: e.stars, eras: e.eras, deeds: mine.map(d => d.id), xp: xpOf({ trades: b.report.trades, badges: b.badges, stars: e.stars, grant: b.grant }) }]; }));
   const voices = Object.fromEntries(bots.map((b, i) => {
     const w = weeks[i]; const ev = twins?.bots.find(x => x.id === b.id)?.kin ?? null;
     const wk = b.report.trades.filter(t => madridDay(t.exitDate.length === 10 ? t.exitDate + "T12:00" : t.exitDate.slice(0, 16)) >= mon).sort((x, y) => y.pnl - x.pnl);
     const thought = thoughtOf({ id: b.id, name: b.name, week: mon, trades: w?.trades ?? 0, wins: w?.wins ?? 0, pnl: w?.pnl ?? 0, returnPct: w?.returnPct ?? 0,
       rank: order.findIndex(x => x.b.id === b.id) + 1, of: order.length, leader: order[0]?.b.name, equity: b.equity, grant: b.grant, minTrades: st.competition.minTradesPerWeek, badges: b.badges, streak: b.streak,
       best: wk[0] ? { sym: underlying(wk[0].key), pnl: wk[0].pnl } : null, worst: wk.at(-1) ? { sym: underlying(wk.at(-1)!.key), pnl: wk.at(-1)!.pnl } : null,
-      evil: ev ? { name: ev.name, resultPct: ev.resultPct, kind: ev.kind } : (() => { const h = tw0?.hires?.find(x => x.id === b.id); return h ? { name: h.angelName, resultPct: h.angel.resultPct, kind: "angel" } : null; })(), resultPct: b.totalReturnPct, stopped: !!b.stopped, weekend: inWeekendPause(now), graced: now - Date.parse(b.hiredAt + ":00Z") < st.competition.graceDays * 864e5 });
+      evil: ev ? { name: ev.name, resultPct: ev.resultPct, kind: ev.kind } : (() => { const h = tw0?.hires?.find(x => x.id === b.id); return h ? { name: h.angelName, resultPct: h.angel.resultPct, kind: "angel" } : null; })(), resultPct: b.totalReturnPct, stopped: !!b.stopped, weekend: !!st.competition.weekendPause && inWeekendPause(now), graced: now - Date.parse(b.hiredAt + ":00Z") < st.competition.graceDays * 864e5 });
     const isGood = !!(b.evilHire?.good || b.kin === "good");
     return [b.id, { thought, character: characterOf(b.id), characterText: isGood ? "Two bots that proved themselves, joined into one: the account of the evil, the better habits of the angel. Unique on the desk; its only twin is a random one, to check luck." : CHARACTER_TEXT[characterOf(b.id)],
       evil: ev ? { name: ev.name, kind: ev.kind, genes: ev.genes.length, resultPct: ev.resultPct, taunt: tauntOf(ev, { name: b.name, resultPct: b.totalReturnPct }, `${b.id}|${mon}`) } : null,
@@ -150,16 +173,17 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
   // The gene tree (src/bot/genes.ts): DNA points from the record; the bot spends them on what its results need, or on the
   // genes the owner planned for it (kept with the owner's answers as gene-<bot>-<gene>). Saved only by the trading check.
   const store = readJson<GeneStore>(GENOMES(), { genomes: {} }); const answers = readJson<Record<string, { answer: string; at: string }> | null>(ANSWERS(), null);
-  if (answers) { store.plans = {}; for (const [k, a] of Object.entries(answers)) { if (!k.startsWith("gene-") || a.answer !== "yes") continue; const gene = GENES.find(x => k.endsWith(`-${x.id}`)); if (!gene) continue;
-    const bot = k.slice(5, k.length - gene.id.length - 1); if (bot) (store.plans[bot] ??= []).push(gene.id); } }
+  // Owner review 2026-12-01: "I don't want to plan their genes, they will do it". Plans are no longer read.
+  if (answers) store.plans = {};
   const genes = Object.fromEntries(bots.filter(b => !b.evilHire).map(b => { const i = bots.indexOf(b); const done = allWeeks[i].filter(w => !w.live); const recent = done.slice(0, 4);
     const whole = b.report.trades; let pk = 100, worst = 0; for (const d of Object.keys(b.daily).sort()) { const x = b.daily[d]; pk = Math.max(pk, x); worst = Math.min(worst, (x / pk - 1) * 100); }
     const stats: GeneStats = { badges: b.badges, tiersReached: b.tier, deeds: fameOf[b.id].deeds.length, greenWeeks: done.filter(w => w.returnPct > 0).length,
-      tradesPerWeek: recent.length ? recent.reduce((t, w) => t + w.trades, 0) / recent.length : allWeeks[i][0]?.trades ?? 0, winRate: whole.length ? whole.filter(t => t.pnl > 0).length / whole.length : 0.5, worstDropPct: worst, minTrades: st.competition.minTradesPerWeek };
+      tradesPerWeek: recent.length ? recent.reduce((t, w) => t + w.trades, 0) / recent.length : allWeeks[i][0]?.trades ?? 0, winRate: whole.length ? whole.filter(t => t.pnl > 0).length / whole.length : 0.5, worstDropPct: worst, minTrades: st.competition.minTradesPerWeek,
+      bigTrades: whole.filter(t => t.pnl >= st.competition.startGrant / 2).length };
     const era = Math.max(0, fameOf[b.id].eras.filter((e: { unlocked: boolean }) => e.unlocked).length - 1);
     // A recruit in the seat starts with a new genome; the old one stays in the file under its own name.
     const who = `${b.id}|${b.recruit}`; const old = store.genomes[b.id]?.who === who ? store.genomes[b.id] : { who, picks: [] };
-    const planned = store.plans?.[b.id] ?? [];
+    const planned: string[] = [];
     const g = { ...evolve(old, stats, era, new Date(now).toISOString().slice(0, 16), planned), total: pointsOf(stats).total, era }; if (evolveGenes) store.genomes[b.id] = g;
     const pts = pointsOf(stats); const spare = pts.total - spentOf(g);
     return [b.id, { points: pts, spent: spentOf(g), spare, era, picks: g.picks, wants: preference(stats).why, planned: planned.filter(id => !g.picks.some(p => p.id === id)),
@@ -177,17 +201,17 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
   const since = new Date(now - 14 * 864e5).toISOString().slice(0, 16), deskLog = readJson<DeskState | null>(DESK(), null)?.log ?? [];
   const feed = [
     ...competitors(st).flatMap(c => { const v = readJson<ReturnType<typeof botView> | null>(botFiles(c.id).view, null); const a = v?.accountant as Accountant | undefined;
-      return (a?.events ?? []).filter(e => ["milestone", "fired", "repay", "bonus", "strike", "save"].includes(e.kind)).map(e => ({ d: e.d, id: c.id, who: v?.name ?? c.name, kind: e.kind, msg: e.msg })); }),
+      return (a?.events ?? []).filter(e => ["milestone", "level", "fired", "repay", "bonus", "strike", "save"].includes(e.kind)).map(e => ({ d: e.d, id: c.id, who: v?.name ?? c.name, kind: e.kind, msg: e.msg })); }),
     ...deskLog.map(e => ({ d: e.d, id: null, who: "The desk", kind: "desk", msg: e.msg })),
     ...(roster.guild ?? []).map(h => ({ d: h.hiredAt, id: h.id, who: h.name, kind: "hired", msg: `${h.name} joined the desk from the Players Guild.` })),
     ...(roster.evil ?? []).map(h => ({ d: h.since, id: h.id, who: h.name, kind: "hired", msg: `${h.name} was hired.` })),
     ...roster.fired.map(f => ({ d: f.firedAt, id: null, who: f.name, kind: "fired", msg: `${f.name} left the desk${f.why ? `: ${f.why}` : "."}` })),
   ].filter(e => e.d && e.d >= since).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 40);
-  writeJson(COMPETITION(), { at: new Date(now).toISOString(), month, duels, locker, checks, feed, freeTrading: freeTrading(st, now), freeExtraCharts: st.competition.freeExtraCharts ?? 4, weekend: inWeekendPause(now), startGrant: st.competition.startGrant, riskPct: st.competition.riskPctPerTrade,
+  writeJson(COMPETITION(), { at: new Date(now).toISOString(), month, duels, locker, checks, feed, freeTrading: freeTrading(st, now), freeExtraCharts: st.competition.freeExtraCharts ?? 4, weekend: !!st.competition.weekendPause && inWeekendPause(now), startGrant: st.competition.startGrant, riskPct: st.competition.riskPctPerTrade,
     rules: { ...rules, maxCharts: st.competition.maxCharts, tierNames: TIER_NAMES }, bots: bots.map(({ months: _m, allEvents: _e, bigTrades: _t, report: _r, ...b }) => ({ ...b, ...voices[b.id], ...fameOf[b.id], evilHire: b.evilHire })), months, ladder, deeds, genes, geneTree: { branches: BRANCHES, genes: GENES, devil: DEVIL_TEXT, angel: ANGEL_TEXT },
     // The accountant's own books: loans (lent = repaid + lost + still owed) and the bank (start - lent + repaid - prizes = available).
     books: (() => { const k = bankOf(st); return { ...k, funding: +bots.reduce((t, b) => t + b.fundingPaid, 0).toFixed(2),
-      difference: +(k.lent - k.repaid - k.lost - k.owed).toFixed(2) }; })(),
+      difference: +(k.lent - k.repaid - k.lost - k.owed).toFixed(2), statements: bankStatements(st, bots.map(b => ({ id: b.id, name: b.name, hiredAt: b.hiredAt, events: b.allEvents, grant: b.grant })), roster, k.available) }; })(),
     experienced: bots.filter(b => b.tier >= 3).length, recruitsTried: competitors(st).length + roster.fired.length, seats: { players: competitors(st).length, maxPlayers: st.competition.maxPlayers, maxGuild: st.competition.maxGuild, full: deskFull(st) }, fired: [...roster.fired].reverse() });
   writeOffice(st, bots.map(b => b.report), months, now);
 }
@@ -205,7 +229,7 @@ function writeOffice(st: Settings, bots: ReportBot[], months: unknown, now: numb
     accountantAtRisk: b.stopped ? 0 : +Math.min(b.debt, b.grant / 2).toFixed(2) }));
   const pending = readApprovals();
   writeJson(OFFICE(), { at: new Date(now).toISOString(), bank, desk: desk ? { index: +desk.index.toFixed(3), high: +desk.high.toFixed(3), stoppedDay: desk.stoppedDay ?? null, halved: !!desk.halved, last: desk.last ?? null, log: desk.log.slice(-20).reverse() } : null,
-    rules: { ...st.competition.desk, costTiers: st.competition.costTiers, maxSlipAtr: st.competition.maxSlipAtr, approvals: st.competition.approvals, minTradesPerWeek: st.competition.minTradesPerWeek },
+    rules: { ...st.competition.desk, costTiers: st.competition.costTiers, maxSlipAtr: st.competition.maxSlipAtr, approvals: st.competition.approvals, minTradesPerWeek: st.competition.minTradesPerWeek, interestPctWeek: st.competition.interestPctWeek ?? 0, guardByTier: GUARD_BY_TIER, free: freeTrading(st, now), weekendPause: !!st.competition.weekendPause },
     approvals: [...pending].sort((a, b) => Number(b.status === "pending") - Number(a.status === "pending") || (a.at < b.at ? 1 : -1)), days, weekly, weeks, risk, months });
 }
 

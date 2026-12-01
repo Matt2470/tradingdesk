@@ -20,6 +20,10 @@ At least 10 trades, profit factor ≥ 1.2, a profit in both halves of the histor
 For each bot: pick up to 4 strategies on the older 70% of every history, keep only those still profitable on the newer 30%.
 Re-picked every 7 days or when the rules change. An empty list means the bot trades nothing (that is allowed).
 
+## Shared strategies and probes (1 Dec 2026)
+- **Shared**: every player picks from the short lists of every player of its world, its own first. No more "may not copy another bot's pair".
+- **Probes**: each player keeps 3 untested chart-and-strategy pairs, chosen by chance, at half risk. After 3 trades a probe that made money is kept as one of its pairs; one that lost is dropped as a mistake; one with no trade in 7 days is swapped. Shown on the profile (Summary).
+
 ## Playbook
 Each competition bot trades at most 8 charts (+2 when it is the "hungry" last of the month, +2/+4 with gadget genes),
 one per symbol, each with the strategy from its own short list that did best on that chart's newer data (≥ 5 trades,

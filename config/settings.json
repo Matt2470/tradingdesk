@@ -152,9 +152,18 @@
         "motto": "Sells weakness in crypto."
       }
     ],
-    "freeTradingUntil": "2026-12-01T23:00:00Z",
+    "freeTradingUntil": "2026-12-31T23:00:00Z",
     "freeExtraCharts": 4,
-    "compete": true
+    "compete": true,
+    "emptySeats": [
+      "stocks-bull",
+      "stocks-bear"
+    ],
+    "weekendPause": false,
+    "alwaysOpenFrom": "2026-12-01T19:00",
+    "dayEndRule": false,
+    "interestPctWeek": 1,
+    "probes": 3
   },
   "remote": {
     "repo": "Matt2470/tradingdesk",

@@ -35,7 +35,7 @@ export const builderStyle = (g: { kind: EvilKind }, world: StrategistGenes["worl
   : g.kind === "neutral-grid" ? { side: "both", family: "mean-reversion", adx: "any", speed: "intraday", world } : { side: "short", family: "mean-reversion", adx: "any", speed: "intraday", world };
 const guildBot = (h: GuildHire): CompetitionBot => ({ id: h.id, name: h.name, view: h.genes.world, side: h.genes.side, motto: h.good ? `The Good of ${h.good.from} and ${h.good.angel}: their genes together, on ${h.good.from}'s account.` : h.kin ? `A ${h.kin} grown from a participant's genes, hired by the owner: it trades with its own genes.` : describeStrategist(h.genes), ...(h.genes.world === "crypto" ? { lighterCrypto: true } : { allLighter: true }), guild: h.genes, ...(h.kin ? { kin: h.kin, kinOf: h.of } : {}) });
 /** The seats that trade with our strategy library: the four from config/settings.json (each with its recruits), then the guild's. */
-export const participants = (st: Settings = settings()) => [...st.competition.bots, ...(readRoster().guild ?? []).filter(h => !h.firedAt).map(guildBot)];
+export const participants = (st: Settings = settings()) => { const r = readRoster(); return [...st.competition.bots.filter(b => !(r.closed ?? []).includes(b.id)), ...(r.guild ?? []).filter(h => !h.firedAt).map(guildBot)]; };
 export const GUILD = () => join(P.bot, "guild.json");
 /** Every player's genome (src/bot/genes.ts): the genes it chose, when and why. Shared through bot-data. */
 export const GENOMES = () => join(P.bot, "genes.json");
@@ -57,14 +57,14 @@ export const DESK = () => join(P.bot, "desk.json");
 export const OFFICE = () => join(P.derived, "office.json");
 export const TWINS = () => join(P.derived, "twins.json");
 
-export const rulesOf = (st: Settings): AccountantRules => ({ graceDays: st.competition.graceDays, tiers: st.competition.tiers, minTradesPerWeek: st.competition.minTradesPerWeek, maxStrikes: st.competition.maxStrikes });
+export const rulesOf = (st: Settings): AccountantRules => ({ graceDays: st.competition.graceDays, tiers: st.competition.tiers, minTradesPerWeek: st.competition.minTradesPerWeek, maxStrikes: st.competition.maxStrikes, interestPctWeek: st.competition.interestPctWeek ?? 0, interestFrom: st.competition.alwaysOpenFrom?.slice(0, 16) });
 /** League records: which month's prize went to whom (never paid twice). */
 export const LEAGUE = () => join(P.bot, "league.json");
 /** Everyone who has worked in the competition: names used, bots fired, and chart-strategy pairs each seat has already tried. */
 export interface EvilHire { id: string; key: string; of: string; kind: EvilKind; sym: string; name: string; hiredAt: string; firedAt?: string; /** "angel": a guild bot builder (the improved, weekly re-tuned bot). */ style?: "angel"; view?: View; /** When its account started (with its participant, or after the previous twin was hired): a hired twin keeps its account. */ since?: string; gen?: number;
   /** The owner's orders (close, payout, fire), applied by every replay at their time. */ actions?: { at: string; kind: "close" | "payout" | "fire" }[];
   /** A Good: this hired evil twin and its angel joined their forces (owner, 2026-11-30); from `at` it trades the angel's improved engine. */ good?: { at: string; from: string; angel: string } }
-export interface Roster { used: string[]; fired: FiredRecord[]; banned: Record<string, string[]>; /** Hired evil twins and guild bot builders. */ evil?: EvilHire[]; /** Traders hired from the guild with their own seat. */ guild?: GuildHire[] }
+export interface Roster { used: string[]; fired: FiredRecord[]; banned: Record<string, string[]>; /** Seats left empty by the owner after their player was fired (settings competition.emptySeats). */ closed?: string[]; /** Hired evil twins and guild bot builders. */ evil?: EvilHire[]; /** Traders hired from the guild with their own seat. */ guild?: GuildHire[] }
 export interface FiredRecord { slot: string; name: string; recruit: number; hiredAt: string; firedAt: string; badges: number; bestStreak: number; tier: string; trades: number; returnPct: number;
   /** Paid back over its whole time (including what was recovered when it was fired). */ repaid: number; /** Loan the accountant lost. */ debtLeft: number; recovered?: number; interestCharged?: number; prizes?: number; /** Money above the loan handed back when replaced. */ returned?: number; /** Why it was fired, its last trade's result, the profit it delivered to the bank, the genes it traded with (for a rehire). */ why?: string; lastPnl?: number; delivered?: number; genes?: StrategistGenes; /** Rehired from the guild (owner, 2026-12-01). */ rehired?: string; file: string }
 /** What the Guild shows of a fired player (owner 2026-12-01: "only fired with good record ... last profit and why it was fired"). */
@@ -99,12 +99,16 @@ export function bankOf(st: Settings = settings()) {
   const hires = competitors(st).length + roster.fired.length; const lent = st.competition.startGrant * hires;
   const repaid = states.reduce((t, s) => t + (s?.accountant?.repaid ?? 0), 0) + roster.fired.reduce((t, f) => t + f.repaid, 0);
   const prizes = states.reduce((t, s) => t + (s?.accountant?.bonuses ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.prizes ?? 0), 0);
-  const owed = states.reduce((t, s) => t + (s?.accountant?.debt ?? 0), 0); const lost = roster.fired.reduce((t, f) => t + f.debtLeft, 0);
+  const owed = states.reduce((t, s) => t + (s?.accountant?.debt ?? 0), 0);
+  // Lost loans: fired players on record, and a fired player still in its seat waiting for a recruit (audit of the owner's
+  // review, 2026-12-01: Nico's $21.02 was missing from "lost" while his seat waited).
+  const lost = roster.fired.reduce((t, f) => t + f.debtLeft, 0) + states.reduce((t, s) => t + (s?.fired ? s.accountant?.writtenOff ?? 0 : 0), 0);
+  const interest = states.reduce((t, s) => t + (s?.accountant?.interestPaid ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.interestCharged ?? 0), 0);
   const returned = states.reduce((t, s) => t + (s?.accountant?.returned ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.returned ?? 0), 0);
-  const available = st.competition.bankUsd - lent + repaid + returned - prizes;
+  const available = st.competition.bankUsd - lent + repaid + returned + interest - prizes;
   // The most the accountant can still lose: on each bot, what it is still owed, up to half the grant (the stop line).
   const atRisk = states.reduce((t, s) => t + (s?.fired ? 0 : Math.min(s?.accountant?.debt ?? 0, st.competition.startGrant / 2)), 0);
   // Profit: what the bank has plus what it is owed, above what it started with. Prizes are paid only out of this.
   const profit = available + owed - st.competition.bankUsd;
-  return { start: st.competition.bankUsd, lent, repaid: +repaid.toFixed(2), returned: +returned.toFixed(2), prizes: +prizes.toFixed(2), owed: +owed.toFixed(2), lost: +lost.toFixed(2), available: +available.toFixed(2), atRisk: +atRisk.toFixed(2), profit: +profit.toFixed(2) };
+  return { start: st.competition.bankUsd, lent, repaid: +repaid.toFixed(2), returned: +returned.toFixed(2), prizes: +prizes.toFixed(2), interest: +interest.toFixed(2), owed: +owed.toFixed(2), lost: +lost.toFixed(2), available: +available.toFixed(2), atRisk: +atRisk.toFixed(2), profit: +profit.toFixed(2) };
 }

@@ -11,7 +11,7 @@
 import { buildCtx, I, strategyById, type Bar, type Strategy } from "../core/strategies";
 import { barEndMs, type Timeframe } from "../data/prices";
 import type { Settings, AssetClass } from "../config";
-import { decide, settle, track, countTrade, accrue, inWeekendPause, madridDay, payOut, DEFAULT_RULES, type Accountant } from "./accountant";
+import { decide, settle, track, countTrade, accrue, weekendPaused, madridDay, payOut, DEFAULT_RULES, type Accountant } from "./accountant";
 import { DEFAULT_EXITS, openLegs, onBar, onClose, nextTarget, nextStop, type Legs } from "../core/exits";
 
 export interface BotPosition { side: "long" | "short"; qty: number; entry: number; entryDate: string; stop: number; target?: number | null; strategyId: string; held: number;
@@ -57,6 +57,10 @@ export interface BotState {
   /** Quant lab gene: the playbook it chose today from a replay of the last 7 days. */
   quant?: { day: string; picks: { key: string; id: string }[]; note: string };
   /** The evil twin it faces (src/bot/evil.ts): a Pionex-style bot replayed on one market from the hire. */ evil?: import("./evil").EvilSpec;
+  /** Probe pairs (owner review 2026-12-01): untested chart-and-strategy pairs at half risk, kept when they make money. */
+  probes?: { key: string; id: string; since: string; status: "testing" | "kept" | "dropped" | "expired"; trades: number; pnl: number; ended?: string }[];
+  /** The week its style genes were last tested (one-change mutations on the last 14 days), and what that test found. */
+  styleTest?: { week: string; note: string; tried: { change: string; pct: number }[] };
 }
 export interface MarketView { cls: AssetClass; group?: string; tf?: Timeframe; complete: Bar[]; partial: Bar | null; /** "utc": around-the-clock bars (Lighter): daily bars close at midnight UTC. */ clock?: "utc" }
 export interface BotOpts { costBps?: number | ((key: string) => number); now?: number;
@@ -71,7 +75,11 @@ export interface BotOpts { costBps?: number | ((key: string) => number); now?: n
    *  on for every bot. */ fastExit?: boolean;
   /** The owner fired this bot: at its next bar everything is closed and the accountant settles the loan. */ fire?: boolean;
   /** The owner closes these positions (chart keys) at the latest prices. */ closeKeys?: string[];
-  /** The owner sends the profit above the grant to the accountant (the loan first, then the bank). */ payout?: boolean }
+  /** The owner sends the profit above the grant to the accountant (the loan first, then the bank). */ payout?: boolean;
+  /** Fast exit threshold in R (default 1; a style gene can make it 0.5). */ fastR?: number;
+  /** Size multiplier per chart (probe charts trade at half risk). */ riskScale?: (key: string) => number;
+  /** The weekend pause (default on; the competition turned it off on 2026-12-01: "24/7 365 days"). */ weekendPause?: boolean;
+  /** The day-end rule (default on; off for the competition since 2026-12-01). */ dayEnd?: boolean }
 type Px = (key: string) => number | undefined;
 const sign = (p: { side: "long" | "short" }) => (p.side === "short" ? -1 : 1);
 const findStrategy = strategyById;
@@ -105,9 +113,9 @@ export function migrate(s: BotState, tf: Timeframe): BotState {
 export function step(s: BotState, market: Record<string, MarketView>, allowed: Record<string, string[]>, st: Settings, o: BotOpts = {}): BotState {
   if (s.fired) return s;
   const strategyById = (id: string) => o.lookup?.(id) ?? findStrategy(id);
-  const rules = st.competition ? { graceDays: st.competition.graceDays, tiers: st.competition.tiers, minTradesPerWeek: st.competition.minTradesPerWeek, maxStrikes: st.competition.maxStrikes } : DEFAULT_RULES;
+  const rules = st.competition ? { graceDays: st.competition.graceDays, tiers: st.competition.tiers, minTradesPerWeek: st.competition.minTradesPerWeek, maxStrikes: st.competition.maxStrikes, interestPctWeek: st.competition.interestPctWeek ?? 0, interestFrom: st.competition.alwaysOpenFrom?.slice(0, 16) } : DEFAULT_RULES;
   const hired = Date.parse(s.startedAt.length === 10 ? s.startedAt + "T00:00:00Z" : s.startedAt.slice(0, 16) + ":00Z") || 0;
-  const paused = (t: number) => (!!s.accountant || !!s.weekends) && inWeekendPause(t);
+  const paused = (t: number) => (!!s.accountant || !!s.weekends) && (o.weekendPause ?? true) && weekendPaused(t, { weekendPause: true });
   // Positions are valued at the newest close of the same symbol on any timeframe (a 4h position moves with the 15m bars),
   // so the account value between bars follows the market instead of waiting for the position's own bar to close.
   const lastPx: Record<string, number> = {}; const symPx: Record<string, { t: number; c: number }> = {};
@@ -134,7 +142,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     if (!(dist > 0)) return note(d, `${label(k)}: ${word} skipped, the open was already beyond the stop.`);
     const eq = equityOf(s, px); const fill = open * (1 + dir * cost);
     const room = st.bot.maxLeverage * eq - exposureOf(s, px);
-    const qty = Math.min((eq * st.bot.riskPctPerTrade) / 100 / dist, (eq * st.bot.maxPositionPct) / 100 / fill, room / fill);
+    const qty = Math.min((eq * st.bot.riskPctPerTrade * (o.riskScale?.(k) ?? 1)) / 100 / dist, (eq * st.bot.maxPositionPct) / 100 / fill, room / fill);
     if (!(eq > 0 && qty * fill >= 20)) return note(d, `${label(k)}: ${word} skipped, no room left under the ${st.bot.maxLeverage}:1 exposure limit.`);
     const legs = openLegs(plan, dir as 1 | -1, open, stop, strat.targetR); const target = nextTarget(legs, plan);
     s.positions[k] = { side: strat.side, qty, qty0: qty, entry: fill, entryDate: d, stop, target, strategyId: p.strategyId, held: 0, legs, nextStop: nextStop(legs, plan), funding: 0, fundingAt: Date.parse(d.length === 10 ? d + "T00:00:00Z" : d.slice(0, 16) + ":00Z") };
@@ -186,7 +194,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
       if (open.length || Object.keys(s.pending).length) note(d, `Weekend pause: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled. Trading starts again on Monday.`);
       s.pending = {}; seen(k, events[e].end, x.c[i]); s.last[k] = d; if (events[e].end > (s.clockMs ?? 0)) s.clockMs = events[e].end;
       if (e + 1 < events.length && events[e + 1].end === events[e].end) continue;
-      const eq = equityOf(s, px); if (s.accountant) { track(s.accountant, d, eq); accrue(s.accountant, d, rules); }
+      const eq = equityOf(s, px); if (s.accountant) { track(s.accountant, d, eq); const fee = accrue(s.accountant, d, rules); if (fee > 0) { s.cash -= fee; note(d, s.accountant.events.at(-1)!.msg); } }
       s.equityCurve.push({ d: new Date(events[e].end).toISOString().slice(0, 16), equity: +eq.toFixed(2) }); if (s.equityCurve.length > 3000) s.equityCurve.splice(0, s.equityCurve.length - 3000);
       continue;
     }
@@ -219,7 +227,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
       if (q && p) {
         if (p.fastAt && p.fastAt < d) { closePos(q, d, x.o[i], "fast-exit", market[q] ? costOf(q) : cost); note(d, `${label(q)}: fast exit at the 5-minute open, taking the profit before the drop.`); }
         else if (!p.fastAt && i > 0 && p.legs && p.legs.risk > 0) { const dir = sign(p); const ema = I.ema(x, 20);
-          if (dir * (x.c[i] - p.entry) >= p.legs.risk && dir * (x.c[i] - ema[i]) < 0 && dir * (x.c[i - 1] - ema[i - 1]) >= 0) { p.fastAt = d; note(d, `${label(q)}: the 5-minute chart turned (close ${x.c[i].toFixed(2)} crossed its 20-bar average) with the trade 1R or more in profit; it closes at the next 5-minute open.`); } }
+          if (dir * (x.c[i] - p.entry) >= (o.fastR ?? 1) * p.legs.risk && dir * (x.c[i] - ema[i]) < 0 && dir * (x.c[i - 1] - ema[i - 1]) >= 0) { p.fastAt = d; note(d, `${label(q)}: the 5-minute chart turned (close ${x.c[i].toFixed(2)} crossed its 20-bar average) with the trade 1R or more in profit; it closes at the next 5-minute open.`); } }
       }
     }
     seen(k, events[e].end, x.c[i]); s.last[k] = d; if (events[e].end > (s.clockMs ?? 0)) s.clockMs = events[e].end;
@@ -230,7 +238,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     // then cuts its losers (biggest loss first; "they should cut back the loss too or they will be liquidated"), until what
     // it holds is no more than its account. It may trade again that day.
     const dayNow = madridDay(new Date(events[e].end).toISOString().slice(0, 16));
-    if (s.day && dayNow > s.day && Object.keys(s.positions).length && exposureOf(s, px) > 1.02 * equityOf(s, px)) {
+    if ((o.dayEnd ?? true) && s.day && dayNow > s.day && Object.keys(s.positions).length && exposureOf(s, px) > 1.02 * equityOf(s, px)) {
       const held = exposureOf(s, px), had = equityOf(s, px);
       const all = Object.entries(s.positions).map(([q, p]) => { const now = px(q) ?? p.entry; return { q, gain: sign(p) * p.qty * (now - p.entry) - p.qty * now * (market[q] ? costOf(q) : 0) }; });
       const order = [...all.filter(w => w.gain > 0).sort((a, b) => b.gain - a.gain), ...all.filter(w => w.gain <= 0).sort((a, b) => a.gain - b.gain)];
@@ -244,8 +252,11 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     if (s.accountant) {
       // Decide on what the account would really hold after closing everything (closing costs taken off), not on the marked value.
       const liq = eq - Object.entries(s.positions).reduce((t, [q, p]) => t + p.qty * (px(q) ?? p.entry) * (market[q] ? costOf(q) : 0), 0);
-      const a = s.accountant; track(a, d, eq); accrue(a, d, rules); const dec: ReturnType<typeof decide> = o.fire ? { kind: "fired", why: "owner" } : decide(a, liq, rules);
-      if (dec) {
+      const a = s.accountant; track(a, d, eq); const fee = accrue(a, d, rules); if (fee > 0) { s.cash -= fee; note(d, a.events.at(-1)!.msg); eq = equityOf(s, px); }
+      const dec: ReturnType<typeof decide> = o.fire ? { kind: "fired", why: "owner" } : decide(a, liq - fee, rules);
+      // The loan is repaid: a new level is a badge and the money stays (nothing closes).
+      if (dec?.kind === "level") { settle(a, d, eq, dec); note(d, a.events.at(-1)!.msg); }
+      else if (dec) {
         for (const q of Object.keys(s.positions)) closePos(q, d, lastPx[q] ?? s.positions[q].entry, dec.kind === "milestone" ? "milestone" : dec.why === "owner" ? "fired" : "bust", market[q] ? costOf(q) : 0);
         s.pending = {}; eq = equityOf(s, px); track(a, d, eq);
         // Closing costs a little: a save or a firing is decided again on the money actually left.
@@ -283,7 +294,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
   if (o.flatten && !s.fired) {
     const open = Object.keys(s.positions); const when = new Date(o.now ?? Date.now()).toISOString().slice(0, 16);
     for (const q of open) closePos(q, when, px(q) ?? s.positions[q].entry, o.flatten, market[q] ? costOf(q) : 0);
-    if (open.length || Object.keys(s.pending).length) { note(when, `Desk stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (the desk hit its daily loss limit). Trading starts again tomorrow.`); s.pending = {};
+    if (open.length || Object.keys(s.pending).length) { note(when, o.flatten === "player-stop" ? `Daily stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (I hit my daily loss limit). Trading starts again tomorrow.` : `Desk stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (the desk hit its daily loss limit). Trading starts again tomorrow.`); s.pending = {};
       const eq = equityOf(s, px); if (s.accountant) track(s.accountant, when, eq); s.equityCurve.push({ d: when, equity: +eq.toFixed(2) }); }
   }
   // Orders waiting for "the next open" fill as soon as the current (unfinished) bar exists (never during the weekend pause).

@@ -59,7 +59,7 @@ export function explainTrade(t: { strategyId: string; reason: string; side: stri
     trail: "rising stop: after the first take-profit the stop followed the price, and the price came back to it, keeping the profit",
     rule: "the strategy's own exit signal fired", "time-stop": "too long at a loss: no progress after the maximum number of bars",
     weekend: "weekend pause: everything closes from Friday 22:00 to Monday 00:00 (Madrid)", milestone: "badge: the account doubled, so everything closed and the profit was locked in the award",
-    bust: "stop line: the account fell to half the grant, so everything closed for the accountant", "desk-stop": "desk stop: the whole desk hit its daily loss limit",
+    bust: "stop line: the account fell to half the grant, so everything closed for the accountant", "desk-stop": "desk stop: the whole desk hit its daily loss limit", "player-stop": "daily stop: it hit its own daily loss limit (more room at higher tiers)",
     "day-end": "day-end rule: it held more than its own money at the end of the day, so this position was closed", fired: "fired by the owner: everything was closed", "owner-close": "closed by the owner", "circuit-breaker": "safety stop: the account fell too far from its best" };
   return `${opened}. Why it closed: ${why[t.reason.toLowerCase()] ?? t.reason}. ${t.side === "short" ? "Sold short" : "Bought"} at ${f(t.entry)}, closed at ${f(t.exit)}${t.retPct != null ? ` (${t.retPct >= 0 ? "+" : ""}${t.retPct.toFixed(2)}%)` : ""}.`;
 }
@@ -84,12 +84,14 @@ export function botView(b: CompetitionBot, s: BotState, st: Settings, px: (k: st
   return {
     id: b.id, name: s.persona?.name ?? b.name, recruit: s.persona?.recruit ?? 1, side: b.side, motto: b.motto ?? "", accountant: s.accountant ?? null, evil: b.evil ?? null,
     tier: s.accountant ? { level: tierOf(s.accountant, rulesOf(st)), name: tierName(s.accountant, rulesOf(st)), toNext: toNextTier(s.accountant, rulesOf(st)), tiers: st.competition.tiers, names: TIER_NAMES } : null,
-    playbook: s.playbook ?? [], strategy: strategyOf(b, s, shortlist), weekend: inWeekendPause(Date.parse(at)), lighterCrypto: !!b.lighterCrypto, allLighter: !!b.allLighter,
+    playbook: s.playbook ?? [], strategy: strategyOf(b, s, shortlist), weekend: !!st.competition.weekendPause && inWeekendPause(Date.parse(at)), lighterCrypto: !!b.lighterCrypto, allLighter: !!b.allLighter,
     twin: s.twin ? { equity: equityOf(s.twin, px), indexPct: (equityOf(s.twin, px) / s.twin.startEquity - 1) * 100, trades: new Set(s.twin.trades.map(t => `${t.symbol}|${t.entryDate}`)).size, wins: s.twin.trades.filter(t => t.pnl > 0).length, positions: Object.keys(s.twin.positions).length } : null,
     kin: s.lineage?.cur ? { kind: s.lineage.cur.kind, name: s.lineage.cur.name, resultPct: +((equityOf(s.lineage.cur.s, px) / s.lineage.cur.s.startEquity - 1) * 100).toFixed(2), trades: wholeTrades(s.lineage.cur.s.trades).length } : null,
     // The bot's books: cash + award + paid to the accountant must equal the grant + every closed trade's profit.
     books: s.accountant ? { difference: +reconcile(s.accountant, s.cash, s.trades.reduce((t, x) => t + x.pnl, 0), s.fundingPaid ?? 0).toFixed(4) } : null,
     fundingPaid: +(s.fundingPaid ?? 0).toFixed(4), hungry: !!s.hungry, fired: s.fired ?? null, strikes: s.accountant?.strikes ?? 0,
+    // Probes and the weekly style test (owner review 2026-12-01): what it is trying and what its own rules are.
+    probes: (s.probes ?? []).slice(-20).reverse(), styleTest: s.styleTest ?? null, interestPaid: +(s.accountant?.interestPaid ?? 0).toFixed(2), level: s.accountant?.level ?? null,
     // The trading result now, at live prices (the stored index only moves at bar closes).
     resultPct: s.accountant ? (s.accountant.lastEquity > 0 ? s.accountant.index * equityOf(s, px) / s.accountant.lastEquity : s.accountant.index) - 100 : (equityOf(s, px) / s.startEquity - 1) * 100,
     view: v, at, startedAt: s.startedAt, startEquity: s.startEquity, cash: s.cash, equity: equityOf(s, px), exposure: exposureOf(s, px),

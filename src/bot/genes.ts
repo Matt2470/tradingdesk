@@ -12,7 +12,7 @@
 //   preview what genes would do.
 
 export type Branch = "gadgets" | "techniques" | "skills" | "fortune";
-export interface Gene { id: string; branch: Branch | "capstone"; name: string; text: string; era: number; needs: string[]; cost: number; /** False: drawn in the tree, not traded with yet. */ built?: boolean }
+export interface Gene { id: string; branch: Branch | "capstone" | "style"; name: string; text: string; era: number; needs: string[]; cost: number; /** False: drawn in the tree, not traded with yet. */ built?: boolean; /** Style genes: one per group. */ group?: string }
 export const BRANCHES: { id: Branch; name: string; text: string }[] = [
   { id: "gadgets", name: "Gadgets", text: "More to trade: more charts, faster charts, other markets." },
   { id: "techniques", name: "Techniques", text: "Better trades: reading the market, smarter exits, confirmation." },
@@ -38,7 +38,43 @@ export const GENES: Gene[] = [
   { id: "award-investor", branch: "fortune", name: "Award investor", text: "Sizes its trades 10% bigger for every badge it delivered to the bank, up to 50% (only players with a badge).", era: 2, needs: ["pyramid"], cost: 3 },
   { id: "quant-lab", branch: "capstone", name: "Quant lab", text: "Every day it replays the last 7 days of its best chart-and-strategy pairs and trades the ones working now.", era: 3, needs: ["satellite-feed", "regime-master"], cost: 4 },
   { id: "hedge-fund", branch: "capstone", name: "Hedge fund", text: "Trades both directions: adds the other side's best charts, a long book and a short book at once.", era: 3, needs: ["iron-nerves", "award-investor"], cost: 4 },
+  // Style genes (owner review 2026-12-01: "the rules of entries, risk, exits, fast exits and scalping must be decided by the
+  // participants and the bots ... if someone finds a new idea, make a mutation and add the gene to his dna"). They cost no
+  // DNA: every Monday each player tests one-change mutations of its style on the last 14 days and keeps a mutation only
+  // when it would have done clearly better. One gene per group; without one, the desk's default rule applies.
+  ...([
+    ["risk", "style-risk-careful", "Careful", "Risks 1.5% a trade instead of 2%."],
+    ["risk", "style-risk-bold", "Bold", "Risks 2.5% a trade instead of 2% (3% once its loan is repaid)."],
+    ["fast", "style-fast-early", "Early exit", "The fast exit acts from 0.5R in profit instead of 1R."],
+    ["fast", "style-fast-off", "Patient", "No fast exit: winners ride the stepped exits and the rising stop."],
+    ["trail", "style-trail-tight", "Tight trail", "After the first take-profit the stop trails 2 ATR behind the best close (3 otherwise)."],
+    ["trail", "style-trail-wide", "Wide trail", "After the first take-profit the stop trails 4 ATR behind the best close."],
+    ["tp", "style-tp-near", "Quick profits", "Take-profits at 0.75R, 1.5R and 2.25R (1R, 2R, 3R otherwise)."],
+    ["tp", "style-tp-far", "Big targets", "Take-profits at 1.5R, 3R and 4.5R."],
+    ["entry", "style-entry-strict", "Strict entry", "Skips an entry when the price ran more than 0.25 ATR from the signal (0.5 otherwise)."],
+    ["entry", "style-entry-chase", "Chaser", "Enters even when the price ran away from the signal."],
+    ["scalp", "style-scalp-first", "Scalper at heart", "Puts its 1- and 5-minute charts first when it chooses its charts."],
+  ] as const).map(([group, id, name, text]) => ({ id, branch: "style" as const, group, name, text, era: 0, needs: [], cost: 0 })),
 ];
+export const STYLE_GROUPS: { id: string; name: string }[] = [{ id: "risk", name: "Risk" }, { id: "fast", name: "Fast exit" }, { id: "trail", name: "Trailing stop" }, { id: "tp", name: "Take-profits" }, { id: "entry", name: "Entries" }, { id: "scalp", name: "Scalping" }];
+const isStyle = (id: string) => GENES.find(g => g.id === id)?.branch === "style";
+/** The style genome's one-change mutations: in each group, the other choices and "the desk's default" (no gene). */
+export function styleMutations(ids: string[]): { ids: string[]; change: string }[] {
+  const out: { ids: string[]; change: string }[] = [];
+  for (const gr of STYLE_GROUPS) {
+    const opts = GENES.filter(g => g.group === gr.id); const cur = ids.find(id => opts.some(o => o.id === id)); const rest = ids.filter(id => id !== cur);
+    for (const o of opts) if (o.id !== cur) out.push({ ids: [...rest, o.id], change: `${gr.name}: ${o.name}` });
+    if (cur) out.push({ ids: rest, change: `${gr.name}: back to the desk's default` });
+  }
+  return out;
+}
+/** What the style genes change (src/pipeline.ts applies them). */
+export function styleOf(ids: string[], debtFree = false) {
+  const has = (id: string) => ids.includes(id);
+  return { riskPct: has("style-risk-careful") ? 1.5 : has("style-risk-bold") ? (debtFree ? 3 : 2.5) : null, fastR: has("style-fast-early") ? 0.5 : 1, fastExit: !has("style-fast-off"),
+    trailAtr: has("style-trail-tight") ? 2 : has("style-trail-wide") ? 4 : null, tpScale: has("style-tp-near") ? 0.75 : has("style-tp-far") ? 1.5 : 1,
+    slipAtr: has("style-entry-strict") ? 0.25 : has("style-entry-chase") ? 0 : null, scalpFirst: has("style-scalp-first") };
+}
 /** Devils and angels (owner, 2026-11-27: "strategist, devil and angel are the evolutions of the trader that take better
  *  decisions about trading ... it is all about genes"). A devil is grown from its participant's genes with a few random
  *  changes and trades with them; liquidated (half its 250 lost) it is replaced by a new devil with new changes. Hired by
@@ -54,22 +90,24 @@ const leaves = (ids: string[]) => ids.filter(id => !ids.some(o => GENES.find(g =
 /** Fill spare DNA with random built genes that can be taken. */
 function fill(ids: string[], total: number, era: number, rnd: () => number): string[] {
   const out = [...ids]; const g = (): Genome => ({ who: "", picks: out.map(id => ({ id, at: "", why: "", by: "bot" as const })) });
-  for (let guard = 0; guard < 30; guard++) { const spare = total - spentOf(g()); const open = GENES.filter(x => builtGene(x.id) && canTake(x.id, g(), era, spare).ok); if (!open.length) break; out.push(open[Math.floor(rnd() * open.length)].id); }
+  for (let guard = 0; guard < 30; guard++) { const spare = total - spentOf(g()); const open = GENES.filter(x => x.branch !== "style" && builtGene(x.id) && canTake(x.id, g(), era, spare).ok); if (!open.length) break; out.push(open[Math.floor(rnd() * open.length)].id); }
   return out;
 }
 /** A devil's genes: the participant's, with `changes` random genes dropped and the DNA spent again on random built genes. */
 export function mutate(base: string[], total: number, era: number, seed: string, changes = 2): string[] {
-  const rnd = rngOf(seed); let ids = base.filter(id => GENES.some(g => g.id === id));
+  const rnd = rngOf(seed); const style = base.filter(isStyle); let ids = base.filter(id => GENES.some(g => g.id === id) && !isStyle(id));
+  // A devil also gets one random style mutation (that is how new trading ideas appear on the desk).
+  const muts = styleMutations(style); const sty = muts.length ? muts[Math.floor(rnd() * muts.length)].ids : style;
   for (let k = 0; k < changes && ids.length; k++) { const l = leaves(ids); ids = ids.filter(id => id !== l[Math.floor(rnd() * l.length)]); }
-  const out = fill(ids, Math.max(total, 2), era, rnd);
+  const out = [...fill(ids, Math.max(total, 2), era, rnd), ...sty];
   return out.sort().join() === [...base].sort().join() && base.length ? mutate(base, total, era, seed + "+", changes + 1) : out;
 }
 /** The angel's weekly try-outs: its genes, and genomes one change away (one gene dropped, one added, or both). */
 export function neighbours(ids: string[], total: number, era: number, seed: string, n = 5): string[][] {
-  const rnd = rngOf(seed); const out: string[][] = [ids]; const key = (x: string[]) => [...x].sort().join();
+  const rnd = rngOf(seed); const out: string[][] = [ids]; const key = (x: string[]) => [...x].sort().join(); const style = ids.filter(isStyle);
   for (let guard = 0; guard < 40 && out.length < n + 1; guard++) {
-    let x = [...ids]; const l = leaves(x); if (l.length && rnd() < 0.6) x = x.filter(id => id !== l[Math.floor(rnd() * l.length)]);
-    x = fill(x, total, era, rnd); if (!out.some(o => key(o) === key(x))) out.push(x);
+    let x = ids.filter(id => !isStyle(id)); const l = leaves(x); if (l.length && rnd() < 0.6) x = x.filter(id => id !== l[Math.floor(rnd() * l.length)]);
+    x = [...fill(x, total, era, rnd), ...style]; if (!out.some(o => key(o) === key(x))) out.push(x);
   }
   return out;
 }
@@ -81,19 +119,21 @@ export function expression(ids: string[]) {
     coolHead: has("cool-head"), spreadSense: has("spread-sense"), fundingSense: has("funding-sense"), ironNerves: has("iron-nerves"), quant: has("quant-lab"), hedge: has("hedge-fund") };
 }
 
-export interface GeneStats { badges: number; tiersReached: number; deeds: number; greenWeeks: number; tradesPerWeek: number; winRate: number; worstDropPct: number; minTrades: number }
+export interface GeneStats { badges: number; tiersReached: number; deeds: number; greenWeeks: number; tradesPerWeek: number; winRate: number; worstDropPct: number; minTrades: number;
+  /** Great trades (owner review 2026-12-01): whole trades that made half the grant or more. */ bigTrades?: number }
 export interface Pick { id: string; at: string; why: string; by: "bot" | "owner" }
 export interface Genome { who: string; picks: Pick[]; /** DNA earned and era reached, saved for the devils and angels. */ total?: number; era?: number }
 export interface GeneStore { at?: string; genomes: Record<string, Genome>; /** The owner's planned genes, copied from the owner's answers by the PC so GitHub's checks follow them too. */ plans?: Record<string, string[]> }
 
-export const pointsOf = (s: GeneStats) => ({ birth: 2, badges: s.badges, eras: 2 * s.tiersReached, deeds: s.deeds, greenWeeks: s.greenWeeks,
-  total: 2 + s.badges + 2 * s.tiersReached + s.deeds + s.greenWeeks });
+export const pointsOf = (s: GeneStats) => ({ birth: 2, badges: s.badges, eras: 2 * s.tiersReached, deeds: s.deeds, greenWeeks: s.greenWeeks, bigTrades: s.bigTrades ?? 0,
+  total: 2 + s.badges + 2 * s.tiersReached + s.deeds + s.greenWeeks + (s.bigTrades ?? 0) });
 export const spentOf = (g: Genome) => g.picks.reduce((t, p) => t + (GENES.find(x => x.id === p.id)?.cost ?? 0), 0);
 /** Can this gene be taken now (not owned, era reached, genes before it owned, enough points)? */
 export function canTake(id: string, g: Genome, era: number, spare: number): { ok: boolean; why: string } {
   const gene = GENES.find(x => x.id === id); if (!gene) return { ok: false, why: "unknown gene" };
   if (g.picks.some(p => p.id === id)) return { ok: false, why: "already has it" };
   if (gene.era > era) return { ok: false, why: `opens in era ${["I", "II", "III", "IV"][gene.era]}` };
+  if (gene.branch === "style") return { ok: false, why: "a style gene: found by the player's weekly mutation test" };
   const missing = gene.needs.filter(n => !g.picks.some(p => p.id === n)); if (missing.length) return { ok: false, why: `needs ${missing.map(m => GENES.find(x => x.id === m)!.name).join(" and ")}` };
   if (gene.cost > spare) return { ok: false, why: `costs ${gene.cost} DNA` };
   return { ok: true, why: "" };

@@ -78,6 +78,16 @@ export interface Competition {
   freeTradingUntil?: string | null; freeExtraCharts?: number;
   /** Compete mode (owner, 2026-12-01): each chart trades every strategy of the short list that made money on it, and charts
    *  are chosen by expected profit per day (busyOrder) instead of quality alone. Default on. */ compete?: boolean;
+  /** Owner review 2026-12-01: "the trading hours should be 24/7 365 days, no more stops at night or weekends". false (default):
+   *  no weekend pause from alwaysOpenFrom on (older weekends of replayed histories keep the pause they had). true: the old
+   *  Friday 22:00 to Monday 00:00 Madrid pause. */ weekendPause?: boolean; alwaysOpenFrom?: string;
+  /** The day-end rule (close what is held above the account at a new Madrid day). Off since the review of 2026-12-01. */ dayEndRule?: boolean;
+  /** Seats the owner leaves empty once their player is fired (no recruit; owner review 2026-12-01: Nico's and Lucas's seats). */ emptySeats?: string[];
+  /** The accountant's interest on what a player still owes, % of the debt charged every week at the activity check, from the
+   *  account (owner review 2026-12-01: "loan to the participants and charge them the interest, the spread and the funding").
+   *  Paid to the bank; a debt never grows. 0 = no interest. */ interestPctWeek?: number;
+  /** Probe charts per player (owner review 2026-12-01: "they should probe strategies and different ticks ... make mistakes
+   *  and be fired or get better"): chart-and-strategy pairs not proven yet, traded at half risk; kept when they make money. */ probes?: number;
   /** Decisions that wait for the owner's yes or no on the Accountant screen: hiring a recruit, and a bot asking for real money. */
   approvals: { hire: boolean; realMoney: boolean };
   bots: CompetitionBot[];
@@ -87,7 +97,7 @@ export const MAX_PLAYERS_CEILING = 20, MAX_GUILD_CEILING = 30;
 export const DEFAULT_COMPETITION: Competition = { startGrant: 250, riskPctPerTrade: 2, graceDays: 7, maxStrikes: 3, bankUsd: 1500, tiers: [4, 8, 12], maxCharts: 8, scalpTimeframes: ["1m", "5m"], minTradesPerWeek: 5, fundingPeriodHours: 8, monthlyPrize: 25, hungryExtraCharts: 2,
   desk: { dailyLossPct: 3, drawdownPct: 7, recoverPct: 3.5, maxCorrelation: 0.8, corrDays: 30 },
   costTiers: [{ minOiUsd: 100e6, bps: 3 }, { minOiUsd: 10e6, bps: 5 }, { minOiUsd: 2e6, bps: 8 }, { minOiUsd: 500e3, bps: 15 }, { minOiUsd: 100e3, bps: 25 }, { minOiUsd: 0, bps: 40 }],
-  maxSlipAtr: 0.5, approvals: { hire: true, realMoney: true }, maxPlayers: 20, maxGuild: 30,
+  maxSlipAtr: 0.5, approvals: { hire: true, realMoney: true }, maxPlayers: 20, maxGuild: 30, weekendPause: false, alwaysOpenFrom: "2026-12-01T19:00", dayEndRule: false, emptySeats: [], interestPctWeek: 1, probes: 3,
   recruitNames: ["Atlas", "Bruno", "Cleo", "Dante", "Echo", "Freya", "Gus", "Hana", "Iris", "Juno", "Kai", "Luna", "Milo", "Nina", "Otto", "Pia", "Quinn", "Rosa", "Sol", "Tara", "Uma", "Vito", "Wren", "Yara", "Zeno"],
   bots: [
   { id: "stocks-bull", name: "Nico", view: "market", side: "both", motto: "Free to buy or sell short, on stocks, gold and every other Lighter market that is not crypto.", allLighter: true },
@@ -146,6 +156,9 @@ export function settings(): Settings {
     throw new Error("config/settings.json: competition.costTiers needs falling minOiUsd values ending at 0, bps 0-200 each");
   if (c.freeTradingUntil != null && !Number.isFinite(Date.parse(c.freeTradingUntil))) throw new Error("config/settings.json: competition.freeTradingUntil must be a date and time (ISO) or null");
   if (c.freeExtraCharts != null && !(Number.isInteger(c.freeExtraCharts) && c.freeExtraCharts >= 0 && c.freeExtraCharts <= 8)) throw new Error("config/settings.json: competition.freeExtraCharts must be 0-8");
+  if (c.interestPctWeek != null && !(c.interestPctWeek >= 0 && c.interestPctWeek <= 5)) throw new Error("config/settings.json: competition.interestPctWeek must be 0-5");
+  if (c.probes != null && !(Number.isInteger(c.probes) && c.probes >= 0 && c.probes <= 6)) throw new Error("config/settings.json: competition.probes must be 0-6");
+  if (c.alwaysOpenFrom != null && !Number.isFinite(Date.parse(c.alwaysOpenFrom.slice(0, 16) + ":00Z"))) throw new Error("config/settings.json: competition.alwaysOpenFrom must be a date and time (UTC)");
   if (!(c.maxSlipAtr >= 0 && c.maxSlipAtr <= 10)) throw new Error("config/settings.json: competition.maxSlipAtr must be 0-10 (0 = off)");
   if (!(Number.isInteger(c.maxPlayers) && c.maxPlayers >= c.bots.length && c.maxPlayers <= MAX_PLAYERS_CEILING)) throw new Error(`config/settings.json: competition.maxPlayers must be ${c.bots.length}-${MAX_PLAYERS_CEILING}`);
   if (!(Number.isInteger(c.maxGuild) && c.maxGuild >= 9 && c.maxGuild <= MAX_GUILD_CEILING)) throw new Error(`config/settings.json: competition.maxGuild must be 9-${MAX_GUILD_CEILING}`);

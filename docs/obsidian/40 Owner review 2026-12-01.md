@@ -135,11 +135,11 @@ More: [[11 Prices and data]]
 
 **Check on screen**
 - [x] I ran the update and the restart after the Binance change
-- [ ] Today's data line shows how many coins got 15-minute charts
-- [ ] The prices on Today look close to what I see on Lighter or TradingView
+- [x] Today's data line shows how many coins got 15-minute charts
+- [x] The prices on Today look close to what I see on Lighter or TradingView
 
 **Verdict**
-- [ ] ✅ Keep it as it is
+- [x] ✅ Keep it as it is
 - [ ] 🔧 Change it
 - [ ] ❓ I don't understand it
 
@@ -162,17 +162,17 @@ More: [[12 Strategies and selection]]
 - Gala made only 2 trades this week.
 
 **Check on screen**
-- [ ] On Strategies, I understand which strategy each bot uses where
-- [ ] On each profile, the strategy panel says what it trades
+- [x] On Strategies, I understand which strategy each bot uses where
+- [x] On each profile, the strategy panel says what it trades
 - [ ] I'm OK with "no proven strategy = no trade" (bots may sit still)
 
 **Verdict**
 - [ ] ✅ Keep it as it is
-- [ ] 🔧 Change it
+- [x] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments (should Omar get different strategies, or be fired?)**
-- 
+- htey should porobe strategies and diferent ticks thats the idea, they should make mistakes and be fired or get better and make new genes or ideas on how to trade, devils and angels have that work.
 
 ---
 
@@ -204,18 +204,18 @@ More: [[13 How a bot trades]]
 | Omar | 0 |
 
 **Check on screen**
-- [ ] Every closed trade has an explanation I can read
-- [ ] I can see scalps (1m/5m) and fast exits in the trades
+- [x] Every closed trade has an explanation I can read
+- [x] I can see scalps (1m/5m) and fast exits in the trades
 - [ ] Decide: after tonight, should the free-day rules stay off, or go back to normal? (write below)
 
 **Verdict**
 - [ ] ✅ Keep it as it is
-- [ ] 🔧 Change it
+- [x] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments**
 - 
-
+the trading hours should be 24/7 365 days, no more stops at night or weekends. free days will last for a month to encourage them to trade. the rules of entries, risk, exits, fast exits and scalping must be decided by the participants and the bots..also the devils and the angels. the idea is that they keep evolving to find the best crew. the day end rule does not apply anymore and the desk guard must evaluate the candidate position, if he is more advanced than a rookie he can give them more chances.
 ---
 
 ## 7. The accountant and the bank
@@ -243,18 +243,18 @@ More: [[14 The accountant and the bank]]
 > The books show **"lost: 0"** but a **difference of $21.02**. That's exactly the part of Nico's loan that was lost when you fired him. The firing button seems to put the loss in the feed but not in the bank's "lost" column. Claude will check and fix it once you agree.
 
 **Check on screen**
-- [ ] The Accountant screen's books make sense to me
-- [ ] I understand why I can't hire right now
-- [ ] OK for Claude to fix the $21.02 "lost" bookkeeping
+- [x] The Accountant screen's books make sense to me
+- [x] I understand why I can't hire right now
+- [x] OK for Claude to fix the $21.02 "lost" bookkeeping
 
 **Verdict**
 - [ ] ✅ Keep it as it is
-- [ ] 🔧 Change it
+- [x] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments**
 - 
-
+also we have to get better at the stars, if they do a great trade and they doble or triple or more the 250 barrier they should be rewarded with starsm, gene points and xp. and if they already pay the accountant the loan, they can keep the money and be more agresive on trades. (i will allways have the chance to stop the trade and send the earnings to the accountant myself)
 ---
 
 ## 8. The competition
@@ -284,11 +284,11 @@ More: [[15 The competition]]
 
 **Verdict**
 - [ ] ✅ Keep it as it is
-- [ ] 🔧 Change it
+- [x] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments**
-- 
+- the duels right now are not fun, nobody can win a duel without trading and stars and fame will be better soon, first we need to be excelente at trading and keep the numbers tight so they can trade and get better and evolve.
 
 ---
 
@@ -308,16 +308,17 @@ More: [[16 Twins, devils, angels and Goods]]
 - No Goods exist yet.
 
 **Check on screen**
-- [ ] On Twins, I understand each player against its evil twin and its random twin
-- [ ] I know when to use "Join their forces"
+- [x] On Twins, I understand each player against its evil twin and its random twin
+- [x] I know when to use "Join their forces"
 
 **Verdict**
 - [ ] ✅ Keep it as it is
-- [ ] 🔧 Change it
+- [x] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments**
-- 
+- i dont like that we need to have a separate place and we see all the participants and their twins. In All players we should see only the participants with money from the acountant, not the devils and the angels(their job is to help to get better at strategies and genes, thats it). also whe you pick a player, all the data from each player should have only one place. the profile, the stars, his comments, the area for the gene development, their actual trades, their summary graphics, their books and all the buttons to interact with them or his twins.
+  
 
 ---
 
@@ -332,15 +333,15 @@ More: [[17 Genes]]
 
 **Check on screen**
 - [ ] On Evolution, the gene tree is clear
-- [ ] I'd like the participants' genes to really trade too (yes / no)
+- [x] I'd like the participants' genes to really trade too (yes / no)
 
 **Verdict**
 - [ ] ✅ Keep it as it is
-- [ ] 🔧 Change it
+- [x] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments**
-- 
+- i dont want to plan their genes, they will do it, i can see it, but i will love to see them thrive with thier own choosen ones. this is the way to evolution. gadgets, technicks, skills or fortune thats for you to decide, analice all the good things that they can use, and if someone finds a new idea, make a mutation and add the gene to his dna.
 
 ---
 
@@ -358,17 +359,17 @@ More: [[18 The Players Guild]]
 - Nobody is on the "fired with a good record" list.
 
 **Check on screen**
-- [ ] The Guild's top line says clearly why I can't hire
-- [ ] The candidate cards help me choose
+- [x] The Guild's top line says clearly why I can't hire
+- [x] The candidate cards help me choose
 
 **Verdict**
 - [ ] ✅ Keep it as it is
-- [ ] 🔧 Change it
+- [x] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments (who would you hire next, once the bank allows it?)**
 - 
-
+the thing that i dont like is that you separate bots from participants, they should all be the same and share thier strategies.
 ---
 
 ## 12. Safety
@@ -382,17 +383,17 @@ More: [[20 Safety rules]]
 - **Real money on Lighter is "Stop and ask".** It needs your go-ahead, a safe place for the key, and stops and take-profits placed on Lighter as real orders.
 
 **Check**
-- [ ] These rules are still what I want
-- [ ] I'm not ready for real money yet / I want to talk about real money (write below)
+- [x] These rules are still what I want
+- [x] I'm not ready for real money yet / I want to talk about real money (write below)
 
 **Verdict**
-- [ ] ✅ Keep it as it is
+- [x] ✅ Keep it as it is
 - [ ] 🔧 Change it
 - [ ] ❓ I don't understand it
 
 **💬 Comments**
 - 
-
+first we need to have experts. then we will talk about it.
 ---
 
 ## 13. The players, one by one
@@ -411,13 +412,13 @@ Live accounts at 18:20 (start: $250 each).
 
 For each player, tick what you want:
 
-- Lucas: [ ] keep  [ ] watch  [ ] fire
-- Catalina: [ ] keep  [ ] watch  [ ] fire
-- Valeria: [ ] keep  [ ] watch  [ ] fire
-- Gala: [ ] keep  [ ] watch  [ ] fire
-- Omar: [ ] keep  [ ] watch  [ ] fire
-- Evil Catalina: [ ] keep  [ ] watch  [ ] fire
-- Nico's seat: [ ] leave empty  [ ] new recruit when the bank allows  [ ] hire from the guild
+- Lucas: [ ] keep  [ ] watch  [x ] fire
+- Catalina: [ x] keep  [ ] watch  [ ] fire
+- Valeria: [ x] keep  [ ] watch  [ ] fire
+- Gala: [ x] keep  [ ] watch  [ ] fire
+- Omar: [x ] keep  [ ] watch  [ ] fire
+- Evil Catalina: [ x] keep  [ ] watch  [ ] fire
+- Nico's seat: [ x] leave empty  [ ] new recruit when the bank allows  [ ] hire from the guild
 
 **💬 Comments**
 - 
@@ -427,12 +428,12 @@ For each player, tick what you want:
 ## 14. Ideas and wishes
 Anything new you want, even if it's just a feeling.
 
-- [ ] 
-- [ ] 
+- [ ] In competition i will like to have a hub with a more interesting, visual and engaging room. can be in 2d pixelart and the players gettin toghter in aan office, then an interface shows their thougts. and the day ahead. more like a game
+- [ ] you can donwload some 2d pixelart free asset pack and use it to give context to all the idea. not fancy just like old zelda game.
 - [ ] 
 
 **💬 Comments**
-- 
+- start with all this and we ll see the next SPRINT!
 
 ---
 

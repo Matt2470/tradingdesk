@@ -32,12 +32,13 @@ money lent by an accountant; you watch, hire, fire and plan their genes. **It ne
 - [[22 Changelog]]: every decision, by date
 - [[30 Audit 2026-12-01]]: architecture, banking and UI/UX review
 - [[40 Owner review 2026-12-01]]: **your checklist and comments on every part**
+- [[41 Sprint 2026-12-01 - test checklist]]: **what changed after your review, and how to test it**
 
-## The cast today (1 Dec 2026)
+## The cast today (1 Dec 2026, evening)
+Nico (fired by you at 17:01) and Lucas (fired on your order in the review) have left; their seats stay empty.
+
 | Seat | Name | World | Side |
 |---|---|---|---|
-| `stocks-bull` | Nico | stocks, gold and other Lighter markets | both |
-| `stocks-bear` | Lucas | same | short |
 | `crypto-bull` | Catalina | crypto (also Lighter-only coins) | both |
 | `crypto-bear` | Valeria | crypto | short |
 | `guild-g1-8` | Gala | crypto, trend strategies | both |
@@ -45,3 +46,4 @@ money lent by an accountant; you watch, hire, fire and plan their genes. **It ne
 | `evil-crypto-bull-1` | Evil Catalina (hired evil twin, trailing engine) | MON on Lighter | both |
 
 Limits: at most **20 working players** and **30 guild candidates** (see [[30 Audit 2026-12-01]]).
+Since the review every crypto player trades every crypto Lighter lists, with Binance prices, 24/7.

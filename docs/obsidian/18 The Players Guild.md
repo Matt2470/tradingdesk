@@ -4,12 +4,12 @@ tags: [tradingdesk, guild]
 # The Players Guild
 Back to [[00 TradingDesk - Home]]
 
-Every Monday a new **generation** of candidates is trained from the theories the desk is testing:
-- **6 strategists**: genes for side, strategy family, ADX filter, chart speed and world; try-out = the playbook those genes
+Every Monday a new **generation** of candidates is trained from the theories the desk is testing. Since 1 Dec 2026 they
+are all traders ("they should all be the same and share their strategies"):
+- **9 strategists**: genes for side, strategy family, ADX filter, chart speed and world; try-out = the playbook those genes
   pick, scored on the newer data.
-- **3 bot builders**: an improved Pionex-style engine on one Lighter market; try-out = the last 21 days.
 
-It keeps the best (3 strategists, 1 builder), breeds mutants of the best two and adds a newcomer. Seeded by the generation
+It keeps the best 4, breeds mutants of the best two and adds a newcomer. (Bot builders with Pionex-style engines are gone.) Seeded by the generation
 so the PC and GitHub agree.
 
 ## Hiring

@@ -74,7 +74,9 @@ function mutateStrategist(g: StrategistGenes, r: () => number): StrategistGenes 
 }
 const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 
-export interface BreedInput { gen: number; at: string; shortlists: Record<World, Shortlist[]>; markets: string[]; builderTryout: (g: BuilderGenes) => Tryout; usedNames: string[]; prev?: Guild | null; keep?: string[]; /** Most candidates kept (settings competition.maxGuild, at most 30). */ max?: number }
+export interface BreedInput { gen: number; at: string; shortlists: Record<World, Shortlist[]>; markets: string[]; builderTryout: (g: BuilderGenes) => Tryout; usedNames: string[]; prev?: Guild | null; keep?: string[]; /** Most candidates kept (settings competition.maxGuild, at most 30). */ max?: number;
+  /** false (owner review 2026-12-01: "you separate bots from participants, they should all be the same and share their
+   *  strategies"): no bot builders; nine strategists, the best four kept each week. */ builders?: boolean }
 /** Breed the next generation: keep the best, add mutants of the best and a newcomer; score everyone on the newest data. */
 export function breed(x: BreedInput): Guild {
   const r = rng(x.gen * 7919 + 17); const names = [...(x.prev?.names ?? [])]; const taken = new Set([...x.usedNames, ...names]);
@@ -88,18 +90,19 @@ export function breed(x: BreedInput): Guild {
   const rank = (cs: Candidate[]) => [...cs].sort((a, b) => b.tryout.fitness - a.tryout.fitness || (a.id < b.id ? -1 : 1));
   const oldS = rank(old.filter(c => c.type === "strategist")), oldB = rank(old.filter(c => c.type === "builder"));
   const keep = (cs: Candidate[], k: number) => cs.filter((c, i) => i < k || x.keep?.includes(c.id));
-  const strat: Candidate[] = keep(oldS, 3); const build: Candidate[] = keep(oldB, 1);
+  const noBuild = x.builders === false; const nStrat = noBuild ? 9 : 6;
+  const strat: Candidate[] = keep(oldS, noBuild ? 4 : 3); const build: Candidate[] = noBuild ? oldB.filter(c => x.keep?.includes(c.id)) : keep(oldB, 1);
   const has = (g: object) => [...strat, ...build].some(c => same(c.genes, g));
   // Mutants of the best strategists, then newcomers until there are six.
-  for (let tries = 0; strat.length < 6 && tries < 60; tries++) {
+  for (let tries = 0; strat.length < nStrat && tries < 80; tries++) {
     // The first generation is all newcomers; later ones breed from the best two, with the sixth place left to a newcomer.
-    const parent = oldS.length && strat.length < 5 && tries < 40 ? strat[Math.floor(r() * Math.min(2, strat.length))] : null;
+    const parent = oldS.length && strat.length < nStrat - 1 && tries < 50 ? strat[Math.floor(r() * Math.min(2, strat.length))] : null;
     // Newcomers alternate between the two worlds, so crypto and the other Lighter markets both get candidates.
     const g = parent ? mutateStrategist(parent.genes as StrategistGenes, r) : { ...randomStrategist(r), world: WORLDS[strat.length % 2] }; if (has(g)) continue;
     strat.push(score({ id: id(), name: newName(), type: "strategist", genes: g, gen: x.gen, ...(parent ? { parent: parent.name } : {}) }));
   }
   // Bot builders: the best one stays; a new market or a new bot for the others.
-  for (let tries = 0; build.length < 3 && x.markets.length && tries < 40; tries++) {
+  for (let tries = 0; !noBuild && build.length < 3 && x.markets.length && tries < 40; tries++) {
     const parent = oldB.length && build[0] && tries < 20 ? build[0] : null; const pg = parent?.genes as BuilderGenes | undefined;
     const g: BuilderGenes = pg ? (r() < 0.5 ? { kind: pg.kind, sym: pickOf(r, x.markets) } : { kind: pickOf(r, KINDS.filter(k => k !== pg.kind)), sym: pg.sym }) : { kind: pickOf(r, KINDS), sym: pickOf(r, x.markets) };
     if (has(g)) continue; build.push(score({ id: id(), name: newName(), type: "builder", genes: g, gen: x.gen, ...(parent ? { parent: parent.name } : {}) }));

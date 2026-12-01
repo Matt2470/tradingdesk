@@ -100,7 +100,8 @@ see "Stop and ask".
 | `web/index.html`, `web/app.js`, `web/app.css` | The dashboard. Plain JS, no libraries, works offline. | the API only |
 | `web/portraits.js` | The participants' portraits: original chibi "Silicon Valley tech kids" (owner, 2026-11-27) drawn as SVG in code, redrawn after the owner's reference sheet (2026-11-29: "redesign them all; the kids must have these dimensions and style"): the build of a squat satyr (a huge boxy head as wide as the body, no neck, a short square body with a belt, very short legs, short arms at the sides, dot eyes under one heavy scowl) on plain parchment, the kids are new designs on the satyr template (owner: "use the satyr as the template ... not your original pictures"): wild spiky hair, pointed ears, sideburns, a sleeveless tunic in the seat colour, a leather cross-strap, a studded belt, wristbands, ragged fur shorts; a devil is a red demon (curled black horns, pointed ears, a bat wing, a tail), a hired devil (`hired: true`) a succubus (lilac skin, white ponytail, red horns, tiara), an angel a griffin (feathered head, yellow beak, tan wing, talons); no weapons or gadgets; a picture the owner puts in `web/portraits/` (named `stocks-bull.jpg`, `crypto-bear-evil.png`, `stocks-bull-2.webp`, ...) replaces the drawing. | nothing |
 | `scripts/engine.ts` | Headless run for GitHub Actions: one tick and one refresh, then copies the bots' public files for the bot-data branch. | pipeline |
-| `.github/workflows/bots.yml` | The GitHub workflow: every 15 minutes, restore state and prices, `bun run engine`, publish to `bot-data`. | — |
+| `.github/workflows/bots.yml` (copied from `deploy/github-workflow-bots.yml` by `github-update.bat`) | The GitHub workflow: one run of about 5.5 hours that runs `scripts/github-loop.sh` (a check every 15 minutes, skipped when the PC just checked, then it starts the next run); the hourly schedule only restarts the chain. | — |
+| `scripts/github-loop.sh` | The GitHub loop: fetch bot-data, skip the round if it changed in the last 10 minutes, else restore state, `bun run engine --publish`, push with the lease; at the end `gh workflow run` starts the next run. | — |
 | `scripts/doctor.ts`, `scripts/smoke.ts`, `scripts/check-claude-md.ts`, `scripts/make-fixtures.ts`, `scripts/research.ts`, `scripts/compare-exits.ts` | Checks, synthetic test data, and research scripts that only print. | src |
 | `config/settings.json`, `config/universe.json` | Everything the owner may tune: costs, gate, bot sizing, risk limits, symbol list. | — |
 | `config/lighter-crypto.json` | Crypto tickers on Lighter that Catalina may trade (only while liquid there). The owner may edit it. | — |
@@ -283,11 +284,13 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
      `competition.recruitNames`) in the same seat with a fresh loan. `data/bot/roster.json` keeps the names used, the
      fired bots' records and, per seat, the chart-strategy pairs fired bots used: a recruit may not use them;
    - the loan has no interest and never grows (owner, 2026-11-23: "the bots can't owe money ... we are not an infinite
-     bank"); badges and the owner's "Send profits" (`payOut`, also after the loan is repaid) pay it;
+     bank"); badges and the owner's "Send profits" (`payOut`, also after the loan is repaid) pay it (superseded on
+     2026-12-01 by 8zc: 1% interest a week on the debt, from the account, paid to the bank; the debt still never grows);
    - tiers from the best streak of badges in a row: Pro at `tiers[0]` (4), Master at `tiers[1]` (8), Experienced
      trader at `tiers[2]` (12). A title once earned stays; the goal is four Experienced traders;
    - weekend pause, Friday 22:00 to Monday 00:00 Madrid time (`inWeekendPause`): everything is closed (reason
-     "weekend"), orders cancelled, nothing opens.
+     "weekend"), orders cancelled, nothing opens (superseded on 2026-12-01 by 8zc: no weekend pause from
+     `alwaysOpenFrom` unless `competition.weekendPause`).
    The accountant replaces the circuit breaker for these bots (they never halt). `index` (100 at hiring) moves only with
    trading, never with the accountant's money, and is what % returns come from. Monthly standings (Madrid months): most
    badges, ties to the best % return, then fewest saves. Each bot trades only its `playbook` (`pickPlaybook` in
@@ -300,7 +303,7 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    only strategy on each chart is `twinStrategy(twinId(key, id, rate))` from `src/bot/bot.ts`: it enters when
    `unitHash(chart and bar)` is below `rate`, the real strategy's signals per bar on the newer data, so it is the same
    every run (idempotent). It never touches the bot's money. A new twin starts with every recruit.
-8i. **The weekend pause is in the selection too.** `shortlistFor` passes `paused` (one flag per bar, from `barEndMs` and
+8i. **The weekend pause is in the selection too** (8zc: only while `competition.weekendPause` is on). `shortlistFor` passes `paused` (one flag per bar, from `barEndMs` and
    `inWeekendPause`) to every backtest that picks a competition bot's strategies and charts (`BtOpts.paused` in
    `src/core/backtest.ts`: a position open when a pause starts closes at that bar's open, reason "weekend"; nothing
    opens during it). The screens' tests (`evalSymbol`) do not pause.
@@ -370,10 +373,10 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    1 per deed held, 1 per green week. Four branches (Gadgets, Techniques, Skills, Fortune) of four genes, each needing the
    one before, later ones only in later eras; two era-IV capstones need the top of two branches. The bot spends its own
    points on the branch its results need (owner's choice): too few trades, Gadgets; a drop over 8%, Skills; under 45% won,
-   Techniques; otherwise Fortune. The owner can plan a gene (`POST /api/gene {bot, gene, yes}`, kept in the owner's answers
+   Techniques; otherwise Fortune. The owner could plan a gene (until 8zc; plans are no longer read) (`POST /api/gene {bot, gene, yes}`, kept in the owner's answers
    as `gene-<bot>-<gene>`); the trading check copies plans into `genes.json` (`plans`) so GitHub follows them, takes the
    genes it needs first, and the bot saves its points for the plan. Picks are saved only by the trading check; a recruit
-   starts a new genome. **Visual first** (owner's choice): genes do NOT change how a participant trades yet.
+   starts a new genome. **Visual first** (owner's choice): genes did NOT change how a participant traded (until 8zc: every player trades with its genes now).
    **Devils and angels** (owner, 2026-11-27: "strategist, devil and angel are the evolutions of the trader that take
    better decisions about trading. They are not suggestions of more risk or less risk ... it is all about genes"; answers:
    participant + mutations, the owner presses Hire, weekly gene tests, Pionex bots removed for participants).
@@ -509,6 +512,51 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    marked not listed and retried after 7 days. `loadLighterOnly` serves 15m and 30m (built from 15m) from it, so the
    crypto world's Lighter-only charts are 15m, 30m, 1h and 4h. Binance spot prices are close to Lighter's, not identical.
    `settings.binance15m: false` turns it off.
+8zc. **The owner's review** (2026-12-01 evening, `docs/obsidian/40 Owner review 2026-12-01.md`). Safety copy first:
+   `backups/TradingDesk-backup-2026-12-01-evening.zip`. Changes, one by one:
+   - **GitHub**: the "*/15" schedule ran about 3 times a day. `scripts/github-loop.sh` keeps one run going for about 5.5
+     hours with its own 15-minute rounds (at +6 minutes, after the PC's +1), skips a round when bot-data changed in the
+     last 10 minutes (the PC is awake), publishes with `--force-with-lease`, and starts the next run (`actions: write`).
+   - **Binance for every crypto timeframe**: `fetchBinance(s, tf)` (1m 3 days, 5m 20, 15m 60, 1h 365; 900 calls a check at
+     most) for the universe coins, the Lighter-only coins and the scalp list; `loadBinance` (30m from 15m, 4h from 1h) is
+     tried first by `loadCached` (crypto), `loadScalp` and `loadLighterOnly`. Lighter stays for stocks, gold and coins
+     Binance does not list. With no player in the market world (`slowMarket`) its Lighter and Yahoo bars refresh hourly.
+     Every crypto player trades every crypto Lighter lists (`wide`), Lighter-only coins get 1m/5m scalp charts.
+   - **24/7**: `competition.weekendPause` false and `dayEndRule` false (step options `weekendPause`, `dayEnd`); backtests
+     have no pause; replays use `weekendPaused(t, competition)`, so weekends before `alwaysOpenFrom` keep their pause.
+   - **Free trading for a month**: `freeTradingUntil` 2026-12-31T23:00Z.
+   - **Guard per player** (`playerCheck`, `GUARD_BY_TIER` in `src/bot/desk.ts`): daily stop 6/9/12/15% and risk halving
+     12/18/24/30% under its best by tier (Rookie..Experienced); the correlation cap only for rookies. The desk index is
+     still kept (thresholds off). Off while free trading. Flatten reason "player-stop".
+   - **Interest** (`competition.interestPctWeek` 1): at each weekly check from `alwaysOpenFrom`, 1% of the debt is taken
+     from the account and paid to the bank (`interestPaid`, `bankOf().interest`, in `reconcile`); the debt never grows.
+   - **Levels** (owner: "if they already pay the accountant the loan, they can keep the money and be more aggressive"):
+     once the loan is repaid (`debtFree`), reaching `level` (500, then +250 each time) is a badge with nothing closed and
+     no money moved (decision "level"); "Send profits" resets the level to 2x the grant. Bold style risks 3% when debt-free.
+   - **Great trades**: a whole trade of half the grant or more is +1 DNA (`GeneStats.bigTrades`), an 8th medallion
+     ("Great trades") and XP (`xpOf` in `src/bot/fame.ts`: 10 a trade, +15 a winner, 100 a badge, 150 a great trade, +300
+     when it made the whole grant, 5 a star; level n at 100 x n^2).
+   - **Everyone trades with genes**: participants use `genePlan` like hired kin. Pools are every same-world player's short
+     list ("share their strategies"); the anti-copy rule is gone. Owner gene plans are no longer read; `/api/gene` refuses.
+   - **Style genes** (branch "style", cost 0, one per group: risk, fast exit, trail, take-profits, entries, scalping;
+     `styleOf`, `styleMutations`): every Monday `styleWeek` replays the last 14 days with the genome and 4 one-change
+     mutations and keeps a mutation only when it did at least 0.5 points better (`BotState.styleTest`). Devils get one
+     random style mutation. They set risk, `fastR`/`fastExit`, `trailAtr`, take-profit scale, `maxSlipAtr`, scalp-first.
+   - **Probes** (`competition.probes` 3, `probesFor`, `BotState.probes`): untested chart-and-strategy pairs at half risk
+     (`riskScale`); kept after 3 whole trades that made money, dropped when they lost, swapped after 7 days with no trade.
+   - **Duels**: a week with no trade on either side is no contest (no points); if only one traded it wins.
+   - **Guild**: `breed({ builders: false })`, nine strategists, the best four kept.
+   - **Seats left empty**: `competition.emptySeats` (stocks-bull, stocks-bear): when that player is fired its record goes
+     to `roster.fired` and the seat to `roster.closed`; `participants()` leaves closed seats out. Lucas was fired by the
+     owner's order the same evening.
+   - **Bank**: `bankOf().lost` also counts a fired player still in its seat (Nico's $21.02 was missing); fired events carry
+     everything handed back. `bankStatements` (scoreboard) gives the Bank screen its daily statements (loans, repayments,
+     delivered profit, interest, prizes, players leaving), newest first, with the balance after each day.
+   - **Screens**: menu Play (Competition, Players, Guild) and Behind the scenes (Accountant, Bank, Strategies). The
+     profile holds everything of one player (trades, summary charts, probes, money and books, genes with the style genes,
+     twins with their buttons); `#bot`, `#evolution` and `#twins` redirect. Players lists only funded players. The
+     Competition screen opens with the office: original pixel art drawn in code (`officeHub`, `drawOffice`), players at
+     desks with thought bubbles, the board of today's results, the accountant by the vault, and "The day ahead".
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

@@ -94,9 +94,9 @@ describe("a hired evil twin: the accountant runs its books", () => {
 });
 describe("era stars, fame and deeds", () => {
   const base = { id: "a", name: "A", badges: 0, streak: 0, bestStreak: 0, tiers: [4, 8, 12], trades: [] as { pnl: number; exitDate: string }[], daily: {} as Record<string, number>, duelsWon: 0, weekly: [] as number[] };
-  test("7 medallions with 3 stars in each of 4 eras; only reached eras count", () => {
+  test("8 medallions with 3 stars in each of 4 eras (great trades added 2026-12-01); only reached eras count", () => {
     const e = erasOf({ ...base, trades: Array.from({ length: 12 }, (_, i) => ({ pnl: i % 2 ? 6 : -2, exitDate: `2026-11-${10 + i}` })) });
-    expect(e.eras).toHaveLength(4); expect(e.eras.every(x => x.medallions.length === 7)).toBe(true);
+    expect(e.eras).toHaveLength(4); expect(e.eras.every(x => x.medallions.length === 8)).toBe(true);
     expect(e.eras[0].unlocked).toBe(true); expect(e.eras[1].unlocked).toBe(false); expect(e.eras[1].stars).toBe(0);
     expect(e.eras[0].medallions.find(m => m.id === "trades")!.stars).toBe(1); expect(e.eras[0].medallions.find(m => m.id === "bestTrade")!.stars).toBe(1);
     expect(e.fame).toBe(e.eras[0].fame);

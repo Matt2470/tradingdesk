@@ -25,6 +25,6 @@ flowchart TD
 | **Angel** | Grown from a hired devil's genes (or the improved engine of a hired evil twin); every Monday it tests genomes one change away on the last 14 days and keeps the best. |
 | **Good** | The owner joins a hired evil (or hired devil) with its own angel: one unique player on the evil's account with the angel's engine/genes; only a random twin. Named like "The Good of Trailing Bulls". |
 
-All follow the same rules: loan, badge, stop line, day-end rule, weekend pause, funding, wick guard.
+All follow the same rules: loan, badge, stop line, interest, funding, wick guard, 24/7. Everything about them is now in their participant's profile (the Twins part); their job is to find better strategies and genes.
 
 See [[17 Genes]], [[03 Owner controls]].

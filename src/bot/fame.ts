@@ -12,16 +12,18 @@ export interface Medallion { id: string; name: string; icon: string; unit: strin
 export interface Era { level: number; name: string; unlocked: boolean; medallions: Medallion[]; stars: number; fame: number }
 export interface Deed { id: string; name: string; text: string; holder: string; d: string; value?: number; fame: number }
 export interface FameInput {
-  id: string; name: string; badges: number; streak: number; bestStreak: number; tiers: number[];
+  id: string; name: string; badges: number; streak: number; bestStreak: number; tiers: number[]; /** The grant (a great trade makes half of it). */ grant?: number;
   trades: { pnl: number; exitDate: string }[]; daily: Record<string, number>; duelsWon: number; weekly: number[];
 }
 
-// [main badges in a row, trades closed, winning trades, green days, green weeks, best trade (USD), duels won] per era.
+// [main badges in a row, trades closed, winning trades, green days, green weeks, best trade (USD), duels won, great trades] per era.
+// Great trades (owner review 2026-12-01: "if they do a great trade and they double or triple ... rewarded with stars, gene
+// points and xp"): whole trades that made at least half the grant.
 const GOALS: [number, number, number][][] = [
-  [[1, 2, 4], [10, 25, 50], [5, 15, 30], [3, 7, 15], [1, 2, 4], [5, 15, 40], [1, 2, 3]],
-  [[5, 6, 8], [75, 120, 200], [40, 60, 100], [20, 30, 45], [5, 7, 10], [50, 80, 125], [4, 6, 8]],
-  [[9, 10, 12], [250, 350, 500], [120, 170, 250], [55, 70, 90], [12, 15, 20], [150, 200, 300], [10, 12, 15]],
-  [[13, 14, 16], [600, 800, 1000], [300, 400, 500], [100, 130, 160], [24, 30, 40], [350, 450, 600], [18, 22, 26]],
+  [[1, 2, 4], [10, 25, 50], [5, 15, 30], [3, 7, 15], [1, 2, 4], [5, 15, 40], [1, 2, 3], [1, 2, 3]],
+  [[5, 6, 8], [75, 120, 200], [40, 60, 100], [20, 30, 45], [5, 7, 10], [50, 80, 125], [4, 6, 8], [4, 6, 8]],
+  [[9, 10, 12], [250, 350, 500], [120, 170, 250], [55, 70, 90], [12, 15, 20], [150, 200, 300], [10, 12, 15], [10, 13, 16]],
+  [[13, 14, 16], [600, 800, 1000], [300, 400, 500], [100, 130, 160], [24, 30, 40], [350, 450, 600], [18, 22, 26], [18, 22, 26]],
 ];
 const KINDS = [
   { id: "badges", name: "Badges in a row", icon: "badge", unit: "in a row" },
@@ -31,17 +33,25 @@ const KINDS = [
   { id: "greenWeeks", name: "Green weeks", icon: "calendar", unit: "weeks" },
   { id: "bestTrade", name: "Best single trade", icon: "gem", unit: "USD" },
   { id: "duels", name: "Duels won", icon: "swords", unit: "duels" },
+  { id: "greatTrades", name: "Great trades", icon: "gem", unit: "trades" },
 ];
 /** Fame per star: the main medallion is worth more, and later eras more again. */
 const starFame = (era: number, main: boolean) => (main ? 50 : 35) * (era + 1);
 export const BADGE_FAME = 200, DEED_FAME = 300;
+/** Experience (owner review 2026-12-01): 10 per closed trade, 15 more per winner, 100 per badge, 150 per great trade (half
+ *  the grant or more) and 300 more when it made the whole grant, 5 per star. Level n needs 100 x n x n XP in all. */
+export function xpOf(x: { trades: { pnl: number }[]; badges: number; stars: number; grant?: number }): { xp: number; level: number; next: number; from: number } {
+  const g = x.grant ?? 250; const great = x.trades.filter(t => t.pnl >= g / 2).length, huge = x.trades.filter(t => t.pnl >= g).length;
+  const xp = 10 * x.trades.length + 15 * x.trades.filter(t => t.pnl > 0).length + 100 * x.badges + 150 * great + 300 * huge + 5 * x.stars;
+  const level = Math.floor(Math.sqrt(xp / 100)) + 1; return { xp, level, from: 100 * (level - 1) ** 2, next: 100 * level ** 2 };
+}
 
 /** A bot's progress in each era, its stars and its fame (without deeds). */
 export function erasOf(x: FameInput): { eras: Era[]; stars: number; fame: number } {
   const days = Object.keys(x.daily).sort(); let greenDays = 0;
   for (let i = 1; i < days.length; i++) if (x.daily[days[i]] > x.daily[days[i - 1]] + 1e-9) greenDays++;
   const values = [x.bestStreak, x.trades.length, x.trades.filter(t => t.pnl > 0).length, greenDays, x.weekly.filter(w => w > 0).length,
-    Math.max(0, ...x.trades.map(t => t.pnl)), x.duelsWon];
+    Math.max(0, ...x.trades.map(t => t.pnl)), x.duelsWon, x.trades.filter(t => t.pnl >= (x.grant ?? 250) / 2).length];
   const reached = x.tiers.filter(t => x.bestStreak >= t).length; // tiers reached at least once
   const eras = GOALS.map((goals, level) => {
     const unlocked = level <= reached;

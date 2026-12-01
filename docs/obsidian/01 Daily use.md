@@ -20,13 +20,20 @@ Back to [[00 TradingDesk - Home]]
 Others: `setup.bat` (first install), `remove-from-startup.bat` (stop starting with Windows).
 
 ## When the PC sleeps
-GitHub runs the bots every 15 minutes (`.github/workflows/bots.yml`), on its own copy, and publishes the result on the
-`bot-data` branch. When the PC wakes up it picks up from there. They take turns with a lease, so a bot is never stepped
-twice. GitHub's schedule is unreliable (it runs late or skips hours); see [[30 Audit 2026-12-01]].
+GitHub runs the bots on its own copy and publishes the result on the `bot-data` branch. When the PC wakes up it picks
+up from there. They take turns with a lease, so a bot is never stepped twice.
+
+Since the review (1 Dec 2026): GitHub only ran the old "every 15 minutes" schedule about three times a day. Now one
+GitHub run stays on for about 5.5 hours and checks the bots every 15 minutes itself (`scripts/github-loop.sh`); it skips
+a round when the PC has just checked, and at the end it starts the next run. An hourly schedule restarts the chain if it
+ever breaks. To start it at once: GitHub → Actions → Bots → **Run workflow**.
 
 ## Safety copy
-`backups/TradingDesk-backup-2026-12-01.zip` holds the code, settings, the bots' state and your answers as of 1 Dec 2026
-06:00. `RESTORE.txt` inside says how to go back. The code is also in Git history on GitHub.
+- `backups/TradingDesk-backup-2026-12-01.zip`: 1 Dec 2026, 06:10 (before the audit).
+- `backups/TradingDesk-backup-2026-12-01-evening.zip`: 1 Dec 2026, 19:20 (before the review sprint).
+
+Each holds the code, settings, the bots' state, your answers and the last screens. `RESTORE.txt` inside says how to go
+back. The code is also in Git history on GitHub.
 
 ## Checks (for Claude)
 `bun run check` = unit tests + smoke run of every screen on synthetic data + docs check. A change is not finished until

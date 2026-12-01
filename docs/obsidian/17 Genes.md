@@ -5,9 +5,9 @@ tags: [tradingdesk, genes]
 Back to [[00 TradingDesk - Home]]
 
 ## DNA points
-2 at birth, +1 per badge, +2 per era reached, +1 per deed held, +1 per green week.
+2 at birth, +1 per badge (level badges too), +2 per era reached, +1 per deed held, +1 per green week, +1 per great trade.
 The bot spends them on the branch its results need: too few trades → Gadgets; a drop over 8% → Skills; under 45% won
-→ Techniques; otherwise Fortune. The owner can plan a gene; the bot then saves for it.
+→ Techniques; otherwise Fortune. The players choose their own genes (planning by the owner was removed on 1 Dec 2026).
 
 ## The tree
 Each gene needs the one before it in its branch. Era = the earliest era it can be taken (0 = Rookie). Cost in DNA points.
@@ -35,5 +35,19 @@ Each gene needs the one before it in its branch. Era = the earliest era it can b
 
 Leverage never changes with genes (always under 3:1).
 
-The participants' own genes are visual; devils, angels, hired kin and Goods **trade with their genes**.
+Since 1 Dec 2026 **every player trades with its genes**.
+
+## Style genes: the players' own rules (1 Dec 2026)
+No DNA needed, one per group. Every Monday each player replays the last 14 days with its rules and with four one-change
+mutations, and keeps a mutation only when it would have done at least 0.5 points better. Devils get one random style
+mutation, so new ideas keep appearing.
+
+| Group | Choices (the desk's default otherwise) |
+|---|---|
+| Risk | Careful 1.5% · Bold 2.5% (3% once the loan is repaid) |
+| Fast exit | Early exit at 0.5R · Patient (no fast exit) |
+| Trailing stop | Tight 2 ATR · Wide 4 ATR |
+| Take-profits | Quick profits 0.75/1.5/2.25R · Big targets 1.5/3/4.5R |
+| Entries | Strict (0.25 ATR) · Chaser (no limit) |
+| Scalping | Scalper at heart (1m and 5m charts first) |
 Source: `src/bot/genes.ts`. See [[16 Twins, devils, angels and Goods]].
