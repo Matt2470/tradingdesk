@@ -308,7 +308,8 @@ main>.game.plain{padding-top:28px}
 .pf-other span{font:600 13px/1.1 var(--serif);font-variant:small-caps}
 .hirebar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border:1px dashed #8C2F2F;border-radius:6px;background:rgba(140,47,47,.08)}
 .hirebar button{background:#8C2F2F;color:#fff}
-@media (max-width:1300px){.pf{grid-template-columns:220px 1fr 54px 1fr}.pf-right{grid-column:1/-1}}
+/* Five columns need about 1,120px of content (a 1,420px window with the rail): below that the account column wraps (audit 2026-12-01: at 1360px it was cut off). */
+@media (max-width:1420px){.pf{grid-template-columns:220px 1fr 54px 1fr}.pf-right{grid-column:1/-1}}
 @media (max-width:900px){.pf{grid-template-columns:1fr}.pf-tabs{flex-direction:row}}
 .hname .evilname{display:block;font-size:13px;letter-spacing:.06em}
 .pf-trades{margin-top:22px}.pf-trades h3{font-size:17px;margin:14px 0 8px}.pf-trades table{width:100%}
@@ -365,3 +366,15 @@ td.why{max-width:46ch}td.why .small{color:var(--muted);line-height:1.35}
 .gn-clone.soon{background:#24303B;color:#A3AFB9}.genes-cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}.genes-cmp h4{margin:0 0 6px;font:600 14px/1.2 var(--text)}.genechips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.gchip{font-size:12.5px;border:1px solid rgba(216,183,106,.45);border-radius:12px;padding:2px 9px;color:#F1DCA0}
 .pf-strat{margin:22px 0}.pf-strat table td{vertical-align:top}.pf-lean{font-size:15.5px}.pf-fire{margin:14px 0 0}button.danger{background:#7A1E22;color:#fff;border:1px solid #C8283C}button.danger:hover{background:#9E2730}
 .goldbtn{background:#B8873A;color:#14100A;border:1px solid #F2C94C;font-weight:600}.goldbtn:hover{background:#D9A73A}.closebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.hirebar.fuse{border-color:#D9A73A}.twinduel.good{border-color:#D9A73A}
+
+/* Today on the desk (audit, 2026-12-01): a strip of headlines under the Hall. */
+.headlines h2{margin-top:26px}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.hl{background:var(--g-panel,#132331);border:1px solid var(--g-line,#2C3B48);border-left:4px solid var(--line);border-radius:6px;padding:10px 14px}
+.hl p{margin:4px 0 0;line-height:1.45}
+.hl-label{font-size:12.5px;color:var(--muted)}
+.hl-good{border-left-color:var(--gain)} .hl-bad{border-left-color:var(--loss)} .hl-warn{border-left-color:var(--warn)} .hl-calm{border-left-color:#5FC7C0}
+.hl.click{cursor:pointer;color:inherit;text-decoration:none;display:block} .hl.click:hover{border-color:#5FC7C0}
+.hl-meter{display:block;height:6px;border-radius:3px;background:#22313F;margin-top:6px;overflow:hidden}
+.hl-meter i{display:block;height:100%;background:var(--gain)}
+.hire-status{border-left:4px solid #5FC7C0}.hire-status.blocked{border-left-color:var(--warn)}

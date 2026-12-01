@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 // Local dashboard server. Listens on 127.0.0.1 only: nothing here is reachable from the network.
 import { join, normalize } from "node:path";
 import { ROOT, P, settings, readJson, writeJson, universe } from "./config";
-import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition } from "./pipeline";
+import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition, goodRecord, deskFull } from "./pipeline";
 import { answer, ANSWERS } from "./bot/office";
 import { STRATEGIES } from "./core/strategies";
 import { GENES } from "./bot/genes";
@@ -13,6 +13,8 @@ const offline = process.argv.includes("--offline");
 const st = settings(); const port = Number(process.env.TD_PORT ?? st.port); const url = `http://127.0.0.1:${port}`;
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 /** Start a check now for an order from the owner (or right after the one already running). */
+/** The newest `room` items, newest first (none when there is no room). */
+const newest = <T,>(xs: T[], room: number): T[] => xs.slice(Math.max(0, xs.length - Math.max(0, room))).reverse();
 function checkSoon() { const go = () => refresh({ fetch: !offline }).catch(() => null); const busy = checkingSince(); setTimeout(() => { if (busy) refresh({ fetch: false }).finally(go); else go(); }, 50); }
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
 
@@ -41,13 +43,20 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   // The Players Guild: this generation's candidates, the bank, the owner's orders and the guild's hires.
   "/api/guild": () => { const g = readJson(GUILD(), null); const answers = readJson<Record<string, { answer: string }>>(ANSWERS(), {}); const r = readRoster();
     return { guild: g, bank: bankOf(), grant: settings().competition.startGrant, ordered: Object.keys(answers).filter(k => k.startsWith("hire-guild-") && answers[k].answer === "yes").map(k => k.slice(11)),
+      // Fired players with a good record (they delivered a profit to the bank): their last trade, why they were fired, and a Rehire button.
+      players: competitors(settings()).length, maxPlayers: settings().competition.maxPlayers, deskFull: deskFull(), maxGuild: settings().competition.maxGuild,
+      fired: newest(r.fired.filter(f => goodRecord(f) && !f.rehired), settings().competition.maxGuild - ((g as { candidates?: unknown[] } | null)?.candidates?.length ?? 0)).map(f => { let why = f.why, lastPnl = f.lastPnl;
+        if (why == null && f.file) { const old = readJson<{ fired?: { reason?: string }; trades?: { exitDate: string; pnl: number; symbol: string; entryDate: string }[] } | null>(join(P.bot, f.file), null);
+          why = old?.fired?.reason ?? ""; const byTrade = new Map<string, { exitDate: string; pnl: number }>(); for (const t of old?.trades ?? []) { const k = `${t.symbol}|${t.entryDate}`; const w = byTrade.get(k); byTrade.set(k, { exitDate: w && w.exitDate > t.exitDate ? w.exitDate : t.exitDate, pnl: (w?.pnl ?? 0) + t.pnl }); }
+          lastPnl = +([...byTrade.values()].sort((x, y) => (x.exitDate < y.exitDate ? -1 : 1)).at(-1)?.pnl ?? 0).toFixed(2); }
+        return { key: `rehire-${f.slot}-${f.recruit}`, slot: f.slot, name: f.name, badges: f.badges, bestStreak: f.bestStreak, tier: f.tier, trades: f.trades, delivered: f.delivered ?? 0, returned: f.returned ?? 0, lastPnl: lastPnl ?? 0, why: why ?? "", hiredAt: f.hiredAt, firedAt: f.firedAt, side: f.genes?.side ?? null, world: f.genes?.world ?? null, ordered: answers[`rehire-${f.slot}-${f.recruit}`]?.answer === "yes" }; }),
       hired: [...(r.guild ?? []).filter(h => !h.kin).map(h => ({ id: h.id, cand: h.cand, name: h.name, hiredAt: h.hiredAt, firedAt: h.firedAt ?? null, type: "strategist" })), ...(r.evil ?? []).filter(h => h.style === "angel").map(h => ({ id: h.id, cand: h.key.slice(11), name: h.name, hiredAt: h.hiredAt, firedAt: h.firedAt ?? null, type: "builder" }))] }; },
   // Pictures the owner put in web/portraits/ to replace the drawn portraits.
   "/api/portraits": () => { try { return readdirSync(join(ROOT, "web", "portraits")).filter(f => /\.(png|jpe?g|webp)$/i.test(f)); } catch { return []; } },
   // The owner hires an evil twin (or takes the order back before the next check). Kept with the owner's answers on this PC.
   "/api/hire": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { key?: string; yes?: boolean } | null;
-    if (!b || typeof b.key !== "string" || !/^hire-(evil-[a-z-]+-\d+(-g\d+)?|guild-g\d+-\d+|(devil|angel)-[a-z0-9-]+-\d+-\d+)$/.test(b.key) || typeof b.yes !== "boolean") return { error: "send {key, yes}" };
-    const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); answers[b.key] = { answer: b.yes ? "yes" : "no", at: new Date().toISOString().slice(0, 16) }; writeJson(ANSWERS(), answers); return { ok: true, key: b.key, answer: answers[b.key].answer }; },
+    if (!b || typeof b.key !== "string" || !/^(hire-(evil-[a-z-]+-\d+(-g\d+)?|guild-g\d+-\d+|(devil|angel)-[a-z0-9-]+-\d+-\d+)|rehire-[a-z0-9-]+-\d+)$/.test(b.key) || typeof b.yes !== "boolean") return { error: "send {key, yes}" };
+    const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); answers[b.key] = { answer: b.yes ? "yes" : "no", at: new Date().toISOString().slice(0, 16) }; writeJson(ANSWERS(), answers); if (b.yes) checkSoon(); return { ok: true, key: b.key, answer: answers[b.key].answer }; },
   // The owner plans a gene for a player (or takes the plan back). Kept with the owner's answers on this PC; the next trading
   // check copies the plans into bot/genes.json, and the player saves its DNA for it (src/bot/genes.ts).
   "/api/gene": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { bot?: string; gene?: string; yes?: boolean } | null;
@@ -82,10 +91,22 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
 
 if (await alreadyRunning()) { if (process.argv.includes("--open")) openWindow(); console.log("TradingDesk is already running."); process.exit(0); }
 
+const OWN = (h: string) => h === `127.0.0.1:${port}` || h === `localhost:${port}`;
+/** The request comes from this PC's dashboard: the address it asked for is this server, and a page that sends an order
+ *  (anything but GET) is the dashboard itself. Requests from scripts on this PC send no Origin and are allowed. */
+function sameMachine(req: Request): boolean {
+  if (!OWN(req.headers.get("host") ?? "")) return false;
+  if (req.method === "GET" || req.method === "HEAD") return true;
+  const o = req.headers.get("origin"); if (!o) return true;
+  try { return OWN(new URL(o).host); } catch { return false; }
+}
 Bun.serve({
   port, hostname: "127.0.0.1", idleTimeout: 180, // a full price update takes longer than Bun's 10 s default
   async fetch(req) {
     const u = new URL(req.url);
+    // Only this PC's own dashboard may use the API (audit 2026-12-01): another web page open in the browser could
+    // otherwise send "fire", "hire" or "close" to 127.0.0.1, or reach it through a look-alike address (DNS rebinding).
+    if (u.pathname.startsWith("/api/") && !sameMachine(req)) return json({ error: "refused: requests must come from the TradingDesk page on this PC" }, 403);
     const h = routes[u.pathname];
     if (h) { try { return json(await h(u, req)); } catch (e) { return json({ error: (e as Error).message }, 500); } }
     if (u.pathname.startsWith("/api/")) return json({ error: "unknown route" }, 404);

@@ -8,7 +8,16 @@ import { sma, ema, rsi, atr, highest, lowest, stdev, efficiency, supertrend, mac
 export interface Bar { d: string; o: number; h: number; l: number; c: number; v: number }
 export interface Ctx { n: number; d: string[]; o: Series; h: Series; l: Series; c: Series; v: Series; ind: (key: string, make: () => Series) => Series; memo: <T>(key: string, make: () => T) => T }
 
+/** One context per bars array (audit 2026-12-01): every strategy, bot, twin and replay on the same chart in one check
+ *  shares its indicators instead of recomputing them. Pure: indicators depend only on the bars. A context is rebuilt if
+ *  the array was changed since (length, last bar or last close differ). */
+const ctxs = new WeakMap<Bar[], { x: Ctx; last: string; c: number }>();
 export function buildCtx(bars: Bar[]): Ctx {
+  const hit = ctxs.get(bars), lb = bars[bars.length - 1];
+  if (hit && hit.x.n === bars.length && hit.last === (lb?.d ?? "") && hit.c === (lb?.c ?? NaN)) return hit.x;
+  const x = makeCtx(bars); ctxs.set(bars, { x, last: lb?.d ?? "", c: lb?.c ?? NaN }); return x;
+}
+function makeCtx(bars: Bar[]): Ctx {
   const cache = new Map<string, unknown>();
   const memo = <T,>(key: string, make: () => T): T => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key) as T; };
   return { n: bars.length, d: bars.map(b => b.d), o: bars.map(b => b.o), h: bars.map(b => b.h), l: bars.map(b => b.l), c: bars.map(b => b.c), v: bars.map(b => b.v), ind: memo, memo };

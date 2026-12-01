@@ -74,7 +74,7 @@ function mutateStrategist(g: StrategistGenes, r: () => number): StrategistGenes 
 }
 const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 
-export interface BreedInput { gen: number; at: string; shortlists: Record<World, Shortlist[]>; markets: string[]; builderTryout: (g: BuilderGenes) => Tryout; usedNames: string[]; prev?: Guild | null; keep?: string[] }
+export interface BreedInput { gen: number; at: string; shortlists: Record<World, Shortlist[]>; markets: string[]; builderTryout: (g: BuilderGenes) => Tryout; usedNames: string[]; prev?: Guild | null; keep?: string[]; /** Most candidates kept (settings competition.maxGuild, at most 30). */ max?: number }
 /** Breed the next generation: keep the best, add mutants of the best and a newcomer; score everyone on the newest data. */
 export function breed(x: BreedInput): Guild {
   const r = rng(x.gen * 7919 + 17); const names = [...(x.prev?.names ?? [])]; const taken = new Set([...x.usedNames, ...names]);
@@ -104,7 +104,9 @@ export function breed(x: BreedInput): Guild {
     const g: BuilderGenes = pg ? (r() < 0.5 ? { kind: pg.kind, sym: pickOf(r, x.markets) } : { kind: pickOf(r, KINDS.filter(k => k !== pg.kind)), sym: pg.sym }) : { kind: pickOf(r, KINDS), sym: pickOf(r, x.markets) };
     if (has(g)) continue; build.push(score({ id: id(), name: newName(), type: "builder", genes: g, gen: x.gen, ...(parent ? { parent: parent.name } : {}) }));
   }
-  const all = [...rank(strat), ...rank(build)]; const top = rank(strat)[0]; // the history follows the best strategist (the two kinds score on different scales)
+  // At most x.max candidates (owner, 2026-12-01: 30 on the guild at most); the ones the owner ordered are always kept.
+  const cap = x.max ?? 30; const ranked = [...rank(strat), ...rank(build)];
+  const all = ranked.length <= cap ? ranked : [...ranked.filter(c => x.keep?.includes(c.id)), ...ranked.filter(c => !x.keep?.includes(c.id))].slice(0, Math.max(cap, (x.keep ?? []).length)); const top = rank(strat)[0]; // the history follows the best strategist (the two kinds score on different scales)
   const history = [...(x.prev?.history ?? []), { gen: x.gen, at: x.at, best: top?.tryout.fitness ?? 0, bestName: top?.name ?? "", avg: all.length ? +(all.reduce((t, c) => t + c.tryout.fitness, 0) / all.length).toFixed(3) : 0 }].slice(-52);
   return { gen: x.gen, at: x.at, candidates: all, history, names: names.slice(-200) };
 }

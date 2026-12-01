@@ -6,11 +6,11 @@ import { synthBars } from "../scripts/make-fixtures";
 
 const T0 = "2026-11-02T10:00";
 describe("the accountant", () => {
-  test("twice the grant: a badge, the profit locked in the award, the loan repaid from it, back to the same grant", () => {
+  test("twice the grant: a badge, the profit delivered (loan first, then the bank), back to the same grant, nothing locked", () => {
     const a = newAccountant(250, T0); track(a, "2026-11-04T10:00", 520); const d = decide(a, 520)!; expect(d.kind).toBe("milestone");
     expect(settle(a, "2026-11-04T10:00", 520, d)).toBe(250);
-    expect(a).toMatchObject({ grant: 250, badges: 1, streak: 1, bestStreak: 1, debt: 0, repaid: 250 }); expect(a.award).toBeCloseTo(20, 6);
-    expect(a.events.map(e => e.kind)).toEqual(["milestone", "repay"]); expect(a.index).toBeCloseTo(208, 6);
+    expect(a).toMatchObject({ grant: 250, badges: 1, streak: 1, bestStreak: 1, debt: 0, repaid: 250, award: 0 }); expect(a.returned).toBeCloseTo(20, 6); expect(a.delivered).toBeCloseTo(270, 6);
+    expect(a.events.map(e => e.kind)).toEqual(["milestone"]); expect(a.index).toBeCloseTo(208, 6);
   });
   test("half the grant with enough award: the award refills it and the streak starts again", () => {
     const a = newAccountant(250, T0); a.debt = 0; a.award = 300; a.streak = 3; a.bestStreak = 3;
@@ -165,9 +165,9 @@ describe("competition rules, second round", () => {
     accrue(a, "2026-11-30T10:00", DEFAULT_RULES_T); expect(a.strikes).toBe(3); expect(decide(a, 300, DEFAULT_RULES_T)).toEqual({ kind: "fired", why: "strikes" });
     expect(a.debt).toBe(250);
   });
-  test("a prize goes into the award, repays the loan first, and the books still balance", () => {
+  test("a prize goes into the account to trade with, and the books still balance", () => {
     const a = newAccountant(250, T0); addBonus(a, T0, 25, "for winning 2026-10");
-    expect(a).toMatchObject({ award: 0, debt: 225, repaid: 25, bonuses: 25 }); expect(reconcile(a, 250, 0)).toBeCloseTo(0, 9);
+    expect(a).toMatchObject({ award: 0, debt: 250, repaid: 0, bonuses: 25 }); expect(reconcile(a, 275, 0)).toBeCloseTo(0, 9);
   });
   test("funding: longs pay when the rate is positive, every full hour, from cash", () => {
     const st2 = settings(); const s = newState(1000, "2000-01-01T00:00");
@@ -216,6 +216,19 @@ describe("replacement timing", () => {
 describe("the accountant never loses on a bot that has earned a badge", () => {
   test("the first badge repays the whole loan, so a later stop costs the accountant nothing", () => {
     const a = newAccountant(250, T0); settle(a, T0, 503, decide(a, 503)!); expect(a.debt).toBe(0);
-    settle(a, "2026-11-05T10:00", 120, { kind: "fired" }); expect(a.writtenOff ?? 0).toBe(0); expect(a.returned).toBeCloseTo(120 + 3, 6);
+    settle(a, "2026-11-05T10:00", 120, { kind: "fired" }); expect(a.writtenOff ?? 0).toBe(0); expect(a.returned).toBeCloseTo(120 + 3, 6); expect(a.delivered).toBeCloseTo(253, 6);
+  });
+});
+
+describe("the wick guard and fired players (owner, 2026-12-01)", () => {
+  test("a wick more than 25% beyond the body is cut to the body; normal wicks stay", async () => {
+    const { guardWicks } = await import("../src/pipeline");
+    const bad = { d: "2026-11-30T19:00", o: 0.00883, h: 0.00890, l: 0.00448, c: 0.00871, v: 1 }; const ok = { d: "x", o: 100, h: 112, l: 90, c: 101, v: 1 };
+    const [g, k] = guardWicks([bad, ok]); expect(g.l).toBe(0.00871); expect(g.h).toBe(0.0089); expect(g.o).toBe(bad.o); expect(k).toBe(ok);
+    expect(guardWicks([{ d: "y", o: 10, h: 14, l: 9.5, c: 10.5, v: 1 }])[0].h).toBe(10.5);
+  });
+  test("a good record means it delivered profit to the bank", async () => {
+    const { goodRecord } = await import("../src/pipeline");
+    expect(goodRecord({ badges: 0, delivered: 0 } as never)).toBe(false); expect(goodRecord({ badges: 1 } as never)).toBe(true); expect(goodRecord({ badges: 0, delivered: 40 } as never)).toBe(true);
   });
 });

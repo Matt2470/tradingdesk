@@ -1,0 +1,33 @@
+---
+tags: [tradingdesk, competition]
+---
+# The competition
+Back to [[00 TradingDesk - Home]]
+
+## Tiers (eras), from badges in a row
+| Era | Title | Badges in a row |
+|---|---|---|
+| I | Rookie | 0 |
+| II | Pro | 4 |
+| III | Master | 8 |
+| IV | Experienced trader | 12 |
+A title once earned stays. The goal: four Experienced traders.
+
+## Duels (weekly, Monday to Sunday Madrid)
+Better index change wins 3 points; within 0.05 points is a draw (1 each). Four players: a 3-week rotation. More players:
+a round robin among those hired by that week (one sits out when odd). Hired evil twins duel their angels.
+
+## Month
+Most badges, then best % return, then fewest saves. The winner gets the 25 USD prize (only from bank profit). The last
+and clearly behind is **hungry**: 2 extra charts.
+
+## Era stars and fame (`fame.ts`)
+Each era has 7 medallions × 3 stars: badges in a row, trades closed, winning trades, green days, green weeks, best single
+trade, duels won. Fame = stars + 200 per badge + 300 per deed held (desk records and firsts). Purely a game layer: never
+changes money or rules.
+
+## Random twin
+Every player has a twin that trades the same charts with random entries at the same rate. If a player does not beat its
+random twin, its results may be luck. Read this before trusting a title.
+
+See [[16 Twins, devils, angels and Goods]].

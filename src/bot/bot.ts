@@ -21,6 +21,7 @@ export interface BotTrade { symbol: string; side: "long" | "short"; strategyId: 
 export interface BotState {
   startedAt: string; startEquity: number; cash: number; peak?: number; halted?: { at: string; reason: string } | null;
   positions: Record<string, BotPosition>; pending: Record<string, BotPending>; last: Record<string, string>;
+  /** The latest bar moment this bot has already lived through (ms). A weekend-pause moment older than it is stale. */ clockMs?: number;
   trades: BotTrade[]; equityCurve: { d: string; equity: number }[]; log: { d: string; msg: string }[];
   /** Heartbeat: when the bot last looked, and what it saw then. */
   checked?: { at: string; markets: number; withStrategy: number; newBars: number; /** "GitHub" or "PC": who ran this check. */ by?: string };
@@ -65,7 +66,7 @@ export interface BotOpts { costBps?: number | ((key: string) => number); now?: n
   /** Pyramid gene: add once to a winning trade after its first take-profit (as much as was sold), the stop staying at break-even. */ pyramid?: boolean;
   /** The owner fired this bot: at its next bar everything is closed and the accountant settles the loan. */ fire?: boolean;
   /** The owner closes these positions (chart keys) at the latest prices. */ closeKeys?: string[];
-  /** The owner sends the profit above the grant to the accountant (while the loan is not repaid). */ payout?: boolean }
+  /** The owner sends the profit above the grant to the accountant (the loan first, then the bank). */ payout?: boolean }
 type Px = (key: string) => number | undefined;
 const sign = (p: { side: "long" | "short" }) => (p.side === "short" ? -1 : 1);
 const findStrategy = strategyById;
@@ -171,10 +172,14 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     const { k, i } = events[e]; const x = ctx[k]; const d = x.d[i]; const cost = costOf(k);
     // The competition's weekend pause (Friday 22:00 to Monday 00:00, Madrid): close everything, cancel orders, open nothing.
     if (paused(events[e].end)) {
+      // A pause moment the bot already lived past (a chart's older bars that arrived late, e.g. the PC and GitHub hold
+      // different data) changes nothing: it must not close positions opened after it. Audit 2026-12-01: Lucas's NBIS
+      // short opened Monday 01:00 was "closed for the weekend" at a Sunday bar that arrived in a later check.
+      if (events[e].end < (s.clockMs ?? 0)) { seen(k, events[e].end, x.c[i]); s.last[k] = d; continue; }
       const open = Object.keys(s.positions);
       for (const q of open) closePos(q, d, lastPx[q] ?? s.positions[q].entry, "weekend", market[q] ? costOf(q) : 0);
       if (open.length || Object.keys(s.pending).length) note(d, `Weekend pause: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled. Trading starts again on Monday.`);
-      s.pending = {}; seen(k, events[e].end, x.c[i]); s.last[k] = d;
+      s.pending = {}; seen(k, events[e].end, x.c[i]); s.last[k] = d; if (events[e].end > (s.clockMs ?? 0)) s.clockMs = events[e].end;
       if (e + 1 < events.length && events[e + 1].end === events[e].end) continue;
       const eq = equityOf(s, px); if (s.accountant) { track(s.accountant, d, eq); accrue(s.accountant, d, rules); }
       s.equityCurve.push({ d: new Date(events[e].end).toISOString().slice(0, 16), equity: +eq.toFixed(2) }); if (s.equityCurve.length > 3000) s.equityCurve.splice(0, s.equityCurve.length - 3000);
@@ -203,7 +208,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
         if (strat && i >= strat.warmup && strat.entry(x, i)) { const atr = I.atr(x, 14)[i]; s.pending[k] = { type: "entry", signalDate: d, strategyId: strat.id, stopDist: strat.stopAtr * atr, signalPx: x.c[i], ...(atr > 0 ? { atr } : {}), ...(strat.stopPrice ? { stopPrice: strat.stopPrice(x, i) } : {}) }; break; }
       }
     }
-    seen(k, events[e].end, x.c[i]); s.last[k] = d;
+    seen(k, events[e].end, x.c[i]); s.last[k] = d; if (events[e].end > (s.clockMs ?? 0)) s.clockMs = events[e].end;
     if (e + 1 < events.length && events[e + 1].end === events[e].end) continue; // finish every bar that closed at this moment first
     payFunding(events[e].end);
     // Day-end rule (owner, 2026-11-27): a bot holding more than the money it has (exposure above its account) does not

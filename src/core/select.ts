@@ -11,6 +11,10 @@ import { STRATEGIES, type Bar } from "./strategies";
 import { runBacktest, judge, type BtOpts } from "./backtest";
 
 export interface SelectMarket { key: string; bars: Bar[]; opt: BtOpts }
+/** Shared backtest results for one check: older-part metrics and the newer part's trade returns, per chart and strategy. */
+export type PickMemo = Map<string, { older: ReturnType<typeof runBacktest>["metrics"]; newer?: number[] }>;
+const memoKey = (m: SelectMarket, testShare: number) => { const p = m.opt.paused; let n = 0; if (p) for (const x of p) if (x) n++;
+  return JSON.stringify([m.key, m.bars.length, m.bars[0]?.d, m.bars.at(-1)?.d, testShare, { ...m.opt, paused: n }]); };
 export interface Candidate {
   id: string; name: string; side: "long" | "short";
   /** Older part: charts where it passed, out of charts tested, and the median profit factor on those. */
@@ -25,19 +29,26 @@ export interface Shortlist { pickedAt: string; testShare: number; maxStrategies:
 
 const median = (v: number[]) => { if (!v.length) return 0; const s = [...v].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
-export function pickShortlist(markets: SelectMarket[], gate: { minTrades: number; minProfitFactor: number }, o: { testShare: number; maxStrategies: number; now?: number; /** Only strategies of this side (a bullish or bearish competition bot). */ side?: "long" | "short"; /** Only strategies this accepts (a guild trader's genes). */ only?: (id: string) => boolean }): Shortlist {
+export function pickShortlist(markets: SelectMarket[], gate: { minTrades: number; minProfitFactor: number }, o: { testShare: number; maxStrategies: number; now?: number; /** Only strategies of this side (a bullish or bearish competition bot). */ side?: "long" | "short"; /** Only strategies this accepts (a guild trader's genes). */ only?: (id: string) => boolean;
+  /** Backtests shared by every bot picking in the same check (same chart, bars, costs and strategy give the same result;
+   *  audit 2026-12-01: with many players each one re-ran them all). Pure memo: the pick is identical with or without it. */
+  memo?: PickMemo }): Shortlist {
   const cands: Candidate[] = [];
   const usable = markets.filter(m => m.bars.length >= 400);
+  // The older part of each chart, sliced once so every strategy shares its indicators (buildCtx keys on the array).
+  const olderOf = new Map(usable.map(m => [m, m.bars.slice(0, Math.floor(m.bars.length * (1 - o.testShare)))]));
   for (const s of STRATEGIES.filter(x => (!o.side || x.side === o.side) && (!o.only || o.only(x.id)))) {
     const pf: number[] = []; let pass = 0; let gw = 0, gl = 0, tn = 0, tsum = 0; const per: NonNullable<Candidate["charts"]> = [];
     for (const m of usable) {
       const cut = Math.floor(m.bars.length * (1 - o.testShare)); const cutDate = m.bars[cut].d;
-      const older = runBacktest(m.bars.slice(0, cut), s, m.opt);
-      if (!judge(older.metrics, gate).passes) continue;
-      pass++; pf.push(Math.min(older.metrics.profitFactor, 10));
+      const mk = o.memo ? `${memoKey(m, o.testShare)}|${s.id}` : ""; let hit = o.memo?.get(mk);
+      if (!hit) { hit = { older: runBacktest(olderOf.get(m)!, s, m.opt).metrics }; o.memo?.set(mk, hit); }
+      if (!judge(hit.older, gate).passes) continue;
+      pass++; pf.push(Math.min(hit.older.profitFactor, 10));
       // Newer part: run on the whole history (so indicators are warmed up) and keep only trades that started after the cut.
+      if (!hit.newer) hit.newer = runBacktest(m.bars, s, m.opt).trades.filter(t => t.entryDate >= cutDate).map(t => t.retPct);
       let cn = 0, cw = 0, cl = 0, cs = 0;
-      for (const t of runBacktest(m.bars, s, m.opt).trades) if (t.entryDate >= cutDate) { tn++; tsum += t.retPct; cn++; cs += t.retPct; if (t.retPct > 0) { gw += t.retPct; cw += t.retPct; } else { gl -= t.retPct; cl -= t.retPct; } }
+      for (const r of hit.newer) { tn++; tsum += r; cn++; cs += r; if (r > 0) { gw += r; cw += r; } else { gl -= r; cl -= r; } }
       per.push({ key: m.key, testTrades: cn, testPF: cl === 0 ? (cw > 0 ? 99 : 0) : cw / cl, testAvgPct: cn ? cs / cn : 0, testBars: m.bars.length - cut });
     }
     cands.push({ id: s.id, name: s.name, side: s.side, pickPass: pass, pickTested: usable.length, pickMedianPF: median(pf), testTrades: tn, testPF: gl === 0 ? (gw > 0 ? 99 : 0) : gw / gl, testAvgPct: tn ? tsum / tn : 0, chosen: false, why: "", charts: per });

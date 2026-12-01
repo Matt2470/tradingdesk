@@ -35,7 +35,7 @@ export const GENES: Gene[] = [
   { id: "compounding", branch: "fortune", name: "Let it run", text: "The last third of a winning trade has no take-profit: it rides the rising stop for a bigger win.", era: 0, needs: [], cost: 1 },
   { id: "hot-hand", branch: "fortune", name: "Hot hand", text: "Risks 2.5% a trade while on a winning streak (2% otherwise).", era: 0, needs: ["compounding"], cost: 1 },
   { id: "pyramid", branch: "fortune", name: "Pyramid", text: "Adds once to a winning trade after its first take-profit.", era: 1, needs: ["hot-hand"], cost: 2 },
-  { id: "award-investor", branch: "fortune", name: "Award investor", text: "Sizes its trades on the account plus a quarter of its locked award (only players with an award).", era: 2, needs: ["pyramid"], cost: 3 },
+  { id: "award-investor", branch: "fortune", name: "Award investor", text: "Sizes its trades 10% bigger for every badge it delivered to the bank, up to 50% (only players with a badge).", era: 2, needs: ["pyramid"], cost: 3 },
   { id: "quant-lab", branch: "capstone", name: "Quant lab", text: "Every day it replays the last 7 days of its best chart-and-strategy pairs and trades the ones working now.", era: 3, needs: ["satellite-feed", "regime-master"], cost: 4 },
   { id: "hedge-fund", branch: "capstone", name: "Hedge fund", text: "Trades both directions: adds the other side's best charts, a long book and a short book at once.", era: 3, needs: ["iron-nerves", "award-investor"], cost: 4 },
 ];

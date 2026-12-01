@@ -29,6 +29,7 @@ export interface Accountant {
   /** When fired: what the money left in the account and the award paid back, and what the accountant lost. */ recovered?: number; writtenOff?: number;
   /** Trades closed since the last weekly check. */ weekTrades?: number;
   /** Prize money the accountant added to the award (monthly winner). */ bonuses?: number;
+  /** Profit the bot has delivered to the bank (at its badges, or sent by the owner): its award (owner, 2026-12-01). */ delivered?: number;
   hiredAt: string; /** Next weekly activity check (ISO, UTC). */ nextInterestAt: string;
   /** Performance index, 100 at the start; ignores the accountant's money moves. */ index: number;
   /** Account value right after the last check (or the last money move). */ lastEquity: number;
@@ -98,8 +99,11 @@ export function track(a: Accountant, d: string, equity: number) {
 export function settle(a: Accountant, d: string, equity: number, dec: NonNullable<Decision>): number {
   const r = monthRow(a, d);
   if (dec.kind === "milestone") {
-    const locked = equity - a.grant; a.award += locked; a.badges++; a.streak++; a.bestStreak = Math.max(a.bestStreak, a.streak); r.badges++;
-    log(a, { d, kind: "milestone", amount: +locked.toFixed(2), equity: +equity.toFixed(2), badges: a.badges, msg: `Milestone: ${money(equity)} is twice the grant. Badge ${a.badges} (${a.streak} in a row); ${money(locked)} locked in the award; back to ${money(a.grant)}.` });
+    // Owner, 2026-12-01: "the award should not lock the money; the award is given by the accountant when the bot gives its
+    // profits to the bank". The profit pays the loan first, the rest goes to the bank; the bot's award is what it delivered.
+    const profit = equity - a.grant; const toLoan = Math.min(profit, a.debt); a.debt -= toLoan; a.repaid += toLoan; r.repaid += toLoan; if (a.debt < 1e-9) a.debt = 0;
+    const toBank = profit - toLoan; a.returned = (a.returned ?? 0) + toBank; a.delivered = (a.delivered ?? 0) + profit; a.badges++; a.streak++; a.bestStreak = Math.max(a.bestStreak, a.streak); r.badges++;
+    log(a, { d, kind: "milestone", amount: +profit.toFixed(2), equity: +equity.toFixed(2), badges: a.badges, msg: `Milestone: ${money(equity)} is twice the grant. Badge ${a.badges} (${a.streak} in a row); ${money(profit)} delivered to the bank${toLoan > 0.005 ? ` (${money(toLoan)} paid the loan${a.debt > 0 ? `, ${money(a.debt)} still owed` : ", now repaid"})` : ""}; back to ${money(a.grant)}.` });
     repay(a, d); a.lastEquity = a.grant; return a.grant;
   }
   if (dec.kind === "save") {
@@ -111,8 +115,8 @@ export function settle(a: Accountant, d: string, equity: number, dec: NonNullabl
   // Anything above the loan (a bot replaced for quiet weeks may still hold profits) goes to the accountant's bank too.
   a.streak = 0; const pool = equity + a.award; const back = Math.min(pool, a.debt);
   a.recovered = back; a.repaid += back; monthRow(a, d).repaid += back; a.debt -= back; a.writtenOff = a.debt; a.award = 0; a.debt = 0;
-  a.returned = pool - back;
-  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +back.toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : dec.why === "owner" ? "Fired by the owner" : `Stopped: ${money(equity)} is half the grant and the award could not refill it`}. ${money(back + a.returned)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}.${dec.why === "owner" ? "" : ` A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.`}` });
+  const extra = pool - back; a.returned = (a.returned ?? 0) + extra;
+  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +back.toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : dec.why === "owner" ? "Fired by the owner" : `Stopped: ${money(equity)} is half the grant`}. ${money(back + extra)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}.${dec.why === "owner" ? "" : ` A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.`}` });
   a.lastEquity = 0; return 0;
 }
 
@@ -124,13 +128,22 @@ export function repay(a: Accountant, d: string) {
   if (pay >= 0.005) log(a, { d, kind: "repay", amount: +pay.toFixed(2), badges: a.badges, msg: a.debt === 0 ? `Loan repaid in full (${money(pay)} from the award).` : `Repaid ${money(pay)} of the loan from the award; ${money(a.debt)} still owed.` });
 }
 
+/** Awards locked before 1 Dec 2026 go to the bank (owner's answer): first against the loan, then to the bank; counted as delivered. */
+export function releaseAward(a: Accountant, d: string): number {
+  const amount = a.award; if (!(amount > 0.005)) { a.award = 0; return 0; }
+  const toLoan = Math.min(amount, a.debt); a.debt -= toLoan; a.repaid += toLoan; monthRow(a, d).repaid += toLoan; if (a.debt < 1e-9) a.debt = 0;
+  a.returned = (a.returned ?? 0) + amount - toLoan; a.delivered = (a.delivered ?? 0) + amount; a.award = 0;
+  log(a, { d, kind: "repay", amount: +amount.toFixed(2), badges: a.badges, msg: `The locked award (${money(amount)}) went to the bank under the new rule: profits are delivered to the bank, not locked.` });
+  return amount;
+}
+
 /** The owner sends a bot's profits to the accountant (owner, 2026-11-30: "if they didn't repay the loan, everything
  *  above"): what is above the grant, from its cash, pays the loan; anything above the loan goes to the bank too. The
  *  trading index does not move (it is money taken out, not a loss). Returns what was paid. */
 export function payOut(a: Accountant, d: string, equity: number, cash: number): number {
-  if (!(a.debt > 0.005)) return 0; const amount = Math.min(Math.max(0, equity - a.grant), Math.max(0, cash)); if (!(amount >= 0.01)) return 0;
+  const amount = Math.min(Math.max(0, equity - a.grant), Math.max(0, cash)); if (!(amount >= 0.01)) return 0;
   const toLoan = Math.min(amount, a.debt); a.debt -= toLoan; a.repaid += toLoan; monthRow(a, d).repaid += toLoan; if (a.debt < 1e-9) a.debt = 0;
-  const extra = amount - toLoan; a.returned = (a.returned ?? 0) + extra; if (a.lastEquity > 0) a.lastEquity -= amount;
+  const extra = amount - toLoan; a.returned = (a.returned ?? 0) + extra; a.delivered = (a.delivered ?? 0) + amount; if (a.lastEquity > 0) a.lastEquity -= amount;
   log(a, { d, kind: "repay", amount: +amount.toFixed(2), badges: a.badges, msg: `The owner sent ${money(amount)} of profit to the accountant: ${money(toLoan)} against the loan${extra > 0.005 ? ` and ${money(extra)} to the bank` : ""}; ${a.debt > 0 ? `${money(a.debt)} still owed` : "the loan is repaid"}.` });
   return amount;
 }
@@ -151,10 +164,10 @@ export function accrue(a: Accountant, d: string, rules: AccountantRules = DEFAUL
 /** The bot's books must balance: cash + award + everything paid to the accountant = grant + profit of every closed trade.
  *  Returns the difference (0 when the books balance; a few cents of rounding at most). */
 export function reconcile(a: Accountant, cash: number, closedPnl: number, funding = 0): number { return cash + a.award + a.repaid + (a.returned ?? 0) - a.startGrant - closedPnl + funding - (a.bonuses ?? 0); }
-/** The accountant pays a prize into the award (and the award repays the loan first, as always). */
+/** The accountant pays a prize (monthly winner): it goes into the bot's account to trade with (the caller adds it to cash). */
 export function addBonus(a: Accountant, d: string, amount: number, why: string) {
-  a.award += amount; a.bonuses = (a.bonuses ?? 0) + amount;
-  log(a, { d, kind: "bonus", amount, badges: a.badges, msg: `Prize: ${money(amount)} into the award, ${why}.` }); repay(a, d);
+  a.bonuses = (a.bonuses ?? 0) + amount;
+  log(a, { d, kind: "bonus", amount, badges: a.badges, msg: `Prize: ${money(amount)} into the account, ${why}.` });
 }
 
 /** % return in a month, from the index (money moves left out). */

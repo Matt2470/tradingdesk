@@ -1,0 +1,72 @@
+// The architecture audit of 2026-12-01: every speed-up must give exactly the same results as before, and the owner's
+// ceilings (20 players working, 30 in the guild) must hold.
+import "./tmpdata";
+import { test, expect, describe } from "bun:test";
+import { buildCtx, I, STRATEGIES } from "../src/core/strategies";
+import { pickShortlist, type PickMemo } from "../src/core/select";
+import { runBacktest } from "../src/core/backtest";
+import { breed } from "../src/bot/guild";
+import { synthBars } from "../scripts/make-fixtures";
+import { step, newState } from "../src/bot/bot";
+import { MAX_PLAYERS_CEILING, MAX_GUILD_CEILING, DEFAULT_COMPETITION, settings } from "../src/config";
+
+describe("speed-ups give the same results", () => {
+  test("one indicator context per bars array: same values, rebuilt when the array changes", () => {
+    const bars = synthBars(3, 600, "2026-06-01", false);
+    const a = buildCtx(bars); expect(buildCtx(bars)).toBe(a);
+    const fresh = buildCtx([...bars]); expect(I.ema(a, 20)).toEqual(I.ema(fresh, 20)); expect(I.atr(a, 14)).toEqual(I.atr(fresh, 14));
+    bars.push({ ...bars.at(-1)!, d: "2099-01-01", c: bars.at(-1)!.c * 1.01 }); const b = buildCtx(bars);
+    expect(b).not.toBe(a); expect(b.n).toBe(601);
+  });
+  test("a backtest is the same whether its indicators were shared or not", () => {
+    const bars = synthBars(11, 900, "2026-06-01", false); const opt = { costBps: 10, maxLosingBars: 10 };
+    for (const s of STRATEGIES.slice(0, 8)) { const shared = runBacktest(bars, s, opt); const alone = runBacktest(bars.map(b => ({ ...b })), s, opt); expect(shared.metrics).toEqual(alone.metrics); expect(shared.trades.length).toBe(alone.trades.length); }
+  });
+  test("short lists picked with the shared backtest memo are identical, for every side", () => {
+    const markets = [1, 2, 3].map(k => ({ key: `S${k}@1h`, bars: synthBars(20 + k, 1200, "2026-06-01", false), opt: { costBps: 8, maxLosingBars: 10 } }));
+    const gate = { minTrades: 5, minProfitFactor: 1.05 }; const o = { testShare: 0.3, maxStrategies: 4, now: 0 };
+    const memo: PickMemo = new Map();
+    for (const side of [undefined, "long", "short"] as const) {
+      const plain = pickShortlist(markets, gate, { ...o, side }); const fast = pickShortlist(markets, gate, { ...o, side, memo });
+      expect(fast).toEqual(plain);
+    }
+    expect(memo.size).toBeGreaterThan(0);
+  });
+});
+
+describe("the owner's ceilings (2026-12-01)", () => {
+  test("20 players and 30 in the guild at most, by default and as hard ceilings", () => {
+    expect(MAX_PLAYERS_CEILING).toBe(20); expect(MAX_GUILD_CEILING).toBe(30);
+    expect(DEFAULT_COMPETITION.maxPlayers).toBe(20); expect(DEFAULT_COMPETITION.maxGuild).toBe(30);
+  });
+  test("a generation never lists more candidates than the cap, and keeps the ones the owner ordered", () => {
+    const sl = { pickedAt: "2026-11-23T00:00", testShare: 0.3, maxStrategies: 6, charts: 1, chosen: [], candidates: [] };
+    const input = (gen: number, max: number, keep: string[] = [], prev: ReturnType<typeof breed> | null = null) => ({ gen, at: `2026-11-${10 + gen}T08:00`, shortlists: { crypto: [sl], market: [sl] }, markets: ["BTC", "ETH", "SOL"],
+      builderTryout: (b: { kind: string; sym: string }) => ({ fitness: b.sym.length, trades: 1, avgPct: 0, pf: 0, charts: 1 }), usedNames: [], prev, keep, max });
+    const one = breed(input(1, 30)); expect(one.candidates.length).toBeLessThanOrEqual(30);
+    const keepId = one.candidates.at(-1)!.id; const small = breed(input(2, 5, [keepId], one));
+    expect(small.candidates.length).toBe(5); expect(small.candidates.some(c => c.id === keepId)).toBe(true);
+  });
+});
+
+describe("safety found by the audit", () => {
+  test("a run on a temporary data folder never syncs with the real bots on GitHub", () => {
+    expect(process.env.TD_DATA_DIR).toBeTruthy(); expect(settings().remote).toBeNull();
+  });
+});
+
+describe("bugs found by the banking audit", () => {
+  test("a weekend moment that arrives late never closes a position opened after it", () => {
+    // Hourly crypto bars through Sunday 29 Nov 2026 (weekend pause) and Monday 30 Nov.
+    const mk = (n: number, start: string) => { const t0 = Date.parse(start + ":00Z"); return synthBars(5, n, "2026-12-01", false).map((b, i) => ({ ...b, d: new Date(t0 + i * 3600e3).toISOString().slice(0, 16) })); };
+    const a = mk(400, "2026-11-14T00:00"); const sunday = a.findIndex(b => b.d === "2026-11-29T11:00");
+    const s = { ...newState(250, "2026-11-01T00:00"), weekends: true };
+    // The bot already lived through Monday 01:00 and holds a short on BBB opened then.
+    s.clockMs = Date.parse("2026-11-30T02:00:00Z");
+    s.positions["BBB@1h"] = { side: "short", qty: 1, qty0: 1, entry: 100, entryDate: "2026-11-30T01:00", stop: 120, strategyId: "rsi2_dip_short", held: 1 } as never;
+    s.last["AAA@1h"] = a[sunday - 1].d; s.last["BBB@1h"] = "2026-11-30T01:00";
+    // Chart AAA's Sunday bars arrive only now (late): they are inside the weekend pause.
+    step(s, { "AAA@1h": { cls: "crypto", tf: "1h", complete: a.slice(0, sunday + 2), partial: null, clock: "utc" } as never }, {}, settings(), { now: Date.parse("2026-11-30T03:00:00Z") });
+    expect(s.positions["BBB@1h"]).toBeTruthy(); expect(s.trades.some(t => t.reason === "weekend")).toBe(false);
+  });
+});

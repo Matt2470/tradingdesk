@@ -267,17 +267,19 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
 8g. **The accountant** (`src/bot/accountant.ts`; owner, 2026-11-23, second version). Every competition bot trades a
    fixed grant of `competition.startGrant` (250), lent by the accountant: the loan is its `debt`. Checked at the end of
    every bar moment, on closing prices:
-   - at twice the grant: close everything (reason "milestone"), one badge, `streak` +1, the profit above the grant goes
-     into the locked `award`, the award repays the loan as far as it can, and the bot starts again with the same grant;
-   - at half the grant: close everything (reason "bust"), `streak` back to 0. If the award can refill the account to
-     the grant it pays (a "save"); if not, the bot STOPS: `fired` is set, it never trades again, what it holds goes back
+   - at twice the grant: close everything (reason "milestone"), one badge, `streak` +1, the accountant takes the profit
+     above the grant: it repays the loan first and the rest goes to the bank (`returned`); `delivered` counts it all.
+     Nothing is locked (owner, 2026-12-01: the award is given when the accountant delivers the profits; `award` is 0
+     and an old locked award is released to the bank by `releaseAward` in `loadBot`). It starts again with the same grant;
+   - at half the grant: close everything (reason "bust"), `streak` back to 0. No refill (the old "save" needs an award,
+     which is now always 0): the bot STOPS: `fired` is set, it never trades again, what it holds goes back
      against its loan (and any surplus, `returned`, to the bank). Its seat is filled at Monday 00:00 Madrid
      (`nextMondayMadrid`, `fired.replaceAt`), only if `bankOf()` has a grant's worth available; then its state is
      archived in `data/bot/fired/`, and `replaceFired` in `src/pipeline.ts` hires a recruit (next unused name from
      `competition.recruitNames`) in the same seat with a fresh loan. `data/bot/roster.json` keeps the names used, the
      fired bots' records and, per seat, the chart-strategy pairs fired bots used: a recruit may not use them;
    - the loan has no interest and never grows (owner, 2026-11-23: "the bots can't owe money ... we are not an infinite
-     bank"); the award repays it whenever it has money;
+     bank"); badges and the owner's "Send profits" (`payOut`, also after the loan is repaid) pay it;
    - tiers from the best streak of badges in a row: Pro at `tiers[0]` (4), Master at `tiers[1]` (8), Experienced
      trader at `tiers[2]` (12). A title once earned stays; the goal is four Experienced traders;
    - weekend pause, Friday 22:00 to Monday 00:00 Madrid time (`inWeekendPause`): everything is closed (reason
@@ -380,7 +382,7 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    (`state.quant`); per chart: Market reader = ADX versions, Regime master = ADX 25+ trend strategies / under 20
    mean-reversion ones, Second opinion = a second strategy and `BotOpts.agree` (both must signal), Spread sense = no chart
    over 15 bps, Funding sense = no trade the funding works against) and `geneSettings` (Cool head, Hot hand, Award investor
-   = risk x(1 + award/4 / account), Safe exit, Let it run = no TP3, Iron nerves), plus `BotOpts.pyramid` (Pyramid: adds once
+   = risk x(1 + 10% per badge delivered, up to +50%), Safe exit, Let it run = no TP3, Iron nerves), plus `BotOpts.pyramid` (Pyramid: adds once
    after TP1, under the leverage limit). A devil's genes
    = `mutate(participant's genes)` (seeded by seat, recruit and generation, same DNA). Liquidated at half its 250, the next
    devil is born with new changes. The owner's Hire (`hire-devil-<seat>-<recruit>-<gen>`, `/api/hire`) makes it a player
@@ -425,6 +427,35 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    account kept; the parent seat gets a new devil). A Good duels like a participant and has only a random twin
    (`runRandom` for an engine Good; the usual twin for a gene Good). Its picture: `web/portraits/<good id>.png`, else the
    angel drawing with a golden crown.
+8w. **Profits delivered, the wick guard, rehires** (owner, 2026-12-01). (1) Badges deliver the profit (see the accountant
+   rules above): no locked award, no refill at half the grant. `reconcile` is unchanged (award 0). A fired bot's
+   `returned` ADDS to what its badges already delivered (it used to overwrite it). (2) `guardWicks` in `src/pipeline.ts`
+   cuts a high or low more than `WICK_LIMIT` (25%) beyond the candle body to the body edge, for every chart the bots and
+   engines use (`hourBars`, `chartsOf`, Lighter-only extras, scalp charts). Reason: the 30 Nov 19:00 MON print (0.0088 to
+   0.0045 and back) gave Evil Catalina a fake badge; real money must not trade on prints like that or get caught in
+   liquidation cascades. (3) `FiredRecord` keeps `why`, `lastPnl`, `delivered` and `genes`; `goodRecord` = a badge or a
+   delivered profit. The Guild screen lists fired players with a good record (last profit, why fired) and a Rehire
+   button: answer `rehire-<slot>-<recruit>` makes a guild seat `guild-re-<slot>-<recruit>` with its name, genes and DNA,
+   on a new loan when the bank has a grant's worth (`rehired` marks the record).
+8x. **Architecture, banking and UI audit** (owner, 2026-12-01: "audit the whole system ... refactor so it goes faster and
+   has a lot of players (max 20 working and 30 on the guild) ... DON'T CHANGE HOW IT WORKS"). Speed-ups, each giving the same
+   results (tests in `tests/audit.test.ts`; checked on the owner's real data, byte-for-byte except the live clock):
+   `buildCtx` keeps one indicator context per bars array (WeakMap; rebuilt if the array changed); `pickShortlist` takes a
+   `PickMemo` shared by every bot re-picking in one check and slices each chart's older part once; chart tests save their
+   signature with the result (`EVAL_CODE` = a hash of the src/core code) so a restart re-tests only charts with a new bar;
+   GitHub's run (`TD_ENGINE=1`) skips the chart tests (screen-only, never published). With 20 players a check went from
+   47 s to 4.5 s (sandbox; the owner's PC is about 3x slower). `phaseClock` records each check's time per phase in
+   `bot/runs.json` (`phases`). Bugs fixed: guild traders re-picked their short list at every check (the "more charts" test
+   compared the full list with the gene-filtered count); a weekend-pause moment that arrived late (the PC and GitHub hold
+   different data) closed positions opened after it (`BotState.clockMs`: a pause moment older than what the bot already
+   lived through changes nothing; Lucas's NBIS short of 30 Nov stays in the ledger, append-only); a replayed hire's books
+   were off by its open position's entry cost (`EvilResult.openFee`, folded into the entry price like a stepped bot);
+   `settings()` drops `remote` when `TD_DATA_DIR` is set, so tests and the smoke run can never sync fake bots to bot-data;
+   the server refuses API calls whose Host is not 127.0.0.1/localhost or whose POST comes from another web page (Origin).
+   Ceilings: `competition.maxPlayers` (20, `MAX_PLAYERS_CEILING`) and `competition.maxGuild` (30, `MAX_GUILD_CEILING`):
+   `deskFull()` blocks every hire and rehire; `breed` keeps at most `max` candidates (ordered ones always); the Guild lists
+   rehireable players only in the room left. UI: "Today on the desk" headlines on the Competition screen (`deskHeadlines`),
+   a hiring line on the Guild, "Stop line" instead of "Bust", the profile wraps below 1,420 px. Report: `docs/obsidian/30 Audit 2026-12-01.md`.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all
@@ -462,7 +493,7 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
      `fundingPaid` on the bot and `funding` on each position and on a trade's last part). The rate is Lighter's
      `funding` for the symbol divided by `fundingPeriodHours` (8: read as an 8-hour rate; unconfirmed). Selection
      backtests do not charge funding.
-   - `maxCharts` is 8. `leagueDuties` (before the bots trade) pays `monthlyPrize` (25) into the award of the previous
+   - `maxCharts` is 8. `leagueDuties` (before the bots trade) pays `monthlyPrize` (25) into the account (cash) of the previous
      month's winner once (`data/bot/league.json`), and marks the bot that is last and behind this month as hungry:
      `hungryExtraCharts` (2) more charts, same risk per trade.
    - Weekly duels (`duelsOf`): two pairs a week (rotating, everyone meets everyone every three weeks), the better

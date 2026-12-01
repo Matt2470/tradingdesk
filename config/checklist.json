@@ -118,5 +118,29 @@
     "screen": "Competition",
     "title": "I can see whether each bot beats chance",
     "how": "Each card says how far the bot is ahead of or behind its random twin, and the ladder has an 'Against chance' column."
+  },
+  {
+    "id": "desk-headlines",
+    "screen": "Competition",
+    "title": "'Today on the desk' tells me what matters at a glance",
+    "how": "Under the trader cards: who is closest to a badge, who is nearest the stop line, who needs more trades before the weekly check, how much the bank has free and how many of the 20 seats are used. Click a name to open that profile."
+  },
+  {
+    "id": "hire-limits",
+    "screen": "Guild",
+    "title": "The Guild says when I can hire and why not",
+    "how": "At the top of the Guild a line says 'You can hire', 'Hiring waits for the bank' or 'The desk is full', with the bank's free money and the seats used. Hire buttons are greyed out with the reason when a hire is not possible."
+  },
+  {
+    "id": "faster-checks",
+    "screen": "Competition",
+    "title": "Checks are faster",
+    "how": "After github-update.bat and restart.bat, the 'Checks in the last 24 hours' line should show shorter times (each check also records where its time went in bot/runs.json). Gala and Omar's short lists are now re-picked weekly, not at every check."
+  },
+  {
+    "id": "profile-fits",
+    "screen": "Profile",
+    "title": "A profile fits the window",
+    "how": "Open any profile at your usual window size: nothing is cut off on the right (the account box moves under the others on narrower windows)."
   }
 ]

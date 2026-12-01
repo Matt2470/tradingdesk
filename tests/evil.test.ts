@@ -165,7 +165,7 @@ describe("the owner's orders and the Goods (owner, 2026-11-30)", () => {
     const a = newAccountant(250, "2026-11-01T00:00"); a.lastEquity = 300; const before = a.index;
     expect(payOut(a, "2026-11-02T00:00", 300, 300)).toBeCloseTo(50); expect(a.debt).toBeCloseTo(200); expect(a.repaid).toBeCloseTo(50); expect(a.lastEquity).toBeCloseTo(250); expect(a.index).toBe(before);
     expect(payOut(a, "2026-11-02T00:00", 240, 240)).toBe(0); // nothing above the grant
-    const paid = newAccountant(250, "2026-11-01T00:00"); paid.debt = 0; expect(payOut(paid, "2026-11-02T00:00", 400, 400)).toBe(0); // loan repaid: nothing to send
+    const paid = newAccountant(250, "2026-11-01T00:00"); paid.debt = 0; expect(payOut(paid, "2026-11-02T00:00", 400, 400)).toBe(150); expect(paid.returned).toBeCloseTo(150); expect(paid.delivered).toBeCloseTo(150); // loan repaid: all of it to the bank
   });
   test("replayed orders: close, payout and fire happen at their time, every replay the same", () => {
     const bars = hours(700, wave); const a = newAccountant(250, "2026-11-15T04:00", DEFAULT_RULES);

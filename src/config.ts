@@ -53,6 +53,8 @@ export interface Competition {
   /** Badges in a row for Pro, Master and Experienced trader. */ tiers: number[];
   /** Most charts (symbol and timeframe) a bot chooses to trade. */ maxCharts: number;
   /** Names given to recruits, in order, when a bot is fired. */ recruitNames: string[];
+  /** Most players working at once (participants and hires; owner, 2026-12-01: "max 20 working and 30 on the guild, MAX"). At most 20. */ maxPlayers: number;
+  /** Most people listed in the Players Guild (candidates plus fired players that can be rehired). At most 30. */ maxGuild: number;
   /** Scalping timeframes the bots may also choose ("1m", "5m"; [] for none). Lighter candles only. */ scalpTimeframes: ("1m" | "5m")[];
   /** Trades a bot must close in a week to avoid a strike. */ minTradesPerWeek: number;
   /** Lighter's funding rate is read as a rate per this many hours and charged every hour (8 = the usual "8-hour rate"; unconfirmed). */ fundingPeriodHours: number;
@@ -71,10 +73,12 @@ export interface Competition {
   approvals: { hire: boolean; realMoney: boolean };
   bots: CompetitionBot[];
 }
+/** The owner's ceilings (2026-12-01): never more than 20 players working and 30 people in the guild. */
+export const MAX_PLAYERS_CEILING = 20, MAX_GUILD_CEILING = 30;
 export const DEFAULT_COMPETITION: Competition = { startGrant: 250, riskPctPerTrade: 2, graceDays: 7, maxStrikes: 3, bankUsd: 1500, tiers: [4, 8, 12], maxCharts: 8, scalpTimeframes: ["1m", "5m"], minTradesPerWeek: 5, fundingPeriodHours: 8, monthlyPrize: 25, hungryExtraCharts: 2,
   desk: { dailyLossPct: 3, drawdownPct: 7, recoverPct: 3.5, maxCorrelation: 0.8, corrDays: 30 },
   costTiers: [{ minOiUsd: 100e6, bps: 3 }, { minOiUsd: 10e6, bps: 5 }, { minOiUsd: 2e6, bps: 8 }, { minOiUsd: 500e3, bps: 15 }, { minOiUsd: 100e3, bps: 25 }, { minOiUsd: 0, bps: 40 }],
-  maxSlipAtr: 0.5, approvals: { hire: true, realMoney: true },
+  maxSlipAtr: 0.5, approvals: { hire: true, realMoney: true }, maxPlayers: 20, maxGuild: 30,
   recruitNames: ["Atlas", "Bruno", "Cleo", "Dante", "Echo", "Freya", "Gus", "Hana", "Iris", "Juno", "Kai", "Luna", "Milo", "Nina", "Otto", "Pia", "Quinn", "Rosa", "Sol", "Tara", "Uma", "Vito", "Wren", "Yara", "Zeno"],
   bots: [
   { id: "stocks-bull", name: "Nico", view: "market", side: "both", motto: "Free to buy or sell short, on stocks, gold and every other Lighter market that is not crypto.", allLighter: true },
@@ -114,6 +118,9 @@ export function settings(): Settings {
   if (!(s.selection.maxStrategies >= 1 && s.selection.maxStrategies <= 14)) throw new Error("config/settings.json: selection.maxStrategies must be between 1 and 14");
   // The GitHub run (TD_ENGINE=1) is the copy that trades, whatever the PC's settings.remote says.
   if (process.env.TD_ENGINE === "1") s.remote = null;
+  // A run on a temporary data folder (tests, the smoke run, research copies) never talks to the real bots on GitHub
+  // (audit 2026-12-01: with remote set, "bun run check" would have synced the smoke run's fake bots to bot-data).
+  if (process.env.TD_DATA_DIR) s.remote = null;
   if (s.remote && !(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s.remote.repo ?? "") && /^[A-Za-z0-9_./-]+$/.test(s.remote.branch ?? ""))) throw new Error("config/settings.json: remote needs repo \"owner/name\" and branch (for example \"bot-data\"), or null");
   s.competition = { ...DEFAULT_COMPETITION, ...(s.competition ?? {}) };
   const c = s.competition;
@@ -129,6 +136,8 @@ export function settings(): Settings {
   if (!(Array.isArray(c.costTiers) && c.costTiers.length && c.costTiers.every((t, i) => t.minOiUsd >= 0 && t.bps >= 0 && t.bps <= 200 && (i === 0 || t.minOiUsd < c.costTiers[i - 1].minOiUsd)) && c.costTiers.at(-1)!.minOiUsd === 0))
     throw new Error("config/settings.json: competition.costTiers needs falling minOiUsd values ending at 0, bps 0-200 each");
   if (!(c.maxSlipAtr >= 0 && c.maxSlipAtr <= 10)) throw new Error("config/settings.json: competition.maxSlipAtr must be 0-10 (0 = off)");
+  if (!(Number.isInteger(c.maxPlayers) && c.maxPlayers >= c.bots.length && c.maxPlayers <= MAX_PLAYERS_CEILING)) throw new Error(`config/settings.json: competition.maxPlayers must be ${c.bots.length}-${MAX_PLAYERS_CEILING}`);
+  if (!(Number.isInteger(c.maxGuild) && c.maxGuild >= 9 && c.maxGuild <= MAX_GUILD_CEILING)) throw new Error(`config/settings.json: competition.maxGuild must be 9-${MAX_GUILD_CEILING}`);
   if (!(c.riskPctPerTrade > 0 && c.riskPctPerTrade <= 5)) throw new Error("config/settings.json: competition.riskPctPerTrade must be above 0 and at most 5");
   if (!c.bots.every(b => /^[a-z0-9-]+$/.test(b.id) && (b.view === "market" || b.view === "crypto") && (b.side === "long" || b.side === "short" || b.side === "both")) || new Set(c.bots.map(b => b.id)).size !== c.bots.length)
     throw new Error("config/settings.json: competition.bots need unique ids (a-z, 0-9, -), view \"market\" or \"crypto\", side \"long\", \"short\" or \"both\"");

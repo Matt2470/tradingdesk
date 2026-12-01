@@ -54,7 +54,7 @@ export type EvilParams = Pick<EvilOpts, "grids" | "rangeBars" | "rebound" | "tra
 export interface EvilResult {
   kind: EvilKind; name: string; sym: string; since: string; bars: number; equity: number; resultPct: number; index: number;
   trades: number; wins: number; pnl: number; fundingPaid: number; badges: number; stops: number; worstDropPct: number;
-  position: number; positionUsd: number; avgEntry: number; cash: number;
+  position: number; positionUsd: number; avgEntry: number; cash: number; /** Costs already paid on the open position (they enter its result when it closes). */ openFee?: number;
   /** Closed trades (hired twins keep them for their profile and the accountant's reports). */ closed: { symbol: string; side: "long" | "short"; entryDate: string; exitDate: string; entry: number; exit: number; qty: number; pnl: number; reason: string; /** In words: why it closed. */ explain?: string }[];
   /** A hired twin the accountant fired. */ fired: { at: string; reason: string } | null;
   /** Performance index at the end of each Madrid day (for duels). */ daily: Record<string, number>; curve: { d: string; equity: number }[]; notes: { d: string; msg: string }[]; plain: string;
@@ -200,7 +200,7 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
   }
   const last = bars.at(-1)?.c ?? 0; const e = eq(last);
   return { kind: spec.kind, name: EVIL_NAMES[spec.kind], sym: spec.sym, since: spec.since, bars: first >= 0 ? bars.length - first : 0, equity: +e.toFixed(2), resultPct: +(index * (prevEq > 0 ? e / prevEq : 1) - 100).toFixed(2), index: +index.toFixed(4),
-    trades, wins, pnl: +pnl.toFixed(2), fundingPaid: +funding.toFixed(4), badges, stops, worstDropPct: +worst.toFixed(2), position: u, positionUsd: +(u * last).toFixed(2), avgEntry: avg, cash, closed, fired: firedAt, daily,
+    trades, wins, pnl: +pnl.toFixed(2), fundingPaid: +funding.toFixed(4), badges, stops, worstDropPct: +worst.toFixed(2), position: u, positionUsd: +(u * last).toFixed(2), avgEntry: avg, cash, openFee: lots.reduce((t, l) => t + l.fee, 0), closed, fired: firedAt, daily,
     curve: curve.slice(-600), notes: [...notes].reverse(), plain: EVIL_PLAIN[spec.kind] };
 }
 
