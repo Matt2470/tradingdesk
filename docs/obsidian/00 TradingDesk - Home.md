@@ -31,6 +31,7 @@ money lent by an accountant; you watch, hire, fire and plan their genes. **It ne
 - [[21 Glossary]]
 - [[22 Changelog]]: every decision, by date
 - [[30 Audit 2026-12-01]]: architecture, banking and UI/UX review
+- [[40 Owner review 2026-12-01]]: **your checklist and comments on every part**
 
 ## The cast today (1 Dec 2026)
 | Seat | Name | World | Side |
