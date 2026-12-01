@@ -831,7 +831,7 @@ const screens = {
     const feed = c.bots.flatMap(b => (b.events ?? []).map(ev => ({ ...ev, id: b.id }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
     const found = c.experienced; const leadId = lead && (lead.trades || lead.badges) ? lead.id : null;
     // The office (pixel art) waits until the owner approves its design (owner, 2026-12-01: "lets figure out together ... before to run it").
-    return `<div class="game">${OFFICE_ON ? officeHub(c) : ""}<section class="hall">${scene()}<div class="hall-in">
+    return `<div class="game">${OFFICE_ON ? officeHub(c) : `<iframe class="office-frame" src="/cozy/office.html?embed=1" title="The office: the players in the Dubai tower" loading="lazy"></iframe><p class="small"><a href="/cozy/office.html">Open the office full size</a></p>`}<section class="hall">${scene()}<div class="hall-in">
       <div class="season"><p class="era">The season of ${esc(monthName(c.month))}</p><h1>The Hall of Traders</h1>
         <p class="goal-line">Experienced traders found <span class="stars big" role="img" aria-label="${found} of 4">${[0, 1, 2, 3].map(i => `<svg viewBox="0 0 20 20" class="${i < found ? "on" : ""}"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z"/></svg>`).join("")}</span> ${found} of 4 · recruits tried ${c.recruitsTried}${c.weekend ? " · weekend pause until Monday 00:00" : ""}</p></div>
       <div class="heroes">${c.bots.map(b => heroCard(b, c, b.id === leadId)).join("")}</div>

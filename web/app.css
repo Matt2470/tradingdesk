@@ -431,3 +431,4 @@ main{min-width:0}
 @media (prefers-reduced-motion:reduce){.of-bubble{transition:none}}
 .of-tag.lft .of-bubble{left:-20px;transform:none}.of-tag.lft .of-bubble::after{left:40px}
 .of-tag.rgt .of-bubble{left:auto;right:-20px;transform:none}.of-tag.rgt .of-bubble::after{left:auto;right:34px}
+.office-frame{display:block;width:100%;aspect-ratio:2.35/1;min-height:360px;border:0;margin:0 0 4px;background:transparent}

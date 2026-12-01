@@ -569,7 +569,12 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    statements count a firing as the whole account handed back (`max(amount, equity)`). The pixel-art office is switched
    off (`OFFICE_ON`) until the owner approves its design; the owner's Cozy Starter pack (Manevia Studio) may be used in the
    app but NOT redistributed, so its files must stay out of the public repository (keep them in an ignored folder, like
-   `web/portraits/`).
+   `web/portraits/`). The owner chose the Dubai-tower office: `web/cozy/office.html` (ignored, on the PC only, the owner's
+   view only) draws it on a canvas with the pack's villager recoloured per player, the best devil and the best angel
+   (highest result), the accountant seated at his desk by the vault, the sky by Dubai's clock, and plain HTML text over it.
+   Players stay at their desks trading and get up only for news (a trade closed or opened since the last look, polled
+   from `/api/bot` every minute): they walk to a colleague, say it and what they think, and go back. The Competition screen
+   embeds it in an iframe; on a machine without the folder the frame is simply empty.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

@@ -16,7 +16,7 @@ const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { sta
 /** The newest `room` items, newest first (none when there is no room). */
 const newest = <T,>(xs: T[], room: number): T[] => xs.slice(Math.max(0, xs.length - Math.max(0, room))).reverse();
 function checkSoon() { const go = () => refresh({ fetch: !offline }).catch(() => null); const busy = checkingSince(); setTimeout(() => { if (busy) refresh({ fetch: false }).finally(go); else go(); }, 50); }
-const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
+const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".ttf": "font/ttf", ".gif": "image/gif" };
 
 function openWindow() {
   if (process.platform !== "win32") return console.log(`Open ${url}`);
