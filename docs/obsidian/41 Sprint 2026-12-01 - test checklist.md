@@ -161,8 +161,10 @@ each player should have only one place".
 **💬 Comments**
 - 
 
+> [!warning] Changed at 20:10: you asked not to fire Lucas. His firing is taken back at the next check (his loan and the $257.86 come back; the positions closed then stay closed). Every player may now trade stocks, gold and crypto. The guild has Pionex-style bots again plus a weekly scouting of the best online bots. The office is switched off until we design it together.
+
 ## 11. The players
-**You said:** fire Lucas, keep the others, leave Nico's seat empty.
+**You said:** fire Lucas, keep the others, leave Nico's seat empty. (Corrected: Lucas stays.)
 **Built:**
 - **Lucas:** fired at the first check after the restart.
 - **Empty seats:** Nico's and Lucas's seats stay empty, with no recruit. All the active players now trade crypto.

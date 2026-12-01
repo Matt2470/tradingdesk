@@ -30,3 +30,7 @@ node_modules/
 # The owner's portrait pictures stay on the PC (only the note is published):
 /web/portraits/*
 !/web/portraits/README.txt
+# The owner's Cozy Starter pixel-art pack (Manevia Studio) may be used in the app but never redistributed, so its files
+# and pictures made from it stay on the PC:
+/web/cozy/
+/docs/obsidian/design/

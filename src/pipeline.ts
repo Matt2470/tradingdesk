@@ -10,7 +10,7 @@
 // Each view is evaluated on every timeframe in settings.timeframes ("15m" "30m" "1h" "4h" "1d").
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
-import { P, settings, universe, readJson, writeJson, type Settings, type Sym, type CompetitionBot } from "./config";
+import { P, ROOT, settings, universe, readJson, writeJson, type Settings, type Sym, type CompetitionBot } from "./config";
 import { newAccountant, releaseAward, tierOf, tierName, inWeekendPause, weekendPaused, debtFree, type Accountant } from "./bot/accountant";
 import { pickPlaybook, rankPairs, type PlaybookPair } from "./core/select";
 import { adx as adxSeries } from "./core/indicators";
@@ -30,7 +30,7 @@ import { readApprovals, mergeAnswers, ask, mondayOf, APPROVALS, ANSWERS } from "
 import { lighterFile, type LighterSnapshot } from "./data/lighter";
 import { runEvil, runAngel, runRandom, angelName, evilMarket, hireKey, EVIL_FOR, type EvilSpec } from "./bot/evil";
 import { DEVIL_TEXT, ANGEL_TEXT, mutate, neighbours, expression, styleOf, styleMutations, GENES, type GeneStore } from "./bot/genes";
-import { breed, strategyFits, chartFits, type Guild, type StrategistGenes, type BuilderGenes, type Tryout } from "./bot/guild";
+import { breed, strategyFits, chartFits, type Guild, type StrategistGenes, type BuilderGenes, type Tryout, type ScoutedBot } from "./bot/guild";
 import { writeBoard } from "./desk/board";
 import { COMPETITION, DESK, FiredRecord, GENOMES, GUILD, LEAGUE, ROSTER, RUNS, STATUS, TWINS, View, activeHires, bankOf, botFiles, builderStyle, competitors, deskFull, evalFile, evilBot, files, firedNotes, goodName, goodRecord, nextMondayMadrid, participants, readRoster, rulesOf } from "./desk/roster";
 import { leagueDuties, writeCompetition } from "./desk/scoreboard";
@@ -254,13 +254,17 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   if (trading) {
     let guild = readJson<Guild | null>(GUILD(), null); const roster0 = readRoster(); const answers0 = readJson<Record<string, { answer: string }>>(ANSWERS(), {});
     const ordered = Object.entries(answers0).filter(([k, x]) => k.startsWith("hire-guild-") && x.answer === "yes").map(([k]) => k.replace("hire-guild-", ""));
-    if (!guild || now >= Date.parse(nextMondayMadrid(guild.at) + ":00Z")) {
+    // A new generation every Monday, or when the weekly scouting brought new bots (its "week" changed).
+    const scoutWeek = readJson<{ week?: string } | null>(join(ROOT, "config", "guild-scouting.json"), null)?.week ?? null; const KIND_OK = ["trailing", "neutral-grid", "short-grid", "dca-short"];
+    if (!guild || now >= Date.parse(nextMondayMadrid(guild.at) + ":00Z") || (scoutWeek && (guild as { scoutWeek?: string }).scoutWeek !== scoutWeek)) {
       const sls = (w: View) => participants(st).filter(b => b.view === w).map(b => readJson<Shortlist | null>(botFiles(b.id).shortlist, null)).filter((x): x is Shortlist => !!x);
       const markets = Object.entries(OI).filter(([sym, oi]) => (oi ?? 0) > 0 && hourBars(sym).length >= 600).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0)).slice(0, 12).map(([sym]) => sym);
       const builderTryout = (g: BuilderGenes): Tryout => { const r = runAngel(hourBars(g.sym), { kind: g.kind, sym: g.sym, since: new Date(now - 21 * 864e5).toISOString().slice(0, 16), recruit: 1 }, replayOpts(g.sym), "the evil twin");
         return { fitness: +(r.resultPct + 0.5 * r.worstDropPct - 20 * r.stops).toFixed(3), trades: r.trades, avgPct: r.trades ? +(r.pnl / r.trades / st.competition.startGrant * 100).toFixed(3) : 0, pf: 0, charts: 1, resultPct: r.resultPct, worstDropPct: r.worstDropPct, stops: r.stops }; };
-      guild = breed({ gen: (guild?.gen ?? 0) + 1, at: stamp, shortlists: { crypto: sls("crypto"), market: sls("market") }, markets, builderTryout, usedNames: roster0.used, prev: guild, keep: ordered, max: st.competition.maxGuild, builders: false });
-      writeJson(GUILD(), guild);
+      guild = breed({ gen: (guild?.gen ?? 0) + 1, at: stamp, shortlists: { crypto: sls("crypto"), market: sls("market") }, markets, builderTryout, usedNames: roster0.used, prev: guild, keep: ordered, max: st.competition.maxGuild, builders: true,
+        // The weekly scouting (a research task writes config/guild-scouting.json): only bots on a market with enough history.
+        scouted: (readJson<{ bots?: ScoutedBot[] } | null>(join(ROOT, "config", "guild-scouting.json"), null)?.bots ?? []).filter(sb => KIND_OK.includes(sb.kind) && hourBars(sb.sym).length >= 600) });
+      (guild as { scoutWeek?: string | null }).scoutWeek = scoutWeek; writeJson(GUILD(), guild);
     }
     // Hires: a strategist gets its own seat; a bot builder plays with its own loan like a hired evil twin.
     let rch = false;
@@ -278,6 +282,20 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       (roster0.guild ??= []).push({ id, key: k, cand: `re-${f.slot}-${f.recruit}`, name: f.name, genes, hiredAt: stamp }); f.rehired = stamp;
       const gs = readJson<GeneStore>(GENOMES(), { genomes: {} }); if (gs.genomes[f.slot] && !gs.genomes[id]) { gs.genomes[id] = JSON.parse(JSON.stringify(gs.genomes[f.slot])); writeJson(GENOMES(), gs); }
       rch = true; writeJson(ROSTER(), roster0);
+    }
+    // Taking a firing back (owner, 2026-12-01: "I made a mistake, don't fire Lucas"): unfire-<seat>-<recruit> in the owner's
+    // answers. The accountant's settlement is reversed exactly (the loan is owed again, the money handed back returns to the
+    // account as cash; the positions closed by the firing stay closed), the record leaves the fired list and the seat opens.
+    for (const [k, x] of Object.entries(answers0)) { const m = /^unfire-(.+)-(\d+)$/.exec(k); if (!m || x.answer !== "yes") continue;
+      const seat = st.competition.bots.find(b => b.id === m[1]); const sf = botFiles(m[1]).state; const s0 = seat ? readJson<BotState | null>(sf, null) : null;
+      const done = () => { const an = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); delete an[k]; delete an[`fire-${m[1]}-${m[2]}`]; writeJson(ANSWERS(), an); };
+      if (!s0?.fired || !s0.accountant || (s0.persona?.recruit ?? 1) !== +m[2]) { done(); continue; }
+      const a = s0.accountant; const ev = [...a.events].reverse().find(e => e.kind === "fired"); const pool = ev?.equity ?? 0; const back = a.recovered ?? 0; const extra = Math.max(0, pool - back);
+      a.repaid -= back; const mo = a.months[madridDay(s0.fired.at).slice(0, 7)]; if (mo) mo.repaid -= back; a.debt = back + (a.writtenOff ?? 0); a.returned = Math.max(0, (a.returned ?? 0) - extra);
+      a.recovered = 0; a.writtenOff = 0; s0.cash = pool; a.lastEquity = pool; s0.peak = pool;
+      a.events.push({ d: stamp, kind: "unfire", amount: -+(back + extra).toFixed(2), badges: a.badges, msg: `Back at work: the owner took back the firing of ${s0.fired.at.replace("T", " ")}. The loan of ${a.debt.toFixed(2)} USD is owed again and the ${pool.toFixed(2)} USD handed back is in the account; the positions closed then stay closed.` });
+      s0.log.push({ d: stamp, msg: a.events.at(-1)!.msg }); s0.fired = null; writeJson(sf, s0);
+      roster0.fired = roster0.fired.filter(f => !(f.slot === m[1] && f.recruit === +m[2])); roster0.closed = (roster0.closed ?? []).filter(id => id !== m[1]); rch = true; writeJson(ROSTER(), roster0); done();
     }
     // Bot builders hired before 30 Nov played as engines; they become participants, keeping their names, loans and books.
     for (const h of (roster0.evil ?? []).filter(x => x.of === "guild" && !x.firedAt)) {
@@ -414,7 +432,8 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
      *  Global terminal, Hedge fund, Quant lab), its strategies on each chart (Market reader, Regime master, Second opinion,
      *  Spread sense, Funding sense), its sizing and exits (geneSettings), and Pyramid. */
     const genePlan = (b: CompetitionBot, ids: string[], s: BotState, mkBase: Record<string, MarketView>, base: Settings) => {
-      const x = expression(ids); const ov: View = v === "crypto" ? "market" : "crypto"; const mk = x.global ? { ...mkBase, ...otherMarket(v) } : mkBase;
+      // Owner, 2026-12-01: "all of them can choose between stocks, gold or cryptos": every player sees both worlds (what the Global terminal gene gave).
+      const x = { ...expression(ids), global: true }; const ov: View = v === "crypto" ? "market" : "crypto"; const mk = x.global ? { ...mkBase, ...otherMarket(v) } : mkBase;
       const sides = x.hedge || b.side === "both" ? ["long", "short"] : [b.side];
       const seats = (w: View) => participants(st).filter(o => o.view === w && !o.kin && o.id !== b.id).map(o => o.id);
       // Shared strategies (owner review 2026-12-01: "they should all be the same and share their strategies"): every player

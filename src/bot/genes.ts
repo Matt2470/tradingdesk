@@ -22,7 +22,7 @@ export const BRANCHES: { id: Branch; name: string; text: string }[] = [
 export const GENES: Gene[] = [
   { id: "second-screen", branch: "gadgets", name: "Second screen", text: "Trades 2 more charts each week (10 instead of 8).", era: 0, needs: [], cost: 1 },
   { id: "scalper-keys", branch: "gadgets", name: "Scalper's keyboard", text: "Two more charts, kept for 1- and 5-minute scalping (every player may scalp; this adds room for it).", era: 0, needs: ["second-screen"], cost: 1 },
-  { id: "global-terminal", branch: "gadgets", name: "Global terminal", text: "Can also trade the other world's charts: crypto for a stocks bot, stocks and gold for a crypto bot.", era: 1, needs: ["scalper-keys"], cost: 2 },
+  { id: "global-terminal", branch: "gadgets", name: "Global terminal", text: "Can also trade the other world's charts (since 1 Dec 2026 every player does; the gene stays in the tree as a step to Satellite feed).", era: 1, needs: ["scalper-keys"], cost: 2 },
   { id: "satellite-feed", branch: "gadgets", name: "Satellite feed", text: "Trades 4 more charts (14).", era: 2, needs: ["global-terminal"], cost: 3 },
   { id: "market-reader", branch: "techniques", name: "Market reader", text: "Trades the ADX-filtered version of its strategies: it enters only when the market really trends.", era: 0, needs: [], cost: 1 },
   { id: "safe-exit", branch: "techniques", name: "Safe exit", text: "Takes half the position at the first take-profit (a third otherwise); the stop still moves to break-even.", era: 0, needs: ["market-reader"], cost: 1 },

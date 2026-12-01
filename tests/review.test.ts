@@ -93,6 +93,16 @@ describe("the guild: everyone a trader", () => {
   });
 });
 
+describe("the guild: Pionex-style builders and the weekly scouting (owner, 2026-12-01 later)", () => {
+  test("scouted bots become builder candidates that say where they come from", () => {
+    const g = breed({ gen: 2, at: "2026-12-07T00:00", shortlists: { crypto: [], market: [] }, markets: ["BTC", "ETH"], builderTryout: () => ({ fitness: 1, trades: 3, avgPct: 0.1, pf: 0, charts: 1 }), usedNames: [], builders: true,
+      scouted: [{ kind: "neutral-grid", sym: "SOL", platform: "Pionex", original: "Grid Trading Bot", why: "top of the week", week: "2026-12-07" }] });
+    const sc = g.candidates.filter(c => c.scout); expect(sc.length).toBe(1); expect(sc[0].scout!.platform).toBe("Pionex"); expect(sc[0].type).toBe("builder");
+    const again = breed({ gen: 3, at: "2026-12-14T00:00", shortlists: { crypto: [], market: [] }, markets: ["BTC"], builderTryout: () => ({ fitness: 9, trades: 3, avgPct: 0.1, pf: 0, charts: 1 }), usedNames: [], prev: g, builders: true });
+    expect(again.candidates.some(c => c.scout?.platform === "Pionex")).toBe(true);
+  });
+});
+
 describe("Binance for every crypto timeframe", () => {
   test("1m bars download and load for scalping; 4h is built from 1h", async () => {
     const { fetchBinance, loadScalp, loadBinance } = await import("../src/data/prices");

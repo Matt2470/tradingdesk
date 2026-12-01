@@ -108,8 +108,9 @@ function lockerRoom(bots: { id: string; name: string; allEvents: { d: string; ki
 export function bankStatements(st: Settings, bots: { id: string; name: string; hiredAt: string; events: Accountant["events"]; grant: number }[], roster: ReturnType<typeof readRoster>, available: number) {
   const lines: { d: string; who: string; kind: string; amount: number; text: string }[] = []; const g = st.competition.startGrant;
   for (const b of bots) { lines.push({ d: b.hiredAt, who: b.name, kind: "loan", amount: -g, text: `Loan of ${g} USD to ${b.name}.` });
-    for (const e of b.events ?? []) { const amt = e.amount ?? 0;
-      if (e.kind === "milestone" || e.kind === "repay" || e.kind === "interest" || e.kind === "fired") { if (Math.abs(amt) >= 0.005) lines.push({ d: e.d, who: b.name, kind: e.kind, amount: amt, text: e.msg }); }
+    // A firing hands back everything in the account (its equity then); older fired events recorded only the loan part.
+    for (const e of b.events ?? []) { const amt = e.kind === "fired" && e.equity != null ? Math.max(e.amount ?? 0, e.equity) : e.amount ?? 0;
+      if (e.kind === "milestone" || e.kind === "repay" || e.kind === "interest" || e.kind === "fired" || e.kind === "unfire") { if (Math.abs(amt) >= 0.005) lines.push({ d: e.d, who: b.name, kind: e.kind, amount: amt, text: e.msg }); }
       else if (e.kind === "bonus") lines.push({ d: e.d, who: b.name, kind: "prize", amount: -amt, text: e.msg }); } }
   for (const f of roster.fired) { lines.push({ d: f.hiredAt, who: f.name, kind: "loan", amount: -g, text: `Loan of ${g} USD to ${f.name}.` });
     const back = f.repaid + (f.returned ?? 0) + (f.interestCharged ?? 0); if (back >= 0.005) lines.push({ d: f.firedAt, who: f.name, kind: "left", amount: +back.toFixed(2), text: `${f.name} left the desk: over its time it paid back ${back.toFixed(2)} USD${f.debtLeft > 0.005 ? `; ${f.debtLeft.toFixed(2)} USD of its loan was lost` : ""}.` });

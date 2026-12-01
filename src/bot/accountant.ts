@@ -15,7 +15,7 @@
 // Money the accountant moves never counts as performance: `index` (starts at 100) moves only with trading.
 // Only paper money. Nothing here can send an order.
 
-export type EventKind = "milestone" | "level" | "save" | "fired" | "interest" | "repay" | "weekend" | "hired" | "active" | "bonus" | "strike";
+export type EventKind = "milestone" | "level" | "unfire" | "save" | "fired" | "interest" | "repay" | "weekend" | "hired" | "active" | "bonus" | "strike";
 export interface AccountantEvent { d: string; kind: EventKind; amount?: number; equity?: number; badges: number; msg: string }
 export interface MonthRow { badges: number; saves: number; interest: number; repaid: number; indexStart: number; indexEnd: number; trades: number; wins: number; pnl: number }
 export interface Accountant {

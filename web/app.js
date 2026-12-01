@@ -34,7 +34,7 @@ const twinLine = (botPct, twin) => !twin ? "" : `${signed(botPct - twin.returnPc
 async function loadBots() { const [b, pics] = await Promise.all([api("/api/bots"), window.PORTRAIT_FILES ? Promise.resolve(window.PORTRAIT_FILES) : api("/api/portraits").catch(() => [])]); BOTS = b; window.PORTRAIT_FILES = pics ?? []; return BOTS; }
 const botSwitcher = () => `<p class="switch" role="group" aria-label="Which bot">${BOTS.map(b => `<button type="button" data-bot="${esc(b.id)}" aria-pressed="${BOT === b.id}"><i class="swatch" style="background:${botColor(b.id)}"></i>${esc(b.name)} <span class="small">${esc(ROLE(b))}</span></button>`).join("")}</p>`;
 const badgeRow = (n, size = 18) => n > 0 ? `<span class="badges" aria-label="${n} badge${n === 1 ? "" : "s"}">${Array.from({ length: Math.min(n, 12) }, () => `<svg width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" fill="#C9962B" stroke="#8A6514" stroke-width="1"/></svg>`).join("")}${n > 12 ? ` ×${n}` : ""}</span>` : `<span class="small">no badges yet</span>`;
-const KIND = { milestone: ["gain", "Badge"], level: ["gain", "Level badge"], loan: ["", "Loan"], left: ["", "Left the desk"], prize: ["loss", "Prize"], save: ["warn", "Saved (old rule)"], fired: ["loss", "Stopped"], interest: ["loss", "Interest"], repay: ["gain", "Repaid"], hired: ["", "Hired"], strike: ["warn", "Strike"], active: ["gain", "Busy week"], bonus: ["gain", "Prize"] };
+const KIND = { milestone: ["gain", "Badge"], level: ["gain", "Level badge"], unfire: ["", "Firing taken back"], loan: ["", "Loan"], left: ["", "Left the desk"], prize: ["loss", "Prize"], save: ["warn", "Saved (old rule)"], fired: ["loss", "Stopped"], interest: ["loss", "Interest"], repay: ["gain", "Repaid"], hired: ["", "Hired"], strike: ["warn", "Strike"], active: ["gain", "Busy week"], bonus: ["gain", "Prize"] };
 /** The latest style test of the profile shown (set by the profile before it draws the genes). */
 let STYLE_NOTE = null;
 const kindTag = k => { const [c, t] = KIND[k] ?? ["", k]; return `<span class="${c}">${esc(t)}</span>`; };
@@ -413,7 +413,7 @@ function strategyPanel(b, S) {
 // not fancy, just like old zelda." Original pixel art drawn here in code (no downloaded pictures): a top-down office on a
 // 16-pixel grid, each player at a desk in its own colours, the board with the day's candles, the accountant by the vault.
 const OFFICE = { cols: 20, rows: 12, t: 16 };
-let OFFICE_DATA = null, OFFICE_TIMER = null;
+let OFFICE_DATA = null, OFFICE_TIMER = null; const OFFICE_ON = false;
 /** A sprite from rows of palette letters ("." is empty). */
 const spr = (rows, pal) => ({ w: rows[0].length, h: rows.length, rows, pal });
 const PERSON = [
@@ -717,7 +717,7 @@ const screens = {
       if (g.ordered.includes(c.id)) return `<p class="small">Joins at the next check (needs ${money(g.grant, 0)} in the bank: ${money(g.bank.available, 0)} available). <button type="button" class="ghostbtn" data-hire="hire-guild-${esc(c.id)}" data-yes="0">Cancel</button></p>`;
       return `<button type="button" data-hire="hire-guild-${esc(c.id)}" data-yes="1" ${g.bank.available < g.grant || g.deskFull ? `disabled title="${g.deskFull ? `The desk is full: ${g.maxPlayers} players at most` : `The bank has ${money(g.bank.available, 0)}; a hire needs ${money(g.grant, 0)}`}"` : ""}>Hire ${esc(c.name)}</button>`; };
     const card = c => `<article class="gd-card ${c.type}"><div class="gd-face">${face(`guild-${c.id}`, 1, { label: c.name })}</div><div class="gd-body">
-      <p class="gd-type">${c.type === "strategist" ? "Strategist" : "Bot builder"} · generation ${c.gen}${c.parent ? ` · learned from ${esc(c.parent)}` : ""}</p><h3>${esc(c.name)}</h3><p class="small">${esc(c.text)}</p>${stats(c)}
+      <p class="gd-type">${c.scout ? `Scouted from ${esc(c.scout.platform)}` : c.type === "strategist" ? "Strategist" : "Bot builder"} · generation ${c.gen}${c.parent ? ` · learned from ${esc(c.parent)}` : ""}</p><h3>${esc(c.name)}</h3><p class="small">${esc(c.text)}</p>${c.scout ? `<p class="small"><strong>Why it was picked (week of ${esc(c.scout.week)}):</strong> ${esc(c.scout.why)}${c.scout.url ? ` <a href="${esc(c.scout.url)}" target="_blank" rel="noopener">source</a>` : ""}</p>` : ""}${stats(c)}
       ${c.tryout.playbook?.length ? `<p class="small">Would trade: ${c.tryout.playbook.slice(0, 4).map(p => `${esc(p.key.replace("@", " "))} (${esc(p.name)})`).join(", ")}${c.tryout.playbook.length > 4 ? "…" : ""}</p>` : ""}${action(c)}</div></article>`;
     const hist = G.history;
     return `<div class="game"><section class="hall short">${scene()}<div class="hall-in"><div class="season"><p class="era">Generation ${G.gen} · trained ${esc(bar(G.at))}</p><h1>The Players Guild</h1>
@@ -731,7 +731,7 @@ const screens = {
         ${f.ordered ? `<p class="small">Comes back at the next check (needs ${money(g.grant, 0)} in the bank: ${money(g.bank.available, 0)} available). <button type="button" class="ghostbtn" data-hire="${esc(f.key)}" data-yes="0">Cancel</button></p>`
           : `<button type="button" data-hire="${esc(f.key)}" data-yes="1" ${g.bank.available < g.grant || g.deskFull ? `disabled title="${g.deskFull ? `The desk is full: ${g.maxPlayers} players at most` : `The bank has ${money(g.bank.available, 0)}; a rehire needs ${money(g.grant, 0)}`}"` : ""}>Rehire ${esc(f.name)}</button>`}</div></article>`).join("")}</div>` : ""}
       <h2>Strategists <span class="small">our strategy library, with genes for side, strategy family, the ADX filter and chart speed</span></h2><div class="gd-grid">${G.candidates.filter(c => c.type === "strategist").map(card).join("")}</div>
-      <h2>Bot builders <span class="small">the Pionex-style bots, improved the angel way</span></h2><div class="gd-grid">${G.candidates.filter(c => c.type === "builder").map(card).join("")}</div>
+      <h2>Bot builders <span class="small">Pionex-style bots, and each week's best online bots found by the scouting, run on our engines with our costs</span></h2><div class="gd-grid">${G.candidates.filter(c => c.type === "builder").map(card).join("")}</div>
       <p class="small">Hiring is paper, like everything here. A hired strategist gets its own seat and a ${money(g.grant, 0)} loan, picks its charts from its genes every week and plays under all the rules (badges, strikes, stopping); it has no recruit after it is stopped. A hired bot builder plays with its own loan like a hired evil twin. The bank has ${money(g.bank.available, 0)} to lend. A strategist's score is its playbook's result on the newer data the short lists test on (trades × average trade, weighted by profit factor); a bot builder's is its replay of the last 21 days, less half its worst drop.</p></div>`;
   },
   async players() {
@@ -830,7 +830,8 @@ const screens = {
     const past = c.months.filter(m => m.finished);
     const feed = c.bots.flatMap(b => (b.events ?? []).map(ev => ({ ...ev, id: b.id }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
     const found = c.experienced; const leadId = lead && (lead.trades || lead.badges) ? lead.id : null;
-    return `<div class="game">${officeHub(c)}<section class="hall">${scene()}<div class="hall-in">
+    // The office (pixel art) waits until the owner approves its design (owner, 2026-12-01: "lets figure out together ... before to run it").
+    return `<div class="game">${OFFICE_ON ? officeHub(c) : ""}<section class="hall">${scene()}<div class="hall-in">
       <div class="season"><p class="era">The season of ${esc(monthName(c.month))}</p><h1>The Hall of Traders</h1>
         <p class="goal-line">Experienced traders found <span class="stars big" role="img" aria-label="${found} of 4">${[0, 1, 2, 3].map(i => `<svg viewBox="0 0 20 20" class="${i < found ? "on" : ""}"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z"/></svg>`).join("")}</span> ${found} of 4 · recruits tried ${c.recruitsTried}${c.weekend ? " · weekend pause until Monday 00:00" : ""}</p></div>
       <div class="heroes">${c.bots.map(b => heroCard(b, c, b.id === leadId)).join("")}</div>

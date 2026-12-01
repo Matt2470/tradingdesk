@@ -22,7 +22,12 @@ export type World = "crypto" | "market";
 export interface StrategistGenes { side: Side; family: Family; adx: "only" | "never" | "any"; speed: Speed; world: World }
 export interface BuilderGenes { kind: EvilKind; sym: string }
 export interface Tryout { fitness: number; trades: number; avgPct: number; pf: number; charts: number; resultPct?: number; worstDropPct?: number; stops?: number; playbook?: { key: string; id: string; name: string; testTrades: number; testPF: number; testAvgPct: number }[] }
-export interface Candidate { id: string; name: string; type: "strategist" | "builder"; genes: StrategistGenes | BuilderGenes; gen: number; parent?: string; tryout: Tryout; text: string }
+/** A bot found by the weekly scouting (owner, 2026-12-01: "the guild should have the pionex or other proven working online
+ *  bots ... make an investigation of the best of this week and their strategies and put them in the guild as a
+ *  suggestion"): what it is on its own platform, and why it was picked. Our copy runs on our engine of that kind. */
+export interface Scout { platform: string; original: string; why: string; url?: string; week: string }
+export interface ScoutedBot extends Scout { kind: EvilKind; sym: string; name?: string }
+export interface Candidate { id: string; name: string; type: "strategist" | "builder"; genes: StrategistGenes | BuilderGenes; gen: number; parent?: string; tryout: Tryout; text: string; scout?: Scout }
 export interface Guild { gen: number; at: string; candidates: Candidate[]; history: { gen: number; at: string; best: number; bestName: string; avg: number }[]; names: string[] }
 
 export const SPEEDS: Record<Exclude<Speed, "any">, string[]> = { scalp: ["1m", "5m"], intraday: ["15m", "30m", "1h"], swing: ["4h", "1d"] };
@@ -76,7 +81,8 @@ const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 
 export interface BreedInput { gen: number; at: string; shortlists: Record<World, Shortlist[]>; markets: string[]; builderTryout: (g: BuilderGenes) => Tryout; usedNames: string[]; prev?: Guild | null; keep?: string[]; /** Most candidates kept (settings competition.maxGuild, at most 30). */ max?: number;
   /** false (owner review 2026-12-01: "you separate bots from participants, they should all be the same and share their
-   *  strategies"): no bot builders; nine strategists, the best four kept each week. */ builders?: boolean }
+   *  strategies"): no bot builders; nine strategists, the best four kept each week. */ builders?: boolean;
+  /** This week's scouted bots (config/guild-scouting.json): each becomes a builder candidate, tried out like the others. */ scouted?: ScoutedBot[] }
 /** Breed the next generation: keep the best, add mutants of the best and a newcomer; score everyone on the newest data. */
 export function breed(x: BreedInput): Guild {
   const r = rng(x.gen * 7919 + 17); const names = [...(x.prev?.names ?? [])]; const taken = new Set([...x.usedNames, ...names]);
@@ -86,7 +92,7 @@ export function breed(x: BreedInput): Guild {
     : { ...c, tryout: x.builderTryout(c.genes as BuilderGenes), text: describeBuilder(c.genes as BuilderGenes) };
   let n = 0; const id = () => `g${x.gen}-${++n}`;
   // The last generation, scored again on the newest data (candidates the owner has ordered stay whatever their score).
-  const old = (x.prev?.candidates ?? []).map(c => score({ id: c.id, name: c.name, type: c.type, genes: c.genes, gen: c.gen, ...(c.parent ? { parent: c.parent } : {}) }));
+  const old = (x.prev?.candidates ?? []).map(c => ({ ...score({ id: c.id, name: c.name, type: c.type, genes: c.genes, gen: c.gen, ...(c.parent ? { parent: c.parent } : {}) }), ...(c.scout ? { scout: c.scout } : {}) }));
   const rank = (cs: Candidate[]) => [...cs].sort((a, b) => b.tryout.fitness - a.tryout.fitness || (a.id < b.id ? -1 : 1));
   const oldS = rank(old.filter(c => c.type === "strategist")), oldB = rank(old.filter(c => c.type === "builder"));
   const keep = (cs: Candidate[], k: number) => cs.filter((c, i) => i < k || x.keep?.includes(c.id));
@@ -107,6 +113,10 @@ export function breed(x: BreedInput): Guild {
     const g: BuilderGenes = pg ? (r() < 0.5 ? { kind: pg.kind, sym: pickOf(r, x.markets) } : { kind: pickOf(r, KINDS.filter(k => k !== pg.kind)), sym: pg.sym }) : { kind: pickOf(r, KINDS), sym: pickOf(r, x.markets) };
     if (has(g)) continue; build.push(score({ id: id(), name: newName(), type: "builder", genes: g, gen: x.gen, ...(parent ? { parent: parent.name } : {}) }));
   }
+  // Scouted bots from the weekly investigation: one candidate each (same try-out as a builder), unless one already runs it.
+  for (const sb of x.scouted ?? []) { const g: BuilderGenes = { kind: sb.kind, sym: sb.sym }; if (has(g)) continue;
+    const c = score({ id: id(), name: sb.name && !taken.has(sb.name) ? (taken.add(sb.name), names.push(sb.name), sb.name) : newName(), type: "builder", genes: g, gen: x.gen });
+    build.push({ ...c, scout: { platform: sb.platform, original: sb.original, why: sb.why, ...(sb.url ? { url: sb.url } : {}), week: sb.week }, text: `${c.text} Scouted: ${sb.original} on ${sb.platform}.` }); }
   // At most x.max candidates (owner, 2026-12-01: 30 on the guild at most); the ones the owner ordered are always kept.
   const cap = x.max ?? 30; const ranked = [...rank(strat), ...rank(build)];
   const all = ranked.length <= cap ? ranked : [...ranked.filter(c => x.keep?.includes(c.id)), ...ranked.filter(c => !x.keep?.includes(c.id))].slice(0, Math.max(cap, (x.keep ?? []).length)); const top = rank(strat)[0]; // the history follows the best strategist (the two kinds score on different scales)

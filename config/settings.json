@@ -156,8 +156,7 @@
     "freeExtraCharts": 4,
     "compete": true,
     "emptySeats": [
-      "stocks-bull",
-      "stocks-bear"
+      "stocks-bull"
     ],
     "weekendPause": false,
     "alwaysOpenFrom": "2026-12-01T19:00",

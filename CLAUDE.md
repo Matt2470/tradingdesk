@@ -557,6 +557,19 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
      twins with their buttons); `#bot`, `#evolution` and `#twins` redirect. Players lists only funded players. The
      Competition screen opens with the office: original pixel art drawn in code (`officeHub`, `drawOffice`), players at
      desks with thought bubbles, the board of today's results, the accountant by the vault, and "The day ahead".
+8zd. **Corrections the same evening** (owner: "I made a mistake, don't fire Lucas, all of them can choose between stocks,
+   gold or cryptos, and the guild should have the pionex or other proven working online bots"). `unfire-<seat>-<recruit>` in
+   the owner's answers reverses a firing exactly in the trading check (loan owed again, the money handed back returns as
+   cash, closed positions stay closed, an accountant event of kind "unfire" with the negative amount, the record leaves
+   `roster.fired`, the seat leaves `roster.closed`); Lucas was taken back this way, and `emptySeats` is only stocks-bull.
+   Every player sees both worlds (`genePlan` sets `global`; cross-world charts are the universe's, not the other world's
+   Lighter-only or scalp charts). The guild breeds bot builders again (`builders: true`) plus the bots of the weekly scouting
+   in `config/guild-scouting.json` (`ScoutedBot`: platform, original name, our engine kind, a Lighter symbol, why, url, week;
+   a weekly research task writes it; a new `week` triggers a new generation; only markets with 600 hourly bars). Bank
+   statements count a firing as the whole account handed back (`max(amount, equity)`). The pixel-art office is switched
+   off (`OFFICE_ON`) until the owner approves its design; the owner's Cozy Starter pack (Manevia Studio) may be used in the
+   app but NOT redistributed, so its files must stay out of the public repository (keep them in an ignored folder, like
+   `web/portraits/`).
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

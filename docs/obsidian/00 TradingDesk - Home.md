@@ -33,6 +33,7 @@ money lent by an accountant; you watch, hire, fire and plan their genes. **It ne
 - [[30 Audit 2026-12-01]]: architecture, banking and UI/UX review
 - [[40 Owner review 2026-12-01]]: **your checklist and comments on every part**
 - [[41 Sprint 2026-12-01 - test checklist]]: **what changed after your review, and how to test it**
+- [[42 Office design]]: **the pixel-art office: concepts to choose from**
 
 ## The cast today (1 Dec 2026, evening)
 Nico (fired by you at 17:01) and Lucas (fired on your order in the review) have left; their seats stay empty.
