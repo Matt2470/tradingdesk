@@ -253,19 +253,24 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   // The Players Guild (src/bot/guild.ts): a new generation of candidates every week, and the owner's hires from it.
   if (trading) {
     let guild = readJson<Guild | null>(GUILD(), null); const roster0 = readRoster(); const answers0 = readJson<Record<string, { answer: string }>>(ANSWERS(), {});
-    const ordered = Object.entries(answers0).filter(([k, x]) => k.startsWith("hire-guild-") && x.answer === "yes").map(([k]) => k.replace("hire-guild-", ""));
+    const hiredKeys = new Set([...(roster0.guild ?? []), ...(roster0.evil ?? [])].map(h => h.key));
+    const ordered = Object.entries(answers0).filter(([k, x]) => k.startsWith("hire-guild-") && x.answer === "yes" && !hiredKeys.has(k)).map(([k]) => k.replace("hire-guild-", ""));
     // A new generation every Monday, or when the weekly scouting brought new bots (its "week" changed).
     const scoutWeek = readJson<{ week?: string } | null>(join(ROOT, "config", "guild-scouting.json"), null)?.week ?? null; const KIND_OK = ["trailing", "neutral-grid", "short-grid", "dca-short"];
-    if (!guild || now >= Date.parse(nextMondayMadrid(guild.at) + ":00Z") || (scoutWeek && (guild as { scoutWeek?: string }).scoutWeek !== scoutWeek)) {
+    const regen = (refill = false) => {
+      const hiredNow = new Set([...(roster0.guild ?? []), ...(roster0.evil ?? [])].map(h => h.key)); const hiredBots = (roster0.guild ?? []).map(h => h.builder).filter(Boolean) as { kind: string; sym: string }[];
+      const prev = guild ? { ...guild, candidates: guild.candidates.filter(c => !hiredNow.has(`hire-guild-${c.id}`)) } : guild;
       const sls = (w: View) => participants(st).filter(b => b.view === w).map(b => readJson<Shortlist | null>(botFiles(b.id).shortlist, null)).filter((x): x is Shortlist => !!x);
       const markets = Object.entries(OI).filter(([sym, oi]) => (oi ?? 0) > 0 && hourBars(sym).length >= 600).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0)).slice(0, 12).map(([sym]) => sym);
       const builderTryout = (g: BuilderGenes): Tryout => { const r = runAngel(hourBars(g.sym), { kind: g.kind, sym: g.sym, since: new Date(now - 21 * 864e5).toISOString().slice(0, 16), recruit: 1 }, replayOpts(g.sym), "the evil twin");
         return { fitness: +(r.resultPct + 0.5 * r.worstDropPct - 20 * r.stops).toFixed(3), trades: r.trades, avgPct: r.trades ? +(r.pnl / r.trades / st.competition.startGrant * 100).toFixed(3) : 0, pf: 0, charts: 1, resultPct: r.resultPct, worstDropPct: r.worstDropPct, stops: r.stops }; };
-      guild = breed({ gen: (guild?.gen ?? 0) + 1, at: stamp, shortlists: { crypto: sls("crypto"), market: sls("market") }, markets, builderTryout, usedNames: roster0.used, prev: guild, keep: ordered, max: st.competition.maxGuild, builders: true,
+      guild = breed({ gen: (guild?.gen ?? 0) + 1, at: stamp, shortlists: { crypto: sls("crypto"), market: sls("market") }, markets, builderTryout, usedNames: roster0.used, prev, keep: (refill ? (prev?.candidates ?? []).map(c => c.id) : ordered).filter(id => !hiredNow.has(`hire-guild-${id}`)), max: st.competition.maxGuild, builders: true,
         // The weekly scouting (a research task writes config/guild-scouting.json): only bots on a market with enough history.
-        scouted: (readJson<{ bots?: ScoutedBot[] } | null>(join(ROOT, "config", "guild-scouting.json"), null)?.bots ?? []).filter(sb => KIND_OK.includes(sb.kind) && hourBars(sb.sym).length >= 600) });
+        scouted: (readJson<{ bots?: ScoutedBot[] } | null>(join(ROOT, "config", "guild-scouting.json"), null)?.bots ?? []).filter(sb => KIND_OK.includes(sb.kind) && hourBars(sb.sym).length >= 600 && !hiredBots.some(h => h.kind === sb.kind && h.sym === sb.sym)) });
       (guild as { scoutWeek?: string | null }).scoutWeek = scoutWeek; writeJson(GUILD(), guild);
-    }
+    };
+    if (!guild || now >= Date.parse(nextMondayMadrid(guild.at) + ":00Z") || (scoutWeek && (guild as { scoutWeek?: string }).scoutWeek !== scoutWeek)) regen();
+    if (!guild) return Promise.reject(new Error("the guild could not be bred"));
     // Hires: a strategist gets its own seat; a bot builder plays with its own loan like a hired evil twin.
     let rch = false;
     for (const c of guild.candidates) { const key = `hire-guild-${c.id}`;
@@ -274,6 +279,10 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       else { const g = c.genes as BuilderGenes; (roster0.guild ??= []).push({ id: `guild-${c.id}`, key, cand: c.id, name: c.name, genes: builderStyle(g, allSyms[g.sym]?.class === "crypto" ? "crypto" : "market"), hiredAt: stamp, builder: { kind: g.kind, sym: g.sym } }); }
       if (!roster0.used.includes(c.name)) roster0.used.push(c.name); rch = true; writeJson(ROSTER(), roster0);
     }
+    // Someone was hired: the guild fills the place at once (a new generation, with the next scouted bot from the online
+    // scouting for a bot builder; owner, 2026-12-01: "fill that position with the new guy in the guild").
+    // Everyone else stays as they were: only the empty place is filled.
+    if (rch) regen(true);
     // Rehires (owner 2026-12-01): a fired player with a good record comes back as a guild trader, with a new loan, its
     // name, its side and strategy genes and its DNA. Only when the bank has a grant's worth of money.
     for (const [k, x] of Object.entries(answers0)) { const m = /^rehire-(.+)-(\d+)$/.exec(k); if (!m || x.answer !== "yes") continue;
@@ -295,6 +304,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       a.recovered = 0; a.writtenOff = 0; s0.cash = pool; a.lastEquity = pool; s0.peak = pool;
       a.events.push({ d: stamp, kind: "unfire", amount: -+(back + extra).toFixed(2), badges: a.badges, msg: `Back at work: the owner took back the firing of ${s0.fired.at.replace("T", " ")}. The loan of ${a.debt.toFixed(2)} USD is owed again and the ${pool.toFixed(2)} USD handed back is in the account; the positions closed then stay closed.` });
       s0.log.push({ d: stamp, msg: a.events.at(-1)!.msg }); s0.fired = null; writeJson(sf, s0);
+      { const ap = readApprovals(); const left = ap.filter(x => x.id !== `hire-${m[1]}-${+m[2] + 1}`); if (left.length !== ap.length) writeJson(APPROVALS(), left); } // its recruit question is moot
       roster0.fired = roster0.fired.filter(f => !(f.slot === m[1] && f.recruit === +m[2])); roster0.closed = (roster0.closed ?? []).filter(id => id !== m[1]); rch = true; writeJson(ROSTER(), roster0); done();
     }
     // Bot builders hired before 30 Nov played as engines; they become participants, keeping their names, loans and books.

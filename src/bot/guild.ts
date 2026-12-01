@@ -82,7 +82,8 @@ const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 export interface BreedInput { gen: number; at: string; shortlists: Record<World, Shortlist[]>; markets: string[]; builderTryout: (g: BuilderGenes) => Tryout; usedNames: string[]; prev?: Guild | null; keep?: string[]; /** Most candidates kept (settings competition.maxGuild, at most 30). */ max?: number;
   /** false (owner review 2026-12-01: "you separate bots from participants, they should all be the same and share their
    *  strategies"): no bot builders; nine strategists, the best four kept each week. */ builders?: boolean;
-  /** This week's scouted bots (config/guild-scouting.json): each becomes a builder candidate, tried out like the others. */ scouted?: ScoutedBot[] }
+  /** This week's scouted bots (config/guild-scouting.json): each becomes a builder candidate, tried out like the others. */ scouted?: ScoutedBot[];
+  /** How many scouted bots sit in the guild at once (default 4); the rest wait on the bench and fill a place when one is hired. */ scoutSlots?: number }
 /** Breed the next generation: keep the best, add mutants of the best and a newcomer; score everyone on the newest data. */
 export function breed(x: BreedInput): Guild {
   const r = rng(x.gen * 7919 + 17); const names = [...(x.prev?.names ?? [])]; const taken = new Set([...x.usedNames, ...names]);
@@ -114,8 +115,13 @@ export function breed(x: BreedInput): Guild {
     if (has(g)) continue; build.push(score({ id: id(), name: newName(), type: "builder", genes: g, gen: x.gen, ...(parent ? { parent: parent.name } : {}) }));
   }
   // Scouted bots from the weekly investigation: one candidate each (same try-out as a builder), unless one already runs it.
-  for (const sb of x.scouted ?? []) { const g: BuilderGenes = { kind: sb.kind, sym: sb.sym }; if (has(g)) continue;
-    const c = score({ id: id(), name: sb.name && !taken.has(sb.name) ? (taken.add(sb.name), names.push(sb.name), sb.name) : newName(), type: "builder", genes: g, gen: x.gen });
+  // Owner, 2026-12-01: a hired bot leaves the guild and "the new guy" from the scouting bench takes its place, so only the
+  // first scoutSlots bots of the bench (in the scouting's order, hired ones already left out by the caller) are shown.
+  let shown = 0; const inGuild = () => new Set([...strat, ...build].map(c => c.name));
+  for (const sb of x.scouted ?? []) { if (shown >= (x.scoutSlots ?? 4)) break; const g: BuilderGenes = { kind: sb.kind, sym: sb.sym }; if (has(g)) { shown++; const i = build.findIndex(c => same(c.genes, g)); // the same bot is already here: it shows where it comes from
+      if (i >= 0 && !build[i].scout) build[i] = { ...build[i], scout: { platform: sb.platform, original: sb.original, why: sb.why, ...(sb.url ? { url: sb.url } : {}), week: sb.week } }; continue; }
+    shown++; const free = !!sb.name && !x.usedNames.includes(sb.name) && !inGuild().has(sb.name); if (free && !names.includes(sb.name)) names.push(sb.name); taken.add(sb.name);
+    const c = score({ id: id(), name: free ? sb.name : newName(), type: "builder", genes: g, gen: x.gen });
     build.push({ ...c, scout: { platform: sb.platform, original: sb.original, why: sb.why, ...(sb.url ? { url: sb.url } : {}), week: sb.week }, text: `${c.text} Scouted: ${sb.original} on ${sb.platform}.` }); }
   // At most x.max candidates (owner, 2026-12-01: 30 on the guild at most); the ones the owner ordered are always kept.
   const cap = x.max ?? 30; const ranked = [...rank(strat), ...rank(build)];

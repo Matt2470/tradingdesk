@@ -24,3 +24,9 @@ genes and DNA on a new 250 loan.
 
 ## Limits
 At most 20 working players and 30 candidates on the guild list (see [[30 Audit 2026-12-01]]).
+
+## The break room and the scouting bench (2026-12-01 night)
+- A hired candidate leaves the guild straight away; the check breeds a refill that keeps everyone else and fills the empty place.
+- The scouting file is a bench: the guild shows its first 4 bots that are not hired yet. When one is hired, the next one comes in.
+- A daily research task (6:38 Madrid) adds trending online bots when fewer than 6 are waiting.
+- The Guild screen opens with the break room (`web/cozy/guild.html`, on the PC only): click a candidate to see the stats and hire.

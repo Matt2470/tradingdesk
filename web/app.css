@@ -255,7 +255,7 @@ main:has(.game){max-width:none;background:#0E1923;padding:0}
 .chart text{fill:#C9C2B0}.chart line{stroke:rgba(255,255,255,.12)}.chart line.cross{stroke:#F1DCA0}
 a{color:#F1DCA0}
 main{max-width:none}
-main>.game.plain{padding-top:28px}
+#screen>.game.plain{padding-top:28px}
 /* ---------- profile (owner, 2026-11-26: "stars and achievements in their profiles") ---------- */
 .frame{aspect-ratio:3/4}.tw-face{aspect-ratio:3/4}.persona-face{aspect-ratio:3/4}
 .portrait-img{display:block;width:100%;height:100%;object-fit:cover}
@@ -432,3 +432,7 @@ main{min-width:0}
 .of-tag.lft .of-bubble{left:-20px;transform:none}.of-tag.lft .of-bubble::after{left:40px}
 .of-tag.rgt .of-bubble{left:auto;right:-20px;transform:none}.of-tag.rgt .of-bubble::after{left:auto;right:34px}
 .office-frame{display:block;width:100%;aspect-ratio:2.35/1;min-height:360px;border:0;margin:0 0 4px;background:transparent}
+/* The pixel scenes sit above the screen in their own box (kept across refreshes). */
+.pixel-scene{padding:16px 36px 0;max-width:1320px;background:#0E1923}
+.pixel-scene .small a{color:#9fd8d0}
+@media (max-width:800px){.pixel-scene{padding:10px 12px 0}}

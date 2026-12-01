@@ -2,6 +2,18 @@
 // Every value that comes from a file or the network goes through esc() before it reaches the page.
 "use strict";
 const $main = document.getElementById("main"), $tip = document.getElementById("tip");
+// The pixel scenes (the office, the guild's break room) live in their own box above the screen, so the 30-second refresh
+// of the screen never reloads them and the players keep walking (an iframe reloads whenever it is replaced or moved).
+$main.innerHTML = `<div id="scene" class="pixel-scene" hidden></div><div id="screen"><p class="empty">Loading…</p></div>`;
+const $scene = document.getElementById("scene"), $screen = document.getElementById("screen");
+const SCENES = { competition: { src: "/cozy/office.html?embed=1", title: "The office: the players in the Dubai tower", link: "Open the office full size" },
+  guild: { src: "/cozy/guild.html?embed=1", title: "The guild's break room: the candidates on their lunch break; click one to see their stats and hire them", link: "Open the break room full size" } };
+function showScene(name) { const s = OFFICE_ON ? null : SCENES[name];
+  if (!s) { if (!$scene.hidden) { $scene.hidden = true; $scene.innerHTML = ""; $scene.dataset.src = ""; } return; }
+  $scene.hidden = false; if ($scene.dataset.src === s.src) return; $scene.dataset.src = s.src;
+  $scene.innerHTML = `<iframe class="office-frame" src="${s.src}" title="${esc(s.title)}"></iframe><p class="small"><a href="${s.src.replace("?embed=1", "")}">${esc(s.link)}</a></p>`; }
+// A hire from inside the break room refreshes the Guild screen at once.
+addEventListener("message", e => { if (e.origin === location.origin && e.data === "guild-changed" && location.hash.startsWith("#guild")) render(); });
 const C = { strategy: "#009490", bench: "#C2611F" }; // validated pair, see CLAUDE.md "Charts"
 const TFS = ["15m", "30m", "1h", "4h", "1d"];
 const TF_NAME = { "1m": "1 min (scalp)", "5m": "5 min (scalp)", "15m": "15 min", "30m": "30 min", "1h": "1 hour", "4h": "4 hours", "1d": "daily" };
@@ -598,6 +610,7 @@ const screens = {
     const riskRows = o.risk.map(r => `<tr class="click" data-gobot="${esc(r.id)}"><td>${who(r.id)}${r.stopped ? ` <span class="tag hungry">stopped</span>` : ""}</td><td>${esc(r.tier)} <span class="small">(${r.streak} in a row)</span></td><td class="num">${money(r.equity, 2)}</td><td class="num ${r.cushion < r.bustLine * 0.4 ? "loss" : ""}">${money(r.cushion, 2)}</td><td class="num">${money(r.delivered ?? 0, 2)}</td><td class="num">${r.debt > 0.005 ? money(r.debt, 2) : `<span class="gain">0</span>`}</td><td class="num">${money(r.accountantAtRisk, 2)}</td><td class="num">${r.strikes}</td></tr>`).join("");
     return `<div class="head"><div><h1>Accountant</h1><p class="sub">The bots report to the accountant every week and the accountant reports to you every day. Big decisions wait here for your yes or no.</p></div></div>
     <h2>Waiting for your decision</h2>${open.length ? open.map(ask).join("") : `<p class="empty">Nothing to decide right now. When a bot is stopped, hiring its recruit waits here for your yes; a bot that becomes an Experienced trader asks here before any talk of real money.</p>`}
+    ${o.approvals.some(a => a.status !== "pending") ? `<details class="detail"><summary>Your earlier decisions (${o.approvals.filter(a => a.status !== "pending").length}): you can still change them</summary>${o.approvals.filter(a => a.status !== "pending").slice(0, 8).map(ask).join("")}</details>` : ""}
     <h2>Today's report</h2><div class="panel"><p style="margin:0 0 6px"><strong>${today ? esc(today.text) : "No report yet."}</strong></p>
       <p class="small" style="margin:0 0 6px">Desk guard: ${guard}</p>
       <p class="small" style="margin:0">Bank: ${money(o.bank.available, 2)} available of ${money(o.bank.start, 0)}; ${money(o.bank.owed, 2)} still lent out; the most the accountant can still lose is ${money(o.bank.atRisk, 2)}; profit so far ${signed(o.bank.profit, 2)}. <a href="#bank">Statements on the Bank screen</a>.</p></div>
@@ -831,7 +844,7 @@ const screens = {
     const feed = c.bots.flatMap(b => (b.events ?? []).map(ev => ({ ...ev, id: b.id }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
     const found = c.experienced; const leadId = lead && (lead.trades || lead.badges) ? lead.id : null;
     // The office (pixel art) waits until the owner approves its design (owner, 2026-12-01: "lets figure out together ... before to run it").
-    return `<div class="game">${OFFICE_ON ? officeHub(c) : `<iframe class="office-frame" src="/cozy/office.html?embed=1" title="The office: the players in the Dubai tower" loading="lazy"></iframe><p class="small"><a href="/cozy/office.html">Open the office full size</a></p>`}<section class="hall">${scene()}<div class="hall-in">
+    return `<div class="game">${OFFICE_ON ? officeHub(c) : ""}<section class="hall">${scene()}<div class="hall-in">
       <div class="season"><p class="era">The season of ${esc(monthName(c.month))}</p><h1>The Hall of Traders</h1>
         <p class="goal-line">Experienced traders found <span class="stars big" role="img" aria-label="${found} of 4">${[0, 1, 2, 3].map(i => `<svg viewBox="0 0 20 20" class="${i < found ? "on" : ""}"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z"/></svg>`).join("")}</span> ${found} of 4 · recruits tried ${c.recruitsTried}${c.weekend ? " · weekend pause until Monday 00:00" : ""}</p></div>
       <div class="heroes">${c.bots.map(b => heroCard(b, c, b.id === leadId)).join("")}</div>
@@ -937,7 +950,7 @@ async function render() {
   document.querySelectorAll(".rail a").forEach(a => a.dataset.tab === (name === "profile" ? "players" : name) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const y = scrollY;
   let jumped = false;
-  try { const html = await screens[name](arg); $main.innerHTML = html.trimStart().startsWith('<div class="game') ? html : `<div class="game plain">${html}</div>`; if (name === "bot") lighterPanel().catch(() => undefined); if (name === "competition") drawOffice(); if (name === "strategies" && arg && JUMP) { document.getElementById("detail")?.scrollIntoView({ block: "start" }); jumped = true; } } catch (e) { $main.innerHTML = `<h1>Something went wrong</h1><div class="notice"><strong>This screen could not load.</strong> ${esc(e.message)}. If it keeps happening, run restart.bat.</div>`; }
+  try { const html = await screens[name](arg); showScene(name); $screen.innerHTML = html.trimStart().startsWith('<div class="game') ? html : `<div class="game plain">${html}</div>`; if (name === "bot") lighterPanel().catch(() => undefined); if (name === "competition") drawOffice(); if (name === "strategies" && arg && JUMP) { document.getElementById("detail")?.scrollIntoView({ block: "start" }); jumped = true; } } catch (e) { showScene(""); $screen.innerHTML = `<h1>Something went wrong</h1><div class="notice"><strong>This screen could not load.</strong> ${esc(e.message)}. If it keeps happening, run restart.bat.</div>`; }
   JUMP = false; if (!jumped) scrollTo(0, y);
 }
 /** Set when a map cell or chip opens a chart, so the page scrolls down to it once (not on later refreshes). */

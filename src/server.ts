@@ -3,7 +3,7 @@ import { readdirSync } from "node:fs";
 import { join, normalize } from "node:path";
 import { ROOT, P, settings, readJson, writeJson, universe } from "./config";
 import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition, goodRecord, deskFull } from "./pipeline";
-import { answer, ANSWERS } from "./bot/office";
+import { answer, ANSWERS, readApprovals, mergeAnswers } from "./bot/office";
 import { STRATEGIES } from "./core/strategies";
 import { GENES } from "./bot/genes";
 import { readFeedback, saveFeedback } from "./feedback";
@@ -38,10 +38,15 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   "/api/bots": () => competitors(settings()).map(({ id, name, view, side, motto, lighterCrypto, evil, kin, kinOf }) => ({ id, name: readJson<{ name?: string } | null>(botFiles(id).view, null)?.name ?? name, view, side, motto: motto ?? "", lighterCrypto: !!lighterCrypto, evil: evil ?? null, kin: kin ?? null, kinOf: kinOf ?? null })),
   "/api/competition": () => { const c = readJson<Record<string, unknown> | null>(COMPETITION(), null); return c && { ...c, checkingSince: checkingSince() }; },
   // The Accountant screen, and the owner's yes or no on a decision waiting there.
-  "/api/office": () => readJson(OFFICE(), null),
+  // The decisions are read live (owner, 2026-12-01: "Waiting for your decision does not work": office.json is rewritten
+  // only at the next check, so an answer did not show until then).
+  "/api/office": () => { const o = readJson<Record<string, unknown> | null>(OFFICE(), null); if (!o) return null; const list = readApprovals(); mergeAnswers(list); return { ...o, approvals: [...list].sort((x, y) => (x.at < y.at ? 1 : -1)) }; },
   "/api/twins": () => readJson(TWINS(), null),
   // The Players Guild: this generation's candidates, the bank, the owner's orders and the guild's hires.
-  "/api/guild": () => { const g = readJson(GUILD(), null); const answers = readJson<Record<string, { answer: string }>>(ANSWERS(), {}); const r = readRoster();
+  "/api/guild": () => { const answers = readJson<Record<string, { answer: string }>>(ANSWERS(), {}); const r = readRoster();
+    // A hired candidate is a player now: it leaves the guild list (owner, 2026-12-01).
+    const hiredKeys = new Set([...(r.guild ?? []), ...(r.evil ?? [])].map(h => h.key)); const g0 = readJson<{ candidates?: { id: string }[] } | null>(GUILD(), null);
+    const g = g0 ? { ...g0, candidates: (g0.candidates ?? []).filter(c => !hiredKeys.has(`hire-guild-${c.id}`)) } : null;
     return { guild: g, bank: bankOf(), grant: settings().competition.startGrant, ordered: Object.keys(answers).filter(k => k.startsWith("hire-guild-") && answers[k].answer === "yes").map(k => k.slice(11)),
       // Fired players with a good record (they delivered a profit to the bank): their last trade, why they were fired, and a Rehire button.
       players: competitors(settings()).length, maxPlayers: settings().competition.maxPlayers, deskFull: deskFull(), maxGuild: settings().competition.maxGuild,
@@ -76,7 +81,7 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
     const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); if (b.yes) answers[b.key] = { answer: "yes", at: new Date().toISOString().slice(0, 16) }; else delete answers[b.key];
     writeJson(ANSWERS(), answers); writeCompetition(); if (b.yes) checkSoon(); return { ok: true, key: b.key, ordered: b.yes }; },
   "/api/approve": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { id?: string; yes?: boolean } | null;
-    if (!b || typeof b.id !== "string" || typeof b.yes !== "boolean") return { error: "send {id, yes}" }; const a = answer(b.id, b.yes); return a ? { ok: true, approval: a } : { error: "no such decision" }; },
+    if (!b || typeof b.id !== "string" || typeof b.yes !== "boolean") return { error: "send {id, yes}" }; const a = answer(b.id, b.yes); if (a && b.yes) checkSoon(); return a ? { ok: true, approval: a } : { error: "no such decision" }; },
   "/api/resume": (u, req) => (req.method === "POST" ? { resumed: resumeBot(botById(u.searchParams.get("bot")).id) } : { error: "use POST" }),
   "/api/lighter": () => { const snap = readJson<LighterSnapshot | null>(lighterFile(), null); const cur = settings();
     return { snapshot: snap, settings: cur.lighter, readiness: readiness(snap, universe().filter(x => x.class === "stock" || x.class === "metal"), cur) }; },

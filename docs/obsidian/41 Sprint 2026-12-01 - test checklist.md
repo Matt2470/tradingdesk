@@ -193,6 +193,20 @@ thoughts and the day ahead ... like old zelda".
 
 ---
 
+## The guild's break room (late fix)
+Open **Guild**. The candidates sit at lunch tables and by the coffee counter.
+- [ ] Clicking someone shows their try-out, genes or engine, and why the scouting picked them
+- [ ] **Hire** works: a check starts, and after it the player is on the Players screen and gone from the guild
+- [ ] A hired scouted bot's place goes to the next bot from the scouting (a new name with a blue badge)
+- [ ] The other candidates stay the same after a hire
+- [ ] The Accountant's decisions show **Yes (chosen)** right after I answer (no more "Waiting for your decision")
+- [ ] The office and the break room keep moving while the page refreshes
+
+**💬 Comments**
+- 
+
+---
+
 ## Next sprint
 Ideas for what comes next:
 - [ ] 

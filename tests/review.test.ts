@@ -101,6 +101,22 @@ describe("the guild: Pionex-style builders and the weekly scouting (owner, 2026-
     const again = breed({ gen: 3, at: "2026-12-14T00:00", shortlists: { crypto: [], market: [] }, markets: ["BTC"], builderTryout: () => ({ fitness: 9, trades: 3, avgPct: 0.1, pf: 0, charts: 1 }), usedNames: [], prev: g, builders: true });
     expect(again.candidates.some(c => c.scout?.platform === "Pionex")).toBe(true);
   });
+  test("only four scouted bots at a time; a hired one is replaced by the next on the bench", () => {
+    const bench = ["SOL", "ETH", "BTC", "INJ", "DOGE", "XRP"].map((sym, i) => ({ name: `Scout ${i + 1}`, kind: "neutral-grid", sym, platform: "Pionex", original: "Grid", why: "trending", week: "2026-12-07" }));
+    const base = { at: "2026-12-07T00:00", shortlists: { crypto: [], market: [] }, markets: ["BTC"], builderTryout: () => ({ fitness: 1, trades: 3, avgPct: 0.1, pf: 0, charts: 1 }), builders: true } as const;
+    const g = breed({ ...base, gen: 2, usedNames: [], scouted: bench });
+    expect(g.candidates.filter(c => c.scout).map(c => c.name)).toEqual(["Scout 1", "Scout 2", "Scout 3", "Scout 4"].filter(n => g.candidates.some(c => c.name === n)));
+    expect(g.candidates.filter(c => c.scout).length).toBe(4);
+    // Scout 1 is hired: the caller leaves it out of the bench and out of prev; Scout 5 takes the place.
+    const prev = { ...g, candidates: g.candidates.filter(c => c.name !== "Scout 1") };
+    const h = breed({ ...base, gen: 3, usedNames: ["Scout 1"], prev, scouted: bench.slice(1) });
+    const names = h.candidates.filter(c => c.scout).map(c => c.name);
+    expect(names).toContain("Scout 5"); expect(names).not.toContain("Scout 1"); expect(names.length).toBe(4);
+    // The refill after a hire keeps everyone else (the pipeline passes every remaining candidate as kept).
+    const r2 = breed({ ...base, gen: 3, usedNames: ["Scout 1"], prev, keep: prev.candidates.map(c => c.id), scouted: bench.slice(1) });
+    for (const c of prev.candidates) expect(r2.candidates.some(x => x.name === c.name)).toBe(true);
+    expect(r2.candidates.filter(c => c.scout).map(c => c.name)).toContain("Scout 5");
+  });
 });
 
 describe("Binance for every crypto timeframe", () => {

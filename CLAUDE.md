@@ -575,6 +575,20 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    Players stay at their desks trading and get up only for news (a trade closed or opened since the last look, polled
    from `/api/bot` every minute): they walk to a colleague, say it and what they think, and go back. The Competition screen
    embeds it in an iframe; on a machine without the folder the frame is simply empty.
+8ze. **The guild's break room** (owner, 2026-12-01 night: "in the guild when a bot or a strategist gets hired passes to the
+   players and it is not anymore on the guild ... the guild should be like the office break lunch place ... click a player
+   to see their stats ... when we recruit bots you should investigate the trending bot online and fill that position with
+   the new guy"). A hired candidate leaves the guild at once: `/api/guild` drops candidates whose `hire-guild-<id>` is in the
+   roster, and right after a hire the trading check breeds a refill generation that keeps every other candidate
+   (`regen(true)`: all remaining ids are kept) and fills the empty place. `config/guild-scouting.json` is a bench: `breed`
+   shows only the first `scoutSlots` (4) scouted bots whose engine and market are not hired yet (the caller leaves hired
+   ones out), so the next bot on the bench takes a hired bot's place. A daily research task (6:38 Madrid) tops the bench
+   up to 8 unhired bots when fewer than 6 remain. "Waiting for your decision" was fixed the same evening: `/api/office`
+   merges the owner's answers live and a yes starts a check (`checkSoon`). `web/cozy/guild.html` (ignored, on the PC only,
+   the owner's Cozy Starter pack) draws the candidates on their lunch break at tables and the coffee counter of the tower's
+   break room; a click shows the candidate's try-out, genes or engine and the scouting's reason, with Hire and Cancel
+   (`POST /api/hire`). The Competition and Guild screens show their scene in a box above the screen (`showScene` in
+   `web/app.js`) that the 30-second refresh does not replace, so the players keep walking.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

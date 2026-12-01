@@ -1,11 +1,87 @@
 {
   "week": "2026-11-30",
-  "at": "2026-12-01T20:30",
-  "note": "Written by the weekly scouting (Claude, every Monday). Public reviews and marketplaces only; each bot runs on our own engine of its kind, with our costs, on a Lighter market. Paper only.",
+  "at": "2026-12-01T22:00",
+  "note": "Written by the scouting (Claude, every day). Public reviews and marketplaces only; each bot runs on our own engine of its kind, with our costs, on a Lighter market. Paper only. The guild shows the first four bots of the bench; when one is hired the next one takes its place.",
   "bots": [
-    { "name": "Pionex Grid", "platform": "Pionex", "original": "Grid Trading Bot", "kind": "neutral-grid", "sym": "BTC", "week": "2026-11-30", "why": "A six-month live test of 12 bot platforms (Nov 2025 to May 2026) ranked Pionex's grid bot first, with the best monthly return in the test.", "url": "https://coincodecap.com/best-crypto-trading-bots" },
-    { "name": "Phemex INJ Grid", "platform": "Phemex Bot Marketplace", "original": "Spot Grid on INJ/USDT", "kind": "neutral-grid", "sym": "INJ", "week": "2026-11-30", "why": "First in Phemex's Q1 2026 report of the most profitable live bot strategies on its public marketplace.", "url": "https://phemex.com/blogs/top-10-profitable-bot-strategies-q1-2026" },
-    { "name": "Infinity Trail", "platform": "Pionex", "original": "Infinity Grid bot", "kind": "trailing", "sym": "ETH", "week": "2026-11-30", "why": "Pionex's Infinity Grid follows the price up without a top limit; our closest engine is the trailing bot.", "url": "https://dev.to/getradiant/radiant-ai-vs-pionex-automated-crypto-trading-comparison-5gcg" },
-    { "name": "Futures Short Grid", "platform": "Pionex", "original": "Futures Grid Bot (short)", "kind": "short-grid", "sym": "SOL", "week": "2026-11-30", "why": "Pionex added a futures grid bot with dynamic orders; in its short mode it earns while the price falls, which our reverse grid copies.", "url": "https://tradersunion.com/news/brokers-news/show/2743654-pionex-unveils-futures-grid-bot/" }
+    {
+      "name": "Pionex Grid",
+      "platform": "Pionex",
+      "original": "Grid Trading Bot",
+      "kind": "neutral-grid",
+      "sym": "BTC",
+      "week": "2026-11-30",
+      "why": "A six-month live test of 12 bot platforms (Nov 2025 to May 2026) ranked Pionex's grid bot first, with the best monthly return in the test.",
+      "url": "https://coincodecap.com/best-crypto-trading-bots"
+    },
+    {
+      "name": "Phemex INJ Grid",
+      "platform": "Phemex Bot Marketplace",
+      "original": "Spot Grid on INJ/USDT",
+      "kind": "neutral-grid",
+      "sym": "INJ",
+      "week": "2026-11-30",
+      "why": "First in Phemex's Q1 2026 report of the most profitable live bot strategies on its public marketplace.",
+      "url": "https://phemex.com/blogs/top-10-profitable-bot-strategies-q1-2026"
+    },
+    {
+      "name": "Infinity Trail",
+      "platform": "Pionex",
+      "original": "Infinity Grid bot",
+      "kind": "trailing",
+      "sym": "ETH",
+      "week": "2026-11-30",
+      "why": "Pionex's Infinity Grid follows the price up without a top limit; our closest engine is the trailing bot.",
+      "url": "https://dev.to/getradiant/radiant-ai-vs-pionex-automated-crypto-trading-comparison-5gcg"
+    },
+    {
+      "name": "Futures Short Grid",
+      "platform": "Pionex",
+      "original": "Futures Grid Bot (short)",
+      "kind": "short-grid",
+      "sym": "SOL",
+      "week": "2026-11-30",
+      "why": "Pionex added a futures grid bot with dynamic orders; in its short mode it earns while the price falls, which our reverse grid copies.",
+      "url": "https://tradersunion.com/news/brokers-news/show/2743654-pionex-unveils-futures-grid-bot/"
+    },
+    {
+      "name": "Bybit Futures Grid",
+      "platform": "Bybit",
+      "original": "Futures Grid bot",
+      "kind": "neutral-grid",
+      "sym": "ETH",
+      "week": "2026-11-30",
+      "why": "Bybit ranks its bots by ROI and P&L with hourly top picks; its futures grid is the most used of its three built-in bots.",
+      "url": "https://phemex.com/academy/best-crypto-exchange-trading-bots-2026"
+    },
+    {
+      "name": "Bitget Copy Grid",
+      "platform": "Bitget",
+      "original": "Bot Copy Trading (futures grid)",
+      "kind": "neutral-grid",
+      "sym": "XRP",
+      "week": "2026-11-30",
+      "why": "Bitget's bot copy trading lets people copy the grid bots of elite bot traders; futures grids were the first bots it supported.",
+      "url": "https://www.bitget.com/blog/articles/bitget-bot-copy-trading-launch"
+    },
+    {
+      "name": "Pionex Reverse Grid",
+      "platform": "Pionex",
+      "original": "Reverse Grid bot",
+      "kind": "short-grid",
+      "sym": "BTC",
+      "week": "2026-11-30",
+      "why": "Pionex's reverse grid sells into rallies and buys back lower, earning coins while the price falls.",
+      "url": "https://www.guru99.com/nl/best-crypto-trading-bot.html"
+    },
+    {
+      "name": "BingX Futures Grid",
+      "platform": "BingX",
+      "original": "Futures Grid",
+      "kind": "neutral-grid",
+      "sym": "DOGE",
+      "week": "2026-11-30",
+      "why": "BingX reports more than 160,000 users on its futures grid, one of the most used bot products.",
+      "url": "https://newyorkcityservers.com/blog/best-crypto-futures-trading-bot"
+    }
   ]
 }
