@@ -30,6 +30,8 @@ export interface Settings {
   /** How positions are closed (src/core/exits.ts). Missing = DEFAULT_EXITS. */
   exits: ExitPlan;
   /** The short list of strategies each bot may trade (src/core/select.ts). */
+  /** Keep Windows awake while the app runs (default true; the screen may still turn off). */ keepAwake?: boolean;
+  /** 15-minute bars of the Lighter-only crypto from Binance's public data (default true). */ binance15m?: boolean;
   selection: { maxStrategies: number; /** Share of each history kept back to confirm the choice. */ testShare: number; /** Re-pick after this many days. */ refreshDays: number };
   /** Lighter, read-only for now (src/data/lighter.ts). accountIndex is public (it is not a key); null = do not read an account. */
   lighter?: { accountIndex: number | null; budgetUsd: number; live: boolean; /** Use Lighter's candles and prices for stocks and gold (they trade there around the clock). Default true. */ prices24h?: boolean; /** A Lighter market needs at least this much open interest (USD) to be used. Default 25000. */ minOpenInterestUsd?: number };
@@ -74,6 +76,8 @@ export interface Competition {
    *  correlation cap and the slippage cap are off, and every player watches freeExtraCharts more charts. The 3:1 leverage
    *  ceiling, stop-losses, the accountant (badge, stop line, strikes) and the weekend pause stay. Null or past = normal. */
   freeTradingUntil?: string | null; freeExtraCharts?: number;
+  /** Compete mode (owner, 2026-12-01): each chart trades every strategy of the short list that made money on it, and charts
+   *  are chosen by expected profit per day (busyOrder) instead of quality alone. Default on. */ compete?: boolean;
   /** Decisions that wait for the owner's yes or no on the Accountant screen: hiring a recruit, and a bot asking for real money. */
   approvals: { hire: boolean; realMoney: boolean };
   bots: CompetitionBot[];

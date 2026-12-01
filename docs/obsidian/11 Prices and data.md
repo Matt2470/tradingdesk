@@ -15,6 +15,7 @@ Back to [[00 TradingDesk - Home]]
 | 1m, 5m | Lighter (scalping, bots only) | 3 / 20 days |
 | 15m, 30m | Yahoo, or Lighter for symbols liquid there | 60 days |
 | 1h | Yahoo (730 days) or Lighter (365 days) | |
+| 15m, 30m for Lighter-only coins | Binance public data (no key), when Binance lists the coin (1 Dec 2026) | 60 days |
 | 4h | built from 1h | |
 | 1d | Yahoo 5 years (Binance fallback), Lighter days joined after | |
 

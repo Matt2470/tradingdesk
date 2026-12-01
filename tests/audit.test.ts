@@ -100,3 +100,36 @@ describe("free trading day (owner, 2026-12-01)", () => {
     expect(freeTrading({ ...st, competition: { ...st.competition, freeTradingUntil: null } }, 0)).toBeNull();
   });
 });
+
+describe("compete mode (owner, 2026-12-01: \"they should be competing, not waiting for the best set up\")", () => {
+  test("busy charts first, every passing strategy on a chart, and the twin's rate is the chart's combined rate", async () => {
+    const { busyOrder } = await import("../src/core/select");
+    const pair = (key: string, id: string, rate: number, avg: number) => ({ key, id, name: id, testTrades: 10, testPF: 1.5, testAvgPct: avg, score: 1, rate });
+    const out = busyOrder([pair("A@4h", "s1", 0.01, 3), pair("B@15m", "s2", 0.01, 0.6), pair("B@15m", "s3", 0.01, 0.4)]);
+    expect(out[0].key).toBe("B@15m"); // 0.96 trades a day x ~0.5% beats 0.06 a day x 3%
+    expect(out[0].ids).toEqual(["s2", "s3"]); expect(out[0].rate).toBeCloseTo(0.02); expect(out.find(p => p.key === "A@4h")!.ids).toEqual(["s1"]);
+  });
+});
+
+describe("15-minute bars from Binance for Lighter-only crypto (owner, 2026-12-01)", () => {
+  test("names map to Binance pairs; 1000x coins are scaled", async () => {
+    const { binancePairOf, parseBinanceIntraday } = await import("../src/data/prices");
+    expect(binancePairOf("ENA")).toEqual({ pair: "ENAUSDT", scale: 1 }); expect(binancePairOf("1000PEPE")).toEqual({ pair: "PEPEUSDT", scale: 1000 });
+    const [b] = parseBinanceIntraday([[Date.parse("2026-12-01T10:15:00Z"), "0.00001", "0.000012", "0.000009", "0.000011", "5000000"]], 1000);
+    expect(b.d).toBe("2026-12-01T10:15"); expect(b.c).toBeCloseTo(0.011); expect(b.v).toBe(5000);
+  });
+  test("downloads 60 days in pages, keeps only finished bars, and remembers coins Binance does not list", async () => {
+    const { fetchBinance15, loadLighterOnly } = await import("../src/data/prices");
+    const real = globalThis.fetch; const now = Date.parse("2026-12-01T10:07:00Z"); let calls = 0;
+    globalThis.fetch = (async (url: string) => { calls++; const u = new URL(url); if (u.searchParams.get("symbol") === "NOPEUSDT") return new Response("{}", { status: 400 });
+      const start = +u.searchParams.get("startTime")!; const rows = []; for (let t = start, i = 0; i < 1000 && t <= now; t += 900e3, i++) rows.push([t, "1", "1.1", "0.9", "1.05", "10"]);
+      return new Response(JSON.stringify(rows), { status: 200 }); }) as typeof fetch;
+    try {
+      const ok = await fetchBinance15({ symbol: "ENA", yahoo: "", class: "crypto" } as never, now, false);
+      expect(ok.ok).toBe(true); expect(ok.lastBar).toBe("2026-12-01T09:45"); expect(ok.bars).toBeGreaterThan(5700); expect(calls).toBeGreaterThanOrEqual(6);
+      expect(loadLighterOnly("ENA", "15m")!.bars.length).toBe(ok.bars); expect(loadLighterOnly("ENA", "30m")!.bars.length).toBeGreaterThan(2800);
+      const no = await fetchBinance15({ symbol: "NOPE", yahoo: "", class: "crypto" } as never, now, false); expect(no.skipped).toBe("not listed on Binance");
+      const before = calls; const again = await fetchBinance15({ symbol: "NOPE", yahoo: "", class: "crypto" } as never, now + 3600e3, false); expect(again.skipped).toBe("not listed on Binance"); expect(calls).toBe(before);
+    } finally { globalThis.fetch = real; }
+  });
+});

@@ -17,7 +17,7 @@ import { adx as adxSeries } from "./core/indicators";
 import { refreshPrices, loadCached, splitComplete, loadLive, TIMEFRAMES, type FetchStatus, type Timeframe } from "./data/prices";
 import { evalSymbol, rankToday, aggregate, slim, type SymbolEval } from "./core/rank";
 import { step, newState, equityOf, resume, underlying, tfOf, type BotState, type MarketView, type BotOpts } from "./bot/bot";
-import { pickShortlist, type Shortlist, type PickMemo } from "./core/select";
+import { pickShortlist, busyOrder, type Shortlist, type PickMemo } from "./core/select";
 import { STRATEGIES, type Bar } from "./core/strategies";
 import { barsPerYear } from "./core/rank";
 import { DEFAULT_EXITS } from "./core/exits";
@@ -201,6 +201,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   const working = competitors(st).map(b => ({ b, s: readJson<BotState | null>(botFiles(b.id).state, null) })).filter(x => x.s?.accountant && !x.s.fired);
   const desk = readJson<DeskState>(DESK(), newDesk()); desk.daily ??= {};
   const free = freeTrading(st, now);
+  const compete = st.competition.compete ?? true; // compete mode (owner, 2026-12-01): busy charts, every passing strategy
   // One-time correction (2026-12-01): the wick guard removed a fake badge from Evil Catalina's replayed history (index 1047
   // to 195), which the desk read as a 12% crash: it stopped the desk and halved risk. The desk's best and today's start are
   // reset to where it is now; nothing else changes.
@@ -302,7 +303,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     // Lighter-only crypto (1h and 4h): only for a bot with lighterCrypto (Catalina). Not on Today and not tested for the screens.
     const wide = (b: CompetitionBot) => !!(b.lighterCrypto || b.allLighter);
     const extras = !participants(st).some(b => b.view === v && wide(b)) ? [] : v === "crypto" ? lighterCryptoExtras(uni) : lighterOtherExtras(uni);
-    const extraCharts = extras.flatMap(s => (["1h", "4h"] as Timeframe[]).filter(tf => tfs.includes(tf)).map(tf => { const c0 = loadLighterOnly(s.symbol, tf); const c = c0 ? { ...c0, bars: guardWicks(c0.bars) } : null; return c ? { s, tf, c, ...splitComplete(c.bars, "crypto", c.meta, now, tf) } : null; }).filter(<T,>(x: T | null): x is T => !!x));
+    const extraCharts = extras.flatMap(s => ((v === "crypto" ? ["15m", "30m", "1h", "4h"] : ["1h", "4h"]) as Timeframe[]).filter(tf => tfs.includes(tf)).map(tf => { const c0 = loadLighterOnly(s.symbol, tf); const c = c0 ? { ...c0, bars: guardWicks(c0.bars) } : null; return c ? { s, tf, c, ...splitComplete(c.bars, "crypto", c.meta, now, tf) } : null; }).filter(<T,>(x: T | null): x is T => !!x));
     // Scalping charts (1m, 5m from Lighter): for the competition bots only, never on the screens.
     const scalpCharts = lighterScalpable(uni.filter(x => inView(v, x) && botTrades(x))).flatMap(s => st.competition.scalpTimeframes.map(tf => { const c0 = loadScalp(s.symbol, tf); const c = c0 ? { ...c0, bars: guardWicks(c0.bars) } : null; return c ? { s, tf: tf as Timeframe, c, ...splitComplete(c.bars, "crypto", c.meta, now, tf) } : null; }).filter(<T,>(x: T | null): x is T => !!x));
     const bots = participants(st).filter(b => b.view === v).map(b => ({ b, state: loadBot(b, st, now), shortlist: shortlistFor(b, st, [...charts.filter(m => botTrades(m.s)), ...scalpCharts, ...(wide(b) ? extraCharts : [])], now, pickMemo) }));
@@ -376,6 +377,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       const pools = [b.id, ...(x.hedge ? seats(v) : []), ...(x.global ? seats(ov) : [])].map(slOf).filter((q): q is Shortlist => !!q);
       const seen = new Set<string>(); const pairs = pools.flatMap(sl => rankPairs(sl)).filter(p => { const k = `${p.key}|${p.id}`; if (seen.has(k)) return false; seen.add(k); return true; })
         .filter(p => sides.includes(side(p.id) ?? "") && !!mk[p.key] && !!byKey[underlying(p.key)]).sort((p, q) => q.score - p.score); // every player may scalp (owner, 2026-12-01)
+      if (compete) pairs.splice(0, pairs.length, ...busyOrder(pairs));
       const n = st.competition.maxCharts + x.extraCharts + (free ? st.competition.freeExtraCharts ?? 4 : 0); const unique = (list: PlaybookPair[], k: number) => { const out: PlaybookPair[] = []; const syms = new Set<string>(); for (const p of list) { const u = underlying(p.key); if (syms.has(u)) continue; syms.add(u); out.push(p); if (out.length >= k) break; } return out; };
       let playbook = unique(pairs, n);
       // Scalper's keyboard: two more charts, for 1- and 5-minute scalping only (everyone may scalp since 2026-12-01).
@@ -392,7 +394,10 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
           if (want && famOf(id) && famOf(id) !== want) { const alt = pairs.find(q => q.key === p.key && famOf(q.id) === want && side(q.id) === side(id)); if (!alt) continue; id = alt.id; } }
         const withAdx = (sid: string) => x.adx && !/_adx$/.test(sid) && STRATEGIES.some(q => q.id === sid + "_adx") ? sid + "_adx" : sid;
         const f = fundingOf(p.key); if (x.fundingSense && f && (side(id) === "long" ? f > 0 : f < 0)) continue;
-        const list = [withAdx(id)];
+        // Compete mode: every passing strategy on this chart may enter (Regime master and Funding sense still filter them).
+        const others = compete && !x.agree ? pairs.filter(q => q.key === p.key && q.id !== id && sides.includes(side(q.id) ?? "")).map(q => q.id)
+          .filter(q => !x.regime || !famOf(q) || famOf(q) === famOf(id)).filter(q => !(x.fundingSense && f && (side(q) === "long" ? f > 0 : f < 0))) : [];
+        const list = [withAdx(id), ...others.map(withAdx)];
         if (x.agree) { const second = pairs.find(q => q.key === p.key && q.id !== id && side(q.id) === side(id)); if (second) list.push(withAdx(second.id)); }
         allowed[p.key] = [...new Set(list)]; }
       return { mk, allowed, playbook, settings: geneSettings(ids, base, s), opts: { agree: x.agree, pyramid: x.pyramid } as Partial<BotOpts> };
@@ -467,8 +472,8 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       const used = () => { if (!closeKeys.length && !payoutNow) return; for (const k of closeKeys) delete answersNow[pre + k]; delete answersNow[`payout-${b.id}-${rec}`]; writeJson(ANSWERS(), answersNow); };
       const tradable = (key: string) => { const sy = byKey[underlying(key)]; return !!sy && (sy.lighterOnly ? wide(b) : botTrades(sy)); };
       // The bot's own choice: up to maxCharts charts, each with the strategy that did best there on data it had not seen.
-      const pick = (s: BotState) => { s.hungry = hungry.has(b.id); s.playbook = pickPlaybook(shortlist, st.competition.maxCharts + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (free ? st.competition.freeExtraCharts ?? 4 : 0), new Set([...(readRoster().banned[b.id] ?? []), ...(b.side === "both" ? taken : [])])).filter(p => (b.side === "both" || side(p.id) === b.side) && tradable(p.key)); notePlaybook(s, stamp); };
-      const allowedFor = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, [p.id]]));
+      const pick = (s: BotState) => { s.hungry = hungry.has(b.id); s.playbook = pickPlaybook(shortlist, st.competition.maxCharts + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (free ? st.competition.freeExtraCharts ?? 4 : 0), new Set([...(readRoster().banned[b.id] ?? []), ...(b.side === "both" ? taken : [])]), 5, compete).filter(p => (b.side === "both" || side(p.id) === b.side) && tradable(p.key)).map(p => p.ids ? { ...p, ids: p.ids.filter(id => b.side === "both" || side(id) === b.side) } : p); notePlaybook(s, stamp); };
+      const allowedFor = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, p.ids?.length ? p.ids : [p.id]]));
       // The random twin trades the same charts with the same rules, entering at random as often as the real strategy did.
       const twinAllowed = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, [twinId(p.key, p.id, (p as PlaybookPair).rate ?? 0)]]));
       const newTwin = (s: BotState) => ({ ...newState(st.competition.startGrant, s.startedAt), weekends: true });

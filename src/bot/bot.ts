@@ -36,7 +36,7 @@ export interface BotState {
   /** Set when the accountant fired the bot. A fired bot never trades again. */
   fired?: { at: string; reason: string; /** When a recruit may take the seat (stopped bots wait for the end of the week). */ replaceAt?: string } | null;
   /** Competition bots only: the charts and the strategy on each that this bot chose to trade (src/core/select.ts). */
-  playbook?: { key: string; id: string; rate?: number }[];
+  playbook?: { key: string; id: string; rate?: number; /** Compete mode: every strategy that may enter on this chart. */ ids?: string[]; perDay?: number }[];
   /** Funding paid (+) or received (-) over the bot's life; already taken from (or added to) cash. */
   fundingPaid?: number;
   /** Last in the month and behind: may trade a few more charts until it catches up. */

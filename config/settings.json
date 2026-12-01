@@ -62,7 +62,7 @@
     ]
   },
   "selection": {
-    "maxStrategies": 4,
+    "maxStrategies": 6,
     "testShare": 0.3,
     "refreshDays": 7
   },
@@ -83,7 +83,7 @@
       8,
       12
     ],
-    "maxCharts": 8,
+    "maxCharts": 14,
     "scalpTimeframes": [
       "1m",
       "5m"
@@ -153,7 +153,8 @@
       }
     ],
     "freeTradingUntil": "2026-12-01T23:00:00Z",
-    "freeExtraCharts": 4
+    "freeExtraCharts": 4,
+    "compete": true
   },
   "remote": {
     "repo": "Matt2470/tradingdesk",

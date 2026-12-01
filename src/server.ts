@@ -118,6 +118,13 @@ Bun.serve({
   },
 });
 console.log(`TradingDesk running at ${url}`);
+// Keep Windows awake while TradingDesk runs (owner, 2026-12-01: the PC slept from 08:03 to 16:47 on the free trading day
+// and nobody traded). A hidden PowerShell asks Windows not to sleep (ES_CONTINUOUS | ES_SYSTEM_REQUIRED; the screen may
+// still turn off) and exits when this app exits, which hands sleep back to Windows. settings.keepAwake: false turns it off.
+if (process.platform === "win32" && settings().keepAwake !== false && !process.argv.includes("--offline")) {
+  const ps = `$s=Add-Type -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);' -Name P -Namespace W -PassThru; $null=$s::SetThreadExecutionState(0x80000001); try { Wait-Process -Id ${process.pid} } catch {}`;
+  try { Bun.spawn(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps], { stdout: "ignore", stderr: "ignore" }); console.log("Keeping the PC awake while TradingDesk runs (settings.keepAwake)."); } catch { /* no PowerShell: Windows' own sleep settings apply */ }
+}
 // Every tick: live prices. When a 15-minute bar has closed (checked one minute later, so the price server has it): a full refresh.
 const SLOT = 15 * 60000; let slot = -1; let busy = false;
 async function loop() {

@@ -487,6 +487,28 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    no code change. Same day, one-time `DeskState.rebased = "wick-2026-12-01"`: the wick guard's correction of Evil
    Catalina's history (index 1047 to 195) read as a 12% desk crash, stopped the desk and halved risk; the desk's best
    and today's start were reset to its current level.
+8za. **Compete mode and keep-awake** (owner, 2026-12-01 evening: "nobody did a lot of trades ... OMAR IS NOT TRADING AT
+   ALL ... make them trade! they should be competing not waiting for the best set up"). Findings: no check ran from 08:03
+   to 16:47 (the PC slept and GitHub did not run; the published code runs fine as GitHub starts it, so the Actions
+   schedule itself must be checked); the catch-up at 16:47 did replay the missed bars; the strategies fire rarely (one
+   hourly/4-hourly strategy per chart). Changes: `competition.compete` (default true): `busyOrder` in `src/core/select.ts`
+   ranks charts by expected % per day (sum over the chart's passing strategies of signals per day x newer-data average
+   result) and gives each chart every passing strategy (`PlaybookPair.ids`, `allowedFor`; genePlan adds them unless the
+   Second opinion gene asks for agreement, Regime master and Funding sense still filter); a chart's `rate` becomes the
+   combined rate so the random twin enters as often. Settings: `competition.maxCharts` 14 (was 8),
+   `selection.maxStrategies` 6 (was 4). Replay of the last 7 days (current short lists, before the 6-strategy re-pick):
+   trades/day 2.1 to 3.0-3.7 for Nico, 1.4 to 2.4-2.7 Catalina, 0.7 to 1.6-2.4 Omar, with slightly lower profit (more
+   trades on weaker setups pay more costs). `settings.keepAwake` (default true): on Windows the server keeps the PC from
+   sleeping while it runs (hidden PowerShell, SetThreadExecutionState ES_CONTINUOUS|ES_SYSTEM_REQUIRED, ends with the app).
+8zb. **15-minute crypto from Binance** (owner, 2026-12-01: "if you think it is better they can use coinmarketcap or
+   trading view"). TradingView has no public data API (third-party scrapers break its terms); CoinMarketCap's free plan
+   has no intraday history and 15,000 calls a month. Binance's public market data needs no key (6,000 request weight a
+   minute, BINANCE_HOST mirror on GitHub), so `fetchBinance15` in `src/data/prices.ts` downloads 15m klines (60 days, then
+   only new bars; finished bars only) for every Lighter-only crypto coin Binance lists, 6 at a time, into
+   `SYMBOL.binance.15m.json`; `binancePairOf` maps "1000PEPE" to PEPEUSDT x1000; a coin Binance refuses (HTTP 400) is
+   marked not listed and retried after 7 days. `loadLighterOnly` serves 15m and 30m (built from 15m) from it, so the
+   crypto world's Lighter-only charts are 15m, 30m, 1h and 4h. Binance spot prices are close to Lighter's, not identical.
+   `settings.binance15m: false` turns it off.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

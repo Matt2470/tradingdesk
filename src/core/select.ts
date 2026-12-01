@@ -66,14 +66,30 @@ export function pickShortlist(markets: SelectMarket[], gate: { minTrades: number
   return { pickedAt: new Date(o.now ?? Date.now()).toISOString(), testShare: o.testShare, maxStrategies: o.maxStrategies, charts: usable.length, chosen, candidates: cands };
 }
 
-export interface PlaybookPair { key: string; id: string; name: string; testTrades: number; testPF: number; testAvgPct: number; score: number; /** Signals per bar in the newer data: how often the random twin enters on this chart. */ rate: number }
+export interface PlaybookPair { key: string; id: string; name: string; testTrades: number; testPF: number; testAvgPct: number; score: number; /** Signals per bar in the newer data: how often the random twin enters on this chart. */ rate: number;
+  /** Compete mode: every strategy of the short list that made money on this chart (the bot enters on any of them). */ ids?: string[];
+  /** Compete mode: expected trades per day on this chart (all its strategies together). */ perDay?: number }
+/** Bars in a day per timeframe (crypto clock; stock charts have fewer, which only lowers their estimate). */
+export const BARS_PER_DAY: Record<string, number> = { "1m": 1440, "5m": 288, "15m": 96, "30m": 48, "1h": 24, "4h": 6, "1d": 1 };
+/** Compete mode (owner, 2026-12-01: "they should be competing, not waiting for the best set up"): order pairs so the
+ *  charts that should earn the most per day come first: for each chart, the sum over its passing strategies of signals per
+ *  day x average result per trade in the newer data (after costs). A busy chart with a fair edge beats a rare perfect one. */
+export function busyOrder(pairs: PlaybookPair[]): PlaybookPair[] {
+  const per = (p: PlaybookPair) => p.rate * (BARS_PER_DAY[p.key.split("@")[1]] ?? 24);
+  const value = new Map<string, number>(), count = new Map<string, number>();
+  for (const p of pairs) { value.set(p.key, (value.get(p.key) ?? 0) + per(p) * Math.max(0, p.testAvgPct)); count.set(p.key, (count.get(p.key) ?? 0) + per(p)); }
+  // rate becomes the chart's combined rate, so its random twin enters as often as the player can (a fair luck test).
+  const rates = new Map<string, number>(); for (const p of pairs) rates.set(p.key, (rates.get(p.key) ?? 0) + p.rate);
+  return pairs.map(p => ({ ...p, rate: rates.get(p.key)!, ids: [...new Set(pairs.filter(q => q.key === p.key).map(q => q.id))], perDay: +(count.get(p.key) ?? 0).toFixed(2) }))
+    .sort((a, b) => (value.get(b.key)! - value.get(a.key)!) || b.score - a.score || (a.key < b.key ? -1 : 1));
+}
 /** The charts a competition bot chooses to trade, and the strategy on each: the best chart-and-strategy pairs from its
  *  short list that also made money chart by chart in the newer data (at least `minTrades` trades there).
  *  One chart per symbol. `banned` ("SYMBOL@tf|strategy") are pairs a fired bot of the same seat already used:
  *  a recruit must try something different. An empty playbook is valid: the bot then trades nothing that week. */
-export function pickPlaybook(sl: Shortlist, maxCharts: number, banned: Set<string> = new Set(), minTrades = 5): PlaybookPair[] {
-  const out: PlaybookPair[] = []; const syms = new Set<string>();
-  for (const p of rankPairs(sl, banned, minTrades)) { const sym = p.key.split("@")[0]; if (syms.has(sym)) continue; syms.add(sym); out.push(p); if (out.length >= maxCharts) break; }
+export function pickPlaybook(sl: Shortlist, maxCharts: number, banned: Set<string> = new Set(), minTrades = 5, compete = false): PlaybookPair[] {
+  const out: PlaybookPair[] = []; const syms = new Set<string>(); const ranked = rankPairs(sl, banned, minTrades);
+  for (const p of compete ? busyOrder(ranked) : ranked) { const sym = p.key.split("@")[0]; if (syms.has(sym)) continue; syms.add(sym); out.push(p); if (out.length >= maxCharts) break; }
   return out;
 }
 /** Every chart-and-strategy pair of a short list that passed (several per chart), best first. */

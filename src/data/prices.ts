@@ -142,6 +142,10 @@ export function lighterOtherExtras(uni: Sym[]): Sym[] {
 export const LIGHTER_ONLY_MIN_BARS = 400;
 /** Bars of a Lighter-only crypto: 1h as downloaded, 4h built from it. Other timeframes are not downloaded for these. */
 export function loadLighterOnly(symbol: string, tf: Timeframe): Cached | null {
+  // 15m and 30m come from Binance's public market data when Binance lists the coin (owner, 2026-12-01: faster charts so
+  // the crypto players can trade more); Lighter itself is only downloaded at 1h for these coins.
+  if (tf === "15m" || tf === "30m") { const b = readJson<BinanceCache | null>(binancePath(symbol), null); if (!b?.listed || b.bars.length < LIGHTER_ONLY_MIN_BARS) return null;
+    return { symbol, source: tf === "30m" ? "binance 30m (built from 15m)" : "binance 15m", fetchedAt: b.fetchedAt, meta: { gmtoffset: 0, regularEnd: null, price: b.bars.at(-1)?.c ?? null, currency: "USD" }, bars: tf === "30m" ? aggregateUtc(b.bars, 30) : b.bars, clock: "utc" } as Cached; }
   if (tf !== "1h" && tf !== "4h") return null;
   const c = readJson<LighterCache | null>(lighterPath(symbol, "1h"), null); if (!c || c.bars.length < LIGHTER_ONLY_MIN_BARS) return null;
   return { ...c, source: tf === "4h" ? "lighter 4h (built from 1h)" : "lighter 1h", bars: tf === "4h" ? aggregateUtc(c.bars, 240) : c.bars, clock: "utc" };
@@ -234,6 +238,9 @@ export async function refreshPrices(list: Sym[], force = false, now = Date.now()
   const snap = extras.length || scalp.length ? readJson<LighterSnapshot | null>(lighterFile(), null) : null;
   for (const res of scalpTfs) for (const s of scalp) { const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, res, m.marketId, now, budget, force)); }
   for (const s of extras) { const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, "1h", m.marketId, now, budget, force)); }
+  // 15-minute bars of the Lighter-only crypto, from Binance (its own, much larger request limit).
+  if (settings().binance15m !== false) { const coins = extras.filter(s => s.class === "crypto");
+    for (let i = 0; i < coins.length; i += 6) { out.push(...await Promise.all(coins.slice(i, i + 6).map(s => fetchBinance15(s, now, force)))); await new Promise(r => setTimeout(r, 150)); } }
   const ordered = [...list.filter(s => s.class === "crypto"), ...list.filter(s => s.class !== "crypto")];
   for (const tf of tfs) for (const s of ordered) {
     if (tf !== "1d" && s.class === "index") continue;
@@ -248,6 +255,47 @@ export async function refreshPrices(list: Sym[], force = false, now = Date.now()
     await new Promise(r => setTimeout(r, 150));
   }
   return out;
+}
+
+// ---------------------------------------------------------------- Binance 15-minute candles for Lighter-only crypto
+// Owner, 2026-12-01: "if you think it is better they can use coinmarketcap or trading view". TradingView has no public
+// data API and CoinMarketCap's free plan has no intraday history and 15,000 calls a month; Binance's public market data
+// needs no key and allows 6,000 request weight a minute (a candle call costs 2), so it is the source for 15-minute bars
+// of the Lighter coins Binance lists. Coins it does not list are remembered for a week. "1000PEPE"-style Lighter names
+// are Binance's PEPEUSDT with prices x1000. Prices are Binance spot, close to Lighter's but not identical.
+interface BinanceCache { symbol: string; pair: string; scale: number; listed: boolean; checkedAt: string; fetchedAt: string; bars: Bar[] }
+const binancePath = (symbol: string) => join(P.bars, `${symbol}.binance.15m.json`);
+export const BINANCE_KEEP_DAYS = 60;
+export function binancePairOf(symbol: string): { pair: string; scale: number } { const m = /^1000(.+)$/.exec(symbol); return m ? { pair: `${m[1]}USDT`, scale: 1000 } : { pair: `${symbol}USDT`, scale: 1 }; }
+export function parseBinanceIntraday(rows: any, scale = 1): Bar[] {
+  if (!Array.isArray(rows)) throw new Error("Binance: " + (rows?.msg ?? "unexpected klines response"));
+  return rows.map((k: any[]) => ({ d: new Date(+k[0]).toISOString().slice(0, 16), o: +k[1] * scale, h: +k[2] * scale, l: +k[3] * scale, c: +k[4] * scale, v: +k[5] / scale }));
+}
+export async function fetchBinance15(s: Sym, now: number, force: boolean): Promise<FetchStatus> {
+  const { pair, scale } = binancePairOf(s.symbol); const path = binancePath(s.symbol); const tag = { symbol: s.symbol, tf: "15m" as Timeframe, source: "binance 15m" };
+  const c = readJson<BinanceCache | null>(path, null) ?? { symbol: s.symbol, pair, scale, listed: true, checkedAt: new Date(0).toISOString(), fetchedAt: new Date(0).toISOString(), bars: [] };
+  if (!c.listed && now - Date.parse(c.checkedAt) < 7 * 864e5) return { ...tag, ok: false, skipped: "not listed on Binance", cached: false };
+  if (!force && c.listed && now - Date.parse(c.fetchedAt) < 14 * 60000) return { ...tag, ok: c.bars.length > 0, cached: true, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt };
+  const step = 15 * 60000, keepFrom = now - BINANCE_KEEP_DAYS * 864e5;
+  try {
+    let from = c.bars.length ? Date.parse(c.bars.at(-1)!.d + ":00Z") - step : Math.ceil(keepFrom / step) * step;
+    for (let page = 0; page < 8 && from < now - step; page++) {
+      const rows = parseBinanceIntraday(await getJson(`${BINANCE}/api/v3/klines?symbol=${pair}&interval=15m&startTime=${from}&limit=1000`), scale);
+      if (!rows.length) break;
+      const merged = new Map(c.bars.map(b => [b.d, b])); for (const b of rows) merged.set(b.d, b);
+      c.bars = [...merged.values()].filter(b => Date.parse(b.d + ":00Z") >= keepFrom).sort((x, y) => (x.d < y.d ? -1 : 1));
+      from = Date.parse(rows.at(-1)!.d + ":00Z") + step; if (rows.length < 1000) break;
+      await new Promise(r => setTimeout(r, 120));
+    }
+    // The bar still forming is dropped: only finished bars are kept (like every other source).
+    c.bars = c.bars.filter(b => Date.parse(b.d + ":00Z") + step <= now);
+    Object.assign(c, { pair, scale, listed: true, checkedAt: new Date(now).toISOString(), fetchedAt: new Date(now).toISOString() }); writeJson(path, c);
+    return { ...tag, ok: true, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt };
+  } catch (e) {
+    const msg = String((e as Error).message ?? e);
+    if (/HTTP 400/.test(msg)) { Object.assign(c, { listed: false, checkedAt: new Date(now).toISOString() }); writeJson(path, c); return { ...tag, ok: false, skipped: "not listed on Binance", cached: false }; }
+    return { ...tag, ok: false, error: msg, cached: c.bars.length > 0, bars: c.bars.length, lastBar: c.bars.at(-1)?.d, fetchedAt: c.fetchedAt };
+  }
 }
 
 // ---------------------------------------------------------------- Lighter candles for stocks and gold

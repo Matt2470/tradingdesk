@@ -20,3 +20,5 @@ Back to [[00 TradingDesk - Home]]
 | 2026-12-01 | Profits delivered to the bank, no locked award, fired at 125 with no refill; the wick guard; rehire fired players with a good record from the guild. Safety copy; audit (see [[30 Audit 2026-12-01]]). |
 | 2026-12-01 (later) | Everyone may scalp 1m/5m; fast exit on the 5-minute chart; pipeline split into modules; Paper bots folded into profiles; grouped menu; "While you were away"; no-check alerts; pages fit small windows. |
 | 2026-12-01 (test day) | Free trading day until midnight: desk stop, risk halving, correlation and slippage caps off, 4 more charts each. The morning's desk stop came from correcting Evil Catalina's history, not from losses; the desk's best was reset. |
+| 2026-12-01 (evening) | Compete mode: every proven strategy on each chart, busiest profitable charts first, 14 charts and 6 strategies per player. The app keeps the PC awake while it runs. |
+| 2026-12-01 (night) | 15- and 30-minute charts for the Lighter coins, from Binance's free public data (TradingView has no data API; CoinMarketCap's free plan has no intraday history). |
