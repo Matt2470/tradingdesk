@@ -165,6 +165,22 @@ function seatScene(b) {
     <rect width="320" height="260" fill="url(#sc${b.id})"/><circle cx="240" cy="70" r="34" fill="${glow}" opacity=".8"/><circle cx="240" cy="70" r="80" fill="${glow}" opacity=".08"/>
     <path d="M0 200 L60 160 L120 190 L180 140 L240 180 L320 150 L320 260 L0 260Z" fill="${evil ? "#1A0A0C" : crypto ? "#12302C" : "#2A3A4E"}"/>${crypto ? nodes : temple}</svg>`;
 }
+/** Every player's open trades in one list, under the office (owner, 2026-12-02: "below the pixel art reunion I don't want
+ * the hall of traders, but I want a list with all the active trades of the players"). A row opens the player's page. */
+function allOpenTrades(open, by) {
+  const rows = (open?.rows ?? []).slice().sort((x, y) => (x.name === y.name ? (x.entryDate < y.entryDate ? 1 : -1) : (by[y.id]?.equity ?? 0) - (by[x.id]?.equity ?? 0)));
+  const total = rows.reduce((t, r) => t + (r.pnl ?? 0), 0), players = new Set(rows.map(r => r.id)).size;
+  const move = r => r.price == null ? null : (r.price / r.entry - 1) * 100 * (r.side === "short" ? -1 : 1);
+  const head = `<div class="head"><div><h2 style="margin-top:22px">Active trades</h2><p class="sub">${rows.length ? `${rows.length} open trade${rows.length === 1 ? "" : "s"} by ${players} player${players === 1 ? "" : "s"}; open profit together ${signed(total, 2)}.` : ""} Prices at the last check${open?.at ? ` (${esc(when(open.at))})` : ""}; click a row to open the player's page.</p></div></div>`;
+  if (!rows.length) return `${head}<p class="empty">No open trades right now. The players open trades at the next signal on their charts; the checks run every 15 minutes.</p>`;
+  return `${head}<div class="table-wrap"><table class="compact open-trades"><thead><tr><th>Player</th><th>Market</th><th>Direction</th><th>Opened</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Move</th><th class="num">Open profit</th><th class="num">Size</th><th>Next stop</th><th>Strategy</th></tr></thead><tbody>${rows.map(r => `<tr class="click" data-goprofile="${esc(r.id)}">
+    <td><span class="who"><i class="swatch" style="background:${botColor(r.id)}"></i>${esc(r.name)}</span></td>
+    <td class="sym">${esc(r.symbol)} <span class="small">${esc(TF_NAME[r.tf] ?? r.tf)}</span></td>
+    <td>${r.side === "short" ? `<span class="tag sell">Sell short</span>` : `<span class="tag buy">Buy</span>`}${r.tps ? ` <span class="small" title="Take-profits already reached">TP${r.tps} hit</span>` : ""}</td>
+    <td style="white-space:nowrap">${esc(bar(r.entryDate))}</td><td class="num">${price(r.entry)}</td><td class="num">${price(r.price)}</td><td class="num">${pct(move(r), 2)}</td>
+    <td class="num">${signed(r.pnl, 2)}${r.realized ? `<br><span class="small" title="Profit already taken by a take-profit">${signed(r.realized, 2)} taken</span>` : ""}</td>
+    <td class="num">${money(r.size, 0)}</td><td style="white-space:nowrap">${price(r.stop)} <span class="small">${esc(r.stopName)}</span></td><td class="small">${esc(r.strategy)}</td></tr>`).join("")}</tbody></table></div>`;
+}
 /** One participant in the hall: portrait, tier, stars, money, this week's thought and the evil twin. */
 /** "Today on the desk": the few things worth knowing at a glance, from the scoreboard's own numbers (audit, 2026-12-01).
  *  Information only: it changes nothing. */
@@ -832,7 +848,7 @@ const screens = {
       <p class="small">Devils and angels are paper only and never send an order.</p></div>`;
   },
   async competition() {
-    await loadBots(); const c = await api("/api/competition"); CHECKING = c?.checkingSince ?? null;
+    await loadBots(); const [c, open] = await Promise.all([api("/api/competition"), api("/api/positions")]); CHECKING = c?.checkingSince ?? null;
     if (!c) return `<h1>Competition</h1><p class="empty">The scoreboard appears after the bots' first check.</p>`;
     const by = Object.fromEntries(c.bots.map(b => [b.id, b])); const monthName = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
     const cur = c.months.find(m => m.month === c.month); const lead = cur?.standings[0]; const R = c.rules;
@@ -852,11 +868,7 @@ const screens = {
     const feed = c.bots.flatMap(b => (b.events ?? []).map(ev => ({ ...ev, id: b.id }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
     const found = c.experienced; const leadId = lead && (lead.trades || lead.badges) ? lead.id : null;
     // The office (pixel art) waits until the owner approves its design (owner, 2026-12-01: "lets figure out together ... before to run it").
-    return `<div class="game">${OFFICE_ON ? officeHub(c) : ""}<section class="hall">${scene()}<div class="hall-in">
-      <div class="season"><p class="era">The season of ${esc(monthName(c.month))}</p><h1>The Hall of Traders</h1>
-        <p class="goal-line">Experienced traders found <span class="stars big" role="img" aria-label="${found} of 4">${[0, 1, 2, 3].map(i => `<svg viewBox="0 0 20 20" class="${i < found ? "on" : ""}"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z"/></svg>`).join("")}</span> ${found} of 4 · recruits tried ${c.recruitsTried}${c.weekend ? " · weekend pause until Monday 00:00" : ""}</p></div>
-      <div class="heroes">${c.bots.map(b => heroCard(b, c, b.id === leadId)).join("")}</div>
-      <p class="hall-note">Click a trader to open their profile: era stars, deeds and fame. <a href="#twins">Meet the evil twins</a></p></div></section>
+    return `<div class="game">${OFFICE_ON ? officeHub(c) : ""}${allOpenTrades(open, by)}
     ${awayBanner(c)}
     ${deskHeadlines(c)}
     <div class="head"><div><h2 style="margin-top:26px">How the game works</h2><p class="sub">Four paper bots compete for the title of Experienced trader. Each trades a ${money(c.startGrant)} loan from the accountant. Twice the grant earns a badge: the accountant takes the profit (the loan first, the rest to the bank) and the bot starts again; ${R.tiers[0]}, ${R.tiers[1]} and ${R.tiers[2]} badges in a row make a ${esc(R.tierNames[1])}, a ${esc(R.tierNames[2])} and an ${esc(R.tierNames[3])}. Half the grant costs the bot its seat (no refill); a fired player with a good record can be rehired from the guild.</p></div></div>

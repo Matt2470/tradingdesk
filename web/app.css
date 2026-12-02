@@ -436,3 +436,9 @@ main{min-width:0}
 .pixel-scene{padding:16px 36px 0;max-width:1320px;background:#0E1923}
 .pixel-scene .small a{color:#9fd8d0}
 @media (max-width:800px){.pixel-scene{padding:10px 12px 0}}
+/* Active trades on the Competition screen (owner, 2026-12-02). */
+.table-wrap{overflow-x:auto}
+.open-trades td{vertical-align:middle}
+.open-trades .tag.buy{background:rgba(47,160,90,.18);color:#7fe0a0;border:1px solid rgba(127,224,160,.4)}
+.open-trades .tag.sell{background:rgba(214,80,64,.18);color:#ff9d8f;border:1px solid rgba(255,157,143,.4)}
+.open-trades .sym .small{display:block;white-space:nowrap}

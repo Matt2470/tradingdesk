@@ -120,8 +120,8 @@ export function breed(x: BreedInput): Guild {
   let shown = 0; const inGuild = () => new Set([...strat, ...build].map(c => c.name));
   for (const sb of x.scouted ?? []) { if (shown >= (x.scoutSlots ?? 4)) break; const g: BuilderGenes = { kind: sb.kind, sym: sb.sym }; if (has(g)) { shown++; const i = build.findIndex(c => same(c.genes, g)); // the same bot is already here: it shows where it comes from
       if (i >= 0 && !build[i].scout) build[i] = { ...build[i], scout: { platform: sb.platform, original: sb.original, why: sb.why, ...(sb.url ? { url: sb.url } : {}), week: sb.week } }; continue; }
-    shown++; const free = !!sb.name && !x.usedNames.includes(sb.name) && !inGuild().has(sb.name); if (free && !names.includes(sb.name)) names.push(sb.name); taken.add(sb.name);
-    const c = score({ id: id(), name: free ? sb.name : newName(), type: "builder", genes: g, gen: x.gen });
+    shown++; const nm = sb.name ?? ""; const free = !!nm && !x.usedNames.includes(nm) && !inGuild().has(nm); if (free && !names.includes(nm)) names.push(nm); if (nm) taken.add(nm);
+    const c = score({ id: id(), name: free ? nm : newName(), type: "builder", genes: g, gen: x.gen });
     build.push({ ...c, scout: { platform: sb.platform, original: sb.original, why: sb.why, ...(sb.url ? { url: sb.url } : {}), week: sb.week }, text: `${c.text} Scouted: ${sb.original} on ${sb.platform}.` }); }
   // At most x.max candidates (owner, 2026-12-01: 30 on the guild at most); the ones the owner ordered are always kept.
   const cap = x.max ?? 30; const ranked = [...rank(strat), ...rank(build)];

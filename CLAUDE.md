@@ -123,7 +123,7 @@ bots (kept, never stepped, never deleted), `data/briefs/YYYY-MM-DD.json` morning
 `data/feedback.json` the owner's test answers, `data/imports` the owner's CSV exports.
 
 API routes: `/api/ping`, `/api/board`, `/api/today`, `/api/eval`, `/api/indicators`, `/api/strategies`,
-`/api/bot`, `/api/bots`, `/api/competition`, `/api/office`, `/api/twins`, `/api/portraits`, `/api/hire` (POST `{key, yes}`), `/api/approve` (POST `{id, yes}`), `/api/lighter`, `/api/resume` (POST), `/api/feedback` (GET and POST), `/api/status`, `/api/refresh` (POST).
+`/api/bot`, `/api/bots`, `/api/competition`, `/api/office`, `/api/twins`, `/api/positions`, `/api/portraits`, `/api/hire` (POST `{key, yes}`), `/api/approve` (POST `{id, yes}`), `/api/lighter`, `/api/resume` (POST), `/api/feedback` (GET and POST), `/api/status`, `/api/refresh` (POST).
 `/api/today`, `/api/eval` and `/api/indicators` take `?view=market` (default) or `?view=crypto`; `/api/eval` also takes `key=SYMBOL@tf`.
 `/api/bot` and `/api/resume` take `?bot=<id>` (`/api/bot?view=crypto` gives that world's first bot).
 
@@ -599,6 +599,11 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    "You sent me $X of profit", the weekly report thanks the player, a firing taken back no longer reads "Stopped", the
    Accountant screen lists "Profits you sent" (`office.json` `received`) and orders still on their way (`/api/office`
    `orders`), and a recruit question for a seat whose player is working again is dropped at every check.
+8zg. **Active trades instead of the hall** (owner, 2026-12-02: "in competition below the pixel art reunion I don't want the
+   hall of traders, but I want a list with all the active trades of the players"). The Competition screen opens with the
+   office, then "Active trades": every player's open positions in one table (player, market and chart, direction, opened,
+   entry, now, move, open profit with any profit already taken, size, next stop, strategy), from `/api/positions`, which
+   reads the players' screen files the check writes. A row opens the player's page.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

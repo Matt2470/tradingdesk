@@ -230,7 +230,7 @@ function writeOffice(st: Settings, bots: ReportBot[], months: unknown, now: numb
     accountantAtRisk: b.stopped ? 0 : +Math.min(b.debt, b.grant / 2).toFixed(2) }));
   const pending = readApprovals();
   // Profits the owner sent with "Send profits" (owner, 2026-12-02: "the accountant does not have any clue about it").
-  const received = bots.flatMap(b => b.events.filter(isSent).map(e => ({ d: e.d, id: b.id, name: b.name, amount: e.amount ?? 0, msg: e.msg ?? "" }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
+  const received = bots.flatMap(b => b.events.filter(isSent).map(e => ({ d: e.d, id: b.id, name: b.name, amount: e.amount ?? 0, msg: e.msg ?? "" }))).sort((x, y) => ((x.d ?? "") < (y.d ?? "") ? 1 : -1)).slice(0, 20);
   writeJson(OFFICE(), { at: new Date(now).toISOString(), bank, received, desk: desk ? { index: +desk.index.toFixed(3), high: +desk.high.toFixed(3), stoppedDay: desk.stoppedDay ?? null, halved: !!desk.halved, last: desk.last ?? null, log: desk.log.slice(-20).reverse() } : null,
     rules: { ...st.competition.desk, costTiers: st.competition.costTiers, maxSlipAtr: st.competition.maxSlipAtr, approvals: st.competition.approvals, minTradesPerWeek: st.competition.minTradesPerWeek, interestPctWeek: st.competition.interestPctWeek ?? 0, guardByTier: GUARD_BY_TIER, free: freeTrading(st, now), weekendPause: !!st.competition.weekendPause },
     approvals: [...pending].sort((a, b) => Number(b.status === "pending") - Number(a.status === "pending") || (a.at < b.at ? 1 : -1)), days, weekly, weeks, risk, months });

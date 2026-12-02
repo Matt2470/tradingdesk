@@ -66,6 +66,8 @@ try {
   ok(comp && comp.startGrant === 250 && comp.bots.length === 4 && comp.bots.every((b: any) => b.bustLine === 125 && b.target === 500 && b.debt === 250 && b.award === 0 && b.tierName === "Rookie" && Number.isFinite(b.index)) && comp.months[0]?.standings.length === 4 && comp.ladder.length === 4 && comp.recruitsTried === 4 && comp.rules.tiers.join() === "4,8,12", "competition scoreboard: fixed grants, loans, awards, tiers, this month's standings, the ladder");
   ok([bot, bear, cb, cbear].every(b => Array.isArray(b.playbook) && b.playbook.length <= 6 && b.playbook.every((p: any) => [bot, bear, cb, cbear].some(o => o.shortlist.chosen.includes(p.id)) && new Set(b.playbook.map((q: any) => q.key.split("@")[0])).size === b.playbook.length)), "each bot chose at most 6 charts, one per symbol, each with a strategy from the shared short lists");
 
+  const op = await (await fetch(base + "/api/positions")).json();
+  ok(op && Array.isArray(op.rows) && op.rows.every((r: any) => r.id && r.symbol && (r.side === "long" || r.side === "short") && Number.isFinite(r.entry) && typeof r.strategy === "string"), "every player's open trades in one list");
   const tw = await (await fetch(base + "/api/twins")).json();
   ok(tw && tw.bots.length === 4 && tw.bots.every((b: any) => b.participant && b.kin?.kind === "devil" && b.kin.gen === 1 && Array.isArray(b.kin.genes) && b.kin.genes.length > 0 && Number.isFinite(b.kin.resultPct) && Array.isArray(b.kin.curve) && b.kin.hire.key === `hire-devil-${b.id}-1-1`), "the Twins screen: every participant against its random twin and its devil, grown from its genes");
   ok(comp.bots.every((b: any) => typeof b.thought === "string" && b.thought.length > 10 && b.character), "every participant has a thought about the week");
