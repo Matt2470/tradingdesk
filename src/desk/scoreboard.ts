@@ -6,7 +6,7 @@ import { type PlaybookPair } from "../core/select";
 import { underlying, type BotState } from "../bot/bot";
 import { unitHash } from "../bot/bot";
 import { deskCheck, GUARD_BY_TIER, type DeskState } from "../bot/desk";
-import { readApprovals, weeklyReports, dailyReports, mondayOf, ANSWERS, type ReportBot } from "../bot/office";
+import { readApprovals, weeklyReports, dailyReports, mondayOf, ANSWERS, isSent, type ReportBot } from "../bot/office";
 import { angelName } from "../bot/evil";
 import { thoughtOf, tauntOf, characterOf, CHARACTER_TEXT } from "../bot/voice";
 import { xpOf, erasOf, deedsOf, DEED_FAME } from "../bot/fame";
@@ -138,7 +138,7 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
       events: a.events.filter(e => e.kind !== "weekend" && e.kind !== "active").slice(-12).reverse(), allEvents: a.events, daily: a.daily ?? {}, months: a.months,
       fundingPaid: v?.fundingPaid ?? 0, hungry: !!v?.hungry, strikes: a.strikes ?? 0, stopped: v?.fired ?? null, ownMoney: a.debt <= 0.005, bonuses: +(a.bonuses ?? 0).toFixed(2),
       bigTrades: wholeTrades(v?.trades ?? []).filter(t => Math.abs(t.pnl) >= st.competition.startGrant * 0.03),
-      report: { id: c.id, name: v?.name ?? c.name, hiredAt: a.hiredAt, index: live, daily: a.daily ?? {}, trades: wholeTrades(v?.trades ?? []), events: a.events, equity, grant: a.grant, award: a.award, debt: a.debt, strikes: a.strikes ?? 0, tierName: tierName(a, rules), streak: a.streak, badges: a.badges, stopped: v?.fired ?? null } as ReportBot };
+      report: { id: c.id, name: v?.name ?? c.name, hiredAt: a.hiredAt, index: live, daily: a.daily ?? {}, trades: wholeTrades(v?.trades ?? []), events: a.events, equity, grant: a.grant, award: a.award, delivered: a.delivered ?? 0, debt: a.debt, strikes: a.strikes ?? 0, tierName: tierName(a, rules), streak: a.streak, badges: a.badges, stopped: v?.fired ?? null } as ReportBot };
   });
   const allMonths = [...new Set([month, ...bots.flatMap(b => Object.keys(b.months))])].sort().reverse();
   const table = (mo: string) => standings(bots.map(b => ({ id: b.id, row: mo === month && b.months[mo] ? { ...b.months[mo], indexEnd: b.index } : b.months[mo] })));
@@ -229,7 +229,9 @@ function writeOffice(st: Settings, bots: ReportBot[], months: unknown, now: numb
     // What the accountant itself can still lose on this bot: what it is owed, up to the money above the stop line (half the grant).
     accountantAtRisk: b.stopped ? 0 : +Math.min(b.debt, b.grant / 2).toFixed(2) }));
   const pending = readApprovals();
-  writeJson(OFFICE(), { at: new Date(now).toISOString(), bank, desk: desk ? { index: +desk.index.toFixed(3), high: +desk.high.toFixed(3), stoppedDay: desk.stoppedDay ?? null, halved: !!desk.halved, last: desk.last ?? null, log: desk.log.slice(-20).reverse() } : null,
+  // Profits the owner sent with "Send profits" (owner, 2026-12-02: "the accountant does not have any clue about it").
+  const received = bots.flatMap(b => b.events.filter(isSent).map(e => ({ d: e.d, id: b.id, name: b.name, amount: e.amount ?? 0, msg: e.msg ?? "" }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
+  writeJson(OFFICE(), { at: new Date(now).toISOString(), bank, received, desk: desk ? { index: +desk.index.toFixed(3), high: +desk.high.toFixed(3), stoppedDay: desk.stoppedDay ?? null, halved: !!desk.halved, last: desk.last ?? null, log: desk.log.slice(-20).reverse() } : null,
     rules: { ...st.competition.desk, costTiers: st.competition.costTiers, maxSlipAtr: st.competition.maxSlipAtr, approvals: st.competition.approvals, minTradesPerWeek: st.competition.minTradesPerWeek, interestPctWeek: st.competition.interestPctWeek ?? 0, guardByTier: GUARD_BY_TIER, free: freeTrading(st, now), weekendPause: !!st.competition.weekendPause },
     approvals: [...pending].sort((a, b) => Number(b.status === "pending") - Number(a.status === "pending") || (a.at < b.at ? 1 : -1)), days, weekly, weeks, risk, months });
 }

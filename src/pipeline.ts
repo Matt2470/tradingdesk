@@ -194,7 +194,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   // and remote.trade is not false, this PC trades the bots too and pushes the result back with the lease (src/data/sync.ts).
   // If git is missing or GitHub cannot be reached, it only shows the bots (read from raw files), as before.
   clock.lap("download"); let lease: string | null = null; let syncError = "";
-  if (st.remote?.repo && st.remote.trade !== false) { const r = syncPull(st.remote.repo, st.remote.branch, publishedFiles(st)); lease = r.sha; syncError = r.error ?? ""; }
+  if (st.remote?.repo && st.remote.trade !== false) { const r = await syncPull(st.remote.repo, st.remote.branch, publishedFiles(st)); lease = r.sha; syncError = r.error ?? ""; }
   const remote = st.remote?.repo && !lease ? await pullRemote(st).catch(() => null) : null;
   const trading = !st.remote?.repo || !!lease; readOnly = !trading;
   clock.lap("sync"); const live = loadLive(); let retested = 0;
@@ -307,6 +307,9 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       { const ap = readApprovals(); const left = ap.filter(x => x.id !== `hire-${m[1]}-${+m[2] + 1}`); if (left.length !== ap.length) writeJson(APPROVALS(), left); } // its recruit question is moot
       roster0.fired = roster0.fired.filter(f => !(f.slot === m[1] && f.recruit === +m[2])); roster0.closed = (roster0.closed ?? []).filter(id => id !== m[1]); rch = true; writeJson(ROSTER(), roster0); done();
     }
+    // A recruit question for a seat whose player is working again is moot (owner, 2026-12-02: Lucas came back but the
+    // Accountant still asked to replace him; bot-data had brought the old question back).
+    { const ap = readApprovals(); const left = ap.filter(x => x.kind !== "hire" || !!readJson<BotState | null>(botFiles(x.slot).state, null)?.fired); if (left.length !== ap.length) writeJson(APPROVALS(), left); }
     // Bot builders hired before 30 Nov played as engines; they become participants, keeping their names, loans and books.
     for (const h of (roster0.evil ?? []).filter(x => x.of === "guild" && !x.firedAt)) {
       const sf = botFiles(h.id).state; const old = readJson<(BotState & { evil?: unknown }) | null>(sf, null); const genes = builderStyle(h, h.view ?? "crypto");
@@ -706,7 +709,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   writeCompetition(now, trading); clock.lap("scoreboard");
   logRun(process.env.TD_ENGINE === "1" ? "GitHub" : st.remote?.repo ? (trading ? "PC" : "PC (watching)") : "PC (alone)", Date.now() - t0, res.symbolsWithData, fetchStatus.filter(f => !f.ok && !f.skipped).length, clock.out);
   if (lease && st.remote) {
-    const pushed = syncPush(st.remote.repo, st.remote.branch, lease, publishedFiles(st), { "heartbeat.json": JSON.stringify({ at: new Date().toISOString(), by: "PC", tookMs: Date.now() - t0 }, null, 1), "README.md": "# TradingDesk bot data\n\nThe four paper bots' state and the competition scoreboard, written by whoever checked the bots last (GitHub's workflow or the owner's PC). Pretend money only.\n" });
+    const pushed = await syncPush(st.remote.repo, st.remote.branch, lease, publishedFiles(st), { "heartbeat.json": JSON.stringify({ at: new Date().toISOString(), by: "PC", tookMs: Date.now() - t0 }, null, 1), "README.md": "# TradingDesk bot data\n\nThe four paper bots' state and the competition scoreboard, written by whoever checked the bots last (GitHub's workflow or the owner's PC). Pretend money only.\n" });
     writeJson(join(P.derived, "remote.json"), { mode: "shared", trading: true, lease, pushed: pushed.pushed, note: pushed.error ?? "", at: new Date().toISOString(), repo: st.remote.repo, branch: st.remote.branch });
   } else if (st.remote?.repo && syncError) { const r = readJson<Record<string, unknown>>(join(P.derived, "remote.json"), {}); writeJson(join(P.derived, "remote.json"), { ...r, mode: "watching", trading: false, note: syncError }); }
   writeBoard(now);

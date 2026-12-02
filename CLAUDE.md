@@ -589,6 +589,16 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    break room; a click shows the candidate's try-out, genes or engine and the scouting's reason, with Hire and Cancel
    (`POST /api/hire`). The Competition and Guild screens show their scene in a box above the screen (`showScene` in
    `web/app.js`) that the 30-second refresh does not replace, so the players keep walking.
+8zf. **Fast clicks and a well-informed accountant** (owner, 2026-12-02: "the interface is not responding fast and I've
+   sent the money for the accountant, it was not automatic; it comes to the bank after a minute but the accountant does not
+   have any clue about it"). A click now starts a quick check with no downloads (`checkSoon` in `src/server.ts`; a running
+   check is waited for first), so an order is carried out in seconds instead of after 1 to 5 minutes of Lighter's paced
+   downloads. Git for bot-data runs without freezing the app (`src/data/sync.ts`: async processes, one `cat-file --batch`
+   for every file, `git add` in batches instead of one process per file). The office and the break room draw about 12
+   pictures a second. The accountant now knows about money sent: the reports carry `delivered`, the daily report says
+   "You sent me $X of profit", the weekly report thanks the player, a firing taken back no longer reads "Stopped", the
+   Accountant screen lists "Profits you sent" (`office.json` `received`) and orders still on their way (`/api/office`
+   `orders`), and a recruit question for a seat whose player is working again is dropped at every check.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

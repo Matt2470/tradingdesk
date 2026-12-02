@@ -591,6 +591,13 @@ const screens = {
     <details class="detail"${b.daily?.length ? "" : " open"}><summary>Every action, one by one (${b.log.length})</summary>${b.log.length ? `<table class="compact"><tbody>${b.log.map(l => `<tr><td style="white-space:nowrap">${esc(bar(l.d))}</td><td>${esc(l.msg)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">Nothing yet.</p>`}</details>`;
   },
   async accountant() {
+    // Profits the owner sent with "Send profits": the ones on their way (done at the check that starts with the click)
+    // and the ones the accountant already booked, with what each player still owes.
+    const received = o => { const sending = (o.orders ?? []).filter(x => x.key.startsWith("payout-")), got = o.received ?? [];
+      if (!sending.length && !got.length) return "";
+      const nm = key => { const id = key.replace(/^payout-/, "").replace(/-\d+$/, ""); return BOTS.find(b => b.id === id)?.name ?? id; };
+      return `<h2>Profits you sent</h2><div class="panel">${sending.map(x => `<p style="margin:0 0 6px"><span class="tag hungry">on its way</span> <strong>${esc(nm(x.key))}</strong>: you asked ${esc(when(x.at + ":00Z"))}. ${o.checking ? "A check is running now; the accountant books it when it ends (usually within a minute)." : "The accountant books it at the check that starts now."}</p>`).join("")}
+        ${got.length ? `<table class="compact"><thead><tr><th>When</th><th>Player</th><th class="num">Received</th><th>The accountant's note</th></tr></thead><tbody>${got.map(r => `<tr><td style="white-space:nowrap">${esc(when(r.d + ":00Z"))}</td><td>${esc(r.name)}</td><td class="num gain">${money(r.amount, 2)}</td><td class="small">${esc(r.msg)}</td></tr>`).join("")}</tbody></table>` : ""}</div>`; };
     await loadBots(); const o = await api("/api/office");
     if (!o) return `<h1>Accountant</h1><p class="empty">The accountant's reports appear after the bots' first check.</p>`;
     const nameOf = id => BOTS.find(b => b.id === id)?.name ?? id;
@@ -614,6 +621,7 @@ const screens = {
     <h2>Today's report</h2><div class="panel"><p style="margin:0 0 6px"><strong>${today ? esc(today.text) : "No report yet."}</strong></p>
       <p class="small" style="margin:0 0 6px">Desk guard: ${guard}</p>
       <p class="small" style="margin:0">Bank: ${money(o.bank.available, 2)} available of ${money(o.bank.start, 0)}; ${money(o.bank.owed, 2)} still lent out; the most the accountant can still lose is ${money(o.bank.atRisk, 2)}; profit so far ${signed(o.bank.profit, 2)}. <a href="#bank">Statements on the Bank screen</a>.</p></div>
+    ${received(o)}
     <h2>What the accountant charges</h2><p class="small" style="max-width:90ch">The accountant lends each player ${money(R.grant ?? 250, 0)} from your bank and takes the responsibility for your savings and your loans. It charges <strong>interest</strong> of ${num(R.interestPctWeek ?? 0, 1)}% a week on what a player still owes (from its second week; paid to the bank, the debt never grows), the <strong>spread and slippage</strong> of every fill (by Lighter's open interest), and Lighter's <strong>funding</strong> every hour a position is open. A player that repaid its loan pays no interest and keeps its profits; you can send them to the bank from its profile at any time.</p>
     <h2>Money at risk, bot by bot</h2><table><thead><tr><th>Bot</th><th>Tier</th><th class="num">Account</th><th class="num" title="Account value above the stop line (half the grant)">Above the stop line</th><th class="num">Delivered</th><th class="num">Owes</th><th class="num" title="What the accountant itself could still lose on this bot">Accountant at risk</th><th class="num">Strikes</th></tr></thead><tbody>${riskRows}</tbody></table>
     <h2>Daily reports</h2><table class="compact"><thead><tr><th>Day</th><th class="num">Desk</th><th class="num">Trades (won)</th><th class="num">Profit</th>${(o.days[0]?.bots ?? []).map(b => `<th class="num">${esc(b.name)}</th>`).join("")}<th>Accountant</th></tr></thead><tbody>${dayRows}</tbody></table>

@@ -15,7 +15,14 @@ const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { sta
 /** Start a check now for an order from the owner (or right after the one already running). */
 /** The newest `room` items, newest first (none when there is no room). */
 const newest = <T,>(xs: T[], room: number): T[] => xs.slice(Math.max(0, xs.length - Math.max(0, room))).reverse();
-function checkSoon() { const go = () => refresh({ fetch: !offline }).catch(() => null); const busy = checkingSince(); setTimeout(() => { if (busy) refresh({ fetch: false }).finally(go); else go(); }, 50); }
+// A click (hire, send profits, close, fire...) starts a QUICK check: no downloads, the bots step on the prices already
+// saved and the order is carried out in seconds (owner, 2026-12-02: "it was not automatic"). The old check downloaded
+// first, which takes 1 to 5 minutes on the PC because Lighter allows one call every 1.3 seconds. When a check is already
+// running, the order waits for it to end (it may even be done by it) and a quick check follows.
+let quickQueued = false;
+function checkSoon() { if (quickQueued) return; quickQueued = true;
+  setTimeout(() => { const quick = () => { quickQueued = false; return refresh({ fetch: false }).catch(() => null); };
+    if (checkingSince()) refresh().catch(() => null).finally(quick); else quick(); }, 50); }
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".ttf": "font/ttf", ".gif": "image/gif" };
 
 function openWindow() {
@@ -40,7 +47,10 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   // The Accountant screen, and the owner's yes or no on a decision waiting there.
   // The decisions are read live (owner, 2026-12-01: "Waiting for your decision does not work": office.json is rewritten
   // only at the next check, so an answer did not show until then).
-  "/api/office": () => { const o = readJson<Record<string, unknown> | null>(OFFICE(), null); if (!o) return null; const list = readApprovals(); mergeAnswers(list); return { ...o, approvals: [...list].sort((x, y) => (x.at < y.at ? 1 : -1)) }; },
+  "/api/office": () => { const o = readJson<Record<string, unknown> | null>(OFFICE(), null); if (!o) return null; const list = readApprovals(); mergeAnswers(list);
+    // The owner's orders not carried out yet (they leave the answers file when the check does them): shown as "on its way".
+    const orders = Object.entries(readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {})).filter(([k, x]) => x.answer === "yes" && /^(payout|close|fire|unfire|rehire)-/.test(k)).map(([k, x]) => ({ key: k, at: x.at }));
+    return { ...o, approvals: [...list].sort((x, y) => (x.at < y.at ? 1 : -1)), orders, checking: checkingSince() }; },
   "/api/twins": () => readJson(TWINS(), null),
   // The Players Guild: this generation's candidates, the bank, the owner's orders and the guild's hires.
   "/api/guild": () => { const answers = readJson<Record<string, { answer: string }>>(ANSWERS(), {}); const r = readRoster();

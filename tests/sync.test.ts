@@ -13,13 +13,13 @@ test("taking turns: a stale push is refused, a fresh one is accepted, and nothin
   process.env.TD_SYNC_BASE = root + "/"; process.env.TD_SYNC_DIR = join(root, "sync");
   const { syncPull, syncPush } = await import(`../src/data/sync.ts?${Date.now()}`);
   const local = join(root, "data", "bot", "roster.json"); const files: [string, string][] = [["bot/roster.json", local]];
-  const a = syncPull("me/td", "bot-data", files); expect(a.sha).toBeTruthy(); expect(readFileSync(local, "utf8").trim()).toBe('{"v":1}');
+  const a = await syncPull("me/td", "bot-data", files); expect(a.sha).toBeTruthy(); expect(readFileSync(local, "utf8").trim()).toBe('{"v":1}');
   const gh = join(root, "gh"); g(["clone", "-q", "-b", "bot-data", bare, gh]); writeFileSync(join(gh, "bot", "roster.json"), '{"v":"github"}');
   g(["-c", "user.name=g", "-c", "user.email=g@g", "commit", "-qam", "gh"], gh);
   expect(g(["push", "-q", `--force-with-lease=refs/heads/bot-data:${a.sha}`, "origin", "bot-data"], gh).status).toBe(0);
-  writeFileSync(local, '{"v":"pc"}'); expect(syncPush("me/td", "bot-data", a.sha, files, {}).pushed).toBe(false);
-  const b = syncPull("me/td", "bot-data", files); expect(readFileSync(local, "utf8").trim()).toBe('{"v":"github"}');
-  writeFileSync(local, '{"v":"pc2"}'); expect(syncPush("me/td", "bot-data", b.sha, files, {}).pushed).toBe(true);
+  writeFileSync(local, '{"v":"pc"}'); expect((await syncPush("me/td", "bot-data", a.sha, files, {})).pushed).toBe(false);
+  const b = await syncPull("me/td", "bot-data", files); expect(readFileSync(local, "utf8").trim()).toBe('{"v":"github"}');
+  writeFileSync(local, '{"v":"pc2"}'); expect((await syncPush("me/td", "bot-data", b.sha, files, {})).pushed).toBe(true);
   expect(g(["--git-dir", bare, "show", "bot-data:bot/roster.json"]).stdout.trim()).toBe('{"v":"pc2"}');
   delete process.env.TD_SYNC_BASE; delete process.env.TD_SYNC_DIR;
 });

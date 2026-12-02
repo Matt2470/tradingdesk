@@ -115,4 +115,15 @@ describe("the accountant's office", () => {
     expect(d[0].day).toBe("2026-11-25"); expect(d[1]).toMatchObject({ day: "2026-11-24", trades: 1, pnl: 5, deskPct: 1 });
     expect(d[0].bots.find(b => b.id === "b")!.pct).toBeCloseTo(-1, 6); expect(d[1].text).toContain("1 trade closed");
   });
+  test("the accountant reports the profits the owner sent and a firing taken back (owner, 2026-12-02)", () => {
+    const ev = [{ d: "2026-11-24T18:42", kind: "fired" as const, badges: 0, msg: "Fired by the owner." }, { d: "2026-11-24T19:44", kind: "unfire" as const, amount: -257.86, badges: 0, msg: "Back at work" },
+      { d: "2026-11-25T07:28", kind: "repay" as const, amount: 13.89, badges: 0, msg: "The owner sent $13.89 of profit to the accountant: $13.89 against the loan; $236.11 still owed." }];
+    const lucas = bot({ id: "b", name: "Lucas", events: ev, debt: 236.11 });
+    const w = weeklyReports(lucas, now, 5)[0]; expect(w.accountant).not.toContain("Stopped"); expect(w.sent).toBe(13.89); expect(w.accountant).toContain("Received $13.89");
+    const d = dailyReports([lucas], {}, now, 2); expect(d[0]).toMatchObject({ day: "2026-11-25", sent: 13.89 }); expect(d[0].text).toContain("You sent me $13.89 of profit: Lucas $13.89");
+    expect(d[1].text).toContain("Back at work: Lucas");
+    // A repayment the accountant takes by itself is not money the owner sent.
+    const own = bot({ events: [{ d: "2026-11-25T08:00", kind: "repay", amount: 5, badges: 1, msg: "Loan repaid in full ($5.00 from the award)." }] });
+    expect(dailyReports([own], {}, now, 1)[0].sent).toBe(0);
+  });
 });

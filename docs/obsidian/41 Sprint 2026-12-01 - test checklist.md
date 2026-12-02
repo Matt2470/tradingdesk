@@ -207,6 +207,17 @@ Open **Guild**. The candidates sit at lunch tables and by the coffee counter.
 
 ---
 
+## Faster clicks and the accountant (2 Dec)
+- [ ] **Send profits** is booked within a few seconds (Accountant screen, "Profits you sent")
+- [ ] Today's report says "You sent me $… of profit"
+- [ ] The Accountant no longer asks to hire a recruit for Lucas's seat
+- [ ] The app feels quicker while a check is running
+
+**💬 Comments**
+- 
+
+---
+
 ## Next sprint
 Ideas for what comes next:
 - [ ] 
