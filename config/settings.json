@@ -153,6 +153,8 @@
       }
     ],
     "freeTradingUntil": "2026-12-31T23:00:00Z",
+    "leverage": { "min": 3, "max": 20, "marginPct": 20 },
+    "reward": { "from": "2026-12-04", "days": 14, "perDay": 25, "bonus": 50, "behindExtraCharts": 2 },
     "freeExtraCharts": 4,
     "compete": true,
     "emptySeats": [

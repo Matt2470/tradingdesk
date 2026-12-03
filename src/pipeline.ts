@@ -33,7 +33,7 @@ import { DEVIL_TEXT, ANGEL_TEXT, mutate, neighbours, expression, styleOf, styleM
 import { breed, strategyFits, chartFits, type Guild, type StrategistGenes, type BuilderGenes, type Tryout, type ScoutedBot } from "./bot/guild";
 import { writeBoard } from "./desk/board";
 import { COMPETITION, DESK, FiredRecord, GENOMES, GUILD, LEAGUE, ROSTER, RUNS, STATUS, TWINS, View, activeHires, bankOf, botFiles, builderStyle, competitors, deskFull, evalFile, evilBot, files, firedNotes, goodName, goodRecord, nextMondayMadrid, participants, readRoster, rulesOf } from "./desk/roster";
-import { leagueDuties, writeCompetition } from "./desk/scoreboard";
+import { leagueDuties, rewardDuties, writeCompetition } from "./desk/scoreboard";
 import { Hours, botView, explainTrade, madridDay, wholeTrades } from "./desk/views";
 // The parts split out by the audit (2026-12-01) stay importable from here, so nothing else had to change.
 export * from "./desk/roster";
@@ -69,7 +69,7 @@ const inView = (v: View, s: Sym) => (v === "crypto" ? s.class === "crypto" : s.c
 const tradedBy = (v: View, s: Sym) => (v === "crypto" ? s.class === "crypto" : s.class === "stock" || s.class === "metal");
 const costFor = (st: Settings, s: Sym, tf: Timeframe) => (s.class === "crypto" && tf !== "1d" ? st.intraday.costBps : st.costBps[s.class]);
 /** Open interest on Lighter by symbol (read once per refresh), for the competition bots' spread and slippage tiers. */
-let OI: Record<string, number | null> = {};
+let OI: Record<string, number | null> = {}; let LEV_CAPS: Record<string, number | null> = {};
 /** The competition bots' cost per side: by the market's open interest on Lighter (competition.costTiers), else costFor. */
 const botCost = (st: Settings, s: Sym, tf: Timeframe) => tierBps(OI[s.symbol], st.competition.costTiers) ?? costFor(st, s, tf);
 // Evaluations are re-run only when a new bar has closed (or the settings changed): the full set takes seconds.
@@ -199,7 +199,9 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   const trading = !st.remote?.repo || !!lease; readOnly = !trading;
   clock.lap("sync"); const live = loadLive(); let retested = 0;
   const hungry = trading ? leagueDuties(st, now) : new Set<string>();
-  OI = Object.fromEntries(Object.entries(readJson<LighterSnapshot | null>(lighterFile(), null)?.markets ?? {}).map(([k, m]) => [k, m.openInterestUsd]));
+  // Behind the two-week reward's pace: more charts to find trades (owner, 2026-12-03).
+  const behind = trading ? rewardDuties(st, now) : new Set<string>(); const behindN = st.competition.reward?.behindExtraCharts ?? 0;
+  { const mk0 = Object.entries(readJson<LighterSnapshot | null>(lighterFile(), null)?.markets ?? {}); OI = Object.fromEntries(mk0.map(([k, m]) => [k, m.openInterestUsd])); LEV_CAPS = Object.fromEntries(mk0.map(([k, m]) => [k, m.maxLeverage])); }
   // The desk guard (src/bot/desk.ts): the four bots as one desk, checked before they trade.
   const stamp = new Date(now).toISOString().slice(0, 16);
   const working = competitors(st).map(b => ({ b, s: readJson<BotState | null>(botFiles(b.id).state, null) })).filter(x => x.s?.accountant && !x.s.fired);
@@ -375,7 +377,9 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     // The competition bots of this world: each takes only strategies of its own side from its own short list.
     // Their own risk per trade; no circuit breaker (the accountant's bust line replaces it). Leverage stays under the ceiling.
     const byKey = Object.fromEntries(uni.map(s => [s.symbol, s]));
-    const stBot: Settings = { ...st, bot: { ...st.bot, riskPctPerTrade: st.competition.riskPctPerTrade, maxDrawdownPct: 0 } };
+    // Paper competition leverage (owner, 2026-12-03, invariant 8 note): up to competition.leverage.max per trade and in total.
+    const lvs = st.competition.leverage; const stBot: Settings = { ...st, bot: { ...st.bot, riskPctPerTrade: st.competition.riskPctPerTrade, maxDrawdownPct: 0,
+      ...(lvs ? { maxLeverage: lvs.max, lev: { ...lvs, baseRisk: st.competition.riskPctPerTrade, caps: LEV_CAPS } } : {}) } };
     const side = (id: string) => STRATEGIES.find(x => x.id === id)?.side;
     const scalpMarket: Record<string, MarketView> = Object.fromEntries(scalpCharts.map(m => [`${m.s.symbol}@${m.tf}`, { cls: m.s.class, group: m.s.group, tf: m.tf, complete: m.complete, partial: m.partial, clock: "utc" as const }]));
     const extraMarket: Record<string, MarketView> = Object.fromEntries(extraCharts.map(m => [`${m.s.symbol}@${m.tf}`, { cls: m.s.class, group: m.s.group, tf: m.tf, complete: m.complete, partial: m.partial, clock: "utc" as const }]));
@@ -457,7 +461,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       if (compete) pairs.splice(0, pairs.length, ...busyOrder(pairs));
       const sty = styleOf(ids, !!s.accountant && debtFree(s.accountant));
       if (sty.scalpFirst) pairs.splice(0, pairs.length, ...pairs.filter(p => /@(1m|5m)$/.test(p.key)), ...pairs.filter(p => !/@(1m|5m)$/.test(p.key)));
-      const n = st.competition.maxCharts + x.extraCharts + (free ? st.competition.freeExtraCharts ?? 4 : 0) + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0); const unique = (list: PlaybookPair[], k: number) => { const out: PlaybookPair[] = []; const syms = new Set<string>(); for (const p of list) { const u = underlying(p.key); if (syms.has(u)) continue; syms.add(u); out.push(p); if (out.length >= k) break; } return out; };
+      const n = st.competition.maxCharts + x.extraCharts + (free ? st.competition.freeExtraCharts ?? 4 : 0) + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (behind.has(b.id) ? behindN : 0); const unique = (list: PlaybookPair[], k: number) => { const out: PlaybookPair[] = []; const syms = new Set<string>(); for (const p of list) { const u = underlying(p.key); if (syms.has(u)) continue; syms.add(u); out.push(p); if (out.length >= k) break; } return out; };
       let playbook = unique(pairs, n);
       // Scalper's keyboard: two more charts, for 1- and 5-minute scalping only (everyone may scalp since 2026-12-01).
       if (x.scalp) { const held = new Set(playbook.map(p => underlying(p.key))); for (const p of pairs) { if (playbook.length >= n + 2) break; if (/@(1m|5m)$/.test(p.key) && !held.has(underlying(p.key))) { playbook.push(p); held.add(underlying(p.key)); } } }
@@ -570,7 +574,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       const used = () => { if (!closeKeys.length && !payoutNow) return; for (const k of closeKeys) delete answersNow[pre + k]; delete answersNow[`payout-${b.id}-${rec}`]; writeJson(ANSWERS(), answersNow); };
       const tradable = (key: string) => { const sy = byKey[underlying(key)]; return !!sy && (sy.lighterOnly ? wide(b) : botTrades(sy)); };
       // The bot's own choice: up to maxCharts charts, each with the strategy that did best there on data it had not seen.
-      const pick = (s: BotState) => { s.hungry = hungry.has(b.id); s.playbook = pickPlaybook(shortlist, st.competition.maxCharts + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (free ? st.competition.freeExtraCharts ?? 4 : 0), new Set([...(readRoster().banned[b.id] ?? []), ...(b.side === "both" ? taken : [])]), 5, compete).filter(p => (b.side === "both" || side(p.id) === b.side) && tradable(p.key)).map(p => p.ids ? { ...p, ids: p.ids.filter(id => b.side === "both" || side(id) === b.side) } : p); notePlaybook(s, stamp); };
+      const pick = (s: BotState) => { s.hungry = hungry.has(b.id); s.playbook = pickPlaybook(shortlist, st.competition.maxCharts + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (behind.has(b.id) ? behindN : 0) + (free ? st.competition.freeExtraCharts ?? 4 : 0), new Set([...(readRoster().banned[b.id] ?? []), ...(b.side === "both" ? taken : [])]), 5, compete).filter(p => (b.side === "both" || side(p.id) === b.side) && tradable(p.key)).map(p => p.ids ? { ...p, ids: p.ids.filter(id => b.side === "both" || side(id) === b.side) } : p); notePlaybook(s, stamp); };
       const allowedFor = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, p.ids?.length ? p.ids : [p.id]]));
       // The random twin trades the same charts with the same rules, entering at random as often as the real strategy did.
       const twinAllowed = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, [twinId(p.key, p.id, (p as PlaybookPair).rate ?? 0)]]));

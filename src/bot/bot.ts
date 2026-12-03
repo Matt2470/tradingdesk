@@ -10,11 +10,12 @@
 // Accounting: `cash` is the realised balance. Opening a position does not move cash; closing adds its profit or loss.
 import { buildCtx, I, strategyById, type Bar, type Strategy } from "../core/strategies";
 import { barEndMs, type Timeframe } from "../data/prices";
-import type { Settings, AssetClass } from "../config";
+import type { Settings, AssetClass, TradeLeverage } from "../config";
 import { decide, settle, track, countTrade, accrue, weekendPaused, madridDay, payOut, DEFAULT_RULES, type Accountant } from "./accountant";
 import { DEFAULT_EXITS, openLegs, onBar, onClose, nextTarget, nextStop, type Legs } from "../core/exits";
 
 export interface BotPosition { side: "long" | "short"; qty: number; entry: number; entryDate: string; stop: number; target?: number | null; strategyId: string; held: number;
+  /** Paper competition: the leverage it was opened with (margin = value / lev). */ lev?: number;
   /** The 5-minute bar that signalled a fast exit (it closes at the next 5-minute open). */ fastAt?: string;
   /** Size at entry; qty shrinks as take-profits fill. */ qty0?: number; /** Profit of the parts already closed. */ realized?: number; /** Funding paid (+) or received (-) so far, and when it was last charged (ms). */ funding?: number; fundingAt?: number; /** Next price where part of it closes at a loss, and its name (SL1, SL2, SL3, rising stop). */ nextStop?: { px: number; name: string }; /** Exit engine state (stop, take-profits filled, trailing). */ legs?: Legs; /** Pyramid gene: already added to once. */ added?: boolean }
 export interface BotPending { type: "entry" | "exit"; signalDate: string; strategyId: string; stopDist?: number; stopPrice?: number; reason?: string; /** Entry signals: the signal bar's close and ATR (14), for the slippage cap. */ signalPx?: number; atr?: number }
@@ -36,7 +37,7 @@ export interface BotState {
   /** Set when the accountant fired the bot. A fired bot never trades again. */
   fired?: { at: string; reason: string; /** When a recruit may take the seat (stopped bots wait for the end of the week). */ replaceAt?: string } | null;
   /** Competition bots only: the charts and the strategy on each that this bot chose to trade (src/core/select.ts). */
-  playbook?: { key: string; id: string; rate?: number; /** Compete mode: every strategy that may enter on this chart. */ ids?: string[]; perDay?: number }[];
+  playbook?: { key: string; id: string; rate?: number; /** Compete mode: every strategy that may enter on this chart. */ ids?: string[]; perDay?: number; /** Profit factor on the newer data. */ testPF?: number }[];
   /** Funding paid (+) or received (-) over the bot's life; already taken from (or added to) cash. */
   fundingPaid?: number;
   /** Last in the month and behind: may trade a few more charts until it catches up. */
@@ -63,6 +64,17 @@ export interface BotState {
   styleTest?: { week: string; note: string; tried: { change: string; pct: number }[] };
 }
 export interface MarketView { cls: AssetClass; group?: string; tf?: Timeframe; complete: Bar[]; partial: Bar | null; /** "utc": around-the-clock bars (Lighter): daily bars close at midnight UTC. */ clock?: "utc" }
+/** Leverage for one paper competition trade (owner, 2026-12-03: "between 3 and 20x"): min for a probe or a chart with no
+ *  record, rising to max as the chart's profit factor on the newer data goes from 1 to 2; never above the Lighter market's
+ *  limit, and never so high that liquidation (about half the margin lost, with Lighter's maintenance margin) could come
+ *  before the stop: the stop may use at most 40% of the margin, so leverage <= 0.4 / stop distance. */
+export function tradeLeverage(lev: TradeLeverage, playbook: BotState["playbook"], key: string, stopFrac: number, probe: boolean): number {
+  const pf = playbook?.find(p => p.key === key)?.testPF;
+  let L = probe || pf == null ? lev.min : lev.min + (lev.max - lev.min) * Math.max(0, Math.min(1, pf - 1));
+  const cap = lev.caps?.[key.split("@")[0]]; if (cap) L = Math.min(L, cap);
+  if (stopFrac > 0) L = Math.min(L, 0.4 / stopFrac);
+  return Math.max(1, Math.floor(L * 10) / 10);
+}
 export interface BotOpts { costBps?: number | ((key: string) => number); now?: number;
   /** Funding per hour for a chart key, as a fraction of the position's value (Lighter: positive = longs pay shorts). */ funding?: (key: string) => number; /** Strategies that are not in the list (the random twin's). */ lookup?: (id: string) => Strategy | undefined;
   /** Why a new entry may not open on this chart and side (the desk's correlation cap), or null. */ blocked?: (key: string, side: "long" | "short") => string | null;
@@ -141,12 +153,15 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     const stop = p.stopPrice ?? open - dir * p.stopDist!; const dist = dir * (open - stop);
     if (!(dist > 0)) return note(d, `${label(k)}: ${word} skipped, the open was already beyond the stop.`);
     const eq = equityOf(s, px); const fill = open * (1 + dir * cost);
-    const room = st.bot.maxLeverage * eq - exposureOf(s, px);
-    const qty = Math.min((eq * st.bot.riskPctPerTrade * (o.riskScale?.(k) ?? 1)) / 100 / dist, (eq * st.bot.maxPositionPct) / 100 / fill, room / fill);
+    const room = st.bot.maxLeverage * eq - exposureOf(s, px); const scale = o.riskScale?.(k) ?? 1;
+    // Paper competition: margin x leverage (owner, 2026-12-03); everyone else: the risk-based size under the 3:1 cap.
+    const lev = st.bot.lev ? tradeLeverage(st.bot.lev, s.playbook, k, dist / open, scale < 1) : 0;
+    const qty = lev ? Math.min(lev * eq * st.bot.lev!.marginPct / 100 * (st.bot.riskPctPerTrade / (st.bot.lev!.baseRisk ?? st.bot.riskPctPerTrade)) * scale / fill, room / fill)
+      : Math.min((eq * st.bot.riskPctPerTrade * scale) / 100 / dist, (eq * st.bot.maxPositionPct) / 100 / fill, room / fill);
     if (!(eq > 0 && qty * fill >= 20)) return note(d, `${label(k)}: ${word} skipped, no room left under the ${st.bot.maxLeverage}:1 exposure limit.`);
     const legs = openLegs(plan, dir as 1 | -1, open, stop, strat.targetR); const target = nextTarget(legs, plan);
-    s.positions[k] = { side: strat.side, qty, qty0: qty, entry: fill, entryDate: d, stop, target, strategyId: p.strategyId, held: 0, legs, nextStop: nextStop(legs, plan), funding: 0, fundingAt: Date.parse(d.length === 10 ? d + "T00:00:00Z" : d.slice(0, 16) + ":00Z") };
-    note(d, `${label(k)}: ${dir > 0 ? "bought" : "sold short"} ${qty.toFixed(4)} at ${fill.toFixed(2)}, stop ${stop.toFixed(2)}${target ? `, first take-profit ${target.toFixed(2)}` : ""} (${strat.name}).`);
+    s.positions[k] = { side: strat.side, qty, qty0: qty, entry: fill, entryDate: d, stop, target, strategyId: p.strategyId, held: 0, legs, nextStop: nextStop(legs, plan), funding: 0, fundingAt: Date.parse(d.length === 10 ? d + "T00:00:00Z" : d.slice(0, 16) + ":00Z"), ...(lev ? { lev } : {}) };
+    note(d, `${label(k)}: ${dir > 0 ? "bought" : "sold short"} ${qty.toFixed(4)} at ${fill.toFixed(2)}${lev ? ` at ${lev}x (margin ${(qty * fill / lev).toFixed(2)})` : ""}, stop ${stop.toFixed(2)}${target ? `, first take-profit ${target.toFixed(2)}` : ""} (${strat.name}).`);
   };
   /** Funding at every full hour a position was open, at its value then (Lighter pays funding hourly). Taken from cash. */
   const payFunding = (t: number) => {

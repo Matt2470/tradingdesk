@@ -26,7 +26,8 @@ export interface Settings {
   intraday: { costBps: number };
   costBps: Record<AssetClass, number>;
   backtest: { maxLosingBars: number; minTrades: number; minProfitFactor: number };
-  bot: { startEquity: number; riskPctPerTrade: number; maxPositionPct: number; maxLeverage: number; maxPositions: number; /** Stop the bot when the account falls this far below its peak. */ maxDrawdownPct: number; /** Most positions in one direction inside one group of related symbols. */ maxPerGroup: number };
+  bot: { startEquity: number; riskPctPerTrade: number; maxPositionPct: number; maxLeverage: number; maxPositions: number; /** Stop the bot when the account falls this far below its peak. */ maxDrawdownPct: number; /** Most positions in one direction inside one group of related symbols. */ maxPerGroup: number;
+    /** Paper competition only, set in memory by the pipeline (never read from the file): leverage per trade. */ lev?: TradeLeverage };
   /** How positions are closed (src/core/exits.ts). Missing = DEFAULT_EXITS. */
   exits: ExitPlan;
   /** The short list of strategies each bot may trade (src/core/select.ts). */
@@ -47,6 +48,13 @@ export interface CompetitionBot { id: string; name: string; view: "market" | "cr
   /** "long" bullish, "short" bearish, "both" free to choose. */ side: "long" | "short" | "both"; motto?: string;
   /** Also trades every liquid crypto on Lighter listed in config/lighter-crypto.json (owner, 2026-11-23, for Catalina). */ lighterCrypto?: boolean;
   /** Also trades every liquid non-crypto perp on Lighter listed in config/lighter-other.json: more stocks, indices, commodities, currencies, pre-IPO (owner, 2026-11-24, for Nico and Lucas). */ allLighter?: boolean ; /** A hired evil twin (src/bot/evil.ts): replayed, not stepped. */ evil?: { kind: string; sym: string; of: string; good?: boolean }; /** A trader hired from the Players Guild (src/bot/guild.ts): its genes. */ guild?: { side: "long" | "short" | "both"; family: "trend" | "mean-reversion" | "any"; adx: "only" | "never" | "any"; speed: "scalp" | "intraday" | "swing" | "any"; world: "crypto" | "market" }; /** A hired devil or angel: trades with its genome (src/bot/genes.ts). */ kin?: "devil" | "angel" | "good"; kinOf?: string }
+/** Paper competition leverage (owner, 2026-12-03: "they also can trade between 3 and 20x", answer "1": paper only, the 3:1
+ *  ceiling stays for anything real). Each trade gets min..max by how well its chart and strategy did on the newer data,
+ *  never more than the Lighter market allows and never so much that the liquidation price comes before the stop. */
+export interface TradeLeverage { min: number; max: number; /** The competition's normal risk %, so risk genes and guards scale the margin. */ baseRisk?: number; /** Margin a trade puts up, % of the account (scaled by the risk genes and guards). */ marginPct: number; /** Most leverage per symbol on Lighter. */ caps?: Record<string, number | null> }
+/** The two-week reward (owner, 2026-12-03: "everyone must do at least 25 dollars a day, and after 2 weeks we give them the
+ *  bonus"; "a bad day can be made up later"). */
+export interface Reward { from: string; days: number; perDay: number; bonus: number; behindExtraCharts: number }
 export interface Competition {
   startGrant: number; /** Risk per trade for competition bots (% of the account). */ riskPctPerTrade: number;
   /** Days after hiring before the first weekly activity check. */ graceDays: number;
@@ -76,6 +84,7 @@ export interface Competition {
    *  correlation cap and the slippage cap are off, and every player watches freeExtraCharts more charts. The 3:1 leverage
    *  ceiling, stop-losses, the accountant (badge, stop line, strikes) and the weekend pause stay. Null or past = normal. */
   freeTradingUntil?: string | null; freeExtraCharts?: number;
+  leverage?: TradeLeverage; reward?: Reward | null;
   /** Compete mode (owner, 2026-12-01): each chart trades every strategy of the short list that made money on it, and charts
    *  are chosen by expected profit per day (busyOrder) instead of quality alone. Default on. */ compete?: boolean;
   /** Owner review 2026-12-01: "the trading hours should be 24/7 365 days, no more stops at night or weekends". false (default):
@@ -108,6 +117,8 @@ export const DEFAULT_COMPETITION: Competition = { startGrant: 250, riskPctPerTra
 
 /** Hard ceiling on the paper bot's leverage (exposure / account value). Not configurable. */
 export const LEVERAGE_CEILING = 3;
+/** Ceiling for the paper competition's leverage per trade (owner's choice, 2026-12-03). Real money keeps LEVERAGE_CEILING. */
+export const PAPER_LEVERAGE_CEILING = 20;
 
 export function readJson<T>(path: string, fallback: T): T {
   try { return JSON.parse(readFileSync(path, "utf8")) as T; } catch { return fallback; }
@@ -154,6 +165,8 @@ export function settings(): Settings {
     throw new Error("config/settings.json: competition.desk needs dailyLossPct 0-20, drawdownPct 0-50, recoverPct below drawdownPct, maxCorrelation 0-1, corrDays at least 3");
   if (!(Array.isArray(c.costTiers) && c.costTiers.length && c.costTiers.every((t, i) => t.minOiUsd >= 0 && t.bps >= 0 && t.bps <= 200 && (i === 0 || t.minOiUsd < c.costTiers[i - 1].minOiUsd)) && c.costTiers.at(-1)!.minOiUsd === 0))
     throw new Error("config/settings.json: competition.costTiers needs falling minOiUsd values ending at 0, bps 0-200 each");
+  const lv = c.leverage; if (lv && !(lv.min >= 1 && lv.max >= lv.min && lv.max <= PAPER_LEVERAGE_CEILING && lv.marginPct > 0 && lv.marginPct <= 50)) throw new Error(`config/settings.json: competition.leverage needs 1 <= min <= max <= ${PAPER_LEVERAGE_CEILING} and marginPct between 0 and 50`);
+  const rw = c.reward; if (rw && !(Number.isFinite(Date.parse(rw.from + "T00:00:00Z")) && rw.days >= 1 && rw.perDay > 0 && rw.bonus >= 0 && rw.behindExtraCharts >= 0)) throw new Error("config/settings.json: competition.reward needs from (YYYY-MM-DD), days, perDay, bonus and behindExtraCharts");
   if (c.freeTradingUntil != null && !Number.isFinite(Date.parse(c.freeTradingUntil))) throw new Error("config/settings.json: competition.freeTradingUntil must be a date and time (ISO) or null");
   if (c.freeExtraCharts != null && !(Number.isInteger(c.freeExtraCharts) && c.freeExtraCharts >= 0 && c.freeExtraCharts <= 8)) throw new Error("config/settings.json: competition.freeExtraCharts must be 0-8");
   if (c.interestPctWeek != null && !(c.interestPctWeek >= 0 && c.interestPctWeek <= 5)) throw new Error("config/settings.json: competition.interestPctWeek must be 0-5");

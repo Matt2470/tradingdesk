@@ -442,3 +442,5 @@ main{min-width:0}
 .open-trades .tag.buy{background:rgba(47,160,90,.18);color:#7fe0a0;border:1px solid rgba(127,224,160,.4)}
 .open-trades .tag.sell{background:rgba(214,80,64,.18);color:#ff9d8f;border:1px solid rgba(255,157,143,.4)}
 .open-trades .sym .small{display:block;white-space:nowrap}
+.rw-meter{display:inline-block;width:120px;height:9px;border-radius:5px;background:rgba(216,183,106,.15);vertical-align:middle;overflow:hidden}
+.rw-meter i{display:block;height:100%;background:#4fb37a}

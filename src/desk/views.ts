@@ -97,7 +97,7 @@ export function botView(b: CompetitionBot, s: BotState, st: Settings, px: (k: st
     view: v, at, startedAt: s.startedAt, startEquity: s.startEquity, cash: s.cash, equity: equityOf(s, px), exposure: exposureOf(s, px),
     shortlist: shortlist ? { pickedAt: shortlist.pickedAt, chosen: shortlist.chosen, candidates: shortlist.candidates, charts: shortlist.charts, testShare: shortlist.testShare } : null,
     exits: st.exits ?? DEFAULT_EXITS, hours: hours ?? null, daily: dailyRows(s, Date.parse(at)), nextCheck: nextSlot(Date.parse(at)), pricesAt: loadLive().at ?? null,
-    maxLeverage: st.bot.maxLeverage, riskPct: st.competition.riskPctPerTrade, maxDrawdownPct: st.bot.maxDrawdownPct, peak: s.peak ?? s.startEquity, halted: s.halted ?? null, checked: s.checked ?? null,
+    maxLeverage: st.competition.leverage?.max ?? st.bot.maxLeverage, riskPct: st.competition.riskPctPerTrade, maxDrawdownPct: st.bot.maxDrawdownPct, peak: s.peak ?? s.startEquity, halted: s.halted ?? null, checked: s.checked ?? null,
     positions: Object.entries(s.positions).map(([key, p]) => ({ key, symbol: underlying(key), tf: tfOf(key), ...p, price: px(key) ?? p.entry, pnl: sg(p) * p.qty * ((px(key) ?? p.entry) - p.entry) })),
     pending: Object.entries(s.pending).map(([key, p]) => ({ key, symbol: underlying(key), tf: tfOf(key), ...p })),
     trades: s.trades.map(t => ({ ...t, key: t.symbol, symbol: underlying(t.symbol), tf: tfOf(t.symbol), explain: explainTrade(t) })), equityCurve: liveCurve(s, equityOf(s, px)), log: s.log.slice(-80).reverse(),

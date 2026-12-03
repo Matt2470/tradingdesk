@@ -55,14 +55,14 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   // Every player's open trades in one small list (owner, 2026-12-02: "a list with all the active trades of the players"),
   // read from the players' screen files the check writes, so it costs nothing to ask every 30 seconds.
   "/api/positions": () => {
-    type Pos = { key: string; symbol: string; tf: string; side: string; qty: number; qty0?: number; entry: number; entryDate: string; stop: number; strategyId: string; price?: number; pnl?: number; realized?: number; funding?: number; nextStop?: { px: number; name: string } | null; legs?: { hits?: number } };
+    type Pos = { key: string; symbol: string; tf: string; side: string; qty: number; qty0?: number; entry: number; entryDate: string; stop: number; strategyId: string; price?: number; pnl?: number; realized?: number; funding?: number; nextStop?: { px: number; name: string } | null; legs?: { hits?: number }; lev?: number };
     const names = new Map(STRATEGIES.map(s => [s.id, s.name])); const rows: unknown[] = []; let at: string | null = null;
     for (const b of competitors(settings())) {
       const v = readJson<{ name?: string; equity?: number; at?: string; positions?: Pos[] } | null>(botFiles(b.id).view, null); if (!v) continue;
       if (v.at && (!at || v.at > at)) at = v.at;
       for (const p of v.positions ?? []) rows.push({ id: b.id, name: v.name ?? b.name, key: p.key, symbol: p.symbol, tf: p.tf, side: p.side, entry: p.entry, entryDate: p.entryDate, price: p.price ?? null,
         pnl: p.pnl ?? null, realized: p.realized ?? 0, funding: p.funding ?? 0, size: Math.abs(p.qty * (p.price ?? p.entry)), equity: v.equity ?? null, stop: p.nextStop?.px ?? p.stop, stopName: p.nextStop?.name ?? "stop",
-        tps: p.legs?.hits ?? 0, strategy: names.get(p.strategyId) ?? p.strategyId });
+        tps: p.legs?.hits ?? 0, lev: p.lev ?? null, strategy: names.get(p.strategyId) ?? p.strategyId });
     }
     return { at, rows };
   },

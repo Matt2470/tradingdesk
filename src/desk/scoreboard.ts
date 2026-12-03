@@ -37,6 +37,50 @@ export function leagueDuties(st: Settings, now: number): Set<string> {
   if (lead && last && lead.id !== last.id && (lead.badges > last.badges || lead.returnPct - last.returnPct >= 0.5)) hungry.add(last.id);
   return hungry;
 }
+/** The two-week reward (owner, 2026-12-03: "everyone must do at least 25 dollars a day, and after 2 weeks we give them the
+ *  bonus"; "a bad day can be made up later"). Periods of `days` Madrid days from `from`. A player's result is the money
+ *  its whole trades closed in the period made (profit after costs, funding taken off); the target is perDay for every day
+ *  it was hired in the period (so a recruit's target is smaller). Pure: the caller pays. */
+const addDay = (day: string, n: number) => new Date(Date.parse(day + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const MADRID_HOUR = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hour12: false });
+const exitDay = (d: string) => madridDay(d.length === 10 ? d + "T12:00" : d.slice(0, 16));
+export function rewardPeriod(rw: { from: string; days: number }, now: number) {
+  const today = madridDay(new Date(now).toISOString().slice(0, 16)); if (today < rw.from) return null;
+  const n = Math.floor((Date.parse(today + "T12:00:00Z") - Date.parse(rw.from + "T12:00:00Z")) / (rw.days * 864e5)); const start = addDay(rw.from, n * rw.days);
+  return { start, end: addDay(start, rw.days - 1), today, n };
+}
+export function rewardRow(rw: { perDay: number }, s: Pick<BotState, "trades" | "startedAt">, start: string, end: string, today: string | null, now: number) {
+  const made = s.trades.filter(t => { const d = exitDay(t.exitDate); return d >= start && d <= end; }).reduce((x, t) => x + t.pnl - (t.funding ?? 0), 0);
+  const hired = madridDay(s.startedAt.length === 10 ? s.startedAt + "T00:00" : s.startedAt.slice(0, 16)); const first = hired > start ? hired : start;
+  const last = today && today < end ? today : end; const days = first > last ? 0 : Math.round((Date.parse(last + "T12:00:00Z") - Date.parse(first + "T12:00:00Z")) / 864e5) + 1;
+  const target = rw.perDay * days;
+  // Pace: the days already over, plus the part of today gone by (Madrid clock).
+  let soFar = target; if (today && today >= first && today <= end) { const [h, m] = MADRID_HOUR.format(new Date(now)).split(":").map(Number); soFar = rw.perDay * (days - 1 + (h * 60 + m) / 1440); }
+  return { made: +made.toFixed(2), target: +target.toFixed(2), soFar: +soFar.toFixed(2), days, behind: made < soFar - 0.005 };
+}
+interface RewardLedger { [start: string]: { end: string; rows: { id: string; name: string; made: number; target: number; won: boolean }[]; paid: string[]; owed: string[] } }
+/** Settles finished periods (a bonus to everyone who reached the target, paid only out of the accountant's profit, owed
+ *  until then) and returns who is behind the pace now: they get behindExtraCharts more charts. */
+export function rewardDuties(st: Settings, now: number): Set<string> {
+  const rw = st.competition.reward; const behind = new Set<string>(); if (!rw) return behind;
+  const cur = rewardPeriod(rw, now); if (!cur) return behind;
+  const states = participants(st).map(b => ({ b, s: loadBot(b, st, now) }));
+  const league = readJson<{ prizes: Record<string, string | null>; rewards?: RewardLedger }>(LEAGUE(), { prizes: {} }); const led = league.rewards ??= {}; let changed = false;
+  for (let k = 0; k < cur.n; k++) { const start = addDay(rw.from, k * rw.days); if (led[start]) continue; const end = addDay(start, rw.days - 1);
+    const rows = states.filter(x => !x.s.fired).map(x => { const r = rewardRow(rw, x.s, start, end, null, now); return { id: x.b.id, name: x.b.name, made: r.made, target: r.target, won: r.days > 0 && r.made >= r.target }; });
+    led[start] = { end, rows, paid: [], owed: rows.filter(r => r.won).map(r => r.id) }; changed = true; }
+  const stamp = new Date(now).toISOString().slice(0, 16);
+  for (const [start, p] of Object.entries(led).sort()) for (const id of [...p.owed]) {
+    const row = states.find(x => x.b.id === id); if (!row?.s.accountant || row.s.fired) continue;
+    if (rw.bonus > 0 && bankOf(st).profit < rw.bonus) break; // "we cannot lose money": paid only out of the accountant's profit
+    if (rw.bonus > 0) { addBonus(row.s.accountant, stamp, rw.bonus, `for making ${money0(p.rows.find(r => r.id === id)?.made ?? 0)} in the two weeks from ${start} (target ${money0(p.rows.find(r => r.id === id)?.target ?? 0)})`); row.s.cash += rw.bonus;
+      row.s.log.push({ d: stamp, msg: `Two-week reward: the accountant paid a ${rw.bonus} USD bonus into its account for reaching the target (${start} to ${p.end}).` }); writeJson(botFiles(id).state, row.s); }
+    p.owed = p.owed.filter(x => x !== id); p.paid.push(id); changed = true; }
+  if (changed) writeJson(LEAGUE(), league);
+  for (const x of states) if (!x.s.fired && rewardRow(rw, x.s, cur.start, cur.end, cur.today, now).behind) behind.add(x.b.id);
+  return behind;
+}
+const money0 = (v: number) => `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(2)}`;
 const MADRID_DOW = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short" });
 /** Monday (Madrid date) of the week a moment falls in. */
 function weekOf(ms: number): string { const back = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(MADRID_DOW.format(new Date(ms))); return madridDay(new Date(ms - back * 864e5).toISOString().slice(0, 16)); }
@@ -208,7 +252,12 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
     ...(roster.evil ?? []).map(h => ({ d: h.since, id: h.id, who: h.name, kind: "hired", msg: `${h.name} was hired.` })),
     ...roster.fired.map(f => ({ d: f.firedAt, id: null, who: f.name, kind: "fired", msg: `${f.name} left the desk${f.why ? `: ${f.why}` : "."}` })),
   ].filter(e => e.d && e.d >= since).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 40);
-  writeJson(COMPETITION(), { at: new Date(now).toISOString(), month, duels, locker, checks, feed, freeTrading: freeTrading(st, now), freeExtraCharts: st.competition.freeExtraCharts ?? 4, weekend: !!st.competition.weekendPause && inWeekendPause(now), startGrant: st.competition.startGrant, riskPct: st.competition.riskPctPerTrade,
+  // The two-week reward: where everyone stands in the current period, and the finished periods with who won and was paid.
+  const rw = st.competition.reward; const rp = rw ? rewardPeriod(rw, now) : null;
+  const reward = rw ? { ...rw, start: rp?.start ?? rw.from, end: rp?.end ?? addDay(rw.from, rw.days - 1), daysLeft: rp ? Math.round((Date.parse(rp.end + "T12:00:00Z") - Date.parse(rp.today + "T12:00:00Z")) / 864e5) + 1 : rw.days,
+    rows: rp ? participants(st).map(b => ({ b, s: loadBot(b, st, now) })).filter(x => !x.s.fired).map(x => ({ id: x.b.id, name: x.b.name, ...rewardRow(rw, x.s, rp.start, rp.end, rp.today, now) })).sort((x, y) => y.made - x.made) : [],
+    past: Object.entries(readJson<{ rewards?: RewardLedger }>(LEAGUE(), {}).rewards ?? {}).sort((x, y) => (x[0] < y[0] ? 1 : -1)).map(([start, p]) => ({ start, ...p })) } : null;
+  writeJson(COMPETITION(), { at: new Date(now).toISOString(), month, duels, reward, locker, checks, feed, freeTrading: freeTrading(st, now), freeExtraCharts: st.competition.freeExtraCharts ?? 4, weekend: !!st.competition.weekendPause && inWeekendPause(now), startGrant: st.competition.startGrant, riskPct: st.competition.riskPctPerTrade,
     rules: { ...rules, maxCharts: st.competition.maxCharts, tierNames: TIER_NAMES }, bots: bots.map(({ months: _m, allEvents: _e, bigTrades: _t, report: _r, ...b }) => ({ ...b, ...voices[b.id], ...fameOf[b.id], evilHire: b.evilHire })), months, ladder, deeds, genes, geneTree: { branches: BRANCHES, genes: GENES, devil: DEVIL_TEXT, angel: ANGEL_TEXT },
     // The accountant's own books: loans (lent = repaid + lost + still owed) and the bank (start - lent + repaid - prizes = available).
     books: (() => { const k = bankOf(st); return { ...k, funding: +bots.reduce((t, b) => t + b.fundingPaid, 0).toFixed(2),

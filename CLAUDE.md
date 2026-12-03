@@ -236,6 +236,9 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
 8. **The bot's leverage is capped.** Total exposure at entry is at most `bot.maxLeverage` times the
    account value, and `settings()` in `src/config.ts` throws if that setting is 3 or more
    (`LEVERAGE_CEILING`). This is the owner's rule: "always less than 3:1". Never raise the ceiling.
+   Exception, paper competition only (owner, 2026-12-03, chosen over keeping 3:1): `competition.leverage` lets the
+   competition players trade 3x to 20x per trade (`PAPER_LEVERAGE_CEILING` 20, see 8zh). `bot.maxLeverage` and
+   `LEVERAGE_CEILING` stay as they are and stay the limit for anything that could ever touch real money.
    The bot's `cash` is the realised balance: opening a position does not move it.
 8a. **Circuit breaker** (the retired bots and any bot without an accountant). When a bot's account falls `bot.maxDrawdownPct` below its peak it closes every
    position, clears pending orders and sets `halted`. A halted bot opens nothing. Only the owner's
@@ -604,6 +607,22 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    office, then "Active trades": every player's open positions in one table (player, market and chart, direction, opened,
    entry, now, move, open profit with any profit already taken, size, next stop, strategy), from `/api/positions`, which
    reads the players' screen files the check writes. A row opens the player's page.
+8zh. **Leverage 3x-20x and the two-week reward** (owner, 2026-12-03: "we need to encourage our people to take more trades or
+   better ones ... everyone must do at least 25 dollars a day, and after 2 weeks we give them the bonus", "they also can
+   trade between 3 and 20x", then "1 and a bad day can be made up later"). Leverage (`competition.leverage` {min 3, max 20,
+   marginPct 20}, paper only): in the pipeline's competition settings (`stBot`) a trade puts up 20% of the account as margin
+   (scaled by the risk genes and the guards' halving, halved again for a probe) and is opened at `tradeLeverage` in
+   `src/bot/bot.ts`: min for a probe or a chart with no record, rising to max as the chart's profit factor on the newer
+   data goes from 1 to 2, never above the Lighter market's own limit (`maxLeverage` in `lighter.json`), and never above
+   0.4 / stop distance, so the stop costs at most 40% of the margin and comes before liquidation. Total exposure is at most
+   max x the account. `BotPosition.lev` records it; Active trades shows it. The replayed Pionex-style engines stay at 3x.
+   Reward (`competition.reward` {from 2026-12-04, days 14, perDay 25, bonus 50, behindExtraCharts 2}; my choices where the
+   owner did not answer: $50, every participant and guild hire, extra charts when behind): periods of 14 Madrid days; a
+   player's result is what its trades closed in the period made, funding taken off; the target is $25 for every day it was
+   hired in the period, so a bad day can be made up later. At the first check after a period, everyone at or above the
+   target is owed the bonus; `rewardDuties` in `src/desk/scoreboard.ts` pays it into the account only out of the
+   accountant's profit (`bankOf().profit`), otherwise it stays owed (`league.json` `rewards`). Behind the pace now (made less
+   than $25 x the days gone by): 2 more charts. The Competition screen shows "Two-week reward" under Active trades.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

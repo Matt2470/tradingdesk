@@ -167,19 +167,32 @@ function seatScene(b) {
 }
 /** Every player's open trades in one list, under the office (owner, 2026-12-02: "below the pixel art reunion I don't want
  * the hall of traders, but I want a list with all the active trades of the players"). A row opens the player's page. */
+/** The two-week reward (owner, 2026-12-03): $25 a day on average, a bad day can be made up later, a bonus after two weeks. */
+function rewardPanel(rw) {
+  if (!rw) return "";
+  const rows = rw.rows ?? []; const last = (rw.past ?? [])[0];
+  const head = `<div class="head"><div><h2 style="margin-top:22px">Two-week reward</h2><p class="sub">Target: ${money(rw.perDay)} a day from closed trades, ${money(rw.perDay * rw.days)} over the ${rw.days} days from ${esc(bar(rw.start))} to ${esc(bar(rw.end))} (a recruit's target counts only its days). A bad day can be made up later. Everyone who reaches it gets a ${money(rw.bonus)} bonus from the accountant's profit; behind the pace, a player watches ${rw.behindExtraCharts} more charts. ${rw.daysLeft} day${rw.daysLeft === 1 ? "" : "s"} left.</p></div></div>`;
+  if (!rows.length) return `${head}<p class="empty">The first period starts on ${esc(bar(rw.from))}.</p>`;
+  const meter = r => { const w = r.target > 0 ? Math.max(0, Math.min(100, r.made / r.target * 100)) : 0; return `<span class="rw-meter" role="img" aria-label="${num(w, 0)}% of the target"><i style="width:${w.toFixed(1)}%"></i></span>`; };
+  const need = r => { const left = r.target - r.made; const days = Math.max(1, rw.daysLeft); return left <= 0 ? `<span class="gain">reached</span>` : `${money(left / days, 2)} a day`; };
+  return `${head}<div class="table-wrap"><table class="compact"><thead><tr><th>Player</th><th class="num">Made so far</th><th>Progress</th><th class="num">Target</th><th class="num">Pace now</th><th>Needs from now</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr class="click" data-goprofile="${esc(r.id)}">
+    <td><span class="who"><i class="swatch" style="background:${botColor(r.id)}"></i>${esc(r.name)}</span></td><td class="num">${signed(r.made, 2)}</td><td>${meter(r)}</td><td class="num">${money(r.target, 0)}</td><td class="num">${money(r.soFar, 0)}</td><td>${need(r)}</td>
+    <td>${r.made >= r.target ? `<span class="tag in">bonus earned</span>` : r.behind ? `<span class="tag hungry">behind: +${rw.behindExtraCharts} charts</span>` : `<span class="tag">on pace</span>`}</td></tr>`).join("")}</tbody></table></div>
+    ${last ? `<p class="small">Last period (${esc(bar(last.start))} to ${esc(bar(last.end))}): ${last.rows.filter(r => r.won).length ? last.rows.filter(r => r.won).map(r => `${esc(r.name)} ${signed(r.made, 2)}${last.owed.includes(r.id) ? " (bonus owed until the accountant has the profit)" : " (bonus paid)"}`).join(", ") : "nobody reached the target"}.</p>` : ""}`;
+}
 function allOpenTrades(open, by) {
   const rows = (open?.rows ?? []).slice().sort((x, y) => (x.name === y.name ? (x.entryDate < y.entryDate ? 1 : -1) : (by[y.id]?.equity ?? 0) - (by[x.id]?.equity ?? 0)));
   const total = rows.reduce((t, r) => t + (r.pnl ?? 0), 0), players = new Set(rows.map(r => r.id)).size;
   const move = r => r.price == null ? null : (r.price / r.entry - 1) * 100 * (r.side === "short" ? -1 : 1);
   const head = `<div class="head"><div><h2 style="margin-top:22px">Active trades</h2><p class="sub">${rows.length ? `${rows.length} open trade${rows.length === 1 ? "" : "s"} by ${players} player${players === 1 ? "" : "s"}; open profit together ${signed(total, 2)}.` : ""} Prices at the last check${open?.at ? ` (${esc(when(open.at))})` : ""}; click a row to open the player's page.</p></div></div>`;
   if (!rows.length) return `${head}<p class="empty">No open trades right now. The players open trades at the next signal on their charts; the checks run every 15 minutes.</p>`;
-  return `${head}<div class="table-wrap"><table class="compact open-trades"><thead><tr><th>Player</th><th>Market</th><th>Direction</th><th>Opened</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Move</th><th class="num">Open profit</th><th class="num">Size</th><th>Next stop</th><th>Strategy</th></tr></thead><tbody>${rows.map(r => `<tr class="click" data-goprofile="${esc(r.id)}">
+  return `${head}<div class="table-wrap"><table class="compact open-trades"><thead><tr><th>Player</th><th>Market</th><th>Direction</th><th>Opened</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Move</th><th class="num">Open profit</th><th class="num">Size</th><th class="num" title="Leverage the trade was opened with: its size divided by the margin it puts up">Leverage</th><th>Next stop</th><th>Strategy</th></tr></thead><tbody>${rows.map(r => `<tr class="click" data-goprofile="${esc(r.id)}">
     <td><span class="who"><i class="swatch" style="background:${botColor(r.id)}"></i>${esc(r.name)}</span></td>
     <td class="sym">${esc(r.symbol)} <span class="small">${esc(TF_NAME[r.tf] ?? r.tf)}</span></td>
     <td>${r.side === "short" ? `<span class="tag sell">Sell short</span>` : `<span class="tag buy">Buy</span>`}${r.tps ? ` <span class="small" title="Take-profits already reached">TP${r.tps} hit</span>` : ""}</td>
     <td style="white-space:nowrap">${esc(bar(r.entryDate))}</td><td class="num">${price(r.entry)}</td><td class="num">${price(r.price)}</td><td class="num">${pct(move(r), 2)}</td>
     <td class="num">${signed(r.pnl, 2)}${r.realized ? `<br><span class="small" title="Profit already taken by a take-profit">${signed(r.realized, 2)} taken</span>` : ""}</td>
-    <td class="num">${money(r.size, 0)}</td><td style="white-space:nowrap">${price(r.stop)} <span class="small">${esc(r.stopName)}</span></td><td class="small">${esc(r.strategy)}</td></tr>`).join("")}</tbody></table></div>`;
+    <td class="num">${money(r.size, 0)}</td><td class="num">${r.lev ? `${num(r.lev, 1)}x` : "–"}</td><td style="white-space:nowrap">${price(r.stop)} <span class="small">${esc(r.stopName)}</span></td><td class="small">${esc(r.strategy)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 /** One participant in the hall: portrait, tier, stars, money, this week's thought and the evil twin. */
 /** "Today on the desk": the few things worth knowing at a glance, from the scoreboard's own numbers (audit, 2026-12-01).
@@ -208,7 +221,7 @@ function deskHeadlines(c) {
   const bank = c.books?.available ?? 0, grant = c.startGrant, seats = c.seats;
   const tile = (tone, label, body, go) => go ? `<a class="hl hl-${tone} click" href="#profile/${esc(go)}"><span class="hl-label">${label}</span><p>${body}</p></a>` : `<div class="hl hl-${tone}"><span class="hl-label">${label}</span><p>${body}</p></div>`;
   const pctTo = Math.max(0, Math.min(100, Math.round(toBadge(best) * 100)));
-  const freeLine = c.freeTrading ? `<div class="freeday"><strong>Free trading day until ${esc(new Date(c.freeTrading).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }))}.</strong> The desk's daily loss stop, risk halving, correlation cap and slippage cap are off, and every player watches ${c.freeExtraCharts ?? 4} more charts, so they trade more. Stop-losses, the 3:1 leverage ceiling, badges, the stop line and strikes still apply. It is paper money: this is a test of how they perform.</div>` : "";
+  const freeLine = c.freeTrading ? `<div class="freeday"><strong>Free trading day until ${esc(new Date(c.freeTrading).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }))}.</strong> The desk's daily loss stop, risk halving, correlation cap and slippage cap are off, and every player watches ${c.freeExtraCharts ?? 4} more charts, so they trade more. Stop-losses, the leverage limit (up to 20x a trade, paper only), badges, the stop line and strikes still apply. It is paper money: this is a test of how they perform.</div>` : "";
   return `<section class="headlines" aria-label="Today on the desk"><h2>Today on the desk</h2>${freeLine}<div class="hl-grid">
     ${tile("good", "Closest to a badge", `<strong>${esc(best.name)}</strong> ${money(best.equity, 0)} of ${money(hi(best), 0)} <span class="hl-meter"><i style="width:${pctTo}%"></i></span>`, best.id)}
     ${tile(risk.equity - lo(risk) < (hi(risk) - lo(risk)) * 0.15 ? "bad" : "calm", "Nearest the stop line", `<strong>${esc(risk.name)}</strong> is ${money(risk.equity - lo(risk), 0)} above ${money(lo(risk), 0)}`, risk.id)}
@@ -868,7 +881,7 @@ const screens = {
     const feed = c.bots.flatMap(b => (b.events ?? []).map(ev => ({ ...ev, id: b.id }))).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 20);
     const found = c.experienced; const leadId = lead && (lead.trades || lead.badges) ? lead.id : null;
     // The office (pixel art) waits until the owner approves its design (owner, 2026-12-01: "lets figure out together ... before to run it").
-    return `<div class="game">${OFFICE_ON ? officeHub(c) : ""}${allOpenTrades(open, by)}
+    return `<div class="game">${OFFICE_ON ? officeHub(c) : ""}${allOpenTrades(open, by)}${rewardPanel(c.reward)}
     ${awayBanner(c)}
     ${deskHeadlines(c)}
     <div class="head"><div><h2 style="margin-top:26px">How the game works</h2><p class="sub">Four paper bots compete for the title of Experienced trader. Each trades a ${money(c.startGrant)} loan from the accountant. Twice the grant earns a badge: the accountant takes the profit (the loan first, the rest to the bank) and the bot starts again; ${R.tiers[0]}, ${R.tiers[1]} and ${R.tiers[2]} badges in a row make a ${esc(R.tierNames[1])}, a ${esc(R.tierNames[2])} and an ${esc(R.tierNames[3])}. Half the grant costs the bot its seat (no refill); a fired player with a good record can be rehired from the guild.</p></div></div>
