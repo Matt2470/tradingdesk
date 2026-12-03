@@ -156,6 +156,7 @@ export function bankStatements(st: Settings, bots: { id: string; name: string; h
     for (const e of b.events ?? []) { const amt = e.kind === "fired" && e.equity != null ? Math.max(e.amount ?? 0, e.equity) : e.amount ?? 0;
       if (e.kind === "milestone" || e.kind === "repay" || e.kind === "interest" || e.kind === "fired" || e.kind === "unfire") { if (Math.abs(amt) >= 0.005) lines.push({ d: e.d, who: b.name, kind: e.kind, amount: amt, text: e.msg }); }
       else if (e.kind === "bonus") lines.push({ d: e.d, who: b.name, kind: "prize", amount: -amt, text: e.msg }); } }
+  for (const x of st.competition.deposits ?? []) lines.push({ d: x.at, who: "The owner", kind: "deposit", amount: x.usd, text: `The owner added ${x.usd} USD to the bank${x.why ? `: ${x.why}` : ""}.` });
   for (const f of roster.fired) { lines.push({ d: f.hiredAt, who: f.name, kind: "loan", amount: -g, text: `Loan of ${g} USD to ${f.name}.` });
     const back = f.repaid + (f.returned ?? 0) + (f.interestCharged ?? 0); if (back >= 0.005) lines.push({ d: f.firedAt, who: f.name, kind: "left", amount: +back.toFixed(2), text: `${f.name} left the desk: over its time it paid back ${back.toFixed(2)} USD${f.debtLeft > 0.005 ? `; ${f.debtLeft.toFixed(2)} USD of its loan was lost` : ""}.` });
     if ((f.prizes ?? 0) > 0) lines.push({ d: f.firedAt, who: f.name, kind: "prize", amount: -(f.prizes ?? 0), text: `Prizes paid to ${f.name}.` }); }

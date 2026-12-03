@@ -61,3 +61,15 @@ describe("the two-week reward (owner, 2026-12-03: $25 a day, a bad day can be ma
     expect(rewardRow(rw, s, "2026-12-04", "2026-12-17", null, at("2026-12-18")).target).toBe(200);
   });
 });
+
+describe("the owner's deposit (2026-12-03: 1000 dollars more for the accountant)", () => {
+  test("it adds to the money free to lend, is not profit, and shows in the bank statements", async () => {
+    const { bankOf } = await import("../src/desk/roster"); const { bankStatements } = await import("../src/desk/scoreboard");
+    const st0 = settings(); const st = { ...st0, competition: { ...st0.competition, deposits: [{ at: "2026-12-03T18:52", usd: 1000, why: "test" }] } };
+    const noDep = { ...st0, competition: { ...st0.competition, deposits: [] } };
+    const a = bankOf(st as never), b = bankOf(noDep as never);
+    expect(a.available - b.available).toBeCloseTo(1000, 6); expect(a.profit).toBeCloseTo(b.profit, 6);
+    const bs = bankStatements(st as never, [], { fired: [] } as never, 1000 + st0.competition.bankUsd);
+    expect(bs.days[0].lines[0]).toMatchObject({ kind: "deposit", amount: 1000 }); expect(bs.matches).toBe(true);
+  });
+});

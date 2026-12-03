@@ -623,6 +623,10 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    target is owed the bonus; `rewardDuties` in `src/desk/scoreboard.ts` pays it into the account only out of the
    accountant's profit (`bankOf().profit`), otherwise it stays owed (`league.json` `rewards`). Behind the pace now (made less
    than $25 x the days gone by): 2 more charts. The Competition screen shows "Two-week reward" under Active trades.
+8zi. **The owner's deposits** (owner, 2026-12-03: "give the accountant 1000 dollars more so I can hire more recruits").
+   `competition.deposits` (`at` UTC, `usd`, `why`) adds money to the bank after the start: `bankOf()` counts it in
+   `available` and leaves it out of `profit` (prizes and bonuses still come only from profit), and the Bank screen's
+   statements show it as a dated "Owner's deposit". First one: 1,000 USD on 2026-12-03.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

@@ -105,10 +105,12 @@ export function bankOf(st: Settings = settings()) {
   const lost = roster.fired.reduce((t, f) => t + f.debtLeft, 0) + states.reduce((t, s) => t + (s?.fired ? s.accountant?.writtenOff ?? 0 : 0), 0);
   const interest = states.reduce((t, s) => t + (s?.accountant?.interestPaid ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.interestCharged ?? 0), 0);
   const returned = states.reduce((t, s) => t + (s?.accountant?.returned ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.returned ?? 0), 0);
-  const available = st.competition.bankUsd - lent + repaid + returned + interest - prizes;
+  // Money the owner added later (owner, 2026-12-03: "give the accountant 1000 dollars more so I can hire more recruits").
+  const deposits = (st.competition.deposits ?? []).reduce((t, x) => t + x.usd, 0);
+  const available = st.competition.bankUsd + deposits - lent + repaid + returned + interest - prizes;
   // The most the accountant can still lose: on each bot, what it is still owed, up to half the grant (the stop line).
   const atRisk = states.reduce((t, s) => t + (s?.fired ? 0 : Math.min(s?.accountant?.debt ?? 0, st.competition.startGrant / 2)), 0);
   // Profit: what the bank has plus what it is owed, above what it started with. Prizes are paid only out of this.
-  const profit = available + owed - st.competition.bankUsd;
-  return { start: st.competition.bankUsd, lent, repaid: +repaid.toFixed(2), returned: +returned.toFixed(2), prizes: +prizes.toFixed(2), interest: +interest.toFixed(2), owed: +owed.toFixed(2), lost: +lost.toFixed(2), available: +available.toFixed(2), atRisk: +atRisk.toFixed(2), profit: +profit.toFixed(2) };
+  const profit = available + owed - st.competition.bankUsd - deposits; // the owner's deposits are not profit
+  return { start: st.competition.bankUsd, deposits: +deposits.toFixed(2), lent, repaid: +repaid.toFixed(2), returned: +returned.toFixed(2), prizes: +prizes.toFixed(2), interest: +interest.toFixed(2), owed: +owed.toFixed(2), lost: +lost.toFixed(2), available: +available.toFixed(2), atRisk: +atRisk.toFixed(2), profit: +profit.toFixed(2) };
 }

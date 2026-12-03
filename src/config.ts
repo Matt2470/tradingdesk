@@ -85,6 +85,7 @@ export interface Competition {
    *  ceiling, stop-losses, the accountant (badge, stop line, strikes) and the weekend pause stay. Null or past = normal. */
   freeTradingUntil?: string | null; freeExtraCharts?: number;
   leverage?: TradeLeverage; reward?: Reward | null;
+  /** Money the owner added to the accountant after the start (ISO time in UTC, USD, why). */ deposits?: { at: string; usd: number; why: string }[];
   /** Compete mode (owner, 2026-12-01): each chart trades every strategy of the short list that made money on it, and charts
    *  are chosen by expected profit per day (busyOrder) instead of quality alone. Default on. */ compete?: boolean;
   /** Owner review 2026-12-01: "the trading hours should be 24/7 365 days, no more stops at night or weekends". false (default):
@@ -166,6 +167,7 @@ export function settings(): Settings {
   if (!(Array.isArray(c.costTiers) && c.costTiers.length && c.costTiers.every((t, i) => t.minOiUsd >= 0 && t.bps >= 0 && t.bps <= 200 && (i === 0 || t.minOiUsd < c.costTiers[i - 1].minOiUsd)) && c.costTiers.at(-1)!.minOiUsd === 0))
     throw new Error("config/settings.json: competition.costTiers needs falling minOiUsd values ending at 0, bps 0-200 each");
   const lv = c.leverage; if (lv && !(lv.min >= 1 && lv.max >= lv.min && lv.max <= PAPER_LEVERAGE_CEILING && lv.marginPct > 0 && lv.marginPct <= 50)) throw new Error(`config/settings.json: competition.leverage needs 1 <= min <= max <= ${PAPER_LEVERAGE_CEILING} and marginPct between 0 and 50`);
+  if ((c.deposits ?? []).some(x => !(x.usd > 0 && Number.isFinite(Date.parse(x.at + (x.at.length === 16 ? ":00Z" : "")))))) throw new Error("config/settings.json: competition.deposits needs at (YYYY-MM-DDTHH:MM, UTC) and a positive usd for each");
   const rw = c.reward; if (rw && !(Number.isFinite(Date.parse(rw.from + "T00:00:00Z")) && rw.days >= 1 && rw.perDay > 0 && rw.bonus >= 0 && rw.behindExtraCharts >= 0)) throw new Error("config/settings.json: competition.reward needs from (YYYY-MM-DD), days, perDay, bonus and behindExtraCharts");
   if (c.freeTradingUntil != null && !Number.isFinite(Date.parse(c.freeTradingUntil))) throw new Error("config/settings.json: competition.freeTradingUntil must be a date and time (ISO) or null");
   if (c.freeExtraCharts != null && !(Number.isInteger(c.freeExtraCharts) && c.freeExtraCharts >= 0 && c.freeExtraCharts <= 8)) throw new Error("config/settings.json: competition.freeExtraCharts must be 0-8");
