@@ -640,6 +640,13 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    row and grows a row at a time up to 20 players (`DESKS`, `fitRoom` in `web/cozy/office.html`); name tags sit on the desk
    fronts; the scenes tell the app their height and the frame follows. Every profile opens with a strip of all the players
    (face, name, account), the current one marked; the old row of other traders at the bottom is gone.
+8zl. **A small scene and a full-screen start** (owner, 2026-12-04: "the notes at the side are not necessary in competition,
+   and full screen didn't mean the office bigger: when the program starts it must be full screen and not half of the
+   screen; also we need to see the office (or the guild) just 20% of the total screen"). Inside the app (`?embed=1`) the
+   office and the break room show only the room, 20% of the screen tall (`.pixel-scene .office-frame`), with no side
+   panels; a candidate clicked in the break room scrolls the Guild screen to its card (`id="cand-<id>"`). The app window
+   opens in its own Edge profile (`data/edge-window`, never published), so Edge honours `--start-fullscreen` even when
+   another Edge window is open.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

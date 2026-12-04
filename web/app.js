@@ -7,7 +7,7 @@ const $main = document.getElementById("main"), $tip = document.getElementById("t
 $main.innerHTML = `<div id="scene" class="pixel-scene" hidden></div><div id="screen"><p class="empty">Loading…</p></div>`;
 const $scene = document.getElementById("scene"), $screen = document.getElementById("screen");
 const SCENES = { competition: { src: "/cozy/office.html?embed=1", title: "The office: the players in the Dubai tower", link: "Open the office full size" },
-  guild: { src: "/cozy/guild.html?embed=1", title: "The guild's break room: the candidates on their lunch break; click one to see their stats and hire them", link: "Open the break room full size" } };
+  guild: { src: "/cozy/guild.html?embed=1", title: "The guild's break room: the candidates on their lunch break; click one to jump to its card", link: "Open the break room full size" } };
 function showScene(name) { const s = OFFICE_ON ? null : SCENES[name];
   if (!s) { if (!$scene.hidden) { $scene.hidden = true; $scene.innerHTML = ""; $scene.dataset.src = ""; } return; }
   $scene.hidden = false; if ($scene.dataset.src === s.src) return; $scene.dataset.src = s.src;
@@ -15,8 +15,8 @@ function showScene(name) { const s = OFFICE_ON ? null : SCENES[name];
 // A hire from inside the break room refreshes the Guild screen at once.
 addEventListener("message", e => { if (e.origin !== location.origin) return;
   if (e.data === "guild-changed" && location.hash.startsWith("#guild")) render();
-  // A scene says how tall it is (the office grows a row of desks as the desk hires): the frame shows all of it.
-  if (e.data?.scene && e.data.height > 100) { const f = $scene.querySelector("iframe"); if (f) { f.style.aspectRatio = "auto"; f.style.height = `${Math.ceil(e.data.height)}px`; } } });
+  // A candidate clicked in the break room: its card on the Guild screen, with its stats and the Hire button.
+  if (e.data?.pick) { const el = document.getElementById(`cand-${e.data.pick}`); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } } });
 const C = { strategy: "#009490", bench: "#C2611F" }; // validated pair, see CLAUDE.md "Charts"
 const TFS = ["15m", "30m", "1h", "4h", "1d"];
 const TF_NAME = { "1m": "1 min (scalp)", "5m": "5 min (scalp)", "15m": "15 min", "30m": "30 min", "1h": "1 hour", "4h": "4 hours", "1d": "daily" };
@@ -771,7 +771,7 @@ const screens = {
       if (h) return h.firedAt ? `<p class="small">Hired on ${esc(bar(h.hiredAt))}, stopped on ${esc(bar(h.firedAt))}.</p>` : `<p><span class="tag in">Hired</span> <a href="#profile/${esc(h.id)}">See ${esc(c.name)}'s profile</a></p>`;
       if (g.ordered.includes(c.id)) return `<p class="small">Joins at the next check (needs ${money(g.grant, 0)} in the bank: ${money(g.bank.available, 0)} available). <button type="button" class="ghostbtn" data-hire="hire-guild-${esc(c.id)}" data-yes="0">Cancel</button></p>`;
       return `<button type="button" data-hire="hire-guild-${esc(c.id)}" data-yes="1" ${g.bank.available < g.grant || g.deskFull ? `disabled title="${g.deskFull ? `The desk is full: ${g.maxPlayers} players at most` : `The bank has ${money(g.bank.available, 0)}; a hire needs ${money(g.grant, 0)}`}"` : ""}>Hire ${esc(c.name)}</button>`; };
-    const card = c => `<article class="gd-card ${c.type}"><div class="gd-face">${face(`guild-${c.id}`, 1, { label: c.name })}</div><div class="gd-body">
+    const card = c => `<article class="gd-card ${c.type}" id="cand-${esc(c.id)}"><div class="gd-face">${face(`guild-${c.id}`, 1, { label: c.name })}</div><div class="gd-body">
       <p class="gd-type">${c.scout ? `Scouted from ${esc(c.scout.platform)}` : c.type === "strategist" ? "Strategist" : "Bot builder"} · generation ${c.gen}${c.parent ? ` · learned from ${esc(c.parent)}` : ""}</p><h3>${esc(c.name)}</h3><p class="small">${esc(c.text)}</p>${c.scout ? `<p class="small"><strong>Why it was picked (week of ${esc(c.scout.week)}):</strong> ${esc(c.scout.why)}${c.scout.url ? ` <a href="${esc(c.scout.url)}" target="_blank" rel="noopener">source</a>` : ""}</p>` : ""}${stats(c)}
       ${c.tryout.playbook?.length ? `<p class="small">Would trade: ${c.tryout.playbook.slice(0, 4).map(p => `${esc(p.key.replace("@", " "))} (${esc(p.name)})`).join(", ")}${c.tryout.playbook.length > 4 ? "…" : ""}</p>` : ""}${action(c)}</div></article>`;
     const hist = G.history;

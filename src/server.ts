@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 // Local dashboard server. Listens on 127.0.0.1 only: nothing here is reachable from the network.
 import { join, normalize } from "node:path";
-import { ROOT, P, settings, readJson, writeJson, universe } from "./config";
+import { ROOT, DATA, P, settings, readJson, writeJson, universe } from "./config";
 import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition, goodRecord, deskFull } from "./pipeline";
 import { answer, ANSWERS, readApprovals, mergeAnswers } from "./bot/office";
 import { STRATEGIES } from "./core/strategies";
@@ -27,7 +27,11 @@ const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".j
 
 function openWindow() {
   if (process.platform !== "win32") return console.log(`Open ${url}`);
-  try { Bun.spawn(["cmd", "/c", "start", "", "msedge", `--app=${url}`, "--start-maximized", "--start-fullscreen"], { stdout: "ignore", stderr: "ignore" }); } catch { console.log(`Open ${url} in your browser.`); }
+  // Full screen from the start (owner, 2026-12-04: "when the program starts it must be full screen and not half of the
+  // screen"). Edge ignores window flags when it joins a browser that is already open, so the app window gets its own small
+  // Edge profile (in data/, never published): a separate Edge process that honours them. F11 or the menu button leaves it.
+  const profile = join(DATA, "edge-window");
+  try { Bun.spawn(["cmd", "/c", "start", "", "msedge", `--app=${url}`, `--user-data-dir=${profile}`, "--no-first-run", "--start-fullscreen", "--start-maximized"], { stdout: "ignore", stderr: "ignore" }); } catch { console.log(`Open ${url} in your browser.`); }
 }
 async function alreadyRunning() { try { const r = await fetch(url + "/api/ping", { signal: AbortSignal.timeout(1500) }); return (await r.json()).app === "tradingdesk"; } catch { return false; } }
 
