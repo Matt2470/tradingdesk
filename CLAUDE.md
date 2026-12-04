@@ -627,6 +627,19 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    `competition.deposits` (`at` UTC, `usd`, `why`) adds money to the bank after the start: `bankOf()` counts it in
    `available` and leaves it out of `profit` (prizes and bonuses still come only from profit), and the Bank screen's
    statements show it as a dated "Owner's deposit". First one: 1,000 USD on 2026-12-03.
+8zj. **No stuck checks; full screen** (owner, 2026-12-04: "I hired Ravi and he didn't show up today" and "I want all the
+   UI full screen"). The PC's checks stopped after 3 Dec 18:50 UTC while the app kept running, so the hire order (which only
+   the PC can carry out) waited until the app was restarted the next morning. Most likely a git call for bot-data never
+   ended: the Windows credential manager can keep git's pipes open after git stops. Now `src/data/sync.ts` gives up on a
+   git call after 90 seconds without waiting for its pipes, and `refresh()` drops a check that has run longer than
+   `STUCK_CHECK_MS` (20 minutes) so later checks and the owner's orders go on. The office re-seats the players with every
+   news poll, so a new hire gets a desk without reloading. Screens use the whole width, the app window opens maximized
+   and full screen (`--start-fullscreen`), and a "Full screen" button in the menu switches it (F11 or Esc to leave).
+8zk. **Room for everyone; players first on profiles** (owner, 2026-12-04: "make room for our people, they don't fit now that I
+   hire more" and "put them first so I can choose who I want to see their profile fast"). The office has four desks to a
+   row and grows a row at a time up to 20 players (`DESKS`, `fitRoom` in `web/cozy/office.html`); name tags sit on the desk
+   fronts; the scenes tell the app their height and the frame follows. Every profile opens with a strip of all the players
+   (face, name, account), the current one marked; the old row of other traders at the bottom is gone.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

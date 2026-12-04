@@ -19,9 +19,14 @@ const ENV = { ...process.env, GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "never"
 async function gitRaw(args: string[], input?: string, cwd = SYNC_DIR()): Promise<{ ok: boolean; out: Uint8Array; err: string }> {
   try {
     const p = Bun.spawn(["git", ...args], { cwd, env: ENV, stdin: input === undefined ? "ignore" : new TextEncoder().encode(input), stdout: "pipe", stderr: "pipe", windowsHide: true });
-    const kill = setTimeout(() => p.kill(), 90_000);
-    const [out, err, code] = await Promise.all([new Response(p.stdout).arrayBuffer(), new Response(p.stderr).text(), p.exited]); clearTimeout(kill);
-    return { ok: code === 0, out: new Uint8Array(out), err: err.trim() };
+    // A hard 90-second limit that does not wait for the pipes: a helper git starts (the Windows credential manager) can keep
+    // them open after git itself is stopped, and waiting on them froze every later check (the PC, 3 Dec 19:01 UTC to the
+    // next morning: Ravi's hire waited all night).
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<null>(r => { timer = setTimeout(() => r(null), 90_000); });
+    const done = await Promise.race([Promise.all([new Response(p.stdout).arrayBuffer(), new Response(p.stderr).text(), p.exited]), late]); clearTimeout(timer);
+    if (!done) { try { p.kill(9); } catch { /* already gone */ } return { ok: false, out: new Uint8Array(), err: `git ${args[0]} took longer than 90 seconds and was stopped` }; }
+    const [out, err, code] = done; return { ok: code === 0, out: new Uint8Array(out), err: err.trim() };
   } catch (e) { return { ok: false, out: new Uint8Array(), err: e instanceof Error ? e.message : String(e) }; }
 }
 async function git(args: string[], cwd = SYNC_DIR()): Promise<{ ok: boolean; out: string; err: string }> {

@@ -13,7 +13,10 @@ function showScene(name) { const s = OFFICE_ON ? null : SCENES[name];
   $scene.hidden = false; if ($scene.dataset.src === s.src) return; $scene.dataset.src = s.src;
   $scene.innerHTML = `<iframe class="office-frame" src="${s.src}" title="${esc(s.title)}"></iframe><p class="small"><a href="${s.src.replace("?embed=1", "")}">${esc(s.link)}</a></p>`; }
 // A hire from inside the break room refreshes the Guild screen at once.
-addEventListener("message", e => { if (e.origin === location.origin && e.data === "guild-changed" && location.hash.startsWith("#guild")) render(); });
+addEventListener("message", e => { if (e.origin !== location.origin) return;
+  if (e.data === "guild-changed" && location.hash.startsWith("#guild")) render();
+  // A scene says how tall it is (the office grows a row of desks as the desk hires): the frame shows all of it.
+  if (e.data?.scene && e.data.height > 100) { const f = $scene.querySelector("iframe"); if (f) { f.style.aspectRatio = "auto"; f.style.height = `${Math.ceil(e.data.height)}px`; } } });
 const C = { strategy: "#009490", bench: "#C2611F" }; // validated pair, see CLAUDE.md "Charts"
 const TFS = ["15m", "30m", "1h", "4h", "1d"];
 const TF_NAME = { "1m": "1 min (scalp)", "5m": "5 min (scalp)", "15m": "15 min", "30m": "30 min", "1h": "1 hour", "4h": "4 hours", "1d": "daily" };
@@ -682,7 +685,10 @@ const screens = {
     const [sumHtml, genesHtml, twinsHtml] = await Promise.all([screens.bot(b.id, true).catch(() => ""), c.genes?.[b.id] ? screens.evolution(b.id, true).catch(() => "") : Promise.resolve(""), screens.twins(b.id).catch(() => "")]);
     const jumps = [["pf-trades", "Trades"], ["pf-charts", "Summary"], ["pf-books", "Money and books"], ...(genesHtml ? [["pf-genes", "Genes"]] : []), ...(twinsHtml ? [["pf-twins", "Twins"]] : [])];
     const xp = b.xp ? `<h3>Experience</h3><p class="pf-sub">Level <strong>${b.xp.level}</strong> · ${num(b.xp.xp, 0)} XP</p><div class="meter" title="${num(b.xp.xp - b.xp.from, 0)} of ${num(b.xp.next - b.xp.from, 0)} XP to level ${b.xp.level + 1}"><i style="width:${Math.max(2, Math.min(100, (b.xp.xp - b.xp.from) / Math.max(1, b.xp.next - b.xp.from) * 100)).toFixed(1)}%"></i></div>` : "";
-    return `<div class="game"><nav class="pf-jumps" aria-label="Sections">${jumps.map(([id, t]) => `<button type="button" class="ghostbtn" data-jump="${id}">${esc(t)}</button>`).join("")}</nav><section class="pf">
+    // Every player at the top, so another profile is one click away (owner, 2026-12-04: "put them first so I can choose who
+    // I want to see their profile fast without going to the end of the page").
+    const strip = `<nav class="pf-strip" aria-label="Players">${[...c.bots].sort((x, y) => y.equity - x.equity).map(o => `<button type="button" class="pf-chip${o.id === b.id ? " on" : ""}" ${o.id === b.id ? 'aria-current="page"' : `data-goprofile="${esc(o.id)}"`}><span class="pf-chip-face">${faceOf(o, { label: o.name })}</span><span class="pf-chip-t"><strong>${esc(o.name)}</strong><span class="${o.equity >= (o.grant ?? 250) ? "gain" : "loss"}">${money(o.equity, 0)}</span></span></button>`).join("")}</nav>`;
+    return `<div class="game">${strip}<nav class="pf-jumps" aria-label="Sections">${jumps.map(([id, t]) => `<button type="button" class="ghostbtn" data-jump="${id}">${esc(t)}</button>`).join("")}</nav><section class="pf">
       <aside class="pf-left">
         <div class="pf-banner">${emblem(b.tier, b.tierName)}<div><p class="pf-name">${esc(b.name)}</p><p class="pf-era-name">${esc(b.tierName)} era</p>${streakStars(b.streak, b.tier, c.rules.tiers)}</div></div>
         <div class="pf-portrait">${faceOf(b, { label: b.name })}</div>
@@ -710,7 +716,6 @@ const screens = {
       ${v?.strategy ? strategyPanel(b, v.strategy) : ""}
       <section class="pf-trades" id="pf-trades"><h2>${esc(b.name)}'s trades</h2>${v ? `<h3>Open now</h3>${openTrades(v)}${v.positions.length && !b.fired ? `<p class="closebar">${v.positions.map(p => { const ord = (b.orders?.close ?? []).includes(p.key); return ord ? `<span class="small">Closing ${esc(p.symbol)} ${esc(p.tf)} at this check</span> <button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="0">Keep it</button>` : `<button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="1" data-confirm="Close ${esc(b.name)}'s ${esc(p.symbol)} ${esc(p.tf)} position at the market price now?">Close ${esc(p.symbol)} ${esc(p.tf)}</button>`; }).join(" ")}</p>` : ""}<h3>Closed trades <span class="small">(newest first, ${v.trades.length} in all)</span></h3>${closedTrades(v.trades)}` : `<p class="empty">The trades appear after the next check.</p>`}</section>
       ${sumHtml}${genesHtml}${twinsHtml}
-      <nav class="pf-nav" aria-label="Other traders">${others.map(o => `<button type="button" class="pf-other" data-goprofile="${esc(o.id)}">${faceOf(o, { label: o.name })}<span>${esc(o.name)}</span></button>`).join("")}</nav>
       <p class="small" style="max-width:90ch">Era stars, fame and deeds are a game layer counted from the ledgers. They never change the money rules: badges, tiers, loans, strikes and the monthly winner work as before. Eras follow the tiers; an era's stars count once the trader has reached it.</p></div>`;
   },
   async evolution(arg, embed) {
@@ -1026,3 +1031,9 @@ function alertMsg(m) { const d = document.createElement("div"); d.className = "n
 render();
 // Today and the bots refresh themselves every 30 seconds; screens where you type or choose are left alone.
 setInterval(() => { const name = location.hash.slice(1).split("/")[0] || "competition"; if (document.visibilityState === "visible" && (name === "today" || name === "bot" || name === "competition" || name === "accountant" || name === "twins" || name === "profile" || name === "players" || name === "guild" || name === "evolution") && !document.querySelector("#refresh:disabled") && !(document.getElementById("fails") && !document.getElementById("fails").hidden)) render(); }, 30000);
+
+// Full screen (owner, 2026-12-04: "I want all the UI fullscreen"): the app window opens full screen; this button (and F11)
+// switches it on and off. The browser only allows it after a click or key press.
+{ const b = document.getElementById("fullscreen"); const label = () => { if (b) b.textContent = document.fullscreenElement ? "Leave full screen" : "Full screen"; };
+  b?.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => null));
+  document.addEventListener("fullscreenchange", label); label(); }

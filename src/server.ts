@@ -27,7 +27,7 @@ const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".j
 
 function openWindow() {
   if (process.platform !== "win32") return console.log(`Open ${url}`);
-  try { Bun.spawn(["cmd", "/c", "start", "", "msedge", `--app=${url}`], { stdout: "ignore", stderr: "ignore" }); } catch { console.log(`Open ${url} in your browser.`); }
+  try { Bun.spawn(["cmd", "/c", "start", "", "msedge", `--app=${url}`, "--start-maximized", "--start-fullscreen"], { stdout: "ignore", stderr: "ignore" }); } catch { console.log(`Open ${url} in your browser.`); }
 }
 async function alreadyRunning() { try { const r = await fetch(url + "/api/ping", { signal: AbortSignal.timeout(1500) }); return (await r.json()).app === "tradingdesk"; } catch { return false; } }
 

@@ -444,3 +444,19 @@ main{min-width:0}
 .open-trades .sym .small{display:block;white-space:nowrap}
 .rw-meter{display:inline-block;width:120px;height:9px;border-radius:5px;background:rgba(216,183,106,.15);vertical-align:middle;overflow:hidden}
 .rw-meter i{display:block;height:100%;background:#4fb37a}
+
+/* Full screen (owner, 2026-12-04): every screen uses the whole width of the window. */
+main, .game, .pixel-scene { max-width: none }
+.rail-full{margin:14px 12px 0;padding:6px 10px;font:600 13px "Segoe UI",system-ui,sans-serif;color:#F1DCA0;background:transparent;border:1px solid rgba(241,220,160,.4);border-radius:4px;cursor:pointer;text-align:left}
+.rail-full:hover{background:rgba(241,220,160,.08)}
+.rail-full:focus-visible{outline:2px solid #F1DCA0;outline-offset:2px}
+
+/* Players strip at the top of every profile (owner, 2026-12-04). */
+.pf-strip{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.pf-chip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;background:rgba(18,32,44,.85);border:1px solid rgba(216,183,106,.28);border-radius:6px;color:var(--ink);cursor:pointer;font:inherit}
+.pf-chip:hover{border-color:rgba(216,183,106,.7)}
+.pf-chip.on{border-color:#F1DCA0;background:rgba(241,220,160,.12);cursor:default}
+.pf-chip:focus-visible{outline:2px solid #F1DCA0;outline-offset:2px}
+.pf-chip-face svg,.pf-chip-face img{width:34px;height:45px;border-radius:3px;display:block}
+.pf-chip-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;font-size:13px}
+.pf-chip-t strong{font:600 14px/1.1 var(--serif);font-variant:small-caps}

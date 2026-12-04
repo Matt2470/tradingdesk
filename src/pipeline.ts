@@ -85,8 +85,13 @@ export interface RefreshResult { at: string; tookMs: number; phases?: Record<str
 /** When the check now running started (null when none is running): the screens say "checking now" instead of "late". */
 let runningSince: string | null = null;
 export const checkingSince = () => runningSince;
+/** A check that has not ended after this long is given up (its result, if it ever comes, is not waited for), so one stuck
+ *  call can never stop every later check and every order of the owner's (owner, 2026-12-04: "I hired Ravi and he didn't
+ *  show up"). A normal check on the PC takes 1 to 5 minutes. */
+export const STUCK_CHECK_MS = 20 * 60_000;
 export function refresh(opts: { fetch?: boolean; force?: boolean; now?: number } = {}): Promise<RefreshResult> {
-  if (!running) { runningSince = new Date().toISOString(); running = doRefresh(opts).finally(() => { running = null; runningSince = null; }); }
+  if (running && runningSince && Date.now() - Date.parse(runningSince) > STUCK_CHECK_MS) { console.error(`A check started at ${runningSince} never ended; starting a new one.`); running = null; runningSince = null; }
+  if (!running) { runningSince = new Date().toISOString(); const mine = doRefresh(opts).finally(() => { if (running === mine) { running = null; runningSince = null; } }); running = mine; }
   return running;
 }
 
