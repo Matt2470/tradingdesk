@@ -30,8 +30,12 @@ function openWindow() {
   // Full screen from the start (owner, 2026-12-04: "when the program starts it must be full screen and not half of the
   // screen"). Edge ignores window flags when it joins a browser that is already open, so the app window gets its own small
   // Edge profile (in data/, never published): a separate Edge process that honours them. F11 or the menu button leaves it.
-  const profile = join(DATA, "edge-window");
-  try { Bun.spawn(["cmd", "/c", "start", "", "msedge", `--app=${url}`, `--user-data-dir=${profile}`, "--no-first-run", "--start-fullscreen", "--start-maximized"], { stdout: "ignore", stderr: "ignore" }); } catch { console.log(`Open ${url} in your browser.`); }
+  // Edge's app windows ignore --start-maximized and --start-fullscreen, so the window is opened at the screen's own size
+  // (read from Windows), and the page asks for real full screen at the first click (browsers allow it only then).
+  const profile = join(DATA, "edge-window"); let size: string[] = [];
+  try { const r = Bun.spawnSync(["powershell", "-NoProfile", "-Command", "Add-Type -AssemblyName System.Windows.Forms; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; \"$($b.Width),$($b.Height)\""], { stdout: "pipe", stderr: "ignore", timeout: 8000 });
+    const m = /^(\d+),(\d+)/.exec(r.stdout.toString().trim()); if (m) size = ["--window-position=0,0", `--window-size=${m[1]},${m[2]}`]; } catch { /* default size */ }
+  try { Bun.spawn(["cmd", "/c", "start", "", "msedge", `--app=${url}`, `--user-data-dir=${profile}`, "--no-first-run", "--start-maximized", ...size], { stdout: "ignore", stderr: "ignore" }); } catch { console.log(`Open ${url} in your browser.`); }
 }
 async function alreadyRunning() { try { const r = await fetch(url + "/api/ping", { signal: AbortSignal.timeout(1500) }); return (await r.json()).app === "tradingdesk"; } catch { return false; } }
 

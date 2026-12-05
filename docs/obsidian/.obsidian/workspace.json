@@ -41,7 +41,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false,
+                "autoReveal": true,
                 "showSearch": false,
                 "searchQuery": ""
               },
@@ -188,7 +188,7 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "75598981c5c5628a",
+  "active": "25541f559a97083d",
   "lastOpenFiles": [
     "20 Safety rules.md",
     "40 Owner review 2026-12-01.md",

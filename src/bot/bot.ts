@@ -52,7 +52,7 @@ export interface BotState {
   clones?: { evil?: BotState; angel?: BotState };
   /** Its devils and angels (src/bot/genes.ts): the one alive now and the ones before (liquidated or hired). */
   lineage?: { recruit: number; gen: number; cur?: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; why: string; s: BotState; lessons: { d: string; text: string }[]; tuned?: string; /** An angel grown from a hired devil: that player's id (they can join their forces). */ from?: string };
-    past: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; ended: string; how: "liquidated" | "hired" | "joined"; resultPct: number; trades: number; id?: string }[] };
+    past: { kind: "devil" | "angel"; gen: number; name: string; genes: string[]; born: string; ended: string; how: "liquidated" | "hired" | "joined" | "moved"; resultPct: number; trades: number; id?: string }[] };
   /** The Madrid day of the last moment looked at (the day-end rule on borrowed money). */
   day?: string;
   /** Quant lab gene: the playbook it chose today from a replay of the last 7 days. */

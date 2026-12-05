@@ -96,7 +96,20 @@ function progressBar(equity, grant) {
 }
 /** A trader's open trades and closed trades (the Paper bots screen and the profile use the same tables). */
 const openTrades = b => b.positions.length ? `<table><thead><tr><th>Symbol</th><th>Chart</th><th>Direction</th><th>Opened</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Next stop</th><th class="num">Next take-profit</th><th class="num">Still open</th><th class="num">Profit</th></tr></thead><tbody>${b.positions.map(p => `<tr><td class="sym">${esc(p.symbol)}</td><td>${esc(TF_NAME[p.tf])}</td><td>${esc(p.side)}</td><td>${esc(bar(p.entryDate))}</td><td class="num">${price(p.entry)}</td><td class="num">${price(p.price)}</td><td class="num">${p.nextStop ? `${price(p.nextStop.px)}<br><span class="small${p.legs?.hits ? " gain" : ""}">${esc(p.nextStop.name)}${p.legs?.hits ? ", profit protected" : ""}</span>` : price(p.stop)}</td><td class="num">${p.target ? price(p.target) : `<span class="small" title="Both take-profits filled. The last part has no fixed target: it closes when the price falls back to the rising stop.">none, rides the stop</span>`}</td><td class="num">${p.qty0 ? num(p.qty / p.qty0 * 100, 0) + "%" : "100%"}</td><td class="num">${signed(p.pnl, 2)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">No open trades.</p>`;
-const closedTrades = s => s.length ? `<table><thead><tr><th>Symbol</th><th>Chart</th><th>Direction</th><th>Opened</th><th>Closed</th><th>Why</th><th class="num">Return</th><th class="num">Profit</th></tr></thead><tbody>${[...s].reverse().slice(0, 100).map(t => `<tr><td class="sym">${esc(t.symbol)}</td><td>${esc(TF_NAME[t.tf])}</td><td>${esc(t.side)}</td><td>${esc(bar(t.entryDate))}</td><td>${esc(bar(t.exitDate))}</td><td class="why"><strong>${esc(REASON[t.reason] ?? t.reason)}</strong>${t.explain ? `<br><span class="small">${esc(t.explain)}</span>` : ""}</td><td class="num">${pct(t.retPct, 2)}</td><td class="num">${signed(t.pnl, 2)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">No closed trades yet.</p>`;
+/** Closed trades, one row per trade (owner, 2026-12-05: "I can see 3 losses in a row for a trade that was not working"):
+ * the parts a trade closed in (stepped stops, take-profits, the rising stop) are added together in one row, each part
+ * listed under it with its own result. */
+const closedTrades = s => {
+  if (!s.length) return `<p class="empty">No closed trades yet.</p>`;
+  const groups = []; const by = new Map();
+  for (const t of s) { const k = `${t.symbol}|${t.tf}|${t.side}|${t.entryDate}`; let g = by.get(k); if (!g) { g = { k, parts: [] }; by.set(k, g); groups.push(g); } g.parts.push(t); }
+  const rows = groups.reverse().slice(0, 100).map(g => { const p = g.parts, t = p[p.length - 1]; const pnl = p.reduce((a, x) => a + x.pnl, 0);
+    const ret = p.reduce((a, x) => a + x.retPct * (x.frac ?? 1 / p.length), 0) / (p.reduce((a, x) => a + (x.frac ?? 1 / p.length), 0) || 1);
+    const why = p.length === 1 ? `<strong>${esc(REASON[t.reason] ?? t.reason)}</strong>${t.explain ? `<br><span class="small">${esc(t.explain)}</span>` : ""}`
+      : `<strong>Closed in ${p.length} parts</strong><br><span class="small">${p.map(x => `${esc(REASON[x.reason] ?? x.reason)} ${signed(x.pnl, 2)}`).join(" · ")}</span>${t.explain ? `<br><span class="small">${esc(t.explain)}</span>` : ""}`;
+    return `<tr><td class="sym">${esc(t.symbol)}</td><td>${esc(TF_NAME[t.tf])}</td><td>${esc(t.side)}</td><td>${esc(bar(t.entryDate))}</td><td>${esc(bar(t.exitDate))}</td><td class="why">${why}</td><td class="num">${pct(ret, 2)}</td><td class="num">${signed(pnl, 2)}</td></tr>`; });
+  return `<table><thead><tr><th>Symbol</th><th>Chart</th><th>Direction</th><th>Opened</th><th>Closed</th><th>How it closed</th><th class="num">Return</th><th class="num">Profit</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+};
 /** Closed trades counted whole (a trade closed in parts by its take-profits counts once), with how many were won. */
 const wholeCount = ts => { const m = new Map(); for (const t of ts) { const k = `${t.symbol}|${t.entryDate}`; m.set(k, (m.get(k) ?? 0) + t.pnl); } return `${m.size} (${[...m.values()].filter(v => v > 0).length} won)`; };
 /** A ready-made bot's open position in words: which way, how big against the account, and why it is not a trade yet. */
@@ -188,14 +201,21 @@ function allOpenTrades(open, by) {
   const total = rows.reduce((t, r) => t + (r.pnl ?? 0), 0), players = new Set(rows.map(r => r.id)).size;
   const move = r => r.price == null ? null : (r.price / r.entry - 1) * 100 * (r.side === "short" ? -1 : 1);
   const head = `<div class="head"><div><h2 style="margin-top:22px">Active trades</h2><p class="sub">${rows.length ? `${rows.length} open trade${rows.length === 1 ? "" : "s"} by ${players} player${players === 1 ? "" : "s"}; open profit together ${signed(total, 2)}.` : ""} Prices at the last check${open?.at ? ` (${esc(when(open.at))})` : ""}; click a row to open the player's page.</p></div></div>`;
+  // Close buttons (owner, 2026-12-05: "a button to close a trade in the active trades table ... and a button to close all
+  // trades"): the same order as on the profile, carried out by the check a click starts.
+  const keyOf = r => `close-${r.id}-${by[r.id]?.recruit ?? 1}-${r.key}`; const closing = r => (by[r.id]?.orders?.close ?? []).includes(r.key);
+  const closeBtn = r => closing(r) ? `<span class="small">Closing now</span> <button type="button" class="ghostbtn" data-act="${esc(keyOf(r))}" data-yes="0">Keep it</button>`
+    : `<button type="button" class="ghostbtn" data-act="${esc(keyOf(r))}" data-yes="1" data-confirm="Close ${esc(r.name)}'s ${esc(r.symbol)} ${esc(TF_NAME[r.tf] ?? r.tf)} trade at the market price now?">Close</button>`;
+  const open1 = rows.filter(r => !closing(r));
+  const all = open1.length > 1 ? `<p><button type="button" class="ghostbtn danger" data-closeall="${esc(JSON.stringify(open1.map(keyOf)))}" data-n="${open1.length}">Close all ${open1.length} trades</button></p>` : "";
   if (!rows.length) return `${head}<p class="empty">No open trades right now. The players open trades at the next signal on their charts; the checks run every 15 minutes.</p>`;
-  return `${head}<div class="table-wrap"><table class="compact open-trades"><thead><tr><th>Player</th><th>Market</th><th>Direction</th><th>Opened</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Move</th><th class="num">Open profit</th><th class="num">Size</th><th class="num" title="Leverage the trade was opened with: its size divided by the margin it puts up">Leverage</th><th>Next stop</th><th>Strategy</th></tr></thead><tbody>${rows.map(r => `<tr class="click" data-goprofile="${esc(r.id)}">
+  return `${head}${all}<div class="table-wrap"><table class="compact open-trades"><thead><tr><th>Player</th><th>Market</th><th>Direction</th><th>Opened</th><th class="num">Entry</th><th class="num">Now</th><th class="num">Move</th><th class="num">Open profit</th><th class="num">Size</th><th class="num" title="Leverage the trade was opened with: its size divided by the margin it puts up">Leverage</th><th>Next stop</th><th>Strategy</th><th><span class="sr-only">Close</span></th></tr></thead><tbody>${rows.map(r => `<tr class="click" data-goprofile="${esc(r.id)}">
     <td><span class="who"><i class="swatch" style="background:${botColor(r.id)}"></i>${esc(r.name)}</span></td>
     <td class="sym">${esc(r.symbol)} <span class="small">${esc(TF_NAME[r.tf] ?? r.tf)}</span></td>
     <td>${r.side === "short" ? `<span class="tag sell">Sell short</span>` : `<span class="tag buy">Buy</span>`}${r.tps ? ` <span class="small" title="Take-profits already reached">TP${r.tps} hit</span>` : ""}</td>
     <td style="white-space:nowrap">${esc(bar(r.entryDate))}</td><td class="num">${price(r.entry)}</td><td class="num">${price(r.price)}</td><td class="num">${pct(move(r), 2)}</td>
     <td class="num">${signed(r.pnl, 2)}${r.realized ? `<br><span class="small" title="Profit already taken by a take-profit">${signed(r.realized, 2)} taken</span>` : ""}</td>
-    <td class="num">${money(r.size, 0)}</td><td class="num">${r.lev ? `${num(r.lev, 1)}x` : "–"}</td><td style="white-space:nowrap">${price(r.stop)} <span class="small">${esc(r.stopName)}</span></td><td class="small">${esc(r.strategy)}</td></tr>`).join("")}</tbody></table></div>`;
+    <td class="num">${money(r.size, 0)}</td><td class="num">${r.lev ? `${num(r.lev, 1)}x` : "–"}</td><td style="white-space:nowrap">${price(r.stop)} <span class="small">${esc(r.stopName)}</span></td><td class="small">${esc(r.strategy)}</td><td>${closeBtn(r)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 /** One participant in the hall: portrait, tier, stars, money, this week's thought and the evil twin. */
 /** "Today on the desk": the few things worth knowing at a glance, from the scoreboard's own numbers (audit, 2026-12-01).
@@ -714,7 +734,7 @@ const screens = {
         <p style="margin:14px 0 0">${jumps.slice(1).map(([id, t]) => `<button type="button" class="linkbtn" data-jump="${id}">${esc(t)}</button>`).join(" · ")}</p>
       </aside></section>
       ${v?.strategy ? strategyPanel(b, v.strategy) : ""}
-      <section class="pf-trades" id="pf-trades"><h2>${esc(b.name)}'s trades</h2>${v ? `<h3>Open now</h3>${openTrades(v)}${v.positions.length && !b.fired ? `<p class="closebar">${v.positions.map(p => { const ord = (b.orders?.close ?? []).includes(p.key); return ord ? `<span class="small">Closing ${esc(p.symbol)} ${esc(p.tf)} at this check</span> <button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="0">Keep it</button>` : `<button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="1" data-confirm="Close ${esc(b.name)}'s ${esc(p.symbol)} ${esc(p.tf)} position at the market price now?">Close ${esc(p.symbol)} ${esc(p.tf)}</button>`; }).join(" ")}</p>` : ""}<h3>Closed trades <span class="small">(newest first, ${v.trades.length} in all)</span></h3>${closedTrades(v.trades)}` : `<p class="empty">The trades appear after the next check.</p>`}</section>
+      <section class="pf-trades" id="pf-trades"><h2>${esc(b.name)}'s trades</h2>${v ? `<h3>Open now</h3>${openTrades(v)}${v.positions.length && !b.fired ? `<p class="closebar">${v.positions.map(p => { const ord = (b.orders?.close ?? []).includes(p.key); return ord ? `<span class="small">Closing ${esc(p.symbol)} ${esc(p.tf)} at this check</span> <button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="0">Keep it</button>` : `<button type="button" class="ghostbtn" data-act="close-${esc(b.id)}-${b.recruit ?? 1}-${esc(p.key)}" data-yes="1" data-confirm="Close ${esc(b.name)}'s ${esc(p.symbol)} ${esc(p.tf)} position at the market price now?">Close ${esc(p.symbol)} ${esc(p.tf)}</button>`; }).join(" ")}</p>` : ""}<h3>Closed trades <span class="small">(newest first, ${new Set(v.trades.map(t => `${t.symbol}|${t.tf}|${t.side}|${t.entryDate}`)).size} in all)</span></h3>${closedTrades(v.trades)}` : `<p class="empty">The trades appear after the next check.</p>`}</section>
       ${sumHtml}${genesHtml}${twinsHtml}
       <p class="small" style="max-width:90ch">Era stars, fame and deeds are a game layer counted from the ledgers. They never change the money rules: badges, tiers, loans, strikes and the monthly winner work as before. Eras follow the tiers; an era's stars count once the trader has reached it.</p></div>`;
   },
@@ -999,6 +1019,9 @@ $main.addEventListener("click", async e => {
   if (t.closest("#showfail")) { e.preventDefault(); const f = document.getElementById("fails"); f.hidden = !f.hidden; return; }
   const gv = t.closest("a[data-goview]"); if (gv) { VIEW = gv.dataset.goview; return; }
   const pl = t.closest("[data-goplayer]"); if (pl) { location.hash = `#players/${pl.dataset.goplayer}`; return; }
+  const allB = t.closest("button[data-closeall]"); if (allB) { const keys = JSON.parse(allB.dataset.closeall); if (!confirm(`Close all ${keys.length} open trades at the market price now?`)) return;
+    allB.disabled = true; for (const key of keys) { try { const r = await api("/api/act", { method: "POST", body: JSON.stringify({ key, yes: true }) }); if (r?.error) { alert(r.error); break; } } catch (err) { alert(err.message); break; } }
+    render(); setTimeout(render, 20000); return; }
   const actB = t.closest("button[data-act]"); if (actB) { const yes = actB.dataset.yes === "1"; if (yes && actB.dataset.confirm && !confirm(actB.dataset.confirm)) return;
     actB.disabled = true; try { const r = await api("/api/act", { method: "POST", body: JSON.stringify({ key: actB.dataset.act, yes }) }); if (r?.error) alert(r.error); } catch (err) { alert(err.message); } render(); if (yes) setTimeout(render, 90000); return; }
   const fireB = t.closest("button[data-fire]"); if (fireB) { const yes = fireB.dataset.yes === "1"; if (yes && !confirm(`Fire ${fireB.dataset.name}? At the next check its positions close, the accountant settles its loan, and the seat goes to a recruit (a guild trader leaves the desk).`)) return;
@@ -1036,4 +1059,11 @@ setInterval(() => { const name = location.hash.slice(1).split("/")[0] || "compet
 // switches it on and off. The browser only allows it after a click or key press.
 { const b = document.getElementById("fullscreen"); const label = () => { if (b) b.textContent = document.fullscreenElement ? "Leave full screen" : "Full screen"; };
   b?.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => null));
-  document.addEventListener("fullscreenchange", label); label(); }
+  document.addEventListener("fullscreenchange", label); label();
+  // Fill the screen at once, and go full screen at the first click or key (owner, 2026-12-04: "not full screen"). Leaving
+  // with F11, Esc or the button is respected for the rest of the session.
+  try { if (window.outerWidth < screen.availWidth - 40) { window.moveTo(0, 0); window.resizeTo(screen.availWidth, screen.availHeight); } } catch { /* not allowed */ }
+  let asked = false; try { asked = sessionStorage.getItem("td-fs") === "1"; } catch { /* storage off */ }
+  const first = e => { if (asked || document.fullscreenElement || e.target?.closest?.("#fullscreen")) return; asked = true; try { sessionStorage.setItem("td-fs", "1"); } catch { /* storage off */ }
+    document.documentElement.requestFullscreen().catch(() => null); };
+  addEventListener("pointerdown", first, true); addEventListener("keydown", first, true); }

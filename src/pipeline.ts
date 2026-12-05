@@ -501,10 +501,36 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       delete state.clones; const who = state.persona?.name ?? b.name; const recruit = state.persona?.recruit ?? 1; const g0 = geneStore.genomes[b.id];
       const base = genomeOf(b.id), era = g0?.era ?? 0; const total = Math.max(g0?.total ?? 2, base.reduce((t, id) => t + (GENES.find(x => x.id === id)?.cost ?? 0), 0)); const grant = st.competition.startGrant;
       const L = (state.lineage && state.lineage.recruit === recruit ? state.lineage : (state.lineage = { recruit, gen: 0, past: [] }));
+      // A hired devil has its own angel, grown from its genes (owner, 2026-12-04: "when you put Evil Lucas to work you assigned
+      // an angel to Lucas; you should also add an angel to his devil that was hired", then "the angel goes to Evil Lucas").
+      // Its line only has angels; the participant it came from gets a new devil.
+      const ownDevil = b.kin === "devil"; const kinOf = ownDevil ? (readRoster().guild ?? []).find(h => h.id === b.id)?.of : undefined;
+      const kinWho = ownDevil ? (readJson<BotState | null>(kinOf ? botFiles(kinOf).state : "", null)?.persona?.name ?? participants(st).find(x => x.id === kinOf)?.name ?? who.replace(/^Evil /, "")) : who;
       const taken = new Set([...(readRoster().evil ?? []).map(h => h.name), ...(readRoster().guild ?? []).map(h => h.name), ...L.past.map(p => p.name)]);
-      const freeName = (kind: "devil" | "angel", n: number) => { while (taken.has(kinName(kind, who, n))) n++; return kinName(kind, who, n); };
+      const freeName = (kind: "devil" | "angel", n: number) => { while (taken.has(kinName(kind, kinWho, n))) n++; return kinName(kind, kinWho, n); };
       const born = (kind: "devil" | "angel", genes: string[], why: string) => { L.gen++; L.cur = { kind, gen: L.gen, name: freeName(kind, L.past.filter(p => p.kind === kind).length + 1), genes, born: stamp, why, s: freshLife(), lessons: [] }; };
-      if (!L.cur) born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), "grown from " + who + "'s genes with a few changes");
+      const newAngel = (why: string) => { born("angel", base, why); L.cur!.from = b.id; };
+      // The participant's angel that was grown from a devil it had hired moves to that devil (once, for angels made before).
+      if (!ownDevil && L.cur?.kind === "angel" && L.cur.from) {
+        // This check holds every player's state in memory (order): change that copy too, or its own turn would write back
+        // the old one.
+        const hk = (readRoster().guild ?? []).find(h => h.id === L.cur!.from && h.kin === "devil" && !h.firedAt); const ds = hk ? (order.find(x => x.b.id === hk.id)?.state ?? readJson<BotState | null>(botFiles(hk.id).state, null)) : null;
+        if (hk && ds && !ds.fired) {
+          if (!ds.lineage?.cur) { ds.lineage = { recruit: ds.persona?.recruit ?? 1, gen: 1, past: [], cur: L.cur }; ds.log.push({ d: stamp, msg: `${L.cur.name}, grown from ${hk.name}'s genes, is now ${hk.name}'s own angel.` }); writeJson(botFiles(hk.id).state, ds); }
+          const moved = L.cur; L.past.unshift({ kind: moved.kind, gen: moved.gen, name: moved.name, genes: moved.genes, born: moved.born, ended: stamp, how: "moved", resultPct: +((equityOf(moved.s, k => mk[k]?.complete.at(-1)?.c) / grant - 1) * 100).toFixed(2), trades: wholeTrades(moved.s.trades).length, id: hk.id });
+          L.cur = undefined; born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${moved.name} went to ${hk.name}; a new devil grown from ${who}'s genes`);
+        }
+      }
+      // The same move seen from the devil's side, when the devil's turn comes first in a check.
+      if (ownDevil && !L.cur && kinOf) {
+        const ps = order.find(x => x.b.id === kinOf)?.state ?? readJson<BotState | null>(botFiles(kinOf).state, null); const pc = ps?.lineage?.cur;
+        if (ps && pc?.kind === "angel" && pc.from === b.id) {
+          L.cur = pc; L.gen = Math.max(L.gen, 1); state.log.push({ d: stamp, msg: `${pc.name}, grown from ${who}'s genes, is now ${who}'s own angel.` });
+          ps.lineage!.past.unshift({ kind: pc.kind, gen: pc.gen, name: pc.name, genes: pc.genes, born: pc.born, ended: stamp, how: "moved", resultPct: +((equityOf(pc.s, k => mk[k]?.complete.at(-1)?.c) / grant - 1) * 100).toFixed(2), trades: wholeTrades(pc.s.trades).length, id: b.id });
+          ps.lineage!.cur = undefined; writeJson(botFiles(kinOf).state, ps); // its own turn grows it a new devil
+        }
+      }
+      if (!L.cur) { if (ownDevil) newAngel(`grown from ${who}'s genes`); else born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), "grown from " + who + "'s genes with a few changes"); }
       const c = L.cur!;
       // The angel's weekly lesson: replay the last 14 days with its genes and with genomes one change away; keep the best.
       if (c.kind === "angel" && c.tuned !== mondayOf(now)) {
@@ -520,14 +546,14 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       const eq = equityOf(c.s, k => live.prices[underlying(k)]?.price ?? mk[k]?.partial?.c ?? mk[k]?.complete.at(-1)?.c);
       if (eq <= grant / 2) { // liquidated: the next devil is born with new changes
         L.past.unshift({ kind: c.kind, gen: c.gen, name: c.name, genes: c.genes, born: c.born, ended: stamp, how: "liquidated", resultPct: +((eq / grant - 1) * 100).toFixed(2), trades: wholeTrades(c.s.trades).length });
-        L.past = L.past.slice(0, 20); born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} was liquidated; a new devil grown from ${who}'s genes with new changes`); return;
+        L.past = L.past.slice(0, 20); if (ownDevil) newAngel(`${c.name} was liquidated; a new angel grown from ${who}'s genes`); else born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} was liquidated; a new devil grown from ${who}'s genes with new changes`); return;
       }
       // Join their forces (owner, 2026-11-30): the hired devil and this angel, grown from it, become one Good: the devil's
       // account, both genomes together, a Good's name. The angel leaves this seat and a new devil is born.
       if (c.kind === "angel" && c.from && answersNow[`fuse-${c.from}`]?.answer === "yes") {
         const r = readRoster(); const hk = (r.guild ?? []).find(h => h.id === c.from && !h.firedAt && h.kin === "devil");
         if (hk) {
-          const ds = readJson<BotState | null>(botFiles(hk.id).state, null); const fams = (ds?.playbook ?? []).map(p => (STRATEGIES.find(x => x.id === p.id) as { family?: string } | undefined)?.family);
+          const ds = hk.id === b.id ? state : readJson<BotState | null>(botFiles(hk.id).state, null); const fams = (ds?.playbook ?? []).map(p => (STRATEGIES.find(x => x.id === p.id) as { family?: string } | undefined)?.family);
           const word = fams.filter(f => f === "trend").length >= fams.filter(f => f === "mean-reversion").length ? (fams.length ? "Trends" : "Genes") : "Ranges";
           const devilName = hk.name; hk.good = { at: stamp, from: devilName, angel: c.name }; hk.kin = "good"; hk.name = `The Good of ${who}'s ${word}`;
           const g = geneStore.genomes[hk.id] ?? { who: `${hk.id}|1`, picks: [] }; for (const gid of c.genes) if (!g.picks.some(p => p.id === gid)) g.picks.push({ id: gid, at: stamp, why: `brought by ${c.name} when they joined their forces`, by: "bot" });
@@ -535,6 +561,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
           if (ds) { ds.persona = { ...(ds.persona ?? { recruit: 1, slot: hk.id }), name: hk.name }; ds.log.push({ d: stamp, msg: `${devilName} and ${c.name} joined their forces: ${hk.name} keeps ${devilName}'s account and trades with both their genes.` }); writeJson(botFiles(hk.id).state, ds); }
           writeJson(ROSTER(), r); delete answersNow[`fuse-${c.from}`]; writeJson(ANSWERS(), answersNow);
           L.past.unshift({ kind: c.kind, gen: c.gen, name: c.name, genes: c.genes, born: c.born, ended: stamp, how: "joined", resultPct: +((equityOf(c.s, k => mk[k]?.complete.at(-1)?.c) / grant - 1) * 100).toFixed(2), trades: wholeTrades(c.s.trades).length, id: hk.id });
+          if (ownDevil) { L.cur = undefined; return; } // the devil is a Good now: no more line of its own
           born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} joined ${devilName} as ${hk.name}; a new devil grown from ${who}'s genes`); return;
         }
       }
@@ -546,7 +573,13 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
         writeJson(botFiles(id).state, { ...c.s, accountant: newAccountant(grant, stamp, rulesOf(st)), side: b.side, persona: { name: c.name, recruit: 1, slot: id } } as BotState);
         geneStore.genomes[id] = { who: `${id}|1`, picks: c.genes.map(gid => ({ id: gid, at: c.born, why: `born with it (${c.why})`, by: "bot" as const })), total, era }; genesChanged = true;
         L.past.unshift({ kind: c.kind, gen: c.gen, name: c.name, genes: c.genes, born: c.born, ended: stamp, how: "hired", resultPct: +((eq / grant - 1) * 100).toFixed(2), trades: wholeTrades(c.s.trades).length, id });
-        if (c.kind === "devil") { born("angel", c.genes, `grown from the genes of ${c.name}, hired on ${stamp.replace("T", " ")}`); L.cur!.from = id; }
+        if (ownDevil) newAngel(`${c.name} was hired; a new angel grown from ${who}'s genes`);
+        else if (c.kind === "devil") { // its angel goes with it; this participant gets a new devil
+          const ns = readJson<BotState>(botFiles(id).state, null as never); L.gen++;
+          ns.lineage = { recruit: 1, gen: 1, past: [], cur: { kind: "angel", gen: 1, name: freeName("angel", L.past.filter(p => p.kind === "angel").length + 1), genes: c.genes, born: stamp, why: `grown from the genes of ${c.name}, hired on ${stamp.replace("T", " ")}`, s: freshLife(), lessons: [], from: id } };
+          writeJson(botFiles(id).state, ns);
+          born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} was hired; a new devil grown from ${who}'s genes`);
+        }
         else born("devil", mutate(base, total, era, `${b.id}|${recruit}|${L.gen + 1}`), `${c.name} was hired; a new devil grown from ${who}'s genes`);
       }
     };
@@ -620,7 +653,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       }
       if (!state.fired) { state.twin ??= newTwin(state); delete state.twin.twin; run(stBot, state.twin, mk, twinAllowed(state));
         // The devil or the angel (src/bot/genes.ts): grown from this participant's genes, trading its charts with its own genes.
-        if (!b.kin) lineage(b, state, mk);
+        if (!b.kin || b.kin === "devil") lineage(b, state, mk);
       }
       for (const p of state.playbook ?? []) taken.add(`${p.key}|${p.id}`);
       holdings.set(b.id, state.fired ? [] : Object.entries(state.positions).map(([k, p]) => ({ name: state.persona?.name ?? b.name, sym: underlying(k), side: p.side })));
@@ -679,7 +712,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     if (answersUsed) writeJson(ANSWERS(), answers);
   }
   clock.lap("hired twins");
-  writeJson(TWINS(), { at: new Date(now).toISOString(), bots: participants(st).filter(b => !b.kin).map(b => {
+  writeJson(TWINS(), { at: new Date(now).toISOString(), bots: participants(st).filter(b => !b.kin || b.kin === "devil").map(b => {
     const s = readJson<BotState | null>(botFiles(b.id).state, null); const v = readJson<any>(botFiles(b.id).view, null); if (!s || !v) return null;
     const drop = (c: { equity: number }[]) => { let pk = -Infinity, w = 0; for (const p of c) { pk = Math.max(pk, p.equity); if (pk > 0) w = Math.min(w, (p.equity / pk - 1) * 100); } return +w.toFixed(2); };
     const tw = s.twin; const twCurve = (tw?.equityCurve ?? []).slice(-600); const L = s.lineage; const c = L?.cur; const ans = readJson<Record<string, { answer: string }>>(ANSWERS(), {});

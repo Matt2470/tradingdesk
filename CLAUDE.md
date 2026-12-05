@@ -264,6 +264,9 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    Stepped stops (`exits.slR`/`slFractions`): before TP1, SL1 closes a third at a loss of 0.5R, SL2 a third at
    0.75R, and SL3 the rest at the full stop (1R). Nearer stops are checked first,
    each fills at its price or at the open if gapped through; a bar that touches one takes no profit too.
+   (2026-12-05: the owner asked to drop them, then kept them when told they cut losses: "if it is going to be worse keep
+   it as it is; it is just that I can see 3 losses in a row for a trade that was not working". The trade tables now show
+   the parts of one trade as one row, see 8zn.)
 8f. **One strategy per chart, from the weekly short list.** `src/core/select.ts` picks at most
    `selection.maxStrategies` per bot on the older `1 - testShare` of each history and keeps only those
    that still made money on the newer part; it is re-picked every `selection.refreshDays` or when the
@@ -643,10 +646,27 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
 8zl. **A small scene and a full-screen start** (owner, 2026-12-04: "the notes at the side are not necessary in competition,
    and full screen didn't mean the office bigger: when the program starts it must be full screen and not half of the
    screen; also we need to see the office (or the guild) just 20% of the total screen"). Inside the app (`?embed=1`) the
-   office and the break room show only the room, 20% of the screen tall (`.pixel-scene .office-frame`), with no side
+   office and the break room show only the room (since 2026-12-05 at least a third of the screen tall, 400 px or more:
+   "at least 1/3 the width of the screen and 1/3 the visible"; `.pixel-scene .office-frame`), with no side
    panels; a candidate clicked in the break room scrolls the Guild screen to its card (`id="cand-<id>"`). The app window
    opens in its own Edge profile (`data/edge-window`, never published), so Edge honours `--start-fullscreen` even when
    another Edge window is open.
+8zm. **A hired devil keeps its angel; a wide office strip; full screen at the first click** (owner, 2026-12-04: "you
+   assigned an angel to Lucas; you should also add an angel to his devil that was hired", answer "the angel goes to Evil
+   Lucas"; "the office is too tiny now"; "and not full screen"). A hired devil (`kin: "devil"`) now has its own line in
+   `state.lineage`, angels only, grown from its genes (`ownDevil` in `lineage()`): the angel made at the hire goes with the
+   devil (its `from` is the devil, so they can still join into a Good) and the participant gets a new devil. Angels made
+   before this move over once (lineage `past` "moved"), using the check's in-memory states (`order`) so neither side writes
+   back an old copy. Hired devils are on the Twins list. Inside the app the office is one long row of desks, as wide as the
+   players need (`COLS` 20, `W` grows with the players, `DX` moves the accountant, vault and rug to the right end), fitted to
+   the 20%-tall strip. The app window opens at the screen's size (`--window-size` from Windows) and the page goes full
+   screen at the first click or key (browsers allow it only after one).
+8zn. **One row per trade** (owner, 2026-12-05: "I can see 3 losses in a row for a trade that was not working"). The
+   closed-trades tables (`closedTrades` in `web/app.js`) add the parts one trade closed in (stepped stops, take-profits,
+   the rising stop, a fast exit) into one row, "Closed in N parts" with each part's result beside it; the profile's count
+   is whole trades. The ledgers still keep each part as its own line (invariant 8e).
+   Same day: Active trades has a Close button on every row and "Close all N trades" above the table (the owner's
+   `close-<bot>-<recruit>-<chart>` orders, as on the profile; a click starts a quick check).
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

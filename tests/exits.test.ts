@@ -80,3 +80,4 @@ describe("stepped stops", () => {
   });
   test("shorts mirror it", () => { const S = openLegs(plan, -1, 100, 110); expect(onBar(S, plan, 100, 105.5, 99)).toEqual([{ reason: "sl1", px: 105, frac: 1 / 3 }]); });
 });
+
