@@ -1,0 +1,247 @@
+{
+ "index": 260.00670106278216,
+ "high": 357.8356262058688,
+ "day": "2026-12-06",
+ "dayStart": 273.0371219435394,
+ "prev": {
+  "stocks-bear#1": 97.33141475951088,
+  "crypto-bull#1": 71.37120111544448,
+  "crypto-bear#1": 112.06726906248335,
+  "guild-g1-8#1": 100.72101092031227,
+  "guild-g2-4#1": 105.77321422354215,
+  "guild-g3-2#1": 162.2153769895709,
+  "guild-g3-4#1": 83.86874564358686,
+  "devil-stocks-bear-1-1#1": 131.1732873996396,
+  "devil-guild-g2-4-1-1#1": 105.62334681618388,
+  "evil-crypto-bull-1#1": 323.5894828350746
+ },
+ "stoppedDay": null,
+ "halved": false,
+ "daily": {
+  "2026-11-26": 99.1804,
+  "2026-11-27": 144.9026,
+  "2026-11-28": 183.8644,
+  "2026-11-29": 183.8701,
+  "2026-11-30": 251.7751,
+  "2026-12-01": 220.9426,
+  "2026-12-02": 211.8772,
+  "2026-12-03": 219.3108,
+  "2026-12-04": 273.6756,
+  "2026-12-05": 268.5305,
+  "2026-12-06": 260.0067
+ },
+ "log": [
+  {
+   "d": "2026-11-27T20:16",
+   "msg": "Drawdown rule: the desk is 11.81% under its best. Risk per trade is halved until it is back within 3.5% of it."
+  },
+  {
+   "d": "2026-11-27T20:31",
+   "msg": "Drawdown rule lifted: the desk is back within 3.5% of its best. Full risk per trade again."
+  },
+  {
+   "d": "2026-11-28T07:45",
+   "msg": "Daily loss limit: the desk is -11.87% down today (limit 3%). Every position closed; no new trades until tomorrow."
+  },
+  {
+   "d": "2026-11-28T07:45",
+   "msg": "Drawdown rule: the desk is 11.89% under its best. Risk per trade is halved until it is back within 3.5% of it."
+  },
+  {
+   "d": "2026-11-28T07:51",
+   "msg": "Drawdown rule lifted: the desk is back within 3.5% of its best. Full risk per trade again."
+  },
+  {
+   "d": "2026-11-28T11:01",
+   "msg": "Drawdown rule: the desk is 11.61% under its best. Risk per trade is halved until it is back within 3.5% of it."
+  },
+  {
+   "d": "2026-11-28T18:16",
+   "msg": "Drawdown rule lifted: the desk is back within 3.5% of its best. Full risk per trade again."
+  },
+  {
+   "d": "2026-11-29T00:01",
+   "msg": "New day: the daily loss limit is lifted and the bots may trade again."
+  },
+  {
+   "d": "2026-11-30T16:46",
+   "msg": "Daily loss limit: the desk is -3.24% down today (limit 3%). Every position closed; no new trades until tomorrow."
+  },
+  {
+   "d": "2026-12-01T04:35",
+   "msg": "New day: the daily loss limit is lifted and the bots may trade again."
+  },
+  {
+   "d": "2026-12-01T06:31",
+   "msg": "Daily loss limit: the desk is -12.42% down today (limit 3%). Every position closed; no new trades until tomorrow."
+  },
+  {
+   "d": "2026-12-01T06:31",
+   "msg": "Drawdown rule: the desk is 12.42% under its best. Risk per trade is halved until it is back within 3.5% of it."
+  },
+  {
+   "d": "2026-12-01T07:54",
+   "msg": "Desk best reset: the 12% \"drop\" this morning came from correcting Evil Catalina's history (the wick guard removed the fake 30 Nov MON badge), not from trading. The daily stop and the risk halving it caused are lifted."
+  },
+  {
+   "d": "2026-12-01T07:54",
+   "msg": "Free trading day until 2026-12-01T23:00 UTC: the daily loss stop, the drawdown halving, the correlation cap and the slippage cap are off, and every player watches 4 more charts. The 3:1 leverage ceiling, stop-losses, badges, the stop line and strikes stay."
+  },
+  {
+   "d": "2026-12-01T18:56",
+   "msg": "Free trading until 2026-12-31T23:00 UTC: the players' daily loss stops, the drawdown halving, the correlation cap and the slippage cap are off, and every player watches 4 more charts. The 3:1 leverage ceiling, stop-losses, badges, the stop line and strikes stay."
+  }
+ ],
+ "last": {
+  "stop": false,
+  "halve": false,
+  "dayPct": -4.772,
+  "fromHighPct": -27.339,
+  "players": {
+   "stocks-bear": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -0.064,
+    "fromHighPct": -12.121
+   },
+   "crypto-bull": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -4.575,
+    "fromHighPct": -31.15
+   },
+   "crypto-bear": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -4.393,
+    "fromHighPct": -21.99
+   },
+   "guild-g1-8": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -8.072,
+    "fromHighPct": -39.214
+   },
+   "guild-g2-4": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -8.051,
+    "fromHighPct": -39.144
+   },
+   "guild-g3-2": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -3.863,
+    "fromHighPct": -18.811
+   },
+   "guild-g3-4": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -8.092,
+    "fromHighPct": -42.516
+   },
+   "devil-stocks-bear-1-1": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -0.528,
+    "fromHighPct": -21.897
+   },
+   "devil-guild-g2-4-1-1": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -7.419,
+    "fromHighPct": -41.424
+   },
+   "evil-crypto-bull-1": {
+    "stop": false,
+    "halve": false,
+    "corr": false,
+    "dayPct": -2.817,
+    "fromHighPct": -5.109
+   }
+  }
+ },
+ "rebased": "wick-2026-12-01",
+ "freeNoted": "2026-12-31T23:00:00Z",
+ "players": {
+  "crypto-bull#1": {
+   "day": "2026-12-06",
+   "dayStart": 74.79271857044503,
+   "high": 103.6624866016358,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "crypto-bear#1": {
+   "day": "2026-12-06",
+   "dayStart": 117.21694776682892,
+   "high": 143.65758558865983,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "guild-g1-8#1": {
+   "day": "2026-12-06",
+   "dayStart": 109.56535040806092,
+   "high": 165.6980841352846,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "guild-g2-4#1": {
+   "day": "2026-12-06",
+   "dayStart": 115.03503428838384,
+   "high": 173.8095540751148,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "evil-crypto-bull-1#1": {
+   "day": "2026-12-06",
+   "dayStart": 332.9687044400179,
+   "high": 341.012513079988,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "stocks-bear#1": {
+   "day": "2026-12-06",
+   "dayStart": 97.39363362326006,
+   "high": 110.75678835678579,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "guild-g3-2#1": {
+   "day": "2026-12-06",
+   "dayStart": 168.7334195006894,
+   "high": 199.80048465696436,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "guild-g3-4#1": {
+   "day": "2026-12-06",
+   "dayStart": 91.25261253484474,
+   "high": 145.89849726170553,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "devil-stocks-bear-1-1#1": {
+   "day": "2026-12-06",
+   "dayStart": 131.8689239551026,
+   "high": 167.94894793738487,
+   "stoppedDay": null,
+   "halved": false
+  },
+  "devil-guild-g2-4-1-1#1": {
+   "day": "2026-12-06",
+   "dayStart": 114.0875219569309,
+   "high": 180.318657001995,
+   "stoppedDay": null,
+   "halved": false
+  }
+ }
+}

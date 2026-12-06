@@ -1,0 +1,268 @@
+{
+ "genomes": {
+  "stocks-bull": {
+   "who": "stocks-bull|1",
+   "picks": [
+    {
+     "id": "market-reader",
+     "at": "2026-11-27T19:47",
+     "why": "wins only 0% of its trades: it wants better techniques",
+     "by": "bot"
+    },
+    {
+     "id": "safe-exit",
+     "at": "2026-11-27T19:47",
+     "why": "wins only 0% of its trades: it wants better techniques",
+     "by": "bot"
+    }
+   ],
+   "total": 2,
+   "era": 0
+  },
+  "stocks-bear": {
+   "who": "stocks-bear|1",
+   "picks": [
+    {
+     "id": "compounding",
+     "at": "2026-11-27T19:47",
+     "why": "its trading works: it wants more money from it",
+     "by": "bot"
+    },
+    {
+     "id": "hot-hand",
+     "at": "2026-11-27T19:47",
+     "why": "its trading works: it wants more money from it",
+     "by": "bot"
+    },
+    {
+     "id": "market-reader",
+     "at": "2026-11-28T10:53",
+     "why": "its trading works: it wants more money from it",
+     "by": "bot"
+    },
+    {
+     "id": "style-trail-wide",
+     "at": "2026-12-01T19:44",
+     "why": "a mutation found in my weekly test: Trailing stop: Wide trail (16.6% against 15.9% on the last 14 days)",
+     "by": "bot"
+    }
+   ],
+   "total": 3,
+   "era": 0
+  },
+  "crypto-bull": {
+   "who": "crypto-bull|1",
+   "picks": [
+    {
+     "id": "market-reader",
+     "at": "2026-11-27T19:47",
+     "why": "wins only 17% of its trades: it wants better techniques",
+     "by": "bot"
+    },
+    {
+     "id": "safe-exit",
+     "at": "2026-11-27T19:47",
+     "why": "wins only 17% of its trades: it wants better techniques",
+     "by": "bot"
+    },
+    {
+     "id": "style-risk-bold",
+     "at": "2026-12-01T18:56",
+     "why": "a mutation found in my weekly test: Risk: Bold (9.7% against 7.2% on the last 14 days)",
+     "by": "bot"
+    },
+    {
+     "id": "cool-head",
+     "at": "2026-12-01T19:52",
+     "why": "wins only 33% of its trades: it wants better techniques",
+     "by": "bot"
+    }
+   ],
+   "total": 3,
+   "era": 0
+  },
+  "crypto-bear": {
+   "who": "crypto-bear|1",
+   "picks": [
+    {
+     "id": "compounding",
+     "at": "2026-11-27T19:47",
+     "why": "its trading works: it wants more money from it",
+     "by": "bot"
+    },
+    {
+     "id": "hot-hand",
+     "at": "2026-11-27T19:47",
+     "why": "its trading works: it wants more money from it",
+     "by": "bot"
+    },
+    {
+     "id": "market-reader",
+     "at": "2026-11-27T19:47",
+     "why": "its trading works: it wants more money from it",
+     "by": "bot"
+    },
+    {
+     "id": "safe-exit",
+     "at": "2026-11-28T10:53",
+     "why": "wins only 42% of its trades: it wants better techniques",
+     "by": "bot"
+    },
+    {
+     "id": "cool-head",
+     "at": "2026-11-28T10:53",
+     "why": "wins only 42% of its trades: it wants better techniques",
+     "by": "bot"
+    },
+    {
+     "id": "style-scalp-first",
+     "at": "2026-12-01T18:56",
+     "why": "a mutation found in my weekly test: Scalping: Scalper at heart (5.2% against 3.3% on the last 14 days)",
+     "by": "bot"
+    }
+   ],
+   "total": 4,
+   "era": 0
+  },
+  "guild-g1-8": {
+   "who": "guild-g1-8|1",
+   "picks": [
+    {
+     "id": "second-screen",
+     "at": "2026-11-30T18:55",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    },
+    {
+     "id": "scalper-keys",
+     "at": "2026-11-30T18:55",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    }
+   ],
+   "total": 2,
+   "era": 0
+  },
+  "guild-g2-4": {
+   "who": "guild-g2-4|1",
+   "picks": [
+    {
+     "id": "second-screen",
+     "at": "2026-11-30T18:55",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    },
+    {
+     "id": "scalper-keys",
+     "at": "2026-11-30T18:55",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    }
+   ],
+   "total": 2,
+   "era": 0
+  },
+  "guild-g3-2": {
+   "who": "guild-g3-2|1",
+   "picks": [
+    {
+     "id": "style-tp-far",
+     "at": "2026-12-02T07:30",
+     "why": "a mutation found in my weekly test: Take-profits: Big targets (32.9% against 27.0% on the last 14 days)",
+     "by": "bot"
+    },
+    {
+     "id": "second-screen",
+     "at": "2026-12-02T07:30",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    },
+    {
+     "id": "scalper-keys",
+     "at": "2026-12-02T07:30",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    },
+    {
+     "id": "market-reader",
+     "at": "2026-12-05T13:21",
+     "why": "wins only 41% of its trades: it wants better techniques",
+     "by": "bot"
+    }
+   ],
+   "total": 3,
+   "era": 0
+  },
+  "guild-g3-4": {
+   "who": "guild-g3-4|1",
+   "picks": [
+    {
+     "id": "style-trail-wide",
+     "at": "2026-12-04T07:10",
+     "why": "a mutation found in my weekly test: Trailing stop: Wide trail (97.0% against 94.8% on the last 14 days)",
+     "by": "bot"
+    },
+    {
+     "id": "second-screen",
+     "at": "2026-12-04T07:10",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    },
+    {
+     "id": "scalper-keys",
+     "at": "2026-12-04T07:10",
+     "why": "only 0.0 trades a week: it wants more to trade",
+     "by": "bot"
+    }
+   ],
+   "total": 2,
+   "era": 0
+  },
+  "devil-stocks-bear-1-1": {
+   "who": "devil-stocks-bear-1-1|1",
+   "picks": [
+    {
+     "id": "compounding",
+     "at": "2026-11-28T07:45",
+     "why": "born with it (grown from Lucas's genes with a few changes)",
+     "by": "bot"
+    },
+    {
+     "id": "second-screen",
+     "at": "2026-11-28T07:45",
+     "why": "born with it (grown from Lucas's genes with a few changes)",
+     "by": "bot"
+    },
+    {
+     "id": "style-trail-wide",
+     "at": "2026-12-04T07:20",
+     "why": "a mutation found in my weekly test: Trailing stop: Wide trail (14.6% against 12.1% on the last 14 days)",
+     "by": "bot"
+    }
+   ],
+   "total": 2,
+   "era": 0
+  },
+  "devil-guild-g2-4-1-1": {
+   "who": "devil-guild-g2-4-1-1|1",
+   "picks": [
+    {
+     "id": "compounding",
+     "at": "2026-11-30T18:55",
+     "why": "born with it (grown from Omar's genes with a few changes)",
+     "by": "bot"
+    },
+    {
+     "id": "cool-head",
+     "at": "2026-11-30T18:55",
+     "why": "born with it (grown from Omar's genes with a few changes)",
+     "by": "bot"
+    }
+   ],
+   "total": 2,
+   "era": 0
+  }
+ },
+ "plans": {},
+ "at": "2026-12-06T00:51:00.787Z"
+}
