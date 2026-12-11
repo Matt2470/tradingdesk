@@ -85,6 +85,7 @@ export interface Competition {
    *  ceiling, stop-losses, the accountant (badge, stop line, strikes) and the weekend pause stay. Null or past = normal. */
   freeTradingUntil?: string | null; freeExtraCharts?: number;
   leverage?: TradeLeverage; reward?: Reward | null;
+  /** Every player may pick from every Lighter market, both worlds (owner, 2026-12-11; default true). */ allMarkets?: boolean;
   /** Money the owner added to the accountant after the start (ISO time in UTC, USD, why). */ deposits?: { at: string; usd: number; why: string }[];
   /** Compete mode (owner, 2026-12-01): each chart trades every strategy of the short list that made money on it, and charts
    *  are chosen by expected profit per day (busyOrder) instead of quality alone. Default on. */ compete?: boolean;

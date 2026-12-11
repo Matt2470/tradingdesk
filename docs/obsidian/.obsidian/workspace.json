@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "40 Owner review 2026-12-01.md",
+                "file": "42 Office design.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "40 Owner review 2026-12-01"
+              "title": "42 Office design"
             }
           }
         ]
@@ -188,10 +188,11 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "25541f559a97083d",
+  "active": "75598981c5c5628a",
   "lastOpenFiles": [
-    "20 Safety rules.md",
+    "41 Sprint 2026-12-01 - test checklist.md",
     "40 Owner review 2026-12-01.md",
+    "20 Safety rules.md",
     "13 How a bot trades.md",
     "15 The competition.md",
     "16 Twins, devils, angels and Goods.md",

@@ -667,6 +667,14 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    is whole trades. The ledgers still keep each part as its own line (invariant 8e).
    Same day: Active trades has a Close button on every row and "Close all N trades" above the table (the owner's
    `close-<bot>-<recruit>-<chart>` orders, as on the profile; a click starts a quick check).
+8zo. **Every Lighter market for everyone; stopped players leave the lists** (owner, 2026-12-11: "there are people like
+   Valeria that were stopped but they appear, and we have to open the chance to all players to find their own stocks or
+   crypto; now every participant can choose everything that is in Lighter"). `competition.allMarkets` (default true): the
+   pipeline builds each world's tradable charts, Lighter-only extras and 1m/5m scalping charts once (`worlds`), and every
+   player's short list is picked from both worlds (the other world's set is `otherAll`; `otherMarket` gives its prices
+   for stepping); the extras of both worlds are downloaded whatever the seats' flags. A first pick over both worlds takes
+   longer. The Players screen, the Competition cards and the profile strip leave out stopped players (their records stay on
+   the Accountant and Bank screens and in the Guild's rehire list).
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

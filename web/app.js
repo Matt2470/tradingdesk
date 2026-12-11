@@ -549,7 +549,7 @@ function drawOffice() {
   say(0); if (!still && tags.length > 1) { const tick = setInterval(() => { if (!document.body.contains(cv)) return clearInterval(tick); if (!document.querySelector(".of-tag:hover,.of-tag:focus-visible")) say(k = (k + 1) % tags.length); }, 6000); }
 }
 function officeHub(c) {
-  const players = [...c.bots].sort((a, b) => b.equity - a.equity); const shown = players.slice(0, 8);
+  const players = [...c.bots].filter(b => !b.stopped).sort((a, b) => b.equity - a.equity); const shown = players.slice(0, 8);
   const today = madridToday(); const dayPnl = b => (b.daily && Object.keys(b.daily).length ? (() => { const ks = Object.keys(b.daily).sort(); const last = b.daily[ks.at(-1)], prev = ks.length > 1 ? b.daily[ks.at(-2)] : 100; return ks.at(-1) === today ? last / prev - 1 : 0; })() : 0) * 100;
   OFFICE_DATA = { players: shown.map(b => ({ id: b.id, color: botColor(b.id), evil: !!b.evilHire && !b.good, angel: b.kin === "angel", day: dayPnl(b) })), candles: shown.slice(0, 7).map(dayPnl) };
   const { t } = OFFICE; const W = OFFICE.cols * t, H = OFFICE.rows * t;
@@ -707,7 +707,7 @@ const screens = {
     const xp = b.xp ? `<h3>Experience</h3><p class="pf-sub">Level <strong>${b.xp.level}</strong> · ${num(b.xp.xp, 0)} XP</p><div class="meter" title="${num(b.xp.xp - b.xp.from, 0)} of ${num(b.xp.next - b.xp.from, 0)} XP to level ${b.xp.level + 1}"><i style="width:${Math.max(2, Math.min(100, (b.xp.xp - b.xp.from) / Math.max(1, b.xp.next - b.xp.from) * 100)).toFixed(1)}%"></i></div>` : "";
     // Every player at the top, so another profile is one click away (owner, 2026-12-04: "put them first so I can choose who
     // I want to see their profile fast without going to the end of the page").
-    const strip = `<nav class="pf-strip" aria-label="Players">${[...c.bots].sort((x, y) => y.equity - x.equity).map(o => `<button type="button" class="pf-chip${o.id === b.id ? " on" : ""}" ${o.id === b.id ? 'aria-current="page"' : `data-goprofile="${esc(o.id)}"`}><span class="pf-chip-face">${faceOf(o, { label: o.name })}</span><span class="pf-chip-t"><strong>${esc(o.name)}</strong><span class="${o.equity >= (o.grant ?? 250) ? "gain" : "loss"}">${money(o.equity, 0)}</span></span></button>`).join("")}</nav>`;
+    const strip = `<nav class="pf-strip" aria-label="Players">${[...c.bots].filter(o => !o.stopped || o.id === b.id).sort((x, y) => y.equity - x.equity).map(o => `<button type="button" class="pf-chip${o.id === b.id ? " on" : ""}" ${o.id === b.id ? 'aria-current="page"' : `data-goprofile="${esc(o.id)}"`}><span class="pf-chip-face">${faceOf(o, { label: o.name })}</span><span class="pf-chip-t"><strong>${esc(o.name)}</strong><span class="${o.equity >= (o.grant ?? 250) ? "gain" : "loss"}">${money(o.equity, 0)}</span></span></button>`).join("")}</nav>`;
     return `<div class="game">${strip}<nav class="pf-jumps" aria-label="Sections">${jumps.map(([id, t]) => `<button type="button" class="ghostbtn" data-jump="${id}">${esc(t)}</button>`).join("")}</nav><section class="pf">
       <aside class="pf-left">
         <div class="pf-banner">${emblem(b.tier, b.tierName)}<div><p class="pf-name">${esc(b.name)}</p><p class="pf-era-name">${esc(b.tierName)} era</p>${streakStars(b.streak, b.tier, c.rules.tiers)}</div></div>
@@ -815,7 +815,9 @@ const screens = {
     // Owner review 2026-12-01: "In All players we should see only the participants with money from the accountant, not the
     // devils and the angels". Each card opens the player's one page: its profile.
     const kindOf = b => b.good ? "The Good" : b.evilHire ? "Hired evil twin" : b.kin === "devil" ? "Hired devil" : b.kin === "angel" ? "Hired angel" : b.id.startsWith("guild-") ? "Guild trader" : "Participant";
-    const cards = [...c.bots].sort((x, y) => y.equity - x.equity).map(b => `<button type="button" class="pl-card k-${kindOf(b).split(" ")[0].toLowerCase()}" data-goprofile="${esc(b.id)}">${faceOf(b, { label: b.name })}<span class="pl-kind">${esc(kindOf(b))} · ${esc(b.tierName)}</span><span class="pl-name">${esc(b.name)}</span><span class="pl-num">${money(b.equity, 0)} · ${pct(b.totalReturnPct, 1)}</span><span class="pl-sub small">${b.debt > 0.005 ? `owes ${money(b.debt, 0)}` : "its own money"} · ${b.weekTrades} trades this week${b.xp ? ` · level ${b.xp.level}` : ""}</span></button>`).join("");
+    // Stopped players leave the lists (owner, 2026-12-11: "people like Valeria that were stopped still appear"); their
+    // records stay on the Accountant and Bank screens and in the Guild's list of players worth rehiring.
+    const cards = [...c.bots].filter(b => !b.stopped).sort((x, y) => y.equity - x.equity).map(b => `<button type="button" class="pl-card k-${kindOf(b).split(" ")[0].toLowerCase()}" data-goprofile="${esc(b.id)}">${faceOf(b, { label: b.name })}<span class="pl-kind">${esc(kindOf(b))} · ${esc(b.tierName)}</span><span class="pl-name">${esc(b.name)}</span><span class="pl-num">${money(b.equity, 0)} · ${pct(b.totalReturnPct, 1)}</span><span class="pl-sub small">${b.debt > 0.005 ? `owes ${money(b.debt, 0)}` : "its own money"} · ${b.weekTrades} trades this week${b.xp ? ` · level ${b.xp.level}` : ""}</span></button>`).join("");
     return `<div class="game"><div class="head"><div><h1>Players</h1><p class="sub">Everyone trading with money from the accountant. Choose one to open its page: its stars, thoughts, genes, trades, charts, books and every button for it and its twins.</p></div></div>
       <div class="pl-grid">${cards}</div>
       ${(c.fired ?? []).length ? `<details class="detail"><summary>Players who left the desk (${c.fired.length})</summary><ul class="small">${c.fired.map(f => `<li><strong>${esc(f.name)}</strong> ${esc(bar(f.hiredAt))} to ${esc(bar(f.firedAt))}: ${pct(f.returnPct, 1)}, ${f.trades} trades${f.why ? `. ${esc(f.why)}` : ""}</li>`).join("")}</ul></details>` : ""}</div>`;
@@ -891,7 +893,7 @@ const screens = {
     const by = Object.fromEntries(c.bots.map(b => [b.id, b])); const monthName = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
     const cur = c.months.find(m => m.month === c.month); const lead = cur?.standings[0]; const R = c.rules;
     const name = id => `<span class="who"><i class="swatch" style="background:${botColor(id)}"></i>${esc(by[id]?.name ?? id)}</span>`;
-    const cards = c.bots.map(b => `<article class="card bot-card click" data-gobot="${esc(b.id)}" tabindex="0" style="border-top:5px solid ${botColor(b.id)}">
+    const cards = c.bots.filter(b => !b.stopped).map(b => `<article class="card bot-card click" data-gobot="${esc(b.id)}" tabindex="0" style="border-top:5px solid ${botColor(b.id)}">
       <header><strong class="botname">${esc(b.name)}</strong> ${tierTag(b.tier, b.tierName)}${lead?.id === b.id && (lead.trades || lead.badges) ? ` <span class="tag in">leads ${esc(monthName(c.month).split(" ")[0])}</span>` : ""}${b.stopped ? ` <span class="tag hungry">stopped</span>` : b.strikes ? ` <span class="tag hungry" title="Quiet weeks in a row">${b.strikes} strike${b.strikes === 1 ? "" : "s"}</span>` : ""}${b.hungry ? ` <span class="tag hungry" title="Last this month and behind: may trade a few more charts until it catches up.">hungry</span>` : ""}<br><span class="small">${esc(ROLE(b))}${b.recruit > 1 ? ` · ${ord(b.recruit)} in this seat` : ""}</span></header>
       <div class="badgeline">${badgeRow(b.badges, 20)}</div>
       <p class="small" style="margin:0 0 6px">${esc(streakText(b.streak, b.toNext, R.tiers, R.tierNames, b.tier))}</p>

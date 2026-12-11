@@ -190,9 +190,9 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   if (opts.fetch !== false) await refreshLighter(st, now).catch(() => undefined);
   const fetchStatus = opts.fetch === false
     ? uni.flatMap(s => tfs.filter(tf => tf === "1d" || s.class !== "index").map(tf => { const c = loadCached(s.symbol, tf, s.class); return { symbol: s.symbol, tf, ok: !!c, cached: true, source: c?.source, bars: c?.bars.length, lastBar: c?.bars.at(-1)?.d, fetchedAt: c?.fetchedAt, error: c ? undefined : "no saved prices" } as FetchStatus; }))
-    : await refreshPrices(uni, opts.force, now, [...(competitors(st).some(b => b.lighterCrypto) ? lighterCryptoExtras(uni) : []), ...(competitors(st).some(b => b.allLighter) ? lighterOtherExtras(uni) : [])],
+    : await refreshPrices(uni, opts.force, now, [...((st.competition.allMarkets !== false || competitors(st).some(b => b.lighterCrypto)) ? lighterCryptoExtras(uni) : []), ...((st.competition.allMarkets !== false || competitors(st).some(b => b.allLighter)) ? lighterOtherExtras(uni) : [])],
       // Every crypto the bots may scalp, Lighter-only coins included (Binance serves their 1m and 5m since 2026-12-01).
-      [...lighterScalpable(uni.filter(x => x.traded)), ...(competitors(st).some(b => b.lighterCrypto) ? lighterCryptoExtras(uni) : [])], st.competition.scalpTimeframes,
+      [...lighterScalpable(uni.filter(x => x.traded)), ...((st.competition.allMarkets !== false || competitors(st).some(b => b.lighterCrypto)) ? lighterCryptoExtras(uni) : [])], st.competition.scalpTimeframes,
       { slowMarket: !participants(st).some(b => b.view === "market") });
   // Remote mode: the bots live on GitHub. Bring their latest state here; this PC only shows it (and evaluates charts for the screens).
   // Shared mode (settings.remote): take the newest bot state from GitHub's bot-data branch (commit = lease). If that works
@@ -335,8 +335,22 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   const allCharts = { market: chartsOf("market"), crypto: chartsOf("crypto") } as Record<View, ReturnType<typeof chartsOf>>;
   const lighterTradable = st.lighter?.prices24h === false ? null : lighterIds(uni);
   const tradesIn = (v: View, x: Sym) => tradedBy(v, x) && (v === "crypto" || !lighterTradable || lighterTradable[x.symbol] != null);
-  const otherMarket = (v: View): Record<string, MarketView> => Object.fromEntries(allCharts[v === "crypto" ? "market" : "crypto"].filter(m => tradesIn(v === "crypto" ? "market" : "crypto", m.s) && m.complete.length)
-    .map(m => [`${m.s.symbol}@${m.tf}`, { cls: m.s.class, group: m.s.group, tf: m.tf, complete: m.complete, partial: m.partial, ...(m.c?.clock ? { clock: m.c.clock } : {}) }]));
+  // Everything on Lighter for everyone (owner, 2026-12-11: "we have to open the chance to all players to find their own
+  // stocks or crypto; now every participant can choose everything that is in Lighter"): each world's tradable charts, its
+  // Lighter-only extras (crypto: every Lighter coin; market: every other Lighter market) and its 1m/5m scalping charts are
+  // built once here, and every player's short list is picked from both worlds.
+  const allMarkets = st.competition.allMarkets !== false;
+  const wide = (b: CompetitionBot) => allMarkets || !!(b.lighterCrypto || b.allLighter || b.view === "crypto");
+  const worldOf = (v: View) => {
+    const extras = !participants(st).some(b => (allMarkets || b.view === v) && wide(b)) ? [] : v === "crypto" ? lighterCryptoExtras(uni) : lighterOtherExtras(uni);
+    const extraCharts = extras.flatMap(s => ((v === "crypto" ? ["15m", "30m", "1h", "4h"] : ["1h", "4h"]) as Timeframe[]).filter(tf => tfs.includes(tf)).map(tf => { const c0 = loadLighterOnly(s.symbol, tf); const c = c0 ? { ...c0, bars: guardWicks(c0.bars) } : null; return c ? { s, tf, c, ...splitComplete(c.bars, "crypto", c.meta, now, tf) } : null; }).filter(<T,>(x: T | null): x is T => !!x));
+    const scalpCharts = [...lighterScalpable(uni.filter(x => inView(v, x) && tradesIn(v, x))), ...(v === "crypto" ? extras : [])].flatMap(s => st.competition.scalpTimeframes.map(tf => { const c0 = loadScalp(s.symbol, tf); const c = c0 ? { ...c0, bars: guardWicks(c0.bars) } : null; return c ? { s, tf: tf as Timeframe, c, ...splitComplete(c.bars, "crypto", c.meta, now, tf) } : null; }).filter(<T,>(x: T | null): x is T => !!x));
+    return { extras, extraCharts, scalpCharts, tradable: allCharts[v].filter(m => tradesIn(v, m.s)) };
+  };
+  const worlds = { market: worldOf("market"), crypto: worldOf("crypto") } as Record<View, ReturnType<typeof worldOf>>;
+  const otherMarket = (v: View): Record<string, MarketView> => { const o = worlds[v === "crypto" ? "market" : "crypto"];
+    return Object.fromEntries([...o.tradable, ...o.scalpCharts, ...(allMarkets ? o.extraCharts : [])].filter(m => m.complete.length)
+      .map(m => [`${m.s.symbol}@${m.tf}`, { cls: m.s.class, group: m.s.group, tf: m.tf, complete: m.complete, partial: m.partial, ...(m.c?.clock ? { clock: m.c.clock } : {}) }])); };
   clock.lap("load charts");
   const pickMemo: PickMemo = new Map(); // backtests shared by every bot that re-picks its short list in this check
   for (const v of ["market", "crypto"] as View[]) {
@@ -348,12 +362,10 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     const botTrades = (x: Sym) => tradedBy(v, x) && (v === "crypto" || !tradable || tradable[x.symbol] != null);
     // Lighter-only crypto (1h and 4h): only for a bot with lighterCrypto (Catalina). Not on Today and not tested for the screens.
     // Since the review of 2026-12-01 every crypto player trades every crypto Lighter lists ("they should all be the same").
-    const wide = (b: CompetitionBot) => !!(b.lighterCrypto || b.allLighter || b.view === "crypto");
-    const extras = !participants(st).some(b => b.view === v && wide(b)) ? [] : v === "crypto" ? lighterCryptoExtras(uni) : lighterOtherExtras(uni);
-    const extraCharts = extras.flatMap(s => ((v === "crypto" ? ["15m", "30m", "1h", "4h"] : ["1h", "4h"]) as Timeframe[]).filter(tf => tfs.includes(tf)).map(tf => { const c0 = loadLighterOnly(s.symbol, tf); const c = c0 ? { ...c0, bars: guardWicks(c0.bars) } : null; return c ? { s, tf, c, ...splitComplete(c.bars, "crypto", c.meta, now, tf) } : null; }).filter(<T,>(x: T | null): x is T => !!x));
-    // Scalping charts (1m, 5m from Lighter): for the competition bots only, never on the screens.
-    const scalpCharts = [...lighterScalpable(uni.filter(x => inView(v, x) && botTrades(x))), ...(v === "crypto" ? extras : [])].flatMap(s => st.competition.scalpTimeframes.map(tf => { const c0 = loadScalp(s.symbol, tf); const c = c0 ? { ...c0, bars: guardWicks(c0.bars) } : null; return c ? { s, tf: tf as Timeframe, c, ...splitComplete(c.bars, "crypto", c.meta, now, tf) } : null; }).filter(<T,>(x: T | null): x is T => !!x));
-    const bots = participants(st).filter(b => b.view === v).map(b => ({ b, state: loadBot(b, st, now), shortlist: shortlistFor(b, st, [...charts.filter(m => botTrades(m.s)), ...scalpCharts, ...(wide(b) ? extraCharts : [])], now, pickMemo) }));
+    // Since 2026-12-11 the extras and scalping charts come from `worlds` (built once, both worlds); every player may pick from both.
+    const { extras, extraCharts, scalpCharts } = worlds[v]; const ow = worlds[v === "crypto" ? "market" : "crypto"];
+    const otherAll = allMarkets ? [...ow.tradable, ...ow.scalpCharts, ...ow.extraCharts] : [];
+    const bots = participants(st).filter(b => b.view === v).map(b => ({ b, state: loadBot(b, st, now), shortlist: shortlistFor(b, st, [...charts.filter(m => botTrades(m.s)), ...scalpCharts, ...(wide(b) ? extraCharts : []), ...otherAll], now, pickMemo) }));
     clock.lap(`${v}: short lists`);
     const held = new Set(bots.flatMap(({ state }) => [...Object.keys(state.positions), ...Object.keys(state.pending)].map(underlying)));
     // Charts are judged once for both bots of this world: only strategies on one of their short lists can make a signal.
@@ -389,6 +401,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     const scalpMarket: Record<string, MarketView> = Object.fromEntries(scalpCharts.map(m => [`${m.s.symbol}@${m.tf}`, { cls: m.s.class, group: m.s.group, tf: m.tf, complete: m.complete, partial: m.partial, clock: "utc" as const }]));
     const extraMarket: Record<string, MarketView> = Object.fromEntries(extraCharts.map(m => [`${m.s.symbol}@${m.tf}`, { cls: m.s.class, group: m.s.group, tf: m.tf, complete: m.complete, partial: m.partial, clock: "utc" as const }]));
     for (const s of extras) byKey[s.symbol] = s;
+    for (const s of allMarkets ? ow.extras : []) byKey[s.symbol] ??= s; // the other world's Lighter markets: their costs
     const fullMarket = { ...market, ...scalpMarket, ...extraMarket }; const baseMarket = { ...market, ...scalpMarket };
     const always = { weekendPause: !!st.competition.weekendPause, dayEnd: !!st.competition.dayEndRule }; // 24/7, no day-end rule (review 2026-12-01)
     const run = (st2: Settings, s: BotState, mk: Record<string, MarketView>, allowed: Record<string, string[]>, desk?: { id: string }, extra: Partial<BotOpts> = {}) => step(s, mk, allowed, st2, { now, costBps: k => botCost(st, byKey[underlying(k)], tfOf(k)), lookup: twinStrategy, funding: fundingOf, maxSlipAtr: free ? 0 : st.competition.maxSlipAtr, ...always, ...extra,

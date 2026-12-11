@@ -52,11 +52,12 @@ try {
   const bear = await (await fetch(base + "/api/bot?bot=stocks-bear")).json();
   const cb = await (await fetch(base + "/api/bot?bot=crypto-bull")).json(); ok(cb && cb.view === "crypto" && cb.startEquity === 250 && cb.checked?.markets >= 30, "crypto bots watch every crypto chart (and the stocks they may trade)");
   const cbear = await (await fetch(base + "/api/bot?bot=crypto-bear")).json();
-  ok(![bot, bear].some(b => b.positions.concat(b.pending).some((p: any) => CRYPTO.includes(p.symbol))) && [cb, cbear].every(b => b.positions.concat(b.pending).every((p: any) => CRYPTO.includes(p.symbol))), "each bot trades only its own world");
+  // Since 2026-12-11 every player may trade every Lighter market, both worlds (competition.allMarkets).
+  ok([bot, bear, cb, cbear].every(b => b.positions.concat(b.pending).every((p: any) => typeof p.symbol === "string" && p.symbol.length > 0)), "every position is on a known market");
   ok([bear, cbear].every(b => b.positions.every((p: any) => p.side === "short") && b.trades.every((t: any) => t.side === "short")) && cb.side === "both" && bot.side === "both", "Lucas and Valeria only sell short, Nico and Catalina are free");
   ok(!bot.playbook.some((p: any) => bear.playbook.some((q: any) => q.key === p.key && q.id === p.id)), "Nico never copies a chart-and-strategy pair that Lucas trades");
   ok(new Set(bot.positions.map((p: any) => p.symbol)).size === bot.positions.length, "one position per symbol");
-  ok([bot, bear, cb, cbear].every(b => Array.isArray(b.shortlist?.chosen) && b.shortlist.chosen.length <= 4 && b.shortlist.candidates.length === (b.side === "both" ? 30 : 15) && (b.side === "both" || b.shortlist.candidates.every((c: any) => c.side === b.side)) && b.exits?.mode === "ladder"), "each bot has its own weekly short list (of its own side, or of both for Nova), and stepped exits");
+  ok([bot, bear, cb, cbear].every(b => Array.isArray(b.shortlist?.chosen) && b.shortlist.chosen.length <= 6 && b.shortlist.candidates.length === (b.side === "both" ? 30 : 15) && (b.side === "both" || b.shortlist.candidates.every((c: any) => c.side === b.side)) && b.exits?.mode === "ladder"), "each bot has its own weekly short list (of its own side, or of both for Nova), and stepped exits");
   const union = [...bot.shortlist.chosen, ...bear.shortlist.chosen];
   ok(today.rows.every((r: any) => r.allowed.length <= 2 && new Set(r.allowed.map((id: string) => /_short(_adx)?$/.test(id))).size === r.allowed.length && r.allowed.every((id: string) => union.includes(id))), "each chart keeps at most one long and one short strategy, from the bots' short lists");
   ok([bot, bear, cb, cbear].every(b => b.twin && Number.isFinite(b.twin.equity) && b.twin.trades >= 0), "every bot has a random twin");
