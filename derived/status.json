@@ -1,0 +1,5670 @@
+{
+ "at": "2026-12-12T21:22:56.124Z",
+ "tookMs": 113442,
+ "phases": {
+  "download": 109.74,
+  "sync": 0,
+  "league, desk, guild": 0.08,
+  "load charts": 2.61,
+  "market: short lists": 0.01,
+  "market: chart tests": 0,
+  "market: bots": 0.28,
+  "market: screens": 0.32,
+  "crypto: short lists": 0.01,
+  "crypto: chart tests": 0,
+  "crypto: bots": 0.01,
+  "crypto: screens": 0.27,
+  "hired twins": 0.07,
+  "twins screen": 0.04
+ },
+ "fetch": [
+  {
+   "symbol": "BTC",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BTC",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BTC",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BTC",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ETH",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ETH",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SOL",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SOL",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SOL",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SOL",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "NEAR",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NEAR",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NEAR",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NEAR",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ADA",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ADA",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ADA",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ADA",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "QNT",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "QNT",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "QNT",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "QNT",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BNB",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BNB",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BNB",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BNB",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XRP",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XRP",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XRP",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XRP",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "DOGE",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DOGE",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DOGE",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DOGE",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AVAX",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVAX",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVAX",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVAX",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "DOT",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DOT",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DOT",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DOT",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "LINK",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LINK",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LINK",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LINK",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "LTC",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LTC",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LTC",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LTC",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BCH",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BCH",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BCH",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BCH",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XLM",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XLM",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XLM",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XLM",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XMR",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XMR",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XMR",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XMR",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TRX",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TRX",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TRX",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TRX",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SUI",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SUI",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SUI",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SUI",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "APT",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "APT",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "APT",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "APT",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ARB",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ARB",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ARB",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ARB",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "OP",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "OP",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "OP",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "OP",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TIA",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TIA",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TIA",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TIA",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SEI",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SEI",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SEI",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SEI",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "INJ",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "INJ",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "INJ",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "INJ",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "HBAR",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "HBAR",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "HBAR",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "HBAR",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "FIL",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FIL",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FIL",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FIL",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ICP",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ICP",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ICP",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ICP",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "UNI",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "UNI",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "UNI",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "UNI",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AAVE",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AAVE",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AAVE",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AAVE",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "CRV",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "CRV",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "CRV",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "CRV",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "LDO",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LDO",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LDO",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LDO",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "PENDLE",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PENDLE",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PENDLE",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PENDLE",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ENA",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ENA",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ENA",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ENA",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ETHFI",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ETHFI",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ETHFI",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ETHFI",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "EIGEN",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "EIGEN",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "EIGEN",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "EIGEN",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ZRO",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZRO",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZRO",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZRO",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ZK",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZK",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZK",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZK",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "STRK",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "STRK",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "STRK",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "STRK",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "JUP",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "JUP",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "JUP",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "JUP",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "PYTH",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PYTH",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PYTH",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PYTH",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "WLD",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WLD",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WLD",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WLD",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TAO",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TAO",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TAO",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TAO",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ONDO",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ONDO",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ONDO",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ONDO",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "HYPE",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "HYPE",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "HYPE",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "HYPE",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 1905,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MNT",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "MNT",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "MNT",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "MNT",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "POL",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "POL",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "POL",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "POL",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "DYDX",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DYDX",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DYDX",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DYDX",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "GMX",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GMX",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GMX",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GMX",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MORPHO",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MORPHO",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MORPHO",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MORPHO",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AERO",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AERO",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AERO",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AERO",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3556,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BERA",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BERA",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BERA",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BERA",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ZEC",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZEC",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZEC",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ZEC",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "DASH",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DASH",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DASH",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DASH",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "1000PEPE",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000PEPE",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000PEPE",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000PEPE",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "1000BONK",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000BONK",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000BONK",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000BONK",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "1000SHIB",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000SHIB",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000SHIB",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "1000SHIB",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "WIF",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WIF",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WIF",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WIF",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "PENGU",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PENGU",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PENGU",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PENGU",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TRUMP",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TRUMP",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TRUMP",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TRUMP",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "FARTCOIN",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FARTCOIN",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FARTCOIN",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FARTCOIN",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "PUMP",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PUMP",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PUMP",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PUMP",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "VIRTUAL",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "VIRTUAL",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "VIRTUAL",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "VIRTUAL",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "GRASS",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "GRASS",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "GRASS",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "GRASS",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "RAY",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "RAY",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "RAY",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "RAY",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "LINEA",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LINEA",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LINEA",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LINEA",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "S",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "S",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "S",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "S",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ASTER",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ASTER",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ASTER",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ASTER",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "WLFI",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WLFI",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WLFI",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WLFI",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SKY",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SKY",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SKY",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SKY",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SYRUP",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SYRUP",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SYRUP",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SYRUP",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "NMR",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NMR",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NMR",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NMR",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AVNT",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVNT",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVNT",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVNT",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XPL",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XPL",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XPL",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XPL",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MON",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MON",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 3016,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MON",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 1005,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MON",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 250,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "LIT",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LIT",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LIT",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "LIT",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "bars": 0,
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WEN",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "WEN",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "WEN",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "WEN",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "MEGA",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MEGA",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MEGA",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MEGA",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5433,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "STBL",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "STBL",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "STBL",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "STBL",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "PRL",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "PRL",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "PRL",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "PRL",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "VVV",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "VVV",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "VVV",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "VVV",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "USELESS",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "USELESS",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "USELESS",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "USELESS",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "GRAM",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GRAM",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GRAM",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GRAM",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3924,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "RIVER",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "RIVER",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "RIVER",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "RIVER",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "AZTEC",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "AZTEC",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "AZTEC",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "AZTEC",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "CC",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "CC",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "CC",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "CC",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FF",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FF",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FF",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FF",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MET",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MET",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MET",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MET",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BB",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BB",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BB",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "BB",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SPX",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "SPX",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "SPX",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "SPX",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "DRV",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "DRV",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "DRV",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "DRV",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FOLKS",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FOLKS",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FOLKS",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "FOLKS",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": false,
+   "skipped": "not listed on Binance",
+   "cached": false
+  },
+  {
+   "symbol": "PAXG",
+   "tf": "1m",
+   "source": "binance 1m",
+   "ok": true,
+   "bars": 4319,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PAXG",
+   "tf": "5m",
+   "source": "binance 5m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PAXG",
+   "tf": "15m",
+   "source": "binance 15m",
+   "ok": true,
+   "bars": 5759,
+   "lastBar": "2026-12-12T21:00",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PAXG",
+   "tf": "1h",
+   "source": "binance 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8759,
+   "lastBar": "2026-12-12T19:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XAU",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NVDA",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AMD",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MU",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MRVL",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVGO",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 2890,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TSM",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "ASML",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "INTC",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NBIS",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "IREN",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 3590,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MSTR",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "CRWV",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PLTR",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TSLA",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MSFT",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GOOGL",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "META",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AMZN",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MRNA",
+   "tf": "15m",
+   "source": "lighter 15m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:15",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XAU",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "NVDA",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AMD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7345,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MU",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5332,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MRVL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5116,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AVGO",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 722,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TSM",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5283,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ASML",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 6816,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "INTC",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7345,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "NBIS",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4469,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "IREN",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 897,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MSTR",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8138,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "CRWV",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5283,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "PLTR",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TSLA",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MSFT",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "GOOGL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "META",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AMZN",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MRNA",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 2761,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XAU",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NVDA",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AMD",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MU",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MRVL",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVGO",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NBIS",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "IREN",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MSTR",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PLTR",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TSLA",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MRNA",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MNT",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FARTCOIN",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GRASS",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WEN",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "STBL",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PRL",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "VVV",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "USELESS",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "RIVER",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AZTEC",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "CC",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SPX",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DRV",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FOLKS",
+   "tf": "1m",
+   "source": "lighter 1m",
+   "ok": true,
+   "bars": 4320,
+   "lastBar": "2026-12-12T21:21",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "XAU",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NVDA",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AMD",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MU",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MRVL",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AVGO",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "NBIS",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "IREN",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MSTR",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PLTR",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "TSLA",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MRNA",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MNT",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FARTCOIN",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "GRASS",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "WEN",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "STBL",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "PRL",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "VVV",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "USELESS",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "RIVER",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "AZTEC",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "CC",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "SPX",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "DRV",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "FOLKS",
+   "tf": "5m",
+   "source": "lighter 5m",
+   "ok": true,
+   "bars": 5760,
+   "lastBar": "2026-12-12T21:20",
+   "fetchedAt": "2026-12-12T21:21:01.669Z"
+  },
+  {
+   "symbol": "MNT",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "FARTCOIN",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "GRASS",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "WEN",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3823,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "STBL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "PRL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 1784,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "VVV",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "USELESS",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "RIVER",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7782,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AZTEC",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7285,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "CC",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SPX",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "DRV",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 1571,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "FOLKS",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3630,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "HOOD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ORCL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5310,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AAPL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TTWO",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 1734,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SNDK",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 534,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BMNR",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8138,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "IBM",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4663,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "COIN",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "CRCL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8138,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BABA",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4899,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "RKLB",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4732,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BE",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 722,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "DELL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4663,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "STRC",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 6434,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AAOI",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 897,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "LITE",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4804,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "KIOXIA",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 915,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XIAOMI",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3460,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TENCENT",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3460,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SMIC",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 2790,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SKHY",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3627,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SKHYNIXUSD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5672,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SAMSUNGUSD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5669,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "HYUNDAIUSD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5669,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "EWY",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5410,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "IWM",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 6816,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SOXL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4134,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "KORU",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 915,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "US500",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4967,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "US100",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4965,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "TUR30",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 1247,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "US10Y",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 2764,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "BRENTOIL",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 6320,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "WTI",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7131,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XAG",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XCU",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7345,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XPD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7131,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "XPT",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 7131,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "NATGAS",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 6320,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "USDCHF",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "USDKRW",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 8760,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "OPENAI",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4568,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SPCX",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4399,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "CBRS",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 5091,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "SHEIN",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 2552,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ZHIPU",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4125,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MINIMAX",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 4125,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "UNITREE",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3102,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "CXMT",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 3607,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "ANT",
+   "tf": "1h",
+   "source": "lighter 1h",
+   "ok": true,
+   "cached": true,
+   "bars": 604,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-12T20:51:01.391Z"
+  },
+  {
+   "symbol": "MCHP",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:51.702Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "WDC",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:51.913Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AXTI",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:52.123Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "QCOM",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:52.340Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "ARM",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:52.550Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CIFR",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:52.767Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MARA",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:52.990Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "RIOT",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:53.199Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CLSK",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:53.412Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "VKTX",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:53.637Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CRML",
+   "tf": "15m",
+   "ok": true,
+   "source": "yahoo 15m",
+   "bars": 1550,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:53.858Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MCHP",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:54.150Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "WDC",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:54.404Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AXTI",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:54.609Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "QCOM",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:54.821Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "ARM",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:55.040Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CIFR",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:55.254Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MARA",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:55.473Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "RIOT",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:55.686Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CLSK",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:55.898Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "VKTX",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:56.137Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CRML",
+   "tf": "30m",
+   "ok": true,
+   "source": "yahoo 30m",
+   "bars": 776,
+   "lastBar": "2026-12-11T21:00",
+   "fetchedAt": "2026-12-11T21:52:56.347Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AVGO",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo until 2026-11-12, then lighter 1h",
+   "bars": 5644,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-11T21:37:51.010Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MCHP",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5064,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:51.261Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "WDC",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5062,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:51.833Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AXTI",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5061,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:52.085Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "QCOM",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5061,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:52.342Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "ARM",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5061,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:52.609Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "IREN",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo until 2026-11-05, then lighter 1h",
+   "bars": 5781,
+   "lastBar": "2026-12-12T20:00",
+   "fetchedAt": "2026-12-11T21:37:52.871Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CIFR",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5059,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:53.132Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MARA",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5064,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:53.394Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "RIOT",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5061,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:53.759Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CLSK",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5052,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:54.015Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "VKTX",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 5061,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:54.285Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CRML",
+   "tf": "1h",
+   "ok": true,
+   "source": "yahoo 1h",
+   "bars": 4596,
+   "lastBar": "2026-12-11T20:30",
+   "fetchedAt": "2026-12-11T21:37:54.534Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "BTC",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1827,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-12T21:22:51.065Z"
+  },
+  {
+   "symbol": "ETH",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1827,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-12T21:22:51.277Z"
+  },
+  {
+   "symbol": "SOL",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1827,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-12T21:22:51.497Z"
+  },
+  {
+   "symbol": "NEAR",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1827,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-12T21:22:51.714Z"
+  },
+  {
+   "symbol": "ADA",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1827,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-12T21:22:51.928Z"
+  },
+  {
+   "symbol": "QNT",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1827,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-12T21:22:52.142Z"
+  },
+  {
+   "symbol": "XAU",
+   "tf": "1d",
+   "ok": true,
+   "source": "lighter 1d",
+   "bars": 366,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-12T21:22:52.302Z",
+   "cached": true
+  },
+  {
+   "symbol": "NVDA",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2025-12-12, then lighter 1d",
+   "bars": 1370,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:52:58.011Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AMD",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-02-09, then lighter 1d",
+   "bars": 1349,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:52:58.223Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MU",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-05-04, then lighter 1d",
+   "bars": 1323,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:52:58.463Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MRVL",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-05-13, then lighter 1d",
+   "bars": 1321,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:52:58.684Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AVGO",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-11-12, then lighter 1d",
+   "bars": 1265,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:52:58.917Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MCHP",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:52:59.134Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "WDC",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:52:59.356Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AXTI",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:52:59.555Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "TSM",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-05-06, then lighter 1d",
+   "bars": 1323,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:52:59.798Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "ASML",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-03-03, then lighter 1d",
+   "bars": 1342,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:00.043Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "QCOM",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:00.269Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "INTC",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-02-09, then lighter 1d",
+   "bars": 1349,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:00.505Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "ARM",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 815,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:00.703Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "NBIS",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-06-09, then lighter 1d",
+   "bars": 595,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:00.901Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "IREN",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-11-05, then lighter 1d",
+   "bars": 1267,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:01.101Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CIFR",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:01.303Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MSTR",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-01-07, then lighter 1d",
+   "bars": 1360,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:01.523Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CRWV",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-05-06, then lighter 1d",
+   "bars": 498,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:01.716Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MARA",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:01.918Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "RIOT",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:02.124Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CLSK",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:02.338Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "PLTR",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2025-12-12, then lighter 1d",
+   "bars": 1370,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:02.608Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "TSLA",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2025-12-12, then lighter 1d",
+   "bars": 1370,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:02.820Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MSFT",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2025-12-12, then lighter 1d",
+   "bars": 1370,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:03.061Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "GOOGL",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2025-12-12, then lighter 1d",
+   "bars": 1370,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:03.272Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "META",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2025-12-12, then lighter 1d",
+   "bars": 1370,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:03.500Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "AMZN",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2025-12-12, then lighter 1d",
+   "bars": 1370,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:03.717Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "MRNA",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo until 2026-08-19, then lighter 1d",
+   "bars": 1290,
+   "lastBar": "2026-12-12",
+   "fetchedAt": "2026-12-11T21:53:03.931Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "VKTX",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:04.129Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "CRML",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1217,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:04.331Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "SPY",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:04.558Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "QQQ",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:04.785Z",
+   "cached": true,
+   "skipped": "market closed"
+  },
+  {
+   "symbol": "SMH",
+   "tf": "1d",
+   "ok": true,
+   "source": "yahoo",
+   "bars": 1255,
+   "lastBar": "2026-12-11",
+   "fetchedAt": "2026-12-11T21:53:05.011Z",
+   "cached": true,
+   "skipped": "market closed"
+  }
+ ],
+ "symbolsWithData": 178,
+ "retested": 0
+}

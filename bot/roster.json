@@ -1,0 +1,476 @@
+{
+ "used": [
+  "Leo",
+  "Ursa",
+  "Nova",
+  "Raven",
+  "Nico",
+  "Lucas",
+  "Catalina",
+  "Valeria",
+  "Gala",
+  "Omar",
+  "Aria",
+  "Ravi",
+  "Infinity Trail",
+  "Nora",
+  "Ivo",
+  "Finn"
+ ],
+ "fired": [
+  {
+   "slot": "stocks-bull",
+   "name": "Nico",
+   "recruit": 1,
+   "hiredAt": "2026-11-23T19:13",
+   "firedAt": "2026-12-01T17:01",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 13,
+   "returnPct": -8.41,
+   "repaid": 228.98,
+   "debtLeft": 21.02,
+   "recovered": 228.98,
+   "interestCharged": 0,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Fired by the owner. $228.98 went back to the accountant; $21.02 of the loan is lost.",
+   "lastPnl": -0.46,
+   "delivered": 0,
+   "genes": {
+    "world": "market",
+    "side": "both",
+    "family": "any",
+    "adx": "any",
+    "speed": "any"
+   },
+   "file": "fired/stocks-bull-1-Nico.json"
+  },
+  {
+   "slot": "guild-g3-4",
+   "name": "Ravi",
+   "recruit": 1,
+   "hiredAt": "2026-12-04T07:10",
+   "firedAt": "2026-12-06T20:48",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 133,
+   "returnPct": -50.32,
+   "repaid": 124.2,
+   "debtLeft": 125.8,
+   "recovered": 124.2,
+   "interestCharged": 0,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Stopped: $124.20 is half the grant. $124.20 went back to the accountant; $125.80 of the loan is lost. A recruit takes this seat at the end of the week.",
+   "lastPnl": -0.1,
+   "delivered": 0,
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   }
+  },
+  {
+   "slot": "guild-g1-8",
+   "name": "Gala",
+   "recruit": 1,
+   "hiredAt": "2026-11-30T18:18",
+   "firedAt": "2026-12-08T04:40",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 262,
+   "returnPct": -48.63,
+   "repaid": 126.27,
+   "debtLeft": 123.73,
+   "recovered": 126.27,
+   "interestCharged": 2.5,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Stopped: $126.27 is half the grant. $126.27 went back to the accountant; $123.73 of the loan is lost. A recruit takes this seat at the end of the week.",
+   "lastPnl": -0.56,
+   "delivered": 0,
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   }
+  },
+  {
+   "slot": "guild-g2-4",
+   "name": "Omar",
+   "recruit": 1,
+   "hiredAt": "2026-11-30T18:18",
+   "firedAt": "2026-12-08T05:50",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 258,
+   "returnPct": -47.84,
+   "repaid": 128.32,
+   "debtLeft": 121.68,
+   "recovered": 128.32,
+   "interestCharged": 2.5,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Stopped: $128.32 is half the grant. $128.32 went back to the accountant; $121.68 of the loan is lost. A recruit takes this seat at the end of the week.",
+   "lastPnl": -3.19,
+   "delivered": 0,
+   "genes": {
+    "side": "both",
+    "family": "mean-reversion",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   }
+  },
+  {
+   "slot": "guild-g3-2",
+   "name": "Aria",
+   "recruit": 1,
+   "hiredAt": "2026-12-02T07:30",
+   "firedAt": "2026-12-09T12:40",
+   "badges": 1,
+   "bestStreak": 1,
+   "tier": "Rookie",
+   "trades": 189,
+   "returnPct": 0.68,
+   "repaid": 250,
+   "debtLeft": 0,
+   "recovered": 0.5,
+   "interestCharged": 0.01,
+   "prizes": 0,
+   "returned": 125.48,
+   "why": "Stopped: $125.98 is half the grant. $125.98 went back to the accountant. A recruit takes this seat at the end of the week.",
+   "lastPnl": -5.06,
+   "delivered": 249.5,
+   "genes": {
+    "side": "short",
+    "family": "any",
+    "adx": "never",
+    "speed": "any",
+    "world": "crypto"
+   }
+  },
+  {
+   "slot": "devil-guild-g2-4-1-1",
+   "name": "Evil Omar",
+   "recruit": 1,
+   "hiredAt": "2026-11-30T18:55",
+   "firedAt": "2026-12-10T12:03",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 416,
+   "returnPct": -49.02,
+   "repaid": 127.45,
+   "debtLeft": 122.55,
+   "recovered": 127.45,
+   "interestCharged": 0,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Stopped: $127.45 is half the grant. $127.45 went back to the accountant; $122.55 of the loan is lost. A recruit takes this seat at the end of the week.",
+   "lastPnl": -1.39,
+   "delivered": 0,
+   "genes": {
+    "side": "both",
+    "family": "any",
+    "adx": "any",
+    "speed": "any",
+    "world": "crypto"
+   }
+  },
+  {
+   "slot": "guild-g2-2",
+   "name": "Ivo",
+   "recruit": 1,
+   "hiredAt": "2026-12-08T08:58",
+   "firedAt": "2026-12-10T14:45",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 176,
+   "returnPct": -31.93,
+   "repaid": 170.16,
+   "debtLeft": 79.84,
+   "recovered": 170.16,
+   "interestCharged": 0,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Stopped: $170.16 is half the grant. $170.16 went back to the accountant; $79.84 of the loan is lost. A recruit takes this seat at the end of the week.",
+   "lastPnl": -0.54,
+   "delivered": 0,
+   "genes": {
+    "side": "short",
+    "family": "any",
+    "adx": "any",
+    "speed": "any",
+    "world": "crypto"
+   }
+  },
+  {
+   "slot": "guild-g3-6",
+   "name": "Infinity Trail",
+   "recruit": 1,
+   "hiredAt": "2026-12-07T07:22",
+   "firedAt": "2026-12-10T14:40",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 241,
+   "returnPct": -36.49,
+   "repaid": 158.78,
+   "debtLeft": 91.22,
+   "recovered": 158.78,
+   "interestCharged": 0,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Stopped: $158.78 is half the grant. $158.78 went back to the accountant; $91.22 of the loan is lost. A recruit takes this seat at the end of the week.",
+   "lastPnl": -1.76,
+   "delivered": 0,
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   }
+  },
+  {
+   "slot": "guild-g6-5",
+   "name": "Nora",
+   "recruit": 1,
+   "hiredAt": "2026-12-08T08:58",
+   "firedAt": "2026-12-10T14:40",
+   "badges": 0,
+   "bestStreak": 0,
+   "tier": "Rookie",
+   "trades": 164,
+   "returnPct": -42.46,
+   "repaid": 143.85,
+   "debtLeft": 106.15,
+   "recovered": 143.85,
+   "interestCharged": 0,
+   "prizes": 0,
+   "returned": 0,
+   "why": "Stopped: $143.85 is half the grant. $143.85 went back to the accountant; $106.15 of the loan is lost. A recruit takes this seat at the end of the week.",
+   "lastPnl": -1.56,
+   "delivered": 0,
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   }
+  }
+ ],
+ "banned": {},
+ "evil": [
+  {
+   "id": "evil-crypto-bull-1",
+   "key": "hire-evil-crypto-bull-1",
+   "of": "crypto-bull",
+   "kind": "trailing",
+   "sym": "MON",
+   "name": "The Good of Trailing Bulls",
+   "hiredAt": "2026-11-27T18:01",
+   "since": "2026-11-23T19:13",
+   "good": {
+    "at": "2026-12-02T16:00",
+    "from": "Evil Catalina",
+    "angel": "Angel Catalina"
+   },
+   "actions": [
+    {
+     "at": "2026-12-08T19:00",
+     "kind": "close"
+    }
+   ]
+  }
+ ],
+ "guild": [
+  {
+   "id": "guild-g1-8",
+   "key": "hire-guild-g1-8",
+   "cand": "g1-8",
+   "name": "Gala",
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-11-30T18:18",
+   "builder": {
+    "kind": "trailing",
+    "sym": "ZRO"
+   },
+   "firedAt": "2026-12-08T04:40"
+  },
+  {
+   "id": "guild-g2-4",
+   "key": "hire-guild-g2-4",
+   "cand": "g2-4",
+   "name": "Omar",
+   "genes": {
+    "side": "both",
+    "family": "mean-reversion",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-11-30T18:18",
+   "builder": {
+    "kind": "neutral-grid",
+    "sym": "ZRO"
+   },
+   "firedAt": "2026-12-08T05:50"
+  },
+  {
+   "id": "guild-g3-2",
+   "key": "hire-guild-g3-2",
+   "cand": "g3-2",
+   "name": "Aria",
+   "genes": {
+    "side": "short",
+    "family": "any",
+    "adx": "never",
+    "speed": "any",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-12-02T07:30",
+   "firedAt": "2026-12-09T12:40"
+  },
+  {
+   "id": "guild-g3-4",
+   "key": "hire-guild-g3-4",
+   "cand": "g3-4",
+   "name": "Ravi",
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-12-04T07:10",
+   "builder": {
+    "kind": "trailing",
+    "sym": "HYPE"
+   },
+   "firedAt": "2026-12-06T20:48"
+  },
+  {
+   "id": "devil-stocks-bear-1-1",
+   "key": "hire-devil-stocks-bear-1-1",
+   "cand": "",
+   "name": "Evil Lucas",
+   "genes": {
+    "side": "short",
+    "family": "any",
+    "adx": "any",
+    "speed": "any",
+    "world": "market"
+   },
+   "hiredAt": "2026-12-04T07:19",
+   "kin": "devil",
+   "of": "stocks-bear"
+  },
+  {
+   "id": "devil-guild-g2-4-1-1",
+   "key": "hire-devil-guild-g2-4-1-1",
+   "cand": "",
+   "name": "Evil Omar",
+   "genes": {
+    "side": "both",
+    "family": "any",
+    "adx": "any",
+    "speed": "any",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-12-04T07:46",
+   "kin": "devil",
+   "of": "guild-g2-4",
+   "firedAt": "2026-12-10T12:03"
+  },
+  {
+   "id": "guild-g3-6",
+   "key": "hire-guild-g3-6",
+   "cand": "g3-6",
+   "name": "Infinity Trail",
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-12-07T07:22",
+   "builder": {
+    "kind": "trailing",
+    "sym": "ETH"
+   },
+   "firedAt": "2026-12-10T14:40"
+  },
+  {
+   "id": "guild-g6-5",
+   "key": "hire-guild-g6-5",
+   "cand": "g6-5",
+   "name": "Nora",
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-12-08T08:58",
+   "builder": {
+    "kind": "trailing",
+    "sym": "BTC"
+   },
+   "firedAt": "2026-12-10T14:40"
+  },
+  {
+   "id": "guild-g2-2",
+   "key": "hire-guild-g2-2",
+   "cand": "g2-2",
+   "name": "Ivo",
+   "genes": {
+    "side": "short",
+    "family": "any",
+    "adx": "any",
+    "speed": "any",
+    "world": "crypto"
+   },
+   "hiredAt": "2026-12-08T08:58",
+   "firedAt": "2026-12-10T14:45"
+  },
+  {
+   "id": "guild-g9-1",
+   "key": "hire-guild-g9-1",
+   "cand": "g9-1",
+   "name": "Finn",
+   "genes": {
+    "side": "both",
+    "family": "any",
+    "adx": "never",
+    "speed": "any",
+    "world": "market"
+   },
+   "hiredAt": "2026-12-10T18:10"
+  }
+ ],
+ "closed": [
+  "stocks-bull"
+ ]
+}
