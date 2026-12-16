@@ -27,8 +27,10 @@ export interface Tryout { fitness: number; trades: number; avgPct: number; pf: n
  *  suggestion"): what it is on its own platform, and why it was picked. Our copy runs on our engine of that kind. */
 export interface Scout { platform: string; original: string; why: string; url?: string; week: string }
 export interface ScoutedBot extends Scout { kind: EvilKind; sym: string; name?: string }
-export interface Candidate { id: string; name: string; type: "strategist" | "builder"; genes: StrategistGenes | BuilderGenes; gen: number; parent?: string; tryout: Tryout; text: string; scout?: Scout }
-export interface Guild { gen: number; at: string; candidates: Candidate[]; history: { gen: number; at: string; best: number; bestName: string; avg: number }[]; names: string[] }
+export interface Candidate { id: string; name: string; type: "strategist" | "builder"; genes: StrategistGenes | BuilderGenes; gen: number; parent?: string; tryout: Tryout; text: string; scout?: Scout;
+  /** Style genes it brings when hired (owner, 2026-12-16: "we want the bold and fierce for the money"); the weekly style
+   *  test may change them later like anyone else's. */ style?: string[] }
+export interface Guild { gen: number; at: string; candidates: Candidate[]; history: { gen: number; at: string; best: number; bestName: string; avg: number }[]; names: string[]; /** The owner's last "start the guild over" (settings competition.guildFresh). */ fresh?: string }
 
 export const SPEEDS: Record<Exclude<Speed, "any">, string[]> = { scalp: ["1m", "5m"], intraday: ["15m", "30m", "1h"], swing: ["4h", "1d"] };
 const NAMES = ["Max", "Zoe", "Kai", "Luna", "Theo", "Maya", "Ezra", "Iris", "Milo", "Nora", "Ravi", "Sofia", "Jin", "Ada", "Aria", "Omar", "Elena", "Finn", "Mila", "Hugo", "Yara", "Axel", "Lia", "Ivo", "Noa", "Tess", "Dario", "Ines", "Pablo", "Alba", "Rocco", "Vera", "Elio", "Dana", "Bruno", "Gala"];
@@ -71,6 +73,14 @@ const pickOf = <T,>(r: () => number, xs: readonly T[]) => xs[Math.floor(r() * xs
 const SIDES: Side[] = ["long", "short", "both"], FAMS: Family[] = ["trend", "mean-reversion", "any"], ADX = ["only", "never", "any"] as const, SPEED: Speed[] = ["scalp", "intraday", "swing", "any"], WORLDS: World[] = ["crypto", "market"];
 const KINDS: EvilKind[] = ["neutral-grid", "short-grid", "trailing", "dca-short"];
 const randomStrategist = (r: () => number): StrategistGenes => ({ side: pickOf(r, SIDES), family: pickOf(r, FAMS), adx: pickOf(r, ADX), speed: pickOf(r, SPEED), world: pickOf(r, WORLDS) });
+// Bold candidates (owner, 2026-12-16): they trade both ways or short, on fast charts, and every one is born with the Bold
+// risk gene plus one more aggressive style gene. Paper only; leverage, stops and the accountant's rules are unchanged.
+const BOLD_SIDES: Side[] = ["both", "both", "short", "long"], BOLD_SPEED: Speed[] = ["scalp", "intraday", "any"];
+const BOLD_EXTRA = ["style-entry-chase", "style-tp-far", "style-scalp-first", "style-fast-off"];
+const boldStrategist = (r: () => number): StrategistGenes => ({ side: pickOf(r, BOLD_SIDES), family: pickOf(r, ["trend", "any"] as Family[]), adx: pickOf(r, ADX), speed: pickOf(r, BOLD_SPEED), world: pickOf(r, WORLDS) });
+export const boldStyle = (r: () => number) => ["style-risk-bold", pickOf(r, BOLD_EXTRA)];
+const STYLE_TEXT: Record<string, string> = { "style-risk-bold": "risks 2.5% a trade (3% once its loan is repaid)", "style-entry-chase": "chases entries", "style-tp-far": "aims for big targets", "style-scalp-first": "scalps first", "style-fast-off": "lets winners run" };
+export const describeStyle = (ids: string[]) => ids.length ? ` Bold: ${ids.map(i => STYLE_TEXT[i] ?? i).join(", ")}.` : "";
 function mutateStrategist(g: StrategistGenes, r: () => number): StrategistGenes {
   const k = pickOf(r, ["side", "family", "adx", "speed", "world"] as const); const n = { ...g };
   if (k === "side") n.side = pickOf(r, SIDES.filter(x => x !== g.side)); if (k === "family") n.family = pickOf(r, FAMS.filter(x => x !== g.family));
@@ -83,17 +93,20 @@ export interface BreedInput { gen: number; at: string; shortlists: Record<World,
   /** false (owner review 2026-12-01: "you separate bots from participants, they should all be the same and share their
    *  strategies"): no bot builders; nine strategists, the best four kept each week. */ builders?: boolean;
   /** This week's scouted bots (config/guild-scouting.json): each becomes a builder candidate, tried out like the others. */ scouted?: ScoutedBot[];
-  /** How many scouted bots sit in the guild at once (default 4); the rest wait on the bench and fill a place when one is hired. */ scoutSlots?: number }
+  /** How many scouted bots sit in the guild at once (default 4); the rest wait on the bench and fill a place when one is hired. */ scoutSlots?: number;
+  /** Bold candidates only (settings competition.guildBold): new strategists lean to fast, two-way or short trading and
+   *  every new candidate is born with the Bold style genes. */ bold?: boolean }
 /** Breed the next generation: keep the best, add mutants of the best and a newcomer; score everyone on the newest data. */
 export function breed(x: BreedInput): Guild {
   const r = rng(x.gen * 7919 + 17); const names = [...(x.prev?.names ?? [])]; const taken = new Set([...x.usedNames, ...names]);
   const newName = () => { const free = NAMES.filter(n => !taken.has(n)); const n = free.length ? pickOf(r, free) : `${pickOf(r, NAMES)} ${x.gen}`; taken.add(n); names.push(n); return n; };
-  const score = (c: Omit<Candidate, "tryout" | "text">): Candidate => c.type === "strategist"
-    ? { ...c, tryout: strategistTryout(c.genes as StrategistGenes, x.shortlists[(c.genes as StrategistGenes).world] ?? []), text: describeStrategist(c.genes as StrategistGenes) }
-    : { ...c, tryout: x.builderTryout(c.genes as BuilderGenes), text: describeBuilder(c.genes as BuilderGenes) };
+  const score = (c0: Omit<Candidate, "tryout" | "text">): Candidate => { const c = c0.style || !x.bold ? c0 : { ...c0, style: boldStyle(r) }; const sty = describeStyle(c.style ?? []);
+    return c.type === "strategist"
+    ? { ...c, tryout: strategistTryout(c.genes as StrategistGenes, x.shortlists[(c.genes as StrategistGenes).world] ?? []), text: describeStrategist(c.genes as StrategistGenes) + sty }
+    : { ...c, tryout: x.builderTryout(c.genes as BuilderGenes), text: describeBuilder(c.genes as BuilderGenes) + sty }; };
   let n = 0; const id = () => `g${x.gen}-${++n}`;
   // The last generation, scored again on the newest data (candidates the owner has ordered stay whatever their score).
-  const old = (x.prev?.candidates ?? []).map(c => ({ ...score({ id: c.id, name: c.name, type: c.type, genes: c.genes, gen: c.gen, ...(c.parent ? { parent: c.parent } : {}) }), ...(c.scout ? { scout: c.scout } : {}) }));
+  const old = (x.prev?.candidates ?? []).map(c => ({ ...score({ id: c.id, name: c.name, type: c.type, genes: c.genes, gen: c.gen, ...(c.parent ? { parent: c.parent } : {}), ...(c.style ? { style: c.style } : {}) }), ...(c.scout ? { scout: c.scout } : {}) }));
   const rank = (cs: Candidate[]) => [...cs].sort((a, b) => b.tryout.fitness - a.tryout.fitness || (a.id < b.id ? -1 : 1));
   const oldS = rank(old.filter(c => c.type === "strategist")), oldB = rank(old.filter(c => c.type === "builder"));
   const keep = (cs: Candidate[], k: number) => cs.filter((c, i) => i < k || x.keep?.includes(c.id));
@@ -105,8 +118,8 @@ export function breed(x: BreedInput): Guild {
     // The first generation is all newcomers; later ones breed from the best two, with the sixth place left to a newcomer.
     const parent = oldS.length && strat.length < nStrat - 1 && tries < 50 ? strat[Math.floor(r() * Math.min(2, strat.length))] : null;
     // Newcomers alternate between the two worlds, so crypto and the other Lighter markets both get candidates.
-    const g = parent ? mutateStrategist(parent.genes as StrategistGenes, r) : { ...randomStrategist(r), world: WORLDS[strat.length % 2] }; if (has(g)) continue;
-    strat.push(score({ id: id(), name: newName(), type: "strategist", genes: g, gen: x.gen, ...(parent ? { parent: parent.name } : {}) }));
+    const g = parent ? mutateStrategist(parent.genes as StrategistGenes, r) : { ...(x.bold ? boldStrategist(r) : randomStrategist(r)), world: WORLDS[strat.length % 2] }; if (has(g)) continue;
+    strat.push(score({ id: id(), name: newName(), type: "strategist", genes: g, gen: x.gen, ...(parent ? { parent: parent.name, ...(parent.style ? { style: parent.style } : {}) } : {}) }));
   }
   // Bot builders: the best one stays; a new market or a new bot for the others.
   for (let tries = 0; !noBuild && build.length < 3 && x.markets.length && tries < 40; tries++) {
@@ -127,5 +140,5 @@ export function breed(x: BreedInput): Guild {
   const cap = x.max ?? 30; const ranked = [...rank(strat), ...rank(build)];
   const all = ranked.length <= cap ? ranked : [...ranked.filter(c => x.keep?.includes(c.id)), ...ranked.filter(c => !x.keep?.includes(c.id))].slice(0, Math.max(cap, (x.keep ?? []).length)); const top = rank(strat)[0]; // the history follows the best strategist (the two kinds score on different scales)
   const history = [...(x.prev?.history ?? []), { gen: x.gen, at: x.at, best: top?.tryout.fitness ?? 0, bestName: top?.name ?? "", avg: all.length ? +(all.reduce((t, c) => t + c.tryout.fitness, 0) / all.length).toFixed(3) : 0 }].slice(-52);
-  return { gen: x.gen, at: x.at, candidates: all, history, names: names.slice(-200) };
+  return { gen: x.gen, at: x.at, candidates: all, history, names: names.slice(-200), ...(x.prev?.fresh ? { fresh: x.prev.fresh } : {}) };
 }

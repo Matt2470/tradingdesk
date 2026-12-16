@@ -35,4 +35,17 @@ describe("the players guild", () => {
     expect(two.candidates.some(c => c.id === worst)).toBe(true);
     expect(two.candidates.some(c => c.gen === 2 && c.parent)).toBe(true); expect(two.history.map(h => h.gen)).toEqual([1, 2]);
   });
+  test("bold candidates (owner, 2026-12-16): every new one is born with the Bold risk gene and trades fast, two ways or short", () => {
+    const a = breed({ ...input(1), bold: true }), b = breed({ ...input(1), bold: true });
+    expect(a).toEqual(b);
+    for (const c of a.candidates) { expect(c.style?.[0]).toBe("style-risk-bold"); expect(c.style).toHaveLength(2); expect(c.text).toContain("Bold: risks 2.5% a trade"); }
+    expect(a.candidates.filter(c => c.type === "strategist").every(c => (c.genes as StrategistGenes).speed !== "swing")).toBe(true);
+    expect(breed(input(1)).candidates.every(c => !c.style)).toBe(true);
+  });
+  test("starting over: with no candidates carried, a new generation has nobody from the last one, and mutants keep their parent's style", () => {
+    const one = breed({ ...input(1), bold: true }); const two = breed({ ...input(2, { ...one, candidates: [], fresh: "2026-12-16" }), bold: true });
+    expect(two.candidates.every(c => c.gen === 2)).toBe(true); expect(two.fresh).toBe("2026-12-16");
+    const three = breed({ ...input(3, two), bold: true }); const kid = three.candidates.find(c => c.gen === 3 && c.parent && c.type === "strategist")!;
+    expect(kid.style).toEqual(two.candidates.find(c => c.name === kid.parent)!.style);
+  });
 });

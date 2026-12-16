@@ -264,19 +264,21 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     const ordered = Object.entries(answers0).filter(([k, x]) => k.startsWith("hire-guild-") && x.answer === "yes" && !hiredKeys.has(k)).map(([k]) => k.replace("hire-guild-", ""));
     // A new generation every Monday, or when the weekly scouting brought new bots (its "week" changed).
     const scoutWeek = readJson<{ week?: string } | null>(join(ROOT, "config", "guild-scouting.json"), null)?.week ?? null; const KIND_OK = ["trailing", "neutral-grid", "short-grid", "dca-short"];
+    const fresh = st.competition.guildFresh ?? null; const isFresh = !!fresh && guild?.fresh !== fresh;
     const regen = (refill = false) => {
       const hiredNow = new Set([...(roster0.guild ?? []), ...(roster0.evil ?? [])].map(h => h.key)); const hiredBots = (roster0.guild ?? []).map(h => h.builder).filter(Boolean) as { kind: string; sym: string }[];
-      const prev = guild ? { ...guild, candidates: guild.candidates.filter(c => !hiredNow.has(`hire-guild-${c.id}`)) } : guild;
+      // Starting over (competition.guildFresh changed): nobody from the last set stays, except candidates the owner ordered.
+      const prev = guild ? { ...guild, ...(isFresh ? { fresh: fresh! } : {}), candidates: guild.candidates.filter(c => !hiredNow.has(`hire-guild-${c.id}`) && (!isFresh || ordered.includes(c.id))) } : guild;
       const sls = (w: View) => participants(st).filter(b => b.view === w).map(b => readJson<Shortlist | null>(botFiles(b.id).shortlist, null)).filter((x): x is Shortlist => !!x);
       const markets = Object.entries(OI).filter(([sym, oi]) => (oi ?? 0) > 0 && hourBars(sym).length >= 600).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0)).slice(0, 12).map(([sym]) => sym);
       const builderTryout = (g: BuilderGenes): Tryout => { const r = runAngel(hourBars(g.sym), { kind: g.kind, sym: g.sym, since: new Date(now - 21 * 864e5).toISOString().slice(0, 16), recruit: 1 }, replayOpts(g.sym), "the evil twin");
         return { fitness: +(r.resultPct + 0.5 * r.worstDropPct - 20 * r.stops).toFixed(3), trades: r.trades, avgPct: r.trades ? +(r.pnl / r.trades / st.competition.startGrant * 100).toFixed(3) : 0, pf: 0, charts: 1, resultPct: r.resultPct, worstDropPct: r.worstDropPct, stops: r.stops }; };
-      guild = breed({ gen: (guild?.gen ?? 0) + 1, at: stamp, shortlists: { crypto: sls("crypto"), market: sls("market") }, markets, builderTryout, usedNames: roster0.used, prev, keep: (refill ? (prev?.candidates ?? []).map(c => c.id) : ordered).filter(id => !hiredNow.has(`hire-guild-${id}`)), max: st.competition.maxGuild, builders: true,
+      guild = breed({ gen: (guild?.gen ?? 0) + 1, at: stamp, shortlists: { crypto: sls("crypto"), market: sls("market") }, markets, builderTryout, usedNames: roster0.used, prev, keep: (refill ? (prev?.candidates ?? []).map(c => c.id) : ordered).filter(id => !hiredNow.has(`hire-guild-${id}`)), max: st.competition.maxGuild, builders: true, bold: !!st.competition.guildBold,
         // The weekly scouting (a research task writes config/guild-scouting.json): only bots on a market with enough history.
         scouted: (readJson<{ bots?: ScoutedBot[] } | null>(join(ROOT, "config", "guild-scouting.json"), null)?.bots ?? []).filter(sb => KIND_OK.includes(sb.kind) && hourBars(sb.sym).length >= 600 && !hiredBots.some(h => h.kind === sb.kind && h.sym === sb.sym)) });
-      (guild as { scoutWeek?: string | null }).scoutWeek = scoutWeek; writeJson(GUILD(), guild);
+      (guild as { scoutWeek?: string | null }).scoutWeek = scoutWeek; if (fresh) guild.fresh = fresh; writeJson(GUILD(), guild);
     };
-    if (!guild || now >= Date.parse(nextMondayMadrid(guild.at) + ":00Z") || (scoutWeek && (guild as { scoutWeek?: string }).scoutWeek !== scoutWeek)) regen();
+    if (!guild || isFresh || now >= Date.parse(nextMondayMadrid(guild.at) + ":00Z") || (scoutWeek && (guild as { scoutWeek?: string }).scoutWeek !== scoutWeek)) regen();
     if (!guild) return Promise.reject(new Error("the guild could not be bred"));
     // Hires: a strategist gets its own seat; a bot builder plays with its own loan like a hired evil twin.
     let rch = false;
@@ -284,6 +286,9 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       if (!ordered.includes(c.id) || (roster0.guild ?? []).some(h => h.key === key) || (roster0.evil ?? []).some(h => h.key === key) || bankOf(st).available < st.competition.startGrant || deskFull(st)) continue;
       if (c.type === "strategist") (roster0.guild ??= []).push({ id: `guild-${c.id}`, key, cand: c.id, name: c.name, genes: c.genes as StrategistGenes, hiredAt: stamp });
       else { const g = c.genes as BuilderGenes; (roster0.guild ??= []).push({ id: `guild-${c.id}`, key, cand: c.id, name: c.name, genes: builderStyle(g, allSyms[g.sym]?.class === "crypto" ? "crypto" : "market"), hiredAt: stamp, builder: { kind: g.kind, sym: g.sym } }); }
+      // A bold candidate brings its style genes (src/bot/guild.ts): its genome starts with them.
+      if (c.style?.length) { const gs = readJson<GeneStore>(GENOMES(), { genomes: {} }); const gid = `guild-${c.id}`;
+        if (!gs.genomes[gid]) { gs.genomes[gid] = { who: `${gid}|1`, picks: c.style.map(sid => ({ id: sid, at: stamp, why: "born bold in the Players Guild", by: "bot" as const })) }; writeJson(GENOMES(), gs); } }
       if (!roster0.used.includes(c.name)) roster0.used.push(c.name); rch = true; writeJson(ROSTER(), roster0);
     }
     // Someone was hired: the guild fills the place at once (a new generation, with the next scouted bot from the online

@@ -78,7 +78,7 @@
     "graceDays": 7,
     "maxStrikes": 3,
     "bankUsd": 1500,
-    "deposits": [{ "at": "2026-12-03T18:52", "usd": 1000, "why": "more money to hire recruits" }],
+    "guildBold": true, "guildFresh": "2026-12-16 bold class", "deposits": [{ "at": "2026-12-03T18:52", "usd": 1000, "why": "more money to hire recruits" }, { "at": "2026-12-16T06:55", "usd": 2000, "why": "more money to hire trainees" }],
     "tiers": [
       4,
       8,

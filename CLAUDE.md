@@ -675,6 +675,14 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    for stepping); the extras of both worlds are downloaded whatever the seats' flags. A first pick over both worlds takes
    longer. The Players screen, the Competition cards and the profile strip leave out stopped players (their records stay on
    the Accountant and Bank screens and in the Guild's rehire list).
+8zp. **A bold guild** (owner, 2026-12-16: "keep 20x, re-run the daily scout and replace the guild trainees for new ones. we
+   want the bold and fierce for the money"). `competition.guildFresh` (any text): when it changes, the next trading check
+   breeds a whole new guild (`Guild.fresh`; only candidates the owner already ordered stay). `competition.guildBold`:
+   new strategists lean to fast charts and two-way or short trading (`boldStrategist`), and every new candidate carries
+   `Candidate.style` = the Bold risk gene plus one of Chaser, Big targets, Scalper at heart or Patient (`boldStyle` in
+   `src/bot/guild.ts`); a hire starts its genome with them, and the weekly style test may change them like anyone else's.
+   Leverage stays 3x-20x (8zh), stops, the accountant and the guards are unchanged. The scouting bench was replaced the
+   same day with aggressive bots (short futures grids from Bitsgap's weekly list, futures martingales, a meme grid).
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

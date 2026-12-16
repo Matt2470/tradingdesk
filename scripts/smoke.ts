@@ -77,6 +77,7 @@ try {
   ok((await hire({ key: "nope", yes: true })).error && (await hire({ key: "hire-devil-crypto-bull-1-1", yes: true })).answer === "yes" && (await hire({ key: "hire-devil-crypto-bull-1-1", yes: false })).answer === "no", "hiring a devil: the owner's order is kept and can be taken back");
   const gd = await (await fetch(base + "/api/guild")).json();
   ok(gd && gd.bank && gd.grant === 250 && Array.isArray(gd.ordered) && Array.isArray(gd.hired), "the Players Guild answers (candidates, bank, orders, hires)");
+  ok(gd.guild?.candidates.length > 0 && gd.guild.candidates.every((c: any) => c.style?.[0] === "style-risk-bold" && c.gen === gd.guild.gen) && gd.guild.fresh === "2026-12-16 bold class", "a fresh, bold guild (settings guildBold and guildFresh): every candidate is new and born bold");
   ok((await hire({ key: "hire-guild-g1-2", yes: true })).answer === "yes" && (await hire({ key: "hire-guild-g1-2", yes: false })).answer === "no", "a guild candidate can be ordered and the order taken back");
   ok(Array.isArray(tw.hires) && comp.duels && typeof comp.duels.names === "object", "hired evil twins and their angel twins (none yet) and the duels' names list");
   ok(tw.bots.every((b: any) => b.kin.hire.grant === 250 && b.kin.closedList.every((t: any) => typeof t.explain === "string")), "each devil can be hired from the Twins screen, and its trades are explained");

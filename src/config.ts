@@ -87,6 +87,9 @@ export interface Competition {
   leverage?: TradeLeverage; reward?: Reward | null;
   /** Every player may pick from every Lighter market, both worlds (owner, 2026-12-11; default true). */ allMarkets?: boolean;
   /** Money the owner added to the accountant after the start (ISO time in UTC, USD, why). */ deposits?: { at: string; usd: number; why: string }[];
+  /** Bold guild candidates (owner, 2026-12-16: "we want the bold and fierce for the money"). */ guildBold?: boolean;
+  /** Start the guild over: when this changes (any text, e.g. a date), the next trading check breeds a whole new set of
+   *  candidates instead of keeping the best of the last one. Candidates the owner already ordered to hire stay. */ guildFresh?: string;
   /** Compete mode (owner, 2026-12-01): each chart trades every strategy of the short list that made money on it, and charts
    *  are chosen by expected profit per day (busyOrder) instead of quality alone. Default on. */ compete?: boolean;
   /** Owner review 2026-12-01: "the trading hours should be 24/7 365 days, no more stops at night or weekends". false (default):
