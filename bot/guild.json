@@ -1,0 +1,940 @@
+{
+ "gen": 17,
+ "at": "2026-12-16T10:55",
+ "candidates": [
+  {
+   "id": "g17-5",
+   "name": "Aria 17",
+   "type": "strategist",
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "never",
+    "speed": "intraday",
+    "world": "crypto"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-fast-off"
+   ],
+   "tryout": {
+    "fitness": 359.527,
+    "trades": 99,
+    "avgPct": 2.421,
+    "pf": 4.09,
+    "charts": 8,
+    "playbook": [
+     {
+      "key": "NVDA@15m",
+      "id": "ma_cross_short",
+      "name": "20/50 average cross down (short)",
+      "testTrades": 14,
+      "testPF": 5.761450747801608,
+      "testAvgPct": 0.8710033001192599
+     },
+     {
+      "key": "GRAM@1h",
+      "id": "ma_cross_short",
+      "name": "20/50 average cross down (short)",
+      "testTrades": 13,
+      "testPF": 8.292032413434413,
+      "testAvgPct": 2.066194621057922
+     },
+     {
+      "key": "SOXL@1h",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 14,
+      "testPF": 3.9351558379584746,
+      "testAvgPct": 5.382372974824496
+     },
+     {
+      "key": "JUP@30m",
+      "id": "ma_cross_short",
+      "name": "20/50 average cross down (short)",
+      "testTrades": 7,
+      "testPF": 5.176458057576497,
+      "testAvgPct": 1.5622406453799524
+     },
+     {
+      "key": "AAVE@15m",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 6,
+      "testPF": 5.882613122361138,
+      "testAvgPct": 0.6721454843852309
+     },
+     {
+      "key": "HYPE@1h",
+      "id": "ma_cross_short",
+      "name": "20/50 average cross down (short)",
+      "testTrades": 6,
+      "testPF": 8.310566066516364,
+      "testAvgPct": 3.1909650599845474
+     },
+     {
+      "key": "WLD@1h",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 17,
+      "testPF": 3.2748886300043107,
+      "testAvgPct": 1.8134813524005704
+     },
+     {
+      "key": "IREN@1h",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 22,
+      "testPF": 2.9304886404951915,
+      "testAvgPct": 2.7424357850522294
+     }
+    ]
+   },
+   "text": "Crypto: buys or sells short with trend strategies, without the ADX filter, on 15-minute to 1-hour charts. Bold: risks 2.5% a trade (3% once its loan is repaid), lets winners run."
+  },
+  {
+   "id": "g17-4",
+   "name": "Theo 17",
+   "type": "strategist",
+   "genes": {
+    "side": "short",
+    "family": "any",
+    "adx": "any",
+    "speed": "intraday",
+    "world": "market"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-tp-far"
+   ],
+   "tryout": {
+    "fitness": 355.244,
+    "trades": 95,
+    "avgPct": 2.493,
+    "pf": 4.66,
+    "charts": 8,
+    "playbook": [
+     {
+      "key": "NVDA@15m",
+      "id": "ma_cross_short",
+      "name": "20/50 average cross down (short)",
+      "testTrades": 14,
+      "testPF": 5.761450747801608,
+      "testAvgPct": 0.8710033001192599
+     },
+     {
+      "key": "GRAM@1h",
+      "id": "ma_cross_short",
+      "name": "20/50 average cross down (short)",
+      "testTrades": 13,
+      "testPF": 8.292032413434413,
+      "testAvgPct": 2.066194621057922
+     },
+     {
+      "key": "WLFI@1h",
+      "id": "donchian_trend_short_adx",
+      "name": "20-bar breakdown (short), strong trend only",
+      "testTrades": 13,
+      "testPF": 6.99084875068254,
+      "testAvgPct": 4.281311121457301
+     },
+     {
+      "key": "AMD@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 10,
+      "testPF": 6.359359892122566,
+      "testAvgPct": 1.3444037663109711
+     },
+     {
+      "key": "IREN@1h",
+      "id": "ema_pullback_short_adx",
+      "name": "Bounce to the 20-bar average (short), strong trend only",
+      "testTrades": 16,
+      "testPF": 3.930644594570996,
+      "testAvgPct": 2.310341531291637
+     },
+     {
+      "key": "ZHIPU@1h",
+      "id": "macd_cross_short_adx",
+      "name": "MACD momentum cross down (short), strong trend only",
+      "testTrades": 8,
+      "testPF": 4.974538748821704,
+      "testAvgPct": 1.5323120035098994
+     },
+     {
+      "key": "SOXL@1h",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 14,
+      "testPF": 3.9351558379584746,
+      "testAvgPct": 5.382372974824496
+     },
+     {
+      "key": "US100@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 7,
+      "testPF": 9.55457884802864,
+      "testAvgPct": 0.5852165563727348
+     }
+    ]
+   },
+   "text": "Stocks, gold and other Lighter markets: only sells short with any strategy, on 15-minute to 1-hour charts. Bold: risks 2.5% a trade (3% once its loan is repaid), aims for big targets."
+  },
+  {
+   "id": "g17-3",
+   "name": "Theo 17",
+   "type": "strategist",
+   "genes": {
+    "side": "both",
+    "family": "trend",
+    "adx": "only",
+    "speed": "any",
+    "world": "crypto"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-tp-far"
+   ],
+   "tryout": {
+    "fitness": 233.119,
+    "trades": 85,
+    "avgPct": 1.828,
+    "pf": 4.39,
+    "charts": 8,
+    "playbook": [
+     {
+      "key": "WLFI@1h",
+      "id": "donchian_trend_short_adx",
+      "name": "20-bar breakdown (short), strong trend only",
+      "testTrades": 13,
+      "testPF": 6.99084875068254,
+      "testAvgPct": 4.281311121457301
+     },
+     {
+      "key": "AMD@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 10,
+      "testPF": 6.359359892122566,
+      "testAvgPct": 1.3444037663109711
+     },
+     {
+      "key": "ZHIPU@1h",
+      "id": "macd_cross_short_adx",
+      "name": "MACD momentum cross down (short), strong trend only",
+      "testTrades": 8,
+      "testPF": 4.974538748821704,
+      "testAvgPct": 1.5323120035098994
+     },
+     {
+      "key": "IREN@1h",
+      "id": "ema_pullback_short_adx",
+      "name": "Bounce to the 20-bar average (short), strong trend only",
+      "testTrades": 16,
+      "testPF": 3.7432227704436936,
+      "testAvgPct": 2.3125484299834604
+     },
+     {
+      "key": "US100@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 7,
+      "testPF": 9.55457884802864,
+      "testAvgPct": 0.5852165563727348
+     },
+     {
+      "key": "MSFT@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 16,
+      "testPF": 3.464790779432964,
+      "testAvgPct": 0.4184448582761228
+     },
+     {
+      "key": "INTC@30m",
+      "id": "ema_pullback_short_adx",
+      "name": "Bounce to the 20-bar average (short), strong trend only",
+      "testTrades": 6,
+      "testPF": 6.321069130275496,
+      "testAvgPct": 1.424791497245695
+     },
+     {
+      "key": "ADA@1h",
+      "id": "donchian_trend_adx",
+      "name": "20-bar breakout, strong trend only",
+      "testTrades": 9,
+      "testPF": 4.199084943441073,
+      "testAvgPct": 1.967970062675905
+     }
+    ]
+   },
+   "text": "Crypto: buys or sells short with trend strategies, only with the ADX market-type filter, on any chart. Bold: risks 2.5% a trade (3% once its loan is repaid), aims for big targets."
+  },
+  {
+   "id": "g17-1",
+   "name": "Elena 17",
+   "type": "strategist",
+   "genes": {
+    "side": "short",
+    "family": "trend",
+    "adx": "only",
+    "speed": "any",
+    "world": "crypto"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-tp-far"
+   ],
+   "tryout": {
+    "fitness": 210.93,
+    "trades": 81,
+    "avgPct": 1.736,
+    "pf": 4.45,
+    "charts": 8,
+    "playbook": [
+     {
+      "key": "WLFI@1h",
+      "id": "donchian_trend_short_adx",
+      "name": "20-bar breakdown (short), strong trend only",
+      "testTrades": 13,
+      "testPF": 6.99084875068254,
+      "testAvgPct": 4.281311121457301
+     },
+     {
+      "key": "AMD@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 10,
+      "testPF": 6.359359892122566,
+      "testAvgPct": 1.3444037663109711
+     },
+     {
+      "key": "ZHIPU@1h",
+      "id": "macd_cross_short_adx",
+      "name": "MACD momentum cross down (short), strong trend only",
+      "testTrades": 8,
+      "testPF": 4.974538748821704,
+      "testAvgPct": 1.5323120035098994
+     },
+     {
+      "key": "IREN@1h",
+      "id": "ema_pullback_short_adx",
+      "name": "Bounce to the 20-bar average (short), strong trend only",
+      "testTrades": 16,
+      "testPF": 3.7432227704436936,
+      "testAvgPct": 2.3125484299834604
+     },
+     {
+      "key": "US100@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 7,
+      "testPF": 9.55457884802864,
+      "testAvgPct": 0.5852165563727348
+     },
+     {
+      "key": "MSFT@1h",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 16,
+      "testPF": 3.464790779432964,
+      "testAvgPct": 0.4184448582761228
+     },
+     {
+      "key": "INTC@30m",
+      "id": "ema_pullback_short_adx",
+      "name": "Bounce to the 20-bar average (short), strong trend only",
+      "testTrades": 6,
+      "testPF": 6.321069130275496,
+      "testAvgPct": 1.424791497245695
+     },
+     {
+      "key": "NVDA@15m",
+      "id": "ma_cross_short_adx",
+      "name": "20/50 average cross down (short), strong trend only",
+      "testTrades": 5,
+      "testPF": 5.6437894332629694,
+      "testAvgPct": 0.5838152546443105
+     }
+    ]
+   },
+   "text": "Crypto: only sells short with trend strategies, only with the ADX market-type filter, on any chart. Bold: risks 2.5% a trade (3% once its loan is repaid), aims for big targets."
+  },
+  {
+   "id": "g17-6",
+   "name": "Kai 17",
+   "type": "strategist",
+   "genes": {
+    "side": "long",
+    "family": "trend",
+    "adx": "never",
+    "speed": "intraday",
+    "world": "market"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-scalp-first"
+   ],
+   "tryout": {
+    "fitness": 117.442,
+    "trades": 172,
+    "avgPct": 0.721,
+    "pf": 1.89,
+    "charts": 8,
+    "playbook": [
+     {
+      "key": "MINIMAX@1h",
+      "id": "macd_cross",
+      "name": "MACD momentum cross",
+      "testTrades": 14,
+      "testPF": 2.81722695646515,
+      "testAvgPct": 0.7566230055492663
+     },
+     {
+      "key": "STRK@15m",
+      "id": "supertrend",
+      "name": "Supertrend turns up",
+      "testTrades": 8,
+      "testPF": 3.1058638699100527,
+      "testAvgPct": 3.165775541923899
+     },
+     {
+      "key": "ENA@1h",
+      "id": "donchian_trend",
+      "name": "20-bar breakout",
+      "testTrades": 25,
+      "testPF": 1.9939888321696981,
+      "testAvgPct": 1.2300330299814792
+     },
+     {
+      "key": "AMD@1h",
+      "id": "macd_cross",
+      "name": "MACD momentum cross",
+      "testTrades": 34,
+      "testPF": 1.7301312457552944,
+      "testAvgPct": 0.3763535444363411
+     },
+     {
+      "key": "MU@1h",
+      "id": "ema_pullback",
+      "name": "Pullback to the 20-bar average",
+      "testTrades": 24,
+      "testPF": 1.7295801565737952,
+      "testAvgPct": 0.5540146103822331
+     },
+     {
+      "key": "ZEC@1h",
+      "id": "macd_cross",
+      "name": "MACD momentum cross",
+      "testTrades": 32,
+      "testPF": 1.574033058498908,
+      "testAvgPct": 0.5505258712422919
+     },
+     {
+      "key": "SOL@1h",
+      "id": "ma_cross",
+      "name": "20/50 average crossover",
+      "testTrades": 29,
+      "testPF": 1.6087858583827144,
+      "testAvgPct": 0.39317537403957953
+     },
+     {
+      "key": "TSLA@30m",
+      "id": "supertrend",
+      "name": "Supertrend turns up",
+      "testTrades": 6,
+      "testPF": 2.3770512993627033,
+      "testAvgPct": 0.3728209979013213
+     }
+    ]
+   },
+   "text": "Stocks, gold and other Lighter markets: only buys with trend strategies, without the ADX filter, on 15-minute to 1-hour charts. Bold: risks 2.5% a trade (3% once its loan is repaid), scalps first."
+  },
+  {
+   "id": "g17-2",
+   "name": "Alba 17",
+   "type": "strategist",
+   "genes": {
+    "side": "both",
+    "family": "any",
+    "adx": "any",
+    "speed": "scalp",
+    "world": "market"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-scalp-first"
+   ],
+   "tryout": {
+    "fitness": 14.066,
+    "trades": 123,
+    "avgPct": 0.141,
+    "pf": 1.62,
+    "charts": 6,
+    "playbook": [
+     {
+      "key": "VVV@5m",
+      "id": "macd_cross_short",
+      "name": "MACD momentum cross down (short)",
+      "testTrades": 21,
+      "testPF": 3.4984335689932022,
+      "testAvgPct": 0.4670606546984902
+     },
+     {
+      "key": "NBIS@5m",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 23,
+      "testPF": 1.4692804843744587,
+      "testAvgPct": 0.1479854629005981
+     },
+     {
+      "key": "UNI@5m",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 9,
+      "testPF": 1.7957137432767138,
+      "testAvgPct": 0.2546476723456461
+     },
+     {
+      "key": "DRV@5m",
+      "id": "donchian_trend_short",
+      "name": "20-bar breakdown (short)",
+      "testTrades": 39,
+      "testPF": 1.0818228907513192,
+      "testAvgPct": 0.018712944374409696
+     },
+     {
+      "key": "JUP@5m",
+      "id": "supertrend_short",
+      "name": "Supertrend turns down (short)",
+      "testTrades": 23,
+      "testPF": 1.0240419975684836,
+      "testAvgPct": 0.00793755820376932
+     },
+     {
+      "key": "ZEC@5m",
+      "id": "ema_pullback_short_adx",
+      "name": "Bounce to the 20-bar average (short), strong trend only",
+      "testTrades": 8,
+      "testPF": 1.229420301164293,
+      "testAvgPct": 0.12146859710119451
+     }
+    ]
+   },
+   "text": "Stocks, gold and other Lighter markets: buys or sells short with any strategy, on 1- and 5-minute charts. Bold: risks 2.5% a trade (3% once its loan is repaid), scalps first."
+  },
+  {
+   "id": "g17-7",
+   "name": "Noa 17",
+   "type": "builder",
+   "genes": {
+    "kind": "trailing",
+    "sym": "HYPE"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-tp-far"
+   ],
+   "tryout": {
+    "fitness": 12.495,
+    "trades": 83,
+    "avgPct": 0.298,
+    "pf": 0,
+    "charts": 1,
+    "resultPct": 24.88,
+    "worstDropPct": -24.77,
+    "stops": 0
+   },
+   "text": "Runs improved trailing buy / sell on HYPE, re-tuned every week the angel way (trend filter, stops, the best of a few settings on the last 14 days). Bold: risks 2.5% a trade (3% once its loan is repaid), aims for big targets."
+  },
+  {
+   "id": "g17-10",
+   "name": "MON Short Grid",
+   "type": "builder",
+   "genes": {
+    "kind": "short-grid",
+    "sym": "MON"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-tp-far"
+   ],
+   "tryout": {
+    "fitness": -1.125,
+    "trades": 14,
+    "avgPct": 0.006,
+    "pf": 0,
+    "charts": 1,
+    "resultPct": 0.62,
+    "worstDropPct": -3.49,
+    "stops": 0
+   },
+   "text": "Runs an improved short grid on MON, re-tuned every week the angel way (trend filter, stops, the best of a few settings on the last 14 days). Bold: risks 2.5% a trade (3% once its loan is repaid), aims for big targets. Scouted: GRID Futures, short on Bitsgap.",
+   "scout": {
+    "platform": "Bitsgap",
+    "original": "GRID Futures, short",
+    "why": "Third on Bitsgap's short futures grid list for the week of 7 Dec 2026: median +20.0% over 30 days, +9.3% in the last 7.",
+    "url": "https://bitsgap.com/crypto-trading-bot/grid-futures-bot/best-pairs",
+    "week": "2026-12-14"
+   }
+  },
+  {
+   "id": "g17-11",
+   "name": "EIGEN Short Grid",
+   "type": "builder",
+   "genes": {
+    "kind": "short-grid",
+    "sym": "EIGEN"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-scalp-first"
+   ],
+   "tryout": {
+    "fitness": -1.3,
+    "trades": 34,
+    "avgPct": 0.016,
+    "pf": 0,
+    "charts": 1,
+    "resultPct": 0.81,
+    "worstDropPct": -4.22,
+    "stops": 0
+   },
+   "text": "Runs an improved short grid on EIGEN, re-tuned every week the angel way (trend filter, stops, the best of a few settings on the last 14 days). Bold: risks 2.5% a trade (3% once its loan is repaid), scalps first. Scouted: GRID Futures, short on Bitsgap.",
+   "scout": {
+    "platform": "Bitsgap",
+    "original": "GRID Futures, short",
+    "why": "Fourth on the same list: median +17.4% over 30 days and +9.6% in the last 7, on 4 exchanges.",
+    "url": "https://bitsgap.com/crypto-trading-bot/grid-futures-bot/best-pairs",
+    "week": "2026-12-14"
+   }
+  },
+  {
+   "id": "g17-9",
+   "name": "Noa 17",
+   "type": "builder",
+   "genes": {
+    "kind": "short-grid",
+    "sym": "SOL"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-entry-chase"
+   ],
+   "tryout": {
+    "fitness": -14.02,
+    "trades": 118,
+    "avgPct": -0.07,
+    "pf": 0,
+    "charts": 1,
+    "resultPct": -6.73,
+    "worstDropPct": -14.58,
+    "stops": 0
+   },
+   "text": "Runs an improved short grid on SOL, re-tuned every week the angel way (trend filter, stops, the best of a few settings on the last 14 days). Bold: risks 2.5% a trade (3% once its loan is repaid), chases entries."
+  },
+  {
+   "id": "g17-13",
+   "name": "Phemex Futures DCA",
+   "type": "builder",
+   "genes": {
+    "kind": "dca-short",
+    "sym": "PUMP"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-tp-far"
+   ],
+   "tryout": {
+    "fitness": -14.56,
+    "trades": 68,
+    "avgPct": -0.087,
+    "pf": 0,
+    "charts": 1,
+    "resultPct": -5.44,
+    "worstDropPct": -18.24,
+    "stops": 0
+   },
+   "text": "Runs an improved martingale short on PUMP, re-tuned every week the angel way (trend filter, stops, the best of a few settings on the last 14 days). Bold: risks 2.5% a trade (3% once its loan is repaid), aims for big targets. Scouted: Futures DCA (Martingale) on Phemex Bot Marketplace.",
+   "scout": {
+    "platform": "Phemex Bot Marketplace",
+    "original": "Futures DCA (Martingale)",
+    "why": "Phemex lists its leveraged futures DCA bot for trending, dip-heavy markets; PUMP is one of the busiest meme markets on Lighter (2.2M USD open interest).",
+    "url": "https://phemex.com/blogs/top-10-profitable-bot-strategies-q1-2026",
+    "week": "2026-12-14"
+   }
+  },
+  {
+   "id": "g17-8",
+   "name": "Noa 17",
+   "type": "builder",
+   "genes": {
+    "kind": "neutral-grid",
+    "sym": "ETH"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-entry-chase"
+   ],
+   "tryout": {
+    "fitness": -17.205,
+    "trades": 105,
+    "avgPct": -0.082,
+    "pf": 0,
+    "charts": 1,
+    "resultPct": -8.59,
+    "worstDropPct": -17.23,
+    "stops": 0
+   },
+   "text": "Runs an improved neutral grid on ETH, re-tuned every week the angel way (trend filter, stops, the best of a few settings on the last 14 days). Bold: risks 2.5% a trade (3% once its loan is repaid), chases entries."
+  },
+  {
+   "id": "g17-12",
+   "name": "Bybit Martingale",
+   "type": "builder",
+   "genes": {
+    "kind": "dca-short",
+    "sym": "HYPE"
+   },
+   "gen": 17,
+   "style": [
+    "style-risk-bold",
+    "style-entry-chase"
+   ],
+   "tryout": {
+    "fitness": -28.09,
+    "trades": 45,
+    "avgPct": -0.38,
+    "pf": 0,
+    "charts": 1,
+    "resultPct": -17.19,
+    "worstDropPct": -21.8,
+    "stops": 0
+   },
+   "text": "Runs an improved martingale short on HYPE, re-tuned every week the angel way (trend filter, stops, the best of a few settings on the last 14 days). Bold: risks 2.5% a trade (3% once its loan is repaid), chases entries. Scouted: Futures Martingale, short on Bybit.",
+   "scout": {
+    "platform": "Bybit",
+    "original": "Futures Martingale, short",
+    "why": "Bybit's futures martingale adds to a losing position in steps and allows very high leverage; it has its own squad in Bybit's Futures Bot Battle. HYPE is Lighter's most liquid fast mover.",
+    "url": "https://www.bybit.com/en/help-center/article/Introduction-to-Futures-Martingale-Bot",
+    "week": "2026-12-14"
+   }
+  }
+ ],
+ "history": [
+  {
+   "gen": 1,
+   "at": "2026-11-27T19:09",
+   "best": 324.835,
+   "bestName": "Dario",
+   "avg": 90.099
+  },
+  {
+   "gen": 2,
+   "at": "2026-11-30T03:52",
+   "best": 350.57,
+   "bestName": "Dana",
+   "avg": 185.915
+  },
+  {
+   "gen": 3,
+   "at": "2026-12-01T19:44",
+   "best": 312.028,
+   "bestName": "Aria",
+   "avg": 87.693
+  },
+  {
+   "gen": 4,
+   "at": "2026-12-02T07:30",
+   "best": 246.039,
+   "bestName": "Luna",
+   "avg": 110.017
+  },
+  {
+   "gen": 5,
+   "at": "2026-12-04T07:10",
+   "best": 246.039,
+   "bestName": "Luna",
+   "avg": 103.229
+  },
+  {
+   "gen": 6,
+   "at": "2026-12-06T23:06",
+   "best": 326.847,
+   "bestName": "Ivo",
+   "avg": 111.196
+  },
+  {
+   "gen": 7,
+   "at": "2026-12-07T07:22",
+   "best": 326.847,
+   "bestName": "Ivo",
+   "avg": 110.743
+  },
+  {
+   "gen": 8,
+   "at": "2026-12-08T08:58",
+   "best": 349.17,
+   "bestName": "Ivo",
+   "avg": 121.101
+  },
+  {
+   "gen": 9,
+   "at": "2026-12-08T08:58",
+   "best": 362.873,
+   "bestName": "Finn",
+   "avg": 122.347
+  },
+  {
+   "gen": 10,
+   "at": "2026-12-10T18:10",
+   "best": 295.419,
+   "bestName": "Luna",
+   "avg": 88.935
+  },
+  {
+   "gen": 11,
+   "at": "2026-12-13T10:00",
+   "best": 467.362,
+   "bestName": "Lia",
+   "avg": 118.557
+  },
+  {
+   "gen": 12,
+   "at": "2026-12-13T23:06",
+   "best": 450.257,
+   "bestName": "Ines",
+   "avg": 152.974
+  },
+  {
+   "gen": 13,
+   "at": "2026-12-16T07:01",
+   "best": 450.257,
+   "bestName": "Ines",
+   "avg": 143.344
+  },
+  {
+   "gen": 14,
+   "at": "2026-12-16T07:08",
+   "best": 450.257,
+   "bestName": "Ines",
+   "avg": 192.253
+  },
+  {
+   "gen": 15,
+   "at": "2026-12-16T07:08",
+   "best": 194.511,
+   "bestName": "Iris 15",
+   "avg": 26.857
+  },
+  {
+   "gen": 16,
+   "at": "2026-12-16T07:51",
+   "best": 194.511,
+   "bestName": "Iris 15",
+   "avg": 38.671
+  },
+  {
+   "gen": 17,
+   "at": "2026-12-16T10:55",
+   "best": 359.527,
+   "bestName": "Aria 17",
+   "avg": 94.348
+  }
+ ],
+ "names": [
+  "Kai",
+  "Axel",
+  "Ada",
+  "Maya",
+  "Luna",
+  "Dario",
+  "Sofia",
+  "Gala",
+  "Max",
+  "Jin",
+  "Ivo",
+  "Dana",
+  "Omar",
+  "Zoe",
+  "Ines",
+  "Aria",
+  "Elena",
+  "Ravi",
+  "Pionex Grid",
+  "Infinity Trail",
+  "Futures Short Grid",
+  "Iris",
+  "Bybit Futures Grid",
+  "Phemex INJ Grid",
+  "Lia",
+  "Elio",
+  "Noa",
+  "Bruno",
+  "Nora",
+  "Finn",
+  "Tess",
+  "Hugo",
+  "Rocco",
+  "Vera",
+  "Pablo",
+  "Mila",
+  "Ezra",
+  "Yara",
+  "Milo",
+  "Theo",
+  "Alba",
+  "Ines 13",
+  "ZRO Short Grid",
+  "XPL Short Grid",
+  "MON Short Grid",
+  "EIGEN Short Grid",
+  "Pablo 14",
+  "Gala 14",
+  "Nora 14",
+  "Gala 14",
+  "Rocco 14",
+  "Ravi 15",
+  "Ines 15",
+  "Gala 15",
+  "Noa 15",
+  "Iris 15",
+  "Finn 15",
+  "Rocco 15",
+  "Omar 15",
+  "Pablo 15",
+  "Bybit Martingale",
+  "Phemex Futures DCA",
+  "Tess 16",
+  "Max 16",
+  "Elio 16",
+  "Dana 16",
+  "Iris 16",
+  "Elena 17",
+  "Alba 17",
+  "Theo 17",
+  "Theo 17",
+  "Aria 17",
+  "Kai 17",
+  "Noa 17",
+  "Noa 17",
+  "Noa 17"
+ ],
+ "fresh": "2026-12-16 bold class",
+ "scoutWeek": "2026-12-14"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "hire-stocks-bear-2",
+  "kind": "hire",
+  "slot": "stocks-bear",
+  "at": "2026-12-08T08:56",
+  "title": "Hire a recruit for Lucas's seat?",
+  "detail": "Lucas was stopped on 2026-12-08 08:46 UTC: Fired by the owner. $206.30 went back to the accountant; $29.81 of the loan is lost. A recruit gets a new 250 USD loan from the bank (662.92 USD available). Say no to leave the seat empty.",
+  "status": "no",
+  "answeredAt": "2026-12-09T19:10"
+ },
+ {
+  "id": "hire-crypto-bear-2",
+  "kind": "hire",
+  "slot": "crypto-bear",
+  "at": "2026-12-13T23:06",
+  "title": "Hire a recruit for Valeria's seat?",
+  "detail": "Valeria was stopped on 2026-12-11 15:21 UTC: Stopped: $128.22 is half the grant. $128.22 went back to the accountant; $106.20 of the loan is lost. A recruit takes this seat at the end of the week. A recruit gets a new 250 USD loan from the bank (838.81 USD available). Say no to leave the seat empty.",
+  "status": "no",
+  "answeredAt": "2026-12-14T18:47"
+ },
+ {
+  "id": "hire-crypto-bull-2",
+  "kind": "hire",
+  "slot": "crypto-bull",
+  "at": "2026-12-13T23:06",
+  "title": "Hire a recruit for Catalina's seat?",
+  "detail": "Catalina was stopped on 2026-12-08 17:25 UTC: Stopped: $123.43 is half the grant. $123.43 went back to the accountant; $126.57 of the loan is lost. A recruit takes this seat at the end of the week. A recruit gets a new 250 USD loan from the bank (838.81 USD available). Say no to leave the seat empty.",
+  "status": "no",
+  "answeredAt": "2026-12-14T18:47"
+ }
+]

@@ -1,0 +1,3583 @@
+{
+ "startedAt": "2026-11-23T19:13",
+ "startEquity": 250,
+ "cash": 381.24680533625326,
+ "peak": 250,
+ "halted": null,
+ "positions": {},
+ "pending": {},
+ "last": {},
+ "trades": [
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-02T10:00",
+   "exitDate": "2026-12-02T10:00",
+   "entry": 0.008675,
+   "exit": 0.009767900000000001,
+   "qty": 57636.22321356526,
+   "pnl": 61.3904,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 12.598270893371776
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-02T11:00",
+   "exitDate": "2026-12-02T14:00",
+   "entry": 0.009573,
+   "exit": 0.00896512,
+   "qty": 65059.07990389439,
+   "pnl": 37.7093,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 6.349942546746057
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-02T14:00",
+   "exitDate": "2026-12-02T15:00",
+   "entry": 0.009144,
+   "exit": 0.00896959,
+   "qty": 76357.12506092129,
+   "pnl": -15.4244,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.9073709536307937
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-02T15:00",
+   "exitDate": "2026-12-02T16:00",
+   "entry": 0.00879,
+   "exit": 0.00896306,
+   "qty": 75922.76850411859,
+   "pnl": -15.146,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.9688282138794255
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-02T17:00",
+   "exitDate": "2026-12-02T19:00",
+   "entry": 0.008838,
+   "exit": 0.009022800000000001,
+   "qty": 72089.40363603542,
+   "pnl": -15.2794,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.090970807875081
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-02T20:00",
+   "exitDate": "2026-12-02T21:00",
+   "entry": 0.009094,
+   "exit": 0.009027789999999999,
+   "qty": 66697.90195444712,
+   "pnl": -6.2505,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.7280624587640228
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-02T22:00",
+   "exitDate": "2026-12-02T22:00",
+   "entry": 0.009208,
+   "exit": 0.009183,
+   "qty": 64512.84384957655,
+   "pnl": -3.4148,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 592 USD with an account of 294 USD, more than its own money, so it closed everything at the end of the day (loss cut).",
+   "strategyId": "trailing",
+   "retPct": -0.2715030408340424
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-02T23:00",
+   "exitDate": "2026-12-03T01:00",
+   "entry": 0.009053,
+   "exit": 0.00925661,
+   "qty": 64862.15578720989,
+   "pnl": -14.9724,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.2490886998784987
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-03T02:00",
+   "exitDate": "2026-12-03T06:00",
+   "entry": 0.009128,
+   "exit": 0.0086932,
+   "qty": 61055.33686099399,
+   "pnl": 24.8977,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 4.763365468886949
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-03T07:00",
+   "exitDate": "2026-12-03T08:00",
+   "entry": 0.008598,
+   "exit": 0.0088374,
+   "qty": 70618.25649343226,
+   "pnl": -18.7853,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.7843684577808947
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-03T09:00",
+   "exitDate": "2026-12-03T13:00",
+   "entry": 0.008661,
+   "exit": 0.00821322,
+   "qty": 65767.25034317187,
+   "pnl": 27.7618,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 5.170072739868381
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-03T14:00",
+   "exitDate": "2026-12-03T16:00",
+   "entry": 0.008377,
+   "exit": 0.00866404,
+   "qty": 74624.23403109514,
+   "pnl": 19.4764,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 3.426525008953063
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-03T17:00",
+   "exitDate": "2026-12-03T20:00",
+   "entry": 0.008525,
+   "exit": 0.008455269999999999,
+   "qty": 77898.35043545437,
+   "pnl": 3.4493,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.8179472140762534
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-03T21:00",
+   "exitDate": "2026-12-03T22:00",
+   "entry": 0.008624,
+   "exit": 0.00868,
+   "qty": 77806.27586532923,
+   "pnl": 2.3084,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 675 USD with an account of 339 USD, more than its own money, so it closed everything at the end of the day (profit taken).",
+   "strategyId": "trailing",
+   "retPct": 0.6493506493506551
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-04T01:00",
+   "exitDate": "2026-12-04T03:00",
+   "entry": 0.008519,
+   "exit": 0.00852737,
+   "qty": 79305.52548031195,
+   "pnl": -2.6805,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.09825096842350778
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-04T04:00",
+   "exitDate": "2026-12-04T05:00",
+   "entry": 0.008357,
+   "exit": 0.008599470000000001,
+   "qty": 80208.2371816708,
+   "pnl": -21.5024,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.9014000239320437
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-04T06:00",
+   "exitDate": "2026-12-04T10:00",
+   "entry": 0.008427,
+   "exit": 0.008438790000000002,
+   "qty": 74434.75857474243,
+   "pnl": -2.725,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.13990744037024605
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-04T11:00",
+   "exitDate": "2026-12-04T15:00",
+   "entry": 0.00827,
+   "exit": 0.008188500000000001,
+   "qty": 75200.25796419705,
+   "pnl": 4.2734,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.9854897218863123
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-04T16:00",
+   "exitDate": "2026-12-04T17:00",
+   "entry": 0.008025,
+   "exit": 0.00810198,
+   "qty": 78571.2626051774,
+   "pnl": -7.9703,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.9592523364486016
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-04T17:00",
+   "exitDate": "2026-12-04T20:00",
+   "entry": 0.008264,
+   "exit": 0.00831581,
+   "qty": 74369.10093511555,
+   "pnl": 2.0021,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.6269361084220604
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-04T21:00",
+   "exitDate": "2026-12-04T22:00",
+   "entry": 0.008259,
+   "exit": 0.00726047,
+   "qty": 74889.72922292748,
+   "pnl": 73.0692,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 12.090204625257305
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-04T23:00",
+   "exitDate": "2026-12-04T23:00",
+   "entry": 0.007161,
+   "exit": 0.00693808,
+   "qty": 106788.8777061965,
+   "pnl": 21.532,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 3.112973048456913
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-04T23:00",
+   "exitDate": "2026-12-05T00:00",
+   "entry": 0.007077,
+   "exit": 0.00753981,
+   "qty": 114141.91116325483,
+   "pnl": 50.3415,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 6.539635438745228
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-05T00:00",
+   "exitDate": "2026-12-05T02:00",
+   "entry": 0.007389,
+   "exit": 0.00749222,
+   "qty": 122942.83558384319,
+   "pnl": -15.4328,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.3969413993774493
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-05T03:00",
+   "exitDate": "2026-12-05T08:00",
+   "entry": 0.007642,
+   "exit": 0.0079249,
+   "qty": 114838.61631928847,
+   "pnl": 29.7989,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 3.701910494634908
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-05T09:00",
+   "exitDate": "2026-12-05T11:00",
+   "entry": 0.007819,
+   "exit": 0.0078383,
+   "qty": 119841.62259353964,
+   "pnl": -5.0773,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.24683463358485813
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-05T11:00",
+   "exitDate": "2026-12-05T12:00",
+   "entry": 0.007682,
+   "exit": 0.007338,
+   "qty": 120676.73566932585,
+   "pnl": 38.7378,
+   "reason": "milestone",
+   "explain": "Badge: the account reached 504 USD, twice the grant; everything closed and the profit was locked in the award.",
+   "strategyId": "trailing",
+   "retPct": 4.478000520697734
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-05T13:00",
+   "exitDate": "2026-12-05T13:00",
+   "entry": 0.007191,
+   "exit": 0.0073954,
+   "qty": 69529.03810747521,
+   "pnl": -15.7163,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.842441941315532
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-05T14:00",
+   "exitDate": "2026-12-05T15:00",
+   "entry": 0.007543,
+   "exit": 0.0075165299999999996,
+   "qty": 62116.95426127313,
+   "pnl": -3.0666,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.3509213840647063
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-05T16:00",
+   "exitDate": "2026-12-05T17:00",
+   "entry": 0.007366,
+   "exit": 0.00753033,
+   "qty": 62776.32262220167,
+   "pnl": -11.7062,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.2309258756448624
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-05T17:00",
+   "exitDate": "2026-12-05T18:00",
+   "entry": 0.007681,
+   "exit": 0.00754369,
+   "qty": 57157.3185240825,
+   "pnl": -9.1499,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.7876578570498736
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-05T19:00",
+   "exitDate": "2026-12-05T22:00",
+   "entry": 0.007415,
+   "exit": 0.007443,
+   "qty": 56740.310703394876,
+   "pnl": -2.8714,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 422 USD with an account of 208 USD, more than its own money, so it closed everything at the end of the day (loss cut).",
+   "strategyId": "trailing",
+   "retPct": -0.37761294672959966
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-05T23:00",
+   "exitDate": "2026-12-06T06:00",
+   "entry": 0.007492,
+   "exit": 0.0074728799999999995,
+   "qty": 55394.371914200885,
+   "pnl": -2.297,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.25520555258944366
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-06T07:00",
+   "exitDate": "2026-12-06T10:00",
+   "entry": 0.007323,
+   "exit": 0.00750355,
+   "qty": 56031.84316811021,
+   "pnl": -11.3391,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.4655195957940856
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-06T11:00",
+   "exitDate": "2026-12-06T13:00",
+   "entry": 0.007606,
+   "exit": 0.00758443,
+   "qty": 50971.507005503045,
+   "pnl": -2.268,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.28359190113068644
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-06T14:00",
+   "exitDate": "2026-12-06T17:00",
+   "entry": 0.007629,
+   "exit": 0.00752235,
+   "qty": 50224.50958728306,
+   "pnl": -6.4768,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.3979551710578186
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-06T20:00",
+   "exitDate": "2026-12-06T22:00",
+   "entry": 0.007525,
+   "exit": 0.00732835,
+   "qty": 49193.772965276665,
+   "pnl": -10.7473,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.6132890365448413
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-06T23:00",
+   "exitDate": "2026-12-07T03:00",
+   "entry": 0.007475,
+   "exit": 0.00732932,
+   "qty": 46642.42830454312,
+   "pnl": -7.8268,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.948896321070226
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-07T04:00",
+   "exitDate": "2026-12-07T06:00",
+   "entry": 0.007183,
+   "exit": 0.0073748,
+   "qty": 46355.81906967962,
+   "pnl": -9.9156,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.670193512459962
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-07T07:00",
+   "exitDate": "2026-12-07T13:00",
+   "entry": 0.007325,
+   "exit": 0.0072872499999999995,
+   "qty": 42747.44753200026,
+   "pnl": 0.6981,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.5153583617747537
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-07T13:00",
+   "exitDate": "2026-12-07T21:00",
+   "entry": 0.007433,
+   "exit": 0.00777649,
+   "qty": 42323.110938829035,
+   "pnl": 13.5722,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 4.621148930445296
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-07T22:00",
+   "exitDate": "2026-12-07T22:00",
+   "entry": 0.007831,
+   "exit": 0.007861,
+   "qty": 43632.994078113756,
+   "pnl": 0.3021,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 343 USD with an account of 172 USD, more than its own money, so it closed everything at the end of the day (profit taken).",
+   "strategyId": "trailing",
+   "retPct": 0.3830928361639785
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-08T00:00",
+   "exitDate": "2026-12-08T02:00",
+   "entry": 0.007746,
+   "exit": 0.00792894,
+   "qty": 44186.589695838244,
+   "pnl": -9.126,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.361735089078243
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-08T03:00",
+   "exitDate": "2026-12-08T05:00",
+   "entry": 0.007829,
+   "exit": 0.00790628,
+   "qty": 41387.308979702655,
+   "pnl": -4.1662,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.9870992463916206
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-08T07:00",
+   "exitDate": "2026-12-08T10:00",
+   "entry": 0.007967,
+   "exit": 0.00778813,
+   "qty": 39626.553382196355,
+   "pnl": -8.0332,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.2451361867704356
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-08T12:00",
+   "exitDate": "2026-12-08T14:00",
+   "entry": 0.007878,
+   "exit": 0.007666879999999999,
+   "qty": 38030.74964476018,
+   "pnl": -8.9341,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 3.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -2.6798679867986896
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-08T16:00",
+   "exitDate": "2026-12-08T19:00",
+   "entry": 0.007524,
+   "exit": 0.00754,
+   "qty": 37443.59337185297,
+   "pnl": -1.4287,
+   "reason": "owner-close",
+   "explain": "Closed by the owner.",
+   "strategyId": "trailing",
+   "retPct": -0.21265284423177544
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-08T21:00",
+   "exitDate": "2026-12-08T22:00",
+   "entry": 0.007603,
+   "exit": 0.007575,
+   "qty": 36683.14130731115,
+   "pnl": -1.8652,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 278 USD with an account of 138 USD, more than its own money, so it closed everything at the end of the day (loss cut).",
+   "strategyId": "trailing",
+   "retPct": -0.3682756806523746
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-09T00:00",
+   "exitDate": "2026-12-09T12:00",
+   "entry": 0.007493,
+   "exit": 0.007416,
+   "qty": 36722.02378825797,
+   "pnl": 2.0093,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 3.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 1.0276257840651226
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-09T13:00",
+   "exitDate": "2026-12-09T18:00",
+   "entry": 0.007268,
+   "exit": 0.0073032,
+   "qty": 38424.64232508992,
+   "pnl": -2.2047,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.48431480462300946
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-09T19:00",
+   "exitDate": "2026-12-09T20:00",
+   "entry": 0.007339,
+   "exit": 0.007272600000000001,
+   "qty": 37455.673652043486,
+   "pnl": 1.6613,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.9047554162692428
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-09T21:00",
+   "exitDate": "2026-12-09T22:00",
+   "entry": 0.007257,
+   "exit": 0.0073134,
+   "qty": 38338.54849112462,
+   "pnl": -3.0117,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.777180653162457
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-10T00:00",
+   "exitDate": "2026-12-10T02:00",
+   "entry": 0.007404,
+   "exit": 0.0073032,
+   "qty": 36762.1458291605,
+   "pnl": 2.9023,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 1.3614262560777912
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-10T04:00",
+   "exitDate": "2026-12-10T06:00",
+   "entry": 0.007432,
+   "exit": 0.00750618,
+   "qty": 37407.79432820927,
+   "pnl": -3.6157,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.9981162540366073
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-10T07:00",
+   "exitDate": "2026-12-10T08:00",
+   "entry": 0.007581,
+   "exit": 0.007446039999999999,
+   "qty": 35718.94152684472,
+   "pnl": -5.6344,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.7802400738688884
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-10T10:00",
+   "exitDate": "2026-12-10T21:00",
+   "entry": 0.007383,
+   "exit": 0.006954360000000001,
+   "qty": 35148.84927115601,
+   "pnl": 14.325,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 5.805770012190159
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-10T22:00",
+   "exitDate": "2026-12-10T22:00",
+   "entry": 0.006885,
+   "exit": 0.006908,
+   "qty": 41865.286116581825,
+   "pnl": -1.8367,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 289 USD with an account of 143 USD, more than its own money, so it closed everything at the end of the day (loss cut).",
+   "strategyId": "trailing",
+   "retPct": -0.3340595497458354
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-10T23:00",
+   "exitDate": "2026-12-11T09:00",
+   "entry": 0.006863,
+   "exit": 0.0061200000000000004,
+   "qty": 41466.05300937937,
+   "pnl": 29.9885,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 10.826169313711198
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-11T11:00",
+   "exitDate": "2026-12-11T11:00",
+   "entry": 0.006598,
+   "exit": 0.00661368,
+   "qty": 52226.7203962543,
+   "pnl": -1.8357,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.23764777205215193
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-11T12:00",
+   "exitDate": "2026-12-11T15:00",
+   "entry": 0.006778,
+   "exit": 0.0065178,
+   "qty": 50304.21750210913,
+   "pnl": 12.0628,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 3.838890528179406
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-11T16:00",
+   "exitDate": "2026-12-11T17:00",
+   "entry": 0.006482,
+   "exit": 0.0065025,
+   "qty": 56327.49327021713,
+   "pnl": -2.2782,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.31626041345262923
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-11T18:00",
+   "exitDate": "2026-12-11T21:00",
+   "entry": 0.006513,
+   "exit": 0.00653106,
+   "qty": 55355.282972795765,
+   "pnl": -2.0712,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.27729157070475186
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-11T22:00",
+   "exitDate": "2026-12-11T22:00",
+   "entry": 0.006492,
+   "exit": 0.006504,
+   "qty": 54898.48292303632,
+   "pnl": -1.706,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 357 USD with an account of 177 USD, more than its own money, so it closed everything at the end of the day (loss cut).",
+   "strategyId": "trailing",
+   "retPct": -0.1848428835489857
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-12T00:00",
+   "exitDate": "2026-12-12T04:00",
+   "entry": 0.006491,
+   "exit": 0.00637296,
+   "qty": 54382.57484775777,
+   "pnl": 5.3933,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 1.8185179479279001
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-12T06:00",
+   "exitDate": "2026-12-12T13:00",
+   "entry": 0.006349,
+   "exit": 0.0063189,
+   "qty": 57307.90962781027,
+   "pnl": 0.6286,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.47409040793825463
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-12T14:00",
+   "exitDate": "2026-12-12T16:00",
+   "entry": 0.006268,
+   "exit": 0.00631686,
+   "qty": 58260.34852657938,
+   "pnl": -3.9644,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.7795149968091719
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-12T18:00",
+   "exitDate": "2026-12-12T20:00",
+   "entry": 0.006344,
+   "exit": 0.007706719999999999,
+   "qty": 56314.16469781992,
+   "pnl": 75.5643,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 21.48045397225724
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-12T21:00",
+   "exitDate": "2026-12-12T22:00",
+   "entry": 0.007035,
+   "exit": 0.00730688,
+   "qty": 72264.52639392816,
+   "pnl": 18.118,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 3.86467661691543
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-12T23:00",
+   "exitDate": "2026-12-13T00:00",
+   "entry": 0.007241,
+   "exit": 0.0071902599999999995,
+   "qty": 75210.92861234758,
+   "pnl": -5.4209,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.7007319431017844
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-13T00:00",
+   "exitDate": "2026-12-13T01:00",
+   "entry": 0.007262,
+   "exit": 0.007260819999999999,
+   "qty": 73493.81309164179,
+   "pnl": -1.6997,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.016248967226673017
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-13T02:00",
+   "exitDate": "2026-12-13T03:00",
+   "entry": 0.007141,
+   "exit": 0.00715596,
+   "qty": 74266.064101555,
+   "pnl": -0.4593,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.20949446856184384
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-13T04:00",
+   "exitDate": "2026-12-13T05:00",
+   "entry": 0.007082,
+   "exit": 0.0071785,
+   "qty": 74748.81650444133,
+   "pnl": 5.6053,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 1.3626094323637483
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-13T07:00",
+   "exitDate": "2026-12-13T08:00",
+   "entry": 0.006949,
+   "exit": 0.006844319999999999,
+   "qty": 77794.40836787253,
+   "pnl": -9.7375,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.5064037991078028
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-13T09:00",
+   "exitDate": "2026-12-13T12:00",
+   "entry": 0.006779,
+   "exit": 0.00679728,
+   "qty": 76873.57362549445,
+   "pnl": -3.0068,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.2696562914884071
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-13T13:00",
+   "exitDate": "2026-12-13T14:00",
+   "entry": 0.006865,
+   "exit": 0.0067767,
+   "qty": 75031.99950091577,
+   "pnl": -8.1797,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.2862345229424532
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-13T15:00",
+   "exitDate": "2026-12-13T17:00",
+   "entry": 0.006709,
+   "exit": 0.00672078,
+   "qty": 74339.99384884861,
+   "pnl": -2.3783,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.17558503502757006
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-13T18:00",
+   "exitDate": "2026-12-13T22:00",
+   "entry": 0.006788,
+   "exit": 0.006829,
+   "qty": 72776.98838689725,
+   "pnl": 1.4982,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 497 USD with an account of 249 USD, more than its own money, so it closed everything at the end of the day (profit taken).",
+   "strategyId": "trailing",
+   "retPct": 0.6040070713023038
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-14T00:00",
+   "exitDate": "2026-12-14T01:00",
+   "entry": 0.006771,
+   "exit": 0.00686664,
+   "qty": 73397.51173049153,
+   "pnl": -8.5498,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.4124944616747959
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T02:00",
+   "exitDate": "2026-12-14T07:00",
+   "entry": 0.006881,
+   "exit": 0.00759794,
+   "qty": 69735.41105597634,
+   "pnl": 48.4725,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 10.419125127161744
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T08:00",
+   "exitDate": "2026-12-14T09:00",
+   "entry": 0.00746,
+   "exit": 0.007426439999999999,
+   "qty": 77312.89352466195,
+   "pnl": -4.3102,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.449865951742634
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T11:00",
+   "exitDate": "2026-12-14T11:00",
+   "entry": 0.007374,
+   "exit": 0.0073049199999999995,
+   "qty": 77042.0903741306,
+   "pnl": -7.0192,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.9368049905072007
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T12:00",
+   "exitDate": "2026-12-14T14:00",
+   "entry": 0.007213,
+   "exit": 0.007310799999999999,
+   "qty": 76811.107967771,
+   "pnl": 5.8064,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 1.355885207264662
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T15:00",
+   "exitDate": "2026-12-14T16:00",
+   "entry": 0.007332,
+   "exit": 0.00750582,
+   "qty": 77153.32159580967,
+   "pnl": 11.7253,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 2.3707037643207807
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T17:00",
+   "exitDate": "2026-12-14T19:00",
+   "entry": 0.007413,
+   "exit": 0.00737744,
+   "qty": 79463.28403078344,
+   "pnl": -4.6205,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.4796978281397579
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T21:00",
+   "exitDate": "2026-12-14T22:00",
+   "entry": 0.007337,
+   "exit": 0.007258860000000001,
+   "qty": 79031.2326207458,
+   "pnl": -7.8773,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.0650129480714088
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-14T23:00",
+   "exitDate": "2026-12-15T01:00",
+   "entry": 0.007253,
+   "exit": 0.00730786,
+   "qty": 77770.57335289304,
+   "pnl": 2.5827,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.7563766717220588
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T02:00",
+   "exitDate": "2026-12-15T03:00",
+   "entry": 0.007326,
+   "exit": 0.00775278,
+   "qty": 77699.93970131375,
+   "pnl": 31.4399,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 5.8255528255528155
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T04:00",
+   "exitDate": "2026-12-15T05:00",
+   "entry": 0.007531,
+   "exit": 0.0076636000000000004,
+   "qty": 83932.48270205522,
+   "pnl": 9.2535,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 1.7607223476298062
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T06:00",
+   "exitDate": "2026-12-15T06:00",
+   "entry": 0.00772,
+   "exit": 0.00774984,
+   "qty": 84263.3095157926,
+   "pnl": 0.522,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.38652849740932194
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T07:00",
+   "exitDate": "2026-12-15T07:00",
+   "entry": 0.007821,
+   "exit": 0.00778022,
+   "qty": 83308.67166938905,
+   "pnl": -5.3836,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.5214166986318824
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T08:00",
+   "exitDate": "2026-12-15T10:00",
+   "entry": 0.007675,
+   "exit": 0.00786842,
+   "qty": 83495.42466349655,
+   "pnl": 14.2038,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 2.5201302931595837
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T11:00",
+   "exitDate": "2026-12-15T13:00",
+   "entry": 0.007633,
+   "exit": 0.00767144,
+   "qty": 87677.23837168531,
+   "pnl": 1.3953,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.5036027774138585
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T14:00",
+   "exitDate": "2026-12-15T16:00",
+   "entry": 0.007597,
+   "exit": 0.0076293,
+   "qty": 88448.24958603844,
+   "pnl": 0.8173,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.4251678294063588
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T17:00",
+   "exitDate": "2026-12-15T18:00",
+   "entry": 0.007443,
+   "exit": 0.0074029199999999995,
+   "qty": 90499.88989224462,
+   "pnl": -5.6145,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.5384925433293053
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-15T20:00",
+   "exitDate": "2026-12-15T22:00",
+   "entry": 0.007435,
+   "exit": 0.00733432,
+   "qty": 89085.70221446475,
+   "pnl": -10.908,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.3541358439811635
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-15T23:00",
+   "exitDate": "2026-12-16T03:00",
+   "entry": 0.007262,
+   "exit": 0.00718386,
+   "qty": 88198.94571212237,
+   "pnl": 4.9499,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 1.076012117873859
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-16T04:00",
+   "exitDate": "2026-12-16T05:00",
+   "entry": 0.007163,
+   "exit": 0.0072828,
+   "qty": 90808.59224637758,
+   "pnl": -12.8783,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.672483596258556
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-16T07:00",
+   "exitDate": "2026-12-16T08:00",
+   "entry": 0.007315,
+   "exit": 0.00734706,
+   "qty": 85393.36988934432,
+   "pnl": 0.8229,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.4382775119617266
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-16T10:00",
+   "exitDate": "2026-12-16T11:00",
+   "entry": 0.007297,
+   "exit": 0.00742968,
+   "qty": 85829.09522037172,
+   "pnl": -13.2589,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.818281485542017
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-16T12:00",
+   "exitDate": "2026-12-16T14:00",
+   "entry": 0.007504,
+   "exit": 0.00737646,
+   "qty": 79933.2313299252,
+   "pnl": -11.977,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.699626865671655
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-16T15:00",
+   "exitDate": "2026-12-16T17:00",
+   "entry": 0.007303,
+   "exit": 0.00712368,
+   "qty": 78852.34073451669,
+   "pnl": 12.4095,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 2.455429275640142
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-16T17:00",
+   "exitDate": "2026-12-16T18:00",
+   "entry": 0.007052,
+   "exit": 0.0071247,
+   "qty": 85173.42016467928,
+   "pnl": -7.9656,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.0309132161089085
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-16T20:00",
+   "exitDate": "2026-12-16T22:00",
+   "entry": 0.007163,
+   "exit": 0.007178,
+   "qty": 81640.70747904057,
+   "pnl": -3.0094,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 586 USD with an account of 290 USD, more than its own money, so it closed everything at the end of the day (loss cut).",
+   "strategyId": "trailing",
+   "retPct": -0.20940946530783044
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-17T00:00",
+   "exitDate": "2026-12-17T01:00",
+   "entry": 0.00714,
+   "exit": 0.0072267,
+   "qty": 81063.98812593745,
+   "pnl": -8.7849,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.2142857142857233
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "short",
+   "entryDate": "2026-12-17T03:00",
+   "exitDate": "2026-12-17T04:00",
+   "entry": 0.007223,
+   "exit": 0.00733074,
+   "qty": 77700.1411607046,
+   "pnl": -10.0646,
+   "reason": "grid",
+   "explain": "Trailing buy-back: after selling short at 0.01 the price fell to 0.01, then rose 2.0% from there, so it bought back at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.4916239789561025
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-17T05:00",
+   "exitDate": "2026-12-17T08:00",
+   "entry": 0.007389,
+   "exit": 0.00731276,
+   "qty": 73231.00855202573,
+   "pnl": -7.2098,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.0318040330220546
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-17T08:00",
+   "exitDate": "2026-12-17T12:00",
+   "entry": 0.007386,
+   "exit": 0.0073794,
+   "qty": 71305.88139220144,
+   "pnl": -2.0419,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.0893582453289965
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-17T14:00",
+   "exitDate": "2026-12-17T19:00",
+   "entry": 0.007266,
+   "exit": 0.00833196,
+   "qty": 71913.97505248988,
+   "pnl": 74.9792,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 14.670520231213867
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-17T20:00",
+   "exitDate": "2026-12-17T20:00",
+   "entry": 0.008389,
+   "exit": 0.0082761,
+   "qty": 80153.58477266999,
+   "pnl": -11.0578,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.3458099892716735
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T00:00",
+   "exitDate": "2026-12-18T00:00",
+   "entry": 0.00802,
+   "exit": 0.00800464,
+   "qty": 81080.34589961647,
+   "pnl": -3.2276,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.1915211970074715
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T01:00",
+   "exitDate": "2026-12-18T02:00",
+   "entry": 0.008041,
+   "exit": 0.00806442,
+   "qty": 80073.8243934096,
+   "pnl": -0.0278,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.29125730630519264
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T03:00",
+   "exitDate": "2026-12-18T07:00",
+   "entry": 0.008049,
+   "exit": 0.00855932,
+   "qty": 79984.58361842325,
+   "pnl": 38.85,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 6.340166480308107
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T08:00",
+   "exitDate": "2026-12-18T09:00",
+   "entry": 0.008566,
+   "exit": 0.00851424,
+   "qty": 84219.42685608953,
+   "pnl": -6.5009,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.6042493579267005
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T10:00",
+   "exitDate": "2026-12-18T10:00",
+   "entry": 0.008403,
+   "exit": 0.00828786,
+   "qty": 84299.85835306412,
+   "pnl": -11.8337,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.3702249196715588
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T12:00",
+   "exitDate": "2026-12-18T13:00",
+   "entry": 0.008126,
+   "exit": 0.00801052,
+   "qty": 84258.22761771988,
+   "pnl": -11.8084,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.4211174009352567
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T13:00",
+   "exitDate": "2026-12-18T14:00",
+   "entry": 0.008091,
+   "exit": 0.0083202,
+   "qty": 81710.35710525789,
+   "pnl": 16.7472,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 2.8327771598072093
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T15:00",
+   "exitDate": "2026-12-18T17:00",
+   "entry": 0.008352,
+   "exit": 0.008667119999999999,
+   "qty": 83164.77471703282,
+   "pnl": 24.1096,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 3.772988505747099
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T17:00",
+   "exitDate": "2026-12-18T18:00",
+   "entry": 0.008754,
+   "exit": 0.00864752,
+   "qty": 84849.11474540149,
+   "pnl": -11.2317,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.216358236234849
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T19:00",
+   "exitDate": "2026-12-18T20:00",
+   "entry": 0.008683,
+   "exit": 0.00874356,
+   "qty": 82952.04234549194,
+   "pnl": 2.8577,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.6974547967292244
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T21:00",
+   "exitDate": "2026-12-18T22:00",
+   "entry": 0.00878,
+   "exit": 0.009084,
+   "qty": 82684.9586183903,
+   "pnl": 22.9264,
+   "reason": "day-end",
+   "explain": "Day-end rule: it held 751 USD with an account of 387 USD, more than its own money, so it closed everything at the end of the day (profit taken).",
+   "strategyId": "trailing",
+   "retPct": 3.4624145785877136
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-18T23:00",
+   "exitDate": "2026-12-19T00:00",
+   "entry": 0.00905,
+   "exit": 0.008881739999999999,
+   "qty": 85283.9131038582,
+   "pnl": -16.6096,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -1.8592265193370316
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-19T00:00",
+   "exitDate": "2026-12-19T04:00",
+   "entry": 0.008971,
+   "exit": 0.00929334,
+   "qty": 82330.16534840758,
+   "pnl": 24.3192,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 3.59313342994092
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-19T05:00",
+   "exitDate": "2026-12-19T06:00",
+   "entry": 0.009198,
+   "exit": 0.0091336,
+   "qty": 85573.79303710652,
+   "pnl": -7.87,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.7001522070015143
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-19T07:00",
+   "exitDate": "2026-12-19T10:00",
+   "entry": 0.008888,
+   "exit": 0.00896308,
+   "qty": 86786.07981818318,
+   "pnl": 4.1921,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": 0.8447344734473505
+  },
+  {
+   "symbol": "MON@1h",
+   "side": "long",
+   "entryDate": "2026-12-19T11:00",
+   "exitDate": "2026-12-19T14:00",
+   "entry": 0.008895,
+   "exit": 0.008823919999999999,
+   "qty": 87653.31943000789,
+   "pnl": -8.5662,
+   "reason": "grid",
+   "explain": "Trailing sell: after buying at 0.01 the price reached 0.01, then fell 2.0% from there, so it sold at 0.01.",
+   "strategyId": "trailing",
+   "retPct": -0.7991006183249105
+  }
+ ],
+ "equityCurve": [
+  {
+   "d": "2026-12-02T10:00",
+   "equity": 311.39
+  },
+  {
+   "d": "2026-12-02T11:00",
+   "equity": 324.68
+  },
+  {
+   "d": "2026-12-02T12:00",
+   "equity": 347.98
+  },
+  {
+   "d": "2026-12-02T13:00",
+   "equity": 355.14
+  },
+  {
+   "d": "2026-12-02T14:00",
+   "equity": 350.71
+  },
+  {
+   "d": "2026-12-02T15:00",
+   "equity": 336.05
+  },
+  {
+   "d": "2026-12-02T16:00",
+   "equity": 318.55
+  },
+  {
+   "d": "2026-12-02T17:00",
+   "equity": 320.1
+  },
+  {
+   "d": "2026-12-02T18:00",
+   "equity": 311.82
+  },
+  {
+   "d": "2026-12-02T19:00",
+   "equity": 303.29
+  },
+  {
+   "d": "2026-12-02T20:00",
+   "equity": 301.88
+  },
+  {
+   "d": "2026-12-02T21:00",
+   "equity": 297.03
+  },
+  {
+   "d": "2026-12-02T22:00",
+   "equity": 293.61
+  },
+  {
+   "d": "2026-12-02T23:00",
+   "equity": 293.14
+  },
+  {
+   "d": "2026-12-03T00:00",
+   "equity": 290.16
+  },
+  {
+   "d": "2026-12-03T01:00",
+   "equity": 278.65
+  },
+  {
+   "d": "2026-12-03T02:00",
+   "equity": 282.99
+  },
+  {
+   "d": "2026-12-03T03:00",
+   "equity": 288.37
+  },
+  {
+   "d": "2026-12-03T04:00",
+   "equity": 298.39
+  },
+  {
+   "d": "2026-12-03T05:00",
+   "equity": 307.31
+  },
+  {
+   "d": "2026-12-03T06:00",
+   "equity": 303.57
+  },
+  {
+   "d": "2026-12-03T07:00",
+   "equity": 299.46
+  },
+  {
+   "d": "2026-12-03T08:00",
+   "equity": 284.79
+  },
+  {
+   "d": "2026-12-03T09:00",
+   "equity": 293.39
+  },
+  {
+   "d": "2026-12-03T10:00",
+   "equity": 302.94
+  },
+  {
+   "d": "2026-12-03T11:00",
+   "equity": 308.93
+  },
+  {
+   "d": "2026-12-03T12:00",
+   "equity": 317.75
+  },
+  {
+   "d": "2026-12-03T13:00",
+   "equity": 312.58
+  },
+  {
+   "d": "2026-12-03T14:00",
+   "equity": 329.36
+  },
+  {
+   "d": "2026-12-03T15:00",
+   "equity": 344.13
+  },
+  {
+   "d": "2026-12-03T16:00",
+   "equity": 332.04
+  },
+  {
+   "d": "2026-12-03T17:00",
+   "equity": 333.55
+  },
+  {
+   "d": "2026-12-03T18:00",
+   "equity": 346.41
+  },
+  {
+   "d": "2026-12-03T19:00",
+   "equity": 350.23
+  },
+  {
+   "d": "2026-12-03T20:00",
+   "equity": 335.52
+  },
+  {
+   "d": "2026-12-03T21:00",
+   "equity": 337.12
+  },
+  {
+   "d": "2026-12-03T22:00",
+   "equity": 337.81
+  },
+  {
+   "d": "2026-12-03T23:00",
+   "equity": 337.81
+  },
+  {
+   "d": "2026-12-04T00:00",
+   "equity": 337.81
+  },
+  {
+   "d": "2026-12-04T01:00",
+   "equity": 332.69
+  },
+  {
+   "d": "2026-12-04T02:00",
+   "equity": 352.52
+  },
+  {
+   "d": "2026-12-04T03:00",
+   "equity": 335.14
+  },
+  {
+   "d": "2026-12-04T04:00",
+   "equity": 328.68
+  },
+  {
+   "d": "2026-12-04T05:00",
+   "equity": 313.65
+  },
+  {
+   "d": "2026-12-04T06:00",
+   "equity": 314.17
+  },
+  {
+   "d": "2026-12-04T07:00",
+   "equity": 316.93
+  },
+  {
+   "d": "2026-12-04T08:00",
+   "equity": 321.03
+  },
+  {
+   "d": "2026-12-04T09:00",
+   "equity": 322.45
+  },
+  {
+   "d": "2026-12-04T10:00",
+   "equity": 310.95
+  },
+  {
+   "d": "2026-12-04T11:00",
+   "equity": 312.66
+  },
+  {
+   "d": "2026-12-04T12:00",
+   "equity": 305.98
+  },
+  {
+   "d": "2026-12-04T13:00",
+   "equity": 318.32
+  },
+  {
+   "d": "2026-12-04T14:00",
+   "equity": 322.38
+  },
+  {
+   "d": "2026-12-04T15:00",
+   "equity": 315.26
+  },
+  {
+   "d": "2026-12-04T16:00",
+   "equity": 316.18
+  },
+  {
+   "d": "2026-12-04T17:00",
+   "equity": 306.59
+  },
+  {
+   "d": "2026-12-04T18:00",
+   "equity": 313.5
+  },
+  {
+   "d": "2026-12-04T19:00",
+   "equity": 314.08
+  },
+  {
+   "d": "2026-12-04T20:00",
+   "equity": 309.27
+  },
+  {
+   "d": "2026-12-04T21:00",
+   "equity": 317
+  },
+  {
+   "d": "2026-12-04T22:00",
+   "equity": 382.35
+  },
+  {
+   "d": "2026-12-04T23:00",
+   "equity": 469.68
+  },
+  {
+   "d": "2026-12-05T00:00",
+   "equity": 462.94
+  },
+  {
+   "d": "2026-12-05T01:00",
+   "equity": 453.73
+  },
+  {
+   "d": "2026-12-05T02:00",
+   "equity": 438.8
+  },
+  {
+   "d": "2026-12-05T03:00",
+   "equity": 465.72
+  },
+  {
+   "d": "2026-12-05T04:00",
+   "equity": 484.54
+  },
+  {
+   "d": "2026-12-05T05:00",
+   "equity": 479.94
+  },
+  {
+   "d": "2026-12-05T06:00",
+   "equity": 474.18
+  },
+  {
+   "d": "2026-12-05T07:00",
+   "equity": 476.24
+  },
+  {
+   "d": "2026-12-05T08:00",
+   "equity": 468.55
+  },
+  {
+   "d": "2026-12-05T09:00",
+   "equity": 465.76
+  },
+  {
+   "d": "2026-12-05T10:00",
+   "equity": 466.61
+  },
+  {
+   "d": "2026-12-05T11:00",
+   "equity": 452.16
+  },
+  {
+   "d": "2026-12-05T12:00",
+   "equity": 250
+  },
+  {
+   "d": "2026-12-05T13:00",
+   "equity": 234.28
+  },
+  {
+   "d": "2026-12-05T14:00",
+   "equity": 234.12
+  },
+  {
+   "d": "2026-12-05T15:00",
+   "equity": 231.21
+  },
+  {
+   "d": "2026-12-05T16:00",
+   "equity": 221.75
+  },
+  {
+   "d": "2026-12-05T17:00",
+   "equity": 221.54
+  },
+  {
+   "d": "2026-12-05T18:00",
+   "equity": 210.36
+  },
+  {
+   "d": "2026-12-05T19:00",
+   "equity": 207.33
+  },
+  {
+   "d": "2026-12-05T20:00",
+   "equity": 206.77
+  },
+  {
+   "d": "2026-12-05T21:00",
+   "equity": 203.42
+  },
+  {
+   "d": "2026-12-05T22:00",
+   "equity": 207.5
+  },
+  {
+   "d": "2026-12-05T23:00",
+   "equity": 208.71
+  },
+  {
+   "d": "2026-12-06T00:00",
+   "equity": 202.89
+  },
+  {
+   "d": "2026-12-06T01:00",
+   "equity": 207.98
+  },
+  {
+   "d": "2026-12-06T02:00",
+   "equity": 210.25
+  },
+  {
+   "d": "2026-12-06T03:00",
+   "equity": 213.12
+  },
+  {
+   "d": "2026-12-06T04:00",
+   "equity": 213.34
+  },
+  {
+   "d": "2026-12-06T05:00",
+   "equity": 209.35
+  },
+  {
+   "d": "2026-12-06T06:00",
+   "equity": 205.17
+  },
+  {
+   "d": "2026-12-06T07:00",
+   "equity": 202.96
+  },
+  {
+   "d": "2026-12-06T08:00",
+   "equity": 205.49
+  },
+  {
+   "d": "2026-12-06T09:00",
+   "equity": 199.89
+  },
+  {
+   "d": "2026-12-06T10:00",
+   "equity": 193.85
+  },
+  {
+   "d": "2026-12-06T11:00",
+   "equity": 191.37
+  },
+  {
+   "d": "2026-12-06T12:00",
+   "equity": 198.4
+  },
+  {
+   "d": "2026-12-06T13:00",
+   "equity": 191.57
+  },
+  {
+   "d": "2026-12-06T14:00",
+   "equity": 191.92
+  },
+  {
+   "d": "2026-12-06T15:00",
+   "equity": 194.42
+  },
+  {
+   "d": "2026-12-06T16:00",
+   "equity": 188.59
+  },
+  {
+   "d": "2026-12-06T17:00",
+   "equity": 185.08
+  },
+  {
+   "d": "2026-12-06T18:00",
+   "equity": 185.08
+  },
+  {
+   "d": "2026-12-06T19:00",
+   "equity": 185.08
+  },
+  {
+   "d": "2026-12-06T20:00",
+   "equity": 184.3
+  },
+  {
+   "d": "2026-12-06T21:00",
+   "equity": 176.52
+  },
+  {
+   "d": "2026-12-06T22:00",
+   "equity": 174.32
+  },
+  {
+   "d": "2026-12-06T23:00",
+   "equity": 172.08
+  },
+  {
+   "d": "2026-12-07T00:00",
+   "equity": 170.63
+  },
+  {
+   "d": "2026-12-07T01:00",
+   "equity": 175.15
+  },
+  {
+   "d": "2026-12-07T02:00",
+   "equity": 168.94
+  },
+  {
+   "d": "2026-12-07T03:00",
+   "equity": 166.48
+  },
+  {
+   "d": "2026-12-07T04:00",
+   "equity": 161.01
+  },
+  {
+   "d": "2026-12-07T05:00",
+   "equity": 161.99
+  },
+  {
+   "d": "2026-12-07T06:00",
+   "equity": 156.57
+  },
+  {
+   "d": "2026-12-07T07:00",
+   "equity": 158.27
+  },
+  {
+   "d": "2026-12-07T08:00",
+   "equity": 152.24
+  },
+  {
+   "d": "2026-12-07T09:00",
+   "equity": 154.51
+  },
+  {
+   "d": "2026-12-07T10:00",
+   "equity": 156.95
+  },
+  {
+   "d": "2026-12-07T11:00",
+   "equity": 159.95
+  },
+  {
+   "d": "2026-12-07T12:00",
+   "equity": 165.38
+  },
+  {
+   "d": "2026-12-07T13:00",
+   "equity": 157.58
+  },
+  {
+   "d": "2026-12-07T14:00",
+   "equity": 159.95
+  },
+  {
+   "d": "2026-12-07T15:00",
+   "equity": 163.07
+  },
+  {
+   "d": "2026-12-07T16:00",
+   "equity": 160.91
+  },
+  {
+   "d": "2026-12-07T17:00",
+   "equity": 162.52
+  },
+  {
+   "d": "2026-12-07T18:00",
+   "equity": 170.47
+  },
+  {
+   "d": "2026-12-07T19:00",
+   "equity": 169.79
+  },
+  {
+   "d": "2026-12-07T20:00",
+   "equity": 176.05
+  },
+  {
+   "d": "2026-12-07T21:00",
+   "equity": 170.83
+  },
+  {
+   "d": "2026-12-07T22:00",
+   "equity": 171.13
+  },
+  {
+   "d": "2026-12-07T23:00",
+   "equity": 171.13
+  },
+  {
+   "d": "2026-12-08T00:00",
+   "equity": 170.22
+  },
+  {
+   "d": "2026-12-08T01:00",
+   "equity": 169.17
+  },
+  {
+   "d": "2026-12-08T02:00",
+   "equity": 162.02
+  },
+  {
+   "d": "2026-12-08T03:00",
+   "equity": 160.01
+  },
+  {
+   "d": "2026-12-08T04:00",
+   "equity": 165.97
+  },
+  {
+   "d": "2026-12-08T05:00",
+   "equity": 157.86
+  },
+  {
+   "d": "2026-12-08T06:00",
+   "equity": 157.86
+  },
+  {
+   "d": "2026-12-08T07:00",
+   "equity": 157.89
+  },
+  {
+   "d": "2026-12-08T08:00",
+   "equity": 154.28
+  },
+  {
+   "d": "2026-12-08T09:00",
+   "equity": 151.93
+  },
+  {
+   "d": "2026-12-08T10:00",
+   "equity": 149.81
+  },
+  {
+   "d": "2026-12-08T11:00",
+   "equity": 149.81
+  },
+  {
+   "d": "2026-12-08T12:00",
+   "equity": 147.97
+  },
+  {
+   "d": "2026-12-08T13:00",
+   "equity": 143.59
+  },
+  {
+   "d": "2026-12-08T14:00",
+   "equity": 140.87
+  },
+  {
+   "d": "2026-12-08T15:00",
+   "equity": 140.87
+  },
+  {
+   "d": "2026-12-08T16:00",
+   "equity": 141.52
+  },
+  {
+   "d": "2026-12-08T17:00",
+   "equity": 142.23
+  },
+  {
+   "d": "2026-12-08T18:00",
+   "equity": 139.88
+  },
+  {
+   "d": "2026-12-08T19:00",
+   "equity": 139.45
+  },
+  {
+   "d": "2026-12-08T20:00",
+   "equity": 139.45
+  },
+  {
+   "d": "2026-12-08T21:00",
+   "equity": 137.74
+  },
+  {
+   "d": "2026-12-08T22:00",
+   "equity": 137.58
+  },
+  {
+   "d": "2026-12-08T23:00",
+   "equity": 137.58
+  },
+  {
+   "d": "2026-12-09T00:00",
+   "equity": 132.29
+  },
+  {
+   "d": "2026-12-09T01:00",
+   "equity": 132.77
+  },
+  {
+   "d": "2026-12-09T02:00",
+   "equity": 139.09
+  },
+  {
+   "d": "2026-12-09T03:00",
+   "equity": 136.34
+  },
+  {
+   "d": "2026-12-09T04:00",
+   "equity": 138
+  },
+  {
+   "d": "2026-12-09T05:00",
+   "equity": 139.91
+  },
+  {
+   "d": "2026-12-09T06:00",
+   "equity": 144.61
+  },
+  {
+   "d": "2026-12-09T07:00",
+   "equity": 143.26
+  },
+  {
+   "d": "2026-12-09T08:00",
+   "equity": 143
+  },
+  {
+   "d": "2026-12-09T09:00",
+   "equity": 143.26
+  },
+  {
+   "d": "2026-12-09T10:00",
+   "equity": 144.55
+  },
+  {
+   "d": "2026-12-09T11:00",
+   "equity": 146.54
+  },
+  {
+   "d": "2026-12-09T12:00",
+   "equity": 139.63
+  },
+  {
+   "d": "2026-12-09T13:00",
+   "equity": 138.97
+  },
+  {
+   "d": "2026-12-09T14:00",
+   "equity": 133.98
+  },
+  {
+   "d": "2026-12-09T15:00",
+   "equity": 137.4
+  },
+  {
+   "d": "2026-12-09T16:00",
+   "equity": 138.37
+  },
+  {
+   "d": "2026-12-09T17:00",
+   "equity": 141.83
+  },
+  {
+   "d": "2026-12-09T18:00",
+   "equity": 137.44
+  },
+  {
+   "d": "2026-12-09T19:00",
+   "equity": 141.18
+  },
+  {
+   "d": "2026-12-09T20:00",
+   "equity": 139.11
+  },
+  {
+   "d": "2026-12-09T21:00",
+   "equity": 138.41
+  },
+  {
+   "d": "2026-12-09T22:00",
+   "equity": 136.1
+  },
+  {
+   "d": "2026-12-09T23:00",
+   "equity": 136.1
+  },
+  {
+   "d": "2026-12-10T00:00",
+   "equity": 138.57
+  },
+  {
+   "d": "2026-12-10T01:00",
+   "equity": 143.86
+  },
+  {
+   "d": "2026-12-10T02:00",
+   "equity": 139.01
+  },
+  {
+   "d": "2026-12-10T03:00",
+   "equity": 139.01
+  },
+  {
+   "d": "2026-12-10T04:00",
+   "equity": 140.5
+  },
+  {
+   "d": "2026-12-10T05:00",
+   "equity": 139.12
+  },
+  {
+   "d": "2026-12-10T06:00",
+   "equity": 135.4
+  },
+  {
+   "d": "2026-12-10T07:00",
+   "equity": 131.26
+  },
+  {
+   "d": "2026-12-10T08:00",
+   "equity": 129.76
+  },
+  {
+   "d": "2026-12-10T09:00",
+   "equity": 129.76
+  },
+  {
+   "d": "2026-12-10T10:00",
+   "equity": 132.66
+  },
+  {
+   "d": "2026-12-10T11:00",
+   "equity": 133.57
+  },
+  {
+   "d": "2026-12-10T12:00",
+   "equity": 133.47
+  },
+  {
+   "d": "2026-12-10T13:00",
+   "equity": 133.83
+  },
+  {
+   "d": "2026-12-10T14:00",
+   "equity": 134.32
+  },
+  {
+   "d": "2026-12-10T15:00",
+   "equity": 137.94
+  },
+  {
+   "d": "2026-12-10T16:00",
+   "equity": 139.78
+  },
+  {
+   "d": "2026-12-10T17:00",
+   "equity": 142.38
+  },
+  {
+   "d": "2026-12-10T18:00",
+   "equity": 144.98
+  },
+  {
+   "d": "2026-12-10T19:00",
+   "equity": 147.17
+  },
+  {
+   "d": "2026-12-10T20:00",
+   "equity": 146.61
+  },
+  {
+   "d": "2026-12-10T21:00",
+   "equity": 144.12
+  },
+  {
+   "d": "2026-12-10T22:00",
+   "equity": 142.28
+  },
+  {
+   "d": "2026-12-10T23:00",
+   "equity": 143.34
+  },
+  {
+   "d": "2026-12-11T00:00",
+   "equity": 143.84
+  },
+  {
+   "d": "2026-12-11T01:00",
+   "equity": 144.51
+  },
+  {
+   "d": "2026-12-11T02:00",
+   "equity": 151.44
+  },
+  {
+   "d": "2026-12-11T03:00",
+   "equity": 153.64
+  },
+  {
+   "d": "2026-12-11T04:00",
+   "equity": 155.84
+  },
+  {
+   "d": "2026-12-11T05:00",
+   "equity": 157.13
+  },
+  {
+   "d": "2026-12-11T06:00",
+   "equity": 163.47
+  },
+  {
+   "d": "2026-12-11T07:00",
+   "equity": 170.15
+  },
+  {
+   "d": "2026-12-11T08:00",
+   "equity": 175.55
+  },
+  {
+   "d": "2026-12-11T09:00",
+   "equity": 172.31
+  },
+  {
+   "d": "2026-12-11T10:00",
+   "equity": 172.31
+  },
+  {
+   "d": "2026-12-11T11:00",
+   "equity": 170.47
+  },
+  {
+   "d": "2026-12-11T12:00",
+   "equity": 172.91
+  },
+  {
+   "d": "2026-12-11T13:00",
+   "equity": 175.93
+  },
+  {
+   "d": "2026-12-11T14:00",
+   "equity": 188.41
+  },
+  {
+   "d": "2026-12-11T15:00",
+   "equity": 182.54
+  },
+  {
+   "d": "2026-12-11T16:00",
+   "equity": 184.85
+  },
+  {
+   "d": "2026-12-11T17:00",
+   "equity": 180.27
+  },
+  {
+   "d": "2026-12-11T18:00",
+   "equity": 181.57
+  },
+  {
+   "d": "2026-12-11T19:00",
+   "equity": 182.63
+  },
+  {
+   "d": "2026-12-11T20:00",
+   "equity": 180.92
+  },
+  {
+   "d": "2026-12-11T21:00",
+   "equity": 178.21
+  },
+  {
+   "d": "2026-12-11T22:00",
+   "equity": 176.51
+  },
+  {
+   "d": "2026-12-11T23:00",
+   "equity": 176.51
+  },
+  {
+   "d": "2026-12-12T00:00",
+   "equity": 178.62
+  },
+  {
+   "d": "2026-12-12T01:00",
+   "equity": 182.43
+  },
+  {
+   "d": "2026-12-12T02:00",
+   "equity": 187
+  },
+  {
+   "d": "2026-12-12T03:00",
+   "equity": 185.54
+  },
+  {
+   "d": "2026-12-12T04:00",
+   "equity": 181.92
+  },
+  {
+   "d": "2026-12-12T05:00",
+   "equity": 181.92
+  },
+  {
+   "d": "2026-12-12T06:00",
+   "equity": 184.35
+  },
+  {
+   "d": "2026-12-12T07:00",
+   "equity": 186.76
+  },
+  {
+   "d": "2026-12-12T08:00",
+   "equity": 187.8
+  },
+  {
+   "d": "2026-12-12T09:00",
+   "equity": 189.52
+  },
+  {
+   "d": "2026-12-12T10:00",
+   "equity": 187.92
+  },
+  {
+   "d": "2026-12-12T11:00",
+   "equity": 187.3
+  },
+  {
+   "d": "2026-12-12T12:00",
+   "equity": 185.06
+  },
+  {
+   "d": "2026-12-12T13:00",
+   "equity": 182.58
+  },
+  {
+   "d": "2026-12-12T14:00",
+   "equity": 185.45
+  },
+  {
+   "d": "2026-12-12T15:00",
+   "equity": 183.07
+  },
+  {
+   "d": "2026-12-12T16:00",
+   "equity": 178.62
+  },
+  {
+   "d": "2026-12-12T17:00",
+   "equity": 178.62
+  },
+  {
+   "d": "2026-12-12T18:00",
+   "equity": 202.36
+  },
+  {
+   "d": "2026-12-12T19:00",
+   "equity": 241.61
+  },
+  {
+   "d": "2026-12-12T20:00",
+   "equity": 254.18
+  },
+  {
+   "d": "2026-12-12T21:00",
+   "equity": 271.07
+  },
+  {
+   "d": "2026-12-12T22:00",
+   "equity": 272.29
+  },
+  {
+   "d": "2026-12-12T23:00",
+   "equity": 273.9
+  },
+  {
+   "d": "2026-12-13T00:00",
+   "equity": 271.63
+  },
+  {
+   "d": "2026-12-13T01:00",
+   "equity": 265.16
+  },
+  {
+   "d": "2026-12-13T02:00",
+   "equity": 272.62
+  },
+  {
+   "d": "2026-12-13T03:00",
+   "equity": 264.69
+  },
+  {
+   "d": "2026-12-13T04:00",
+   "equity": 275.84
+  },
+  {
+   "d": "2026-12-13T05:00",
+   "equity": 270.29
+  },
+  {
+   "d": "2026-12-13T06:00",
+   "equity": 270.29
+  },
+  {
+   "d": "2026-12-13T07:00",
+   "equity": 268.79
+  },
+  {
+   "d": "2026-12-13T08:00",
+   "equity": 260.54
+  },
+  {
+   "d": "2026-12-13T09:00",
+   "equity": 259.73
+  },
+  {
+   "d": "2026-12-13T10:00",
+   "equity": 257.05
+  },
+  {
+   "d": "2026-12-13T11:00",
+   "equity": 265.74
+  },
+  {
+   "d": "2026-12-13T12:00",
+   "equity": 257.56
+  },
+  {
+   "d": "2026-12-13T13:00",
+   "equity": 252.93
+  },
+  {
+   "d": "2026-12-13T14:00",
+   "equity": 249.37
+  },
+  {
+   "d": "2026-12-13T15:00",
+   "equity": 249.37
+  },
+  {
+   "d": "2026-12-13T16:00",
+   "equity": 254.65
+  },
+  {
+   "d": "2026-12-13T17:00",
+   "equity": 247
+  },
+  {
+   "d": "2026-12-13T18:00",
+   "equity": 252.37
+  },
+  {
+   "d": "2026-12-13T19:00",
+   "equity": 252.66
+  },
+  {
+   "d": "2026-12-13T20:00",
+   "equity": 249.3
+  },
+  {
+   "d": "2026-12-13T21:00",
+   "equity": 251.84
+  },
+  {
+   "d": "2026-12-13T22:00",
+   "equity": 248.47
+  },
+  {
+   "d": "2026-12-13T23:00",
+   "equity": 248.47
+  },
+  {
+   "d": "2026-12-14T00:00",
+   "equity": 242.64
+  },
+  {
+   "d": "2026-12-14T01:00",
+   "equity": 239.93
+  },
+  {
+   "d": "2026-12-14T02:00",
+   "equity": 244.01
+  },
+  {
+   "d": "2026-12-14T03:00",
+   "equity": 247.77
+  },
+  {
+   "d": "2026-12-14T04:00",
+   "equity": 250.97
+  },
+  {
+   "d": "2026-12-14T05:00",
+   "equity": 263.72
+  },
+  {
+   "d": "2026-12-14T06:00",
+   "equity": 291.68
+  },
+  {
+   "d": "2026-12-14T07:00",
+   "equity": 288.37
+  },
+  {
+   "d": "2026-12-14T08:00",
+   "equity": 290.53
+  },
+  {
+   "d": "2026-12-14T09:00",
+   "equity": 284.05
+  },
+  {
+   "d": "2026-12-14T10:00",
+   "equity": 284.05
+  },
+  {
+   "d": "2026-12-14T11:00",
+   "equity": 277.04
+  },
+  {
+   "d": "2026-12-14T12:00",
+   "equity": 283
+  },
+  {
+   "d": "2026-12-14T13:00",
+   "equity": 291.6
+  },
+  {
+   "d": "2026-12-14T14:00",
+   "equity": 282.83
+  },
+  {
+   "d": "2026-12-14T15:00",
+   "equity": 299.29
+  },
+  {
+   "d": "2026-12-14T16:00",
+   "equity": 294.55
+  },
+  {
+   "d": "2026-12-14T17:00",
+   "equity": 295.53
+  },
+  {
+   "d": "2026-12-14T18:00",
+   "equity": 297.83
+  },
+  {
+   "d": "2026-12-14T19:00",
+   "equity": 289.91
+  },
+  {
+   "d": "2026-12-14T20:00",
+   "equity": 289.91
+  },
+  {
+   "d": "2026-12-14T21:00",
+   "equity": 288.83
+  },
+  {
+   "d": "2026-12-14T22:00",
+   "equity": 282.03
+  },
+  {
+   "d": "2026-12-14T23:00",
+   "equity": 282.67
+  },
+  {
+   "d": "2026-12-15T00:00",
+   "equity": 289.82
+  },
+  {
+   "d": "2026-12-15T01:00",
+   "equity": 284.6
+  },
+  {
+   "d": "2026-12-15T02:00",
+   "equity": 318.27
+  },
+  {
+   "d": "2026-12-15T03:00",
+   "equity": 316.03
+  },
+  {
+   "d": "2026-12-15T04:00",
+   "equity": 336.18
+  },
+  {
+   "d": "2026-12-15T05:00",
+   "equity": 325.27
+  },
+  {
+   "d": "2026-12-15T06:00",
+   "equity": 325.8
+  },
+  {
+   "d": "2026-12-15T07:00",
+   "equity": 320.41
+  },
+  {
+   "d": "2026-12-15T08:00",
+   "equity": 330.97
+  },
+  {
+   "d": "2026-12-15T09:00",
+   "equity": 339.56
+  },
+  {
+   "d": "2026-12-15T10:00",
+   "equity": 334.6
+  },
+  {
+   "d": "2026-12-15T11:00",
+   "equity": 335.64
+  },
+  {
+   "d": "2026-12-15T12:00",
+   "equity": 344.67
+  },
+  {
+   "d": "2026-12-15T13:00",
+   "equity": 335.98
+  },
+  {
+   "d": "2026-12-15T14:00",
+   "equity": 341.76
+  },
+  {
+   "d": "2026-12-15T15:00",
+   "equity": 348.73
+  },
+  {
+   "d": "2026-12-15T16:00",
+   "equity": 336.78
+  },
+  {
+   "d": "2026-12-15T17:00",
+   "equity": 338.6
+  },
+  {
+   "d": "2026-12-15T18:00",
+   "equity": 331.16
+  },
+  {
+   "d": "2026-12-15T19:00",
+   "equity": 331.16
+  },
+  {
+   "d": "2026-12-15T20:00",
+   "equity": 331.44
+  },
+  {
+   "d": "2026-12-15T21:00",
+   "equity": 323.68
+  },
+  {
+   "d": "2026-12-15T22:00",
+   "equity": 320.23
+  },
+  {
+   "d": "2026-12-15T23:00",
+   "equity": 319.34
+  },
+  {
+   "d": "2026-12-16T00:00",
+   "equity": 327.28
+  },
+  {
+   "d": "2026-12-16T01:00",
+   "equity": 332.85
+  },
+  {
+   "d": "2026-12-16T02:00",
+   "equity": 337.35
+  },
+  {
+   "d": "2026-12-16T03:00",
+   "equity": 325.22
+  },
+  {
+   "d": "2026-12-16T04:00",
+   "equity": 321.58
+  },
+  {
+   "d": "2026-12-16T05:00",
+   "equity": 312.34
+  },
+  {
+   "d": "2026-12-16T06:00",
+   "equity": 312.34
+  },
+  {
+   "d": "2026-12-16T07:00",
+   "equity": 318.71
+  },
+  {
+   "d": "2026-12-16T08:00",
+   "equity": 313.16
+  },
+  {
+   "d": "2026-12-16T09:00",
+   "equity": 313.16
+  },
+  {
+   "d": "2026-12-16T10:00",
+   "equity": 307.27
+  },
+  {
+   "d": "2026-12-16T11:00",
+   "equity": 299.91
+  },
+  {
+   "d": "2026-12-16T12:00",
+   "equity": 295.25
+  },
+  {
+   "d": "2026-12-16T13:00",
+   "equity": 290.76
+  },
+  {
+   "d": "2026-12-16T14:00",
+   "equity": 287.92
+  },
+  {
+   "d": "2026-12-16T15:00",
+   "equity": 290.27
+  },
+  {
+   "d": "2026-12-16T16:00",
+   "equity": 303.21
+  },
+  {
+   "d": "2026-12-16T17:00",
+   "equity": 301.36
+  },
+  {
+   "d": "2026-12-16T18:00",
+   "equity": 292.38
+  },
+  {
+   "d": "2026-12-16T19:00",
+   "equity": 292.38
+  },
+  {
+   "d": "2026-12-16T20:00",
+   "equity": 291.73
+  },
+  {
+   "d": "2026-12-16T21:00",
+   "equity": 294.92
+  },
+  {
+   "d": "2026-12-16T22:00",
+   "equity": 289.39
+  },
+  {
+   "d": "2026-12-16T23:00",
+   "equity": 289.39
+  },
+  {
+   "d": "2026-12-17T00:00",
+   "equity": 289.5
+  },
+  {
+   "d": "2026-12-17T01:00",
+   "equity": 280.62
+  },
+  {
+   "d": "2026-12-17T02:00",
+   "equity": 280.62
+  },
+  {
+   "d": "2026-12-17T03:00",
+   "equity": 277.92
+  },
+  {
+   "d": "2026-12-17T04:00",
+   "equity": 270.56
+  },
+  {
+   "d": "2026-12-17T05:00",
+   "equity": 267.09
+  },
+  {
+   "d": "2026-12-17T06:00",
+   "equity": 267.23
+  },
+  {
+   "d": "2026-12-17T07:00",
+   "equity": 268.47
+  },
+  {
+   "d": "2026-12-17T08:00",
+   "equity": 264.39
+  },
+  {
+   "d": "2026-12-17T09:00",
+   "equity": 260.04
+  },
+  {
+   "d": "2026-12-17T10:00",
+   "equity": 268.16
+  },
+  {
+   "d": "2026-12-17T11:00",
+   "equity": 268.94
+  },
+  {
+   "d": "2026-12-17T12:00",
+   "equity": 261.26
+  },
+  {
+   "d": "2026-12-17T13:00",
+   "equity": 261.26
+  },
+  {
+   "d": "2026-12-17T14:00",
+   "equity": 276.15
+  },
+  {
+   "d": "2026-12-17T15:00",
+   "equity": 276.79
+  },
+  {
+   "d": "2026-12-17T16:00",
+   "equity": 293.26
+  },
+  {
+   "d": "2026-12-17T17:00",
+   "equity": 323.52
+  },
+  {
+   "d": "2026-12-17T18:00",
+   "equity": 342.72
+  },
+  {
+   "d": "2026-12-17T19:00",
+   "equity": 336.21
+  },
+  {
+   "d": "2026-12-17T20:00",
+   "equity": 325.15
+  },
+  {
+   "d": "2026-12-17T21:00",
+   "equity": 325.15
+  },
+  {
+   "d": "2026-12-17T22:00",
+   "equity": 325.15
+  },
+  {
+   "d": "2026-12-17T23:00",
+   "equity": 325.15
+  },
+  {
+   "d": "2026-12-18T00:00",
+   "equity": 321.92
+  },
+  {
+   "d": "2026-12-18T01:00",
+   "equity": 327.79
+  },
+  {
+   "d": "2026-12-18T02:00",
+   "equity": 321.89
+  },
+  {
+   "d": "2026-12-18T03:00",
+   "equity": 322.7
+  },
+  {
+   "d": "2026-12-18T04:00",
+   "equity": 329.65
+  },
+  {
+   "d": "2026-12-18T05:00",
+   "equity": 335.48
+  },
+  {
+   "d": "2026-12-18T06:00",
+   "equity": 362.82
+  },
+  {
+   "d": "2026-12-18T07:00",
+   "equity": 360.7
+  },
+  {
+   "d": "2026-12-18T08:00",
+   "equity": 356.18
+  },
+  {
+   "d": "2026-12-18T09:00",
+   "equity": 354.19
+  },
+  {
+   "d": "2026-12-18T10:00",
+   "equity": 342.36
+  },
+  {
+   "d": "2026-12-18T11:00",
+   "equity": 342.36
+  },
+  {
+   "d": "2026-12-18T12:00",
+   "equity": 340.95
+  },
+  {
+   "d": "2026-12-18T13:00",
+   "equity": 332.27
+  },
+  {
+   "d": "2026-12-18T14:00",
+   "equity": 347.28
+  },
+  {
+   "d": "2026-12-18T15:00",
+   "equity": 356.07
+  },
+  {
+   "d": "2026-12-18T16:00",
+   "equity": 372.95
+  },
+  {
+   "d": "2026-12-18T17:00",
+   "equity": 371.12
+  },
+  {
+   "d": "2026-12-18T18:00",
+   "equity": 360.14
+  },
+  {
+   "d": "2026-12-18T19:00",
+   "equity": 362.78
+  },
+  {
+   "d": "2026-12-18T20:00",
+   "equity": 362.98
+  },
+  {
+   "d": "2026-12-18T21:00",
+   "equity": 370
+  },
+  {
+   "d": "2026-12-18T22:00",
+   "equity": 385.89
+  },
+  {
+   "d": "2026-12-18T23:00",
+   "equity": 385.7
+  },
+  {
+   "d": "2026-12-19T00:00",
+   "equity": 368.19
+  },
+  {
+   "d": "2026-12-19T01:00",
+   "equity": 375.68
+  },
+  {
+   "d": "2026-12-19T02:00",
+   "equity": 385.63
+  },
+  {
+   "d": "2026-12-19T03:00",
+   "equity": 397.89
+  },
+  {
+   "d": "2026-12-19T04:00",
+   "equity": 393.56
+  },
+  {
+   "d": "2026-12-19T05:00",
+   "equity": 398.78
+  },
+  {
+   "d": "2026-12-19T06:00",
+   "equity": 385.68
+  },
+  {
+   "d": "2026-12-19T07:00",
+   "equity": 390.41
+  },
+  {
+   "d": "2026-12-19T08:00",
+   "equity": 397.35
+  },
+  {
+   "d": "2026-12-19T09:00",
+   "equity": 401.16
+  },
+  {
+   "d": "2026-12-19T10:00",
+   "equity": 389.84
+  },
+  {
+   "d": "2026-12-19T11:00",
+   "equity": 388.57
+  },
+  {
+   "d": "2026-12-19T12:00",
+   "equity": 395.22
+  },
+  {
+   "d": "2026-12-19T13:00",
+   "equity": 391
+  },
+  {
+   "d": "2026-12-19T14:00",
+   "equity": 381.25
+  }
+ ],
+ "log": [
+  {
+   "d": "2026-12-02T22:00",
+   "msg": "Day-end rule: held 592 USD with an account of 294 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-03T22:00",
+   "msg": "Day-end rule: held 675 USD with an account of 339 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-05T12:00",
+   "msg": "Milestone: $502.25 is twice the grant. Badge 1 (1 in a row); $252.25 delivered to the bank ($250.00 paid the loan, now repaid); back to $250.00."
+  },
+  {
+   "d": "2026-12-05T22:00",
+   "msg": "Day-end rule: held 422 USD with an account of 208 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-07T22:00",
+   "msg": "Day-end rule: held 343 USD with an account of 172 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-08T19:00",
+   "msg": "The owner closed the position."
+  },
+  {
+   "d": "2026-12-08T22:00",
+   "msg": "Day-end rule: held 278 USD with an account of 138 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-09T16:00",
+   "msg": "Lesson of the week: copied Evil Catalina's trailing buy / trailing sell and tested 9 versions on the last 14 days. Best: a 1% bounce and a 2% trail, only with the trend."
+  },
+  {
+   "d": "2026-12-10T22:00",
+   "msg": "Day-end rule: held 289 USD with an account of 143 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-11T22:00",
+   "msg": "Day-end rule: held 357 USD with an account of 177 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-13T22:00",
+   "msg": "Day-end rule: held 497 USD with an account of 249 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-16T16:00",
+   "msg": "Lesson of the week: copied Evil Catalina's trailing buy / trailing sell and tested 9 versions on the last 14 days. Best: a 1% bounce and a 2% trail, only with the trend."
+  },
+  {
+   "d": "2026-12-16T22:00",
+   "msg": "Day-end rule: held 586 USD with an account of 290 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  },
+  {
+   "d": "2026-12-18T22:00",
+   "msg": "Day-end rule: held 751 USD with an account of 387 USD, more than its own money, so it closed everything (profit taken). It starts again tomorrow."
+  }
+ ],
+ "accountant": {
+  "startGrant": 250,
+  "grant": 250,
+  "badges": 1,
+  "streak": 1,
+  "bestStreak": 1,
+  "saves": 0,
+  "award": 0,
+  "debt": 0,
+  "repaid": 250,
+  "interestPaid": 0,
+  "hiredAt": "2026-11-23T19:13",
+  "nextInterestAt": "2026-12-21T19:13",
+  "index": 306.37047734544956,
+  "lastEquity": 381.24680533625326,
+  "events": [
+   {
+    "d": "2026-11-23T19:13",
+    "kind": "hired",
+    "badges": 0,
+    "msg": "The Good of Trailing Bulls's account, started on 2026-11-23 19:13 with a 250 USD loan; hired by the owner on 2026-11-27 18:01."
+   },
+   {
+    "d": "2026-11-30T19:13",
+    "kind": "strike",
+    "badges": 0,
+    "msg": "Weekly check: only 1 trade closed (5 needed). Strike 1 of 3."
+   },
+   {
+    "d": "2026-12-05T12:00",
+    "kind": "milestone",
+    "amount": 252.25,
+    "equity": 502.25,
+    "badges": 1,
+    "msg": "Milestone: $502.25 is twice the grant. Badge 1 (1 in a row); $252.25 delivered to the bank ($250.00 paid the loan, now repaid); back to $250.00."
+   },
+   {
+    "d": "2026-12-07T19:13",
+    "kind": "active",
+    "badges": 1,
+    "msg": "Weekly check: 39 trades closed. Strikes cleared."
+   },
+   {
+    "d": "2026-12-02T16:00",
+    "kind": "active",
+    "badges": 1,
+    "msg": "Evil Catalina and Angel Catalina joined their forces: The Good of Trailing Bulls keeps Evil Catalina's account and trades Angel Catalina's improved engine."
+   }
+  ],
+  "months": {
+   "2026-12": {
+    "badges": 1,
+    "saves": 0,
+    "interest": 0,
+    "repaid": 250,
+    "indexStart": 100,
+    "indexEnd": 306.37047734544956,
+    "trades": 125,
+    "wins": 50,
+    "pnl": 383.61588055838274
+   }
+  },
+  "daily": {
+   "2026-12-02": 117.4425,
+   "2026-12-03": 135.123,
+   "2026-12-04": 152.94,
+   "2026-12-05": 166.751,
+   "2026-12-06": 140.0871,
+   "2026-12-07": 137.5226,
+   "2026-12-08": 110.5599,
+   "2026-12-09": 109.368,
+   "2026-12-10": 114.3397,
+   "2026-12-11": 141.844,
+   "2026-12-12": 218.8122,
+   "2026-12-13": 199.6732,
+   "2026-12-14": 226.6378,
+   "2026-12-15": 257.3413,
+   "2026-12-16": 232.5571,
+   "2026-12-17": 261.29,
+   "2026-12-18": 310.1039,
+   "2026-12-19": 306.3705
+  },
+  "weekTrades": 41,
+  "strikes": 0,
+  "returned": 2.2508927570488595,
+  "delivered": 252.25089275704886
+ },
+ "side": "both",
+ "persona": {
+  "name": "The Good of Trailing Bulls",
+  "recruit": 1,
+  "slot": "evil-crypto-bull-1"
+ },
+ "playbook": [],
+ "fundingPaid": 0.1182,
+ "fired": null,
+ "checked": {
+  "at": "2026-12-19T16:36",
+  "markets": 1,
+  "withStrategy": 1,
+  "newBars": 0,
+  "by": "GitHub"
+ },
+ "evil": {
+  "kind": "trailing",
+  "sym": "MON",
+  "since": "2026-11-23T19:13",
+  "recruit": 1
+ }
+}

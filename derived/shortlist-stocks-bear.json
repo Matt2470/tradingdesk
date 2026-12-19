@@ -1,0 +1,3848 @@
+{
+ "pickedAt": "2026-12-18T19:06:00.539Z",
+ "testShare": 0.3,
+ "maxStrategies": 6,
+ "charts": 729,
+ "chosen": [
+  "ma_cross_short",
+  "bollinger_dip_short_adx",
+  "bollinger_dip_short",
+  "supertrend_short",
+  "ema_pullback_short",
+  "rsi2_dip_short"
+ ],
+ "candidates": [
+  {
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "side": "short",
+   "pickPass": 57,
+   "pickTested": 729,
+   "pickMedianPF": 1.7668872193933516,
+   "testTrades": 696,
+   "testPF": 1.0649226238456628,
+   "testAvgPct": 0.07934269722002207,
+   "chosen": true,
+   "why": "Passed on 57 of 729 charts in the older data and still made money in the newer data (profit factor 1.06 over 696 trades).",
+   "charts": [
+    {
+     "key": "XAU@30m",
+     "testTrades": 10,
+     "testPF": 0.8018882313891799,
+     "testAvgPct": -0.04160017805864849,
+     "testBars": 865
+    },
+    {
+     "key": "NVDA@15m",
+     "testTrades": 16,
+     "testPF": 1.9333038552417854,
+     "testAvgPct": 0.23471574871392098,
+     "testBars": 1728
+    },
+    {
+     "key": "NVDA@30m",
+     "testTrades": 9,
+     "testPF": 9.233293770502787,
+     "testAvgPct": 1.6927330140466652,
+     "testBars": 865
+    },
+    {
+     "key": "AMD@30m",
+     "testTrades": 7,
+     "testPF": 0.2915621287993688,
+     "testAvgPct": -0.5398756042583968,
+     "testBars": 865
+    },
+    {
+     "key": "INTC@4h",
+     "testTrades": 4,
+     "testPF": 0.3751101070608507,
+     "testAvgPct": -0.9696047267988845,
+     "testBars": 562
+    },
+    {
+     "key": "NBIS@15m",
+     "testTrades": 17,
+     "testPF": 0.6000910860024481,
+     "testAvgPct": -0.23012545979608492,
+     "testBars": 1728
+    },
+    {
+     "key": "NBIS@30m",
+     "testTrades": 10,
+     "testPF": 0.5691570930578754,
+     "testAvgPct": -0.44301119110451187,
+     "testBars": 865
+    },
+    {
+     "key": "NBIS@1h",
+     "testTrades": 19,
+     "testPF": 1.279642171918585,
+     "testAvgPct": 0.3242131367280216,
+     "testBars": 1384
+    },
+    {
+     "key": "NBIS@4h",
+     "testTrades": 3,
+     "testPF": 0.3464569472966713,
+     "testAvgPct": -2.1759377749152624,
+     "testBars": 346
+    },
+    {
+     "key": "IREN@15m",
+     "testTrades": 16,
+     "testPF": 0.7089924140914957,
+     "testAvgPct": -0.15870697582414128,
+     "testBars": 1247
+    },
+    {
+     "key": "MSFT@1h",
+     "testTrades": 31,
+     "testPF": 1.8730112686856228,
+     "testAvgPct": 0.17675132267087917,
+     "testBars": 2628
+    },
+    {
+     "key": "MSFT@4h",
+     "testTrades": 7,
+     "testPF": 2.3722885430013823,
+     "testAvgPct": 0.48643552693067044,
+     "testBars": 657
+    },
+    {
+     "key": "AMZN@4h",
+     "testTrades": 8,
+     "testPF": 0.041809430419824295,
+     "testAvgPct": -0.7074356808677128,
+     "testBars": 657
+    },
+    {
+     "key": "MU@5m",
+     "testTrades": 17,
+     "testPF": 0.8070675783322624,
+     "testAvgPct": -0.03592145961916272,
+     "testBars": 1728
+    },
+    {
+     "key": "RKLB@4h",
+     "testTrades": 4,
+     "testPF": 3.7507608288212366,
+     "testAvgPct": 2.7741412182713807,
+     "testBars": 366
+    },
+    {
+     "key": "EWY@4h",
+     "testTrades": 5,
+     "testPF": 0.1393716041204328,
+     "testAvgPct": -1.398552553865442,
+     "testBars": 417
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 16,
+     "testPF": 2.3580441675637127,
+     "testAvgPct": 2.556639428904875,
+     "testBars": 1283
+    },
+    {
+     "key": "US100@4h",
+     "testTrades": 4,
+     "testPF": 0.46363894260140753,
+     "testAvgPct": -0.22377826829196257,
+     "testBars": 383
+    },
+    {
+     "key": "BRENTOIL@4h",
+     "testTrades": 5,
+     "testPF": 1.475291523946579,
+     "testAvgPct": 0.38157221734021696,
+     "testBars": 485
+    },
+    {
+     "key": "CBRS@1h",
+     "testTrades": 18,
+     "testPF": 1.5684162398745831,
+     "testAvgPct": 0.4784251152847956,
+     "testBars": 1570
+    },
+    {
+     "key": "BTC@15m",
+     "testTrades": 17,
+     "testPF": 1.4256971558801563,
+     "testAvgPct": 0.19466010809900489,
+     "testBars": 1728
+    },
+    {
+     "key": "BTC@30m",
+     "testTrades": 7,
+     "testPF": 0.9748428145757044,
+     "testAvgPct": -0.015239259671192051,
+     "testBars": 865
+    },
+    {
+     "key": "ETH@15m",
+     "testTrades": 19,
+     "testPF": 0.8157327135382803,
+     "testAvgPct": -0.08790003401220656,
+     "testBars": 1728
+    },
+    {
+     "key": "ETH@30m",
+     "testTrades": 9,
+     "testPF": 0.1791392181892606,
+     "testAvgPct": -0.5824757719830144,
+     "testBars": 865
+    },
+    {
+     "key": "ETH@1h",
+     "testTrades": 33,
+     "testPF": 1.5130784678305467,
+     "testAvgPct": 0.25955876751744134,
+     "testBars": 2628
+    },
+    {
+     "key": "NEAR@30m",
+     "testTrades": 12,
+     "testPF": 1.6279841072603336,
+     "testAvgPct": 0.6826848970476337,
+     "testBars": 865
+    },
+    {
+     "key": "HYPE@5m",
+     "testTrades": 19,
+     "testPF": 0.7672246975164932,
+     "testAvgPct": -0.09421957433017795,
+     "testBars": 1728
+    },
+    {
+     "key": "BNB@1h",
+     "testTrades": 34,
+     "testPF": 0.9478966962036884,
+     "testAvgPct": -0.023275845897255235,
+     "testBars": 2628
+    },
+    {
+     "key": "XRP@30m",
+     "testTrades": 8,
+     "testPF": 0.665893569825919,
+     "testAvgPct": -0.22044623122014861,
+     "testBars": 865
+    },
+    {
+     "key": "LINK@30m",
+     "testTrades": 12,
+     "testPF": 1.621378436329876,
+     "testAvgPct": 0.30171700608481683,
+     "testBars": 865
+    },
+    {
+     "key": "XLM@30m",
+     "testTrades": 11,
+     "testPF": 0.6513486722567823,
+     "testAvgPct": -0.24958863095590536,
+     "testBars": 865
+    },
+    {
+     "key": "APT@4h",
+     "testTrades": 8,
+     "testPF": 0.961107350376203,
+     "testAvgPct": -0.10267103928296639,
+     "testBars": 657
+    },
+    {
+     "key": "ARB@4h",
+     "testTrades": 10,
+     "testPF": 1.0188366332763261,
+     "testAvgPct": 0.0683522705425494,
+     "testBars": 657
+    },
+    {
+     "key": "OP@4h",
+     "testTrades": 7,
+     "testPF": 1.3304476933222653,
+     "testAvgPct": 1.3224490824345325,
+     "testBars": 657
+    },
+    {
+     "key": "INJ@4h",
+     "testTrades": 7,
+     "testPF": 0.24524734967716494,
+     "testAvgPct": -3.2391365036947994,
+     "testBars": 657
+    },
+    {
+     "key": "PENDLE@30m",
+     "testTrades": 10,
+     "testPF": 0.5655590727176755,
+     "testAvgPct": -0.4310788093552012,
+     "testBars": 865
+    },
+    {
+     "key": "PENDLE@4h",
+     "testTrades": 6,
+     "testPF": 0.15290693425291077,
+     "testAvgPct": -2.794573098420582,
+     "testBars": 657
+    },
+    {
+     "key": "ENA@4h",
+     "testTrades": 6,
+     "testPF": 1.118665246016006,
+     "testAvgPct": 0.5871080846263009,
+     "testBars": 657
+    },
+    {
+     "key": "ZRO@1h",
+     "testTrades": 32,
+     "testPF": 1.7059719503129613,
+     "testAvgPct": 0.9827347175596268,
+     "testBars": 2628
+    },
+    {
+     "key": "ZRO@4h",
+     "testTrades": 5,
+     "testPF": 1.8949649996712874,
+     "testAvgPct": 4.415226475829373,
+     "testBars": 657
+    },
+    {
+     "key": "STRK@4h",
+     "testTrades": 5,
+     "testPF": 6.227675812755224,
+     "testAvgPct": 5.991169734095005,
+     "testBars": 657
+    },
+    {
+     "key": "JUP@30m",
+     "testTrades": 9,
+     "testPF": 2.0845903405747004,
+     "testAvgPct": 0.620696183936895,
+     "testBars": 865
+    },
+    {
+     "key": "PYTH@4h",
+     "testTrades": 9,
+     "testPF": 0.6064700550438316,
+     "testAvgPct": -1.111162512370563,
+     "testBars": 657
+    },
+    {
+     "key": "TAO@30m",
+     "testTrades": 11,
+     "testPF": 0.9940611416278101,
+     "testAvgPct": -0.00485726864371604,
+     "testBars": 865
+    },
+    {
+     "key": "HYPE@1h",
+     "testTrades": 7,
+     "testPF": 1.8781706675984475,
+     "testAvgPct": 0.9031677777765285,
+     "testBars": 615
+    },
+    {
+     "key": "DYDX@4h",
+     "testTrades": 5,
+     "testPF": 0.7723719932475313,
+     "testAvgPct": -0.6801251520358276,
+     "testBars": 657
+    },
+    {
+     "key": "MORPHO@30m",
+     "testTrades": 9,
+     "testPF": 0.366613421999536,
+     "testAvgPct": -0.6807440226874552,
+     "testBars": 865
+    },
+    {
+     "key": "BERA@4h",
+     "testTrades": 8,
+     "testPF": 0.38839220952750514,
+     "testAvgPct": -2.2459911453777446,
+     "testBars": 657
+    },
+    {
+     "key": "ZEC@30m",
+     "testTrades": 13,
+     "testPF": 0,
+     "testAvgPct": -1.7446938266352658,
+     "testBars": 865
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 33,
+     "testPF": 0.4840203831570601,
+     "testAvgPct": -0.8303457588415809,
+     "testBars": 2628
+    },
+    {
+     "key": "PUMP@15m",
+     "testTrades": 20,
+     "testPF": 0.8180269054900975,
+     "testAvgPct": -0.18963413632001697,
+     "testBars": 1728
+    },
+    {
+     "key": "AVNT@4h",
+     "testTrades": 7,
+     "testPF": 2.4414827602116738,
+     "testAvgPct": 2.6960762881369655,
+     "testBars": 657
+    },
+    {
+     "key": "STBL@4h",
+     "testTrades": 5,
+     "testPF": 0.1410108546986392,
+     "testAvgPct": -2.6541623241179404,
+     "testBars": 657
+    },
+    {
+     "key": "USELESS@1h",
+     "testTrades": 30,
+     "testPF": 0.945434330518691,
+     "testAvgPct": -0.1430076621028885,
+     "testBars": 2628
+    },
+    {
+     "key": "GRAM@1h",
+     "testTrades": 13,
+     "testPF": 8.613629806855423,
+     "testAvgPct": 2.157319120615622,
+     "testBars": 1220
+    },
+    {
+     "key": "RIVER@4h",
+     "testTrades": 9,
+     "testPF": 0,
+     "testAvgPct": -3.5319150133591055,
+     "testBars": 595
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 5,
+     "testPF": 42.55014140975311,
+     "testAvgPct": 3.661207676013695,
+     "testBars": 514
+    }
+   ]
+  },
+  {
+   "id": "bollinger_dip_short_adx",
+   "name": "Upper Bollinger band fade (short), no strong trend",
+   "side": "short",
+   "pickPass": 50,
+   "pickTested": 729,
+   "pickMedianPF": 1.9405365388895492,
+   "testTrades": 433,
+   "testPF": 1.0157063563292101,
+   "testAvgPct": 0.012277474093804643,
+   "chosen": true,
+   "why": "Passed on 50 of 729 charts in the older data and still made money in the newer data (profit factor 1.02 over 433 trades).",
+   "charts": [
+    {
+     "key": "NVDA@30m",
+     "testTrades": 9,
+     "testPF": 0.05422642372203556,
+     "testAvgPct": -0.6519104630836857,
+     "testBars": 865
+    },
+    {
+     "key": "IREN@15m",
+     "testTrades": 15,
+     "testPF": 1.387089582545278,
+     "testAvgPct": 0.10152954837172663,
+     "testBars": 1247
+    },
+    {
+     "key": "IREN@1h",
+     "testTrades": 18,
+     "testPF": 0.5102435672973872,
+     "testAvgPct": -0.7651985526766367,
+     "testBars": 1772
+    },
+    {
+     "key": "GOOGL@1h",
+     "testTrades": 23,
+     "testPF": 1.0431649347910106,
+     "testAvgPct": 0.01136535243150335,
+     "testBars": 2628
+    },
+    {
+     "key": "META@30m",
+     "testTrades": 5,
+     "testPF": 0.7888246240477298,
+     "testAvgPct": -0.055824745912698724,
+     "testBars": 865
+    },
+    {
+     "key": "MRNA@30m",
+     "testTrades": 9,
+     "testPF": 0.18215796368919238,
+     "testAvgPct": -0.3310276606888442,
+     "testBars": 865
+    },
+    {
+     "key": "HOOD@4h",
+     "testTrades": 7,
+     "testPF": 3.964645329283685,
+     "testAvgPct": 1.8802901597394805,
+     "testBars": 657
+    },
+    {
+     "key": "COIN@4h",
+     "testTrades": 4,
+     "testPF": 99,
+     "testAvgPct": 4.942456574403209,
+     "testBars": 657
+    },
+    {
+     "key": "CRCL@4h",
+     "testTrades": 7,
+     "testPF": 12.953065860878818,
+     "testAvgPct": 3.3052604700252313,
+     "testBars": 621
+    },
+    {
+     "key": "BABA@1h",
+     "testTrades": 11,
+     "testPF": 0.2922003704213786,
+     "testAvgPct": -0.22029251797583907,
+     "testBars": 1513
+    },
+    {
+     "key": "US500@1h",
+     "testTrades": 17,
+     "testPF": 0.9014083768001504,
+     "testAvgPct": -0.020229854215025694,
+     "testBars": 1533
+    },
+    {
+     "key": "SPCX@1h",
+     "testTrades": 11,
+     "testPF": 0.0970181682138426,
+     "testAvgPct": -0.5110809066145101,
+     "testBars": 1363
+    },
+    {
+     "key": "BTC@30m",
+     "testTrades": 6,
+     "testPF": 0.36286239862236375,
+     "testAvgPct": -0.5148521963999806,
+     "testBars": 865
+    },
+    {
+     "key": "SOL@15m",
+     "testTrades": 9,
+     "testPF": 0.9082453046990455,
+     "testAvgPct": -0.03925721841685911,
+     "testBars": 1728
+    },
+    {
+     "key": "SOL@30m",
+     "testTrades": 6,
+     "testPF": 1.112224135107056,
+     "testAvgPct": 0.05186195789824629,
+     "testBars": 865
+    },
+    {
+     "key": "ADA@30m",
+     "testTrades": 6,
+     "testPF": 0.6353476240535694,
+     "testAvgPct": -0.15984803027111472,
+     "testBars": 865
+    },
+    {
+     "key": "ADA@1d",
+     "testTrades": 4,
+     "testPF": 0,
+     "testAvgPct": -5.23888788540892,
+     "testBars": 548
+    },
+    {
+     "key": "AAVE@5m",
+     "testTrades": 11,
+     "testPF": 0.3908554868319592,
+     "testAvgPct": -0.11898044375248612,
+     "testBars": 1728
+    },
+    {
+     "key": "ZRO@5m",
+     "testTrades": 10,
+     "testPF": 0,
+     "testAvgPct": -0.7385184884062193,
+     "testBars": 1728
+    },
+    {
+     "key": "HYPE@5m",
+     "testTrades": 9,
+     "testPF": 0.5384847406589383,
+     "testAvgPct": -0.10105762682933456,
+     "testBars": 1728
+    },
+    {
+     "key": "ZEC@1m",
+     "testTrades": 8,
+     "testPF": 0.348342903731836,
+     "testAvgPct": -0.10333541935676978,
+     "testBars": 1296
+    },
+    {
+     "key": "RIVER@5m",
+     "testTrades": 9,
+     "testPF": 0.3448356444679715,
+     "testAvgPct": -0.6129116806213942,
+     "testBars": 1728
+    },
+    {
+     "key": "XRP@30m",
+     "testTrades": 4,
+     "testPF": 0,
+     "testAvgPct": -1.4476314718093821,
+     "testBars": 865
+    },
+    {
+     "key": "DOGE@30m",
+     "testTrades": 3,
+     "testPF": 0,
+     "testAvgPct": -1.2712927864535986,
+     "testBars": 865
+    },
+    {
+     "key": "LINK@30m",
+     "testTrades": 9,
+     "testPF": 0.20243334587288656,
+     "testAvgPct": -0.7168210968336637,
+     "testBars": 865
+    },
+    {
+     "key": "XMR@4h",
+     "testTrades": 1,
+     "testPF": 99,
+     "testAvgPct": 11.822839112535114,
+     "testBars": 658
+    },
+    {
+     "key": "APT@4h",
+     "testTrades": 2,
+     "testPF": 0.5100562699074711,
+     "testAvgPct": -1.4853401556936168,
+     "testBars": 657
+    },
+    {
+     "key": "ARB@30m",
+     "testTrades": 5,
+     "testPF": 0.29065087090073377,
+     "testAvgPct": -1.031349450591092,
+     "testBars": 865
+    },
+    {
+     "key": "OP@4h",
+     "testTrades": 5,
+     "testPF": 31.76386536321339,
+     "testAvgPct": 3.084096778266938,
+     "testBars": 657
+    },
+    {
+     "key": "AAVE@4h",
+     "testTrades": 3,
+     "testPF": 1.6152717150106144,
+     "testAvgPct": 0.6522213042332625,
+     "testBars": 657
+    },
+    {
+     "key": "CRV@30m",
+     "testTrades": 6,
+     "testPF": 1.1129535831636264,
+     "testAvgPct": 0.048889762665482915,
+     "testBars": 865
+    },
+    {
+     "key": "ENA@30m",
+     "testTrades": 4,
+     "testPF": 0,
+     "testAvgPct": -1.5791990857241929,
+     "testBars": 865
+    },
+    {
+     "key": "EIGEN@30m",
+     "testTrades": 13,
+     "testPF": 2.1284216535875884,
+     "testAvgPct": 0.5134502886099991,
+     "testBars": 865
+    },
+    {
+     "key": "ZRO@4h",
+     "testTrades": 0,
+     "testPF": 0,
+     "testAvgPct": 0,
+     "testBars": 657
+    },
+    {
+     "key": "WLD@30m",
+     "testTrades": 4,
+     "testPF": 0.3393787777300814,
+     "testAvgPct": -1.109039218478011,
+     "testBars": 865
+    },
+    {
+     "key": "HYPE@1h",
+     "testTrades": 3,
+     "testPF": 0,
+     "testAvgPct": -1.524643143168471,
+     "testBars": 615
+    },
+    {
+     "key": "BERA@4h",
+     "testTrades": 3,
+     "testPF": 16.468594882910693,
+     "testAvgPct": 2.5946159422234585,
+     "testBars": 657
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 17,
+     "testPF": 2.4683338210552592,
+     "testAvgPct": 0.8362519909919198,
+     "testBars": 2628
+    },
+    {
+     "key": "1000PEPE@1h",
+     "testTrades": 14,
+     "testPF": 0.5335570904873259,
+     "testAvgPct": -0.7186810483517595,
+     "testBars": 2628
+    },
+    {
+     "key": "PENGU@30m",
+     "testTrades": 7,
+     "testPF": 0.9166591586360563,
+     "testAvgPct": -0.06086457296493997,
+     "testBars": 865
+    },
+    {
+     "key": "TRUMP@4h",
+     "testTrades": 5,
+     "testPF": 1.917338511563579,
+     "testAvgPct": 1.2402655596976053,
+     "testBars": 657
+    },
+    {
+     "key": "GRASS@1h",
+     "testTrades": 23,
+     "testPF": 1.0843529038105217,
+     "testAvgPct": 0.07810838444455347,
+     "testBars": 2628
+    },
+    {
+     "key": "S@30m",
+     "testTrades": 4,
+     "testPF": 0,
+     "testAvgPct": -1.7819193975869554,
+     "testBars": 865
+    },
+    {
+     "key": "S@1h",
+     "testTrades": 20,
+     "testPF": 1.7089739404828008,
+     "testAvgPct": 0.39596267721797107,
+     "testBars": 2628
+    },
+    {
+     "key": "WLFI@4h",
+     "testTrades": 5,
+     "testPF": 3.7665262912066244,
+     "testAvgPct": 0.6179439650388152,
+     "testBars": 657
+    },
+    {
+     "key": "MEGA@30m",
+     "testTrades": 6,
+     "testPF": 0.2212168383319488,
+     "testAvgPct": -1.3358937266447113,
+     "testBars": 865
+    },
+    {
+     "key": "RIVER@1h",
+     "testTrades": 15,
+     "testPF": 0.5020266920655906,
+     "testAvgPct": -0.6737904266205977,
+     "testBars": 2378
+    },
+    {
+     "key": "BB@1h",
+     "testTrades": 29,
+     "testPF": 0.6179053030437434,
+     "testAvgPct": -0.43283531637501127,
+     "testBars": 2628
+    },
+    {
+     "key": "SPX@4h",
+     "testTrades": 8,
+     "testPF": 20.774213199352115,
+     "testAvgPct": 4.186932077158189,
+     "testBars": 657
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 1,
+     "testPF": 0,
+     "testAvgPct": -3.1272017684485545,
+     "testBars": 514
+    }
+   ]
+  },
+  {
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "side": "short",
+   "pickPass": 48,
+   "pickTested": 729,
+   "pickMedianPF": 1.7470302747642006,
+   "testTrades": 521,
+   "testPF": 1.5167990552348747,
+   "testAvgPct": 0.3922114329626978,
+   "chosen": true,
+   "why": "Passed on 48 of 729 charts in the older data and still made money in the newer data (profit factor 1.52 over 521 trades).",
+   "charts": [
+    {
+     "key": "NVDA@30m",
+     "testTrades": 10,
+     "testPF": 0.25053331204501234,
+     "testAvgPct": -0.4649386164709709,
+     "testBars": 865
+    },
+    {
+     "key": "NBIS@30m",
+     "testTrades": 9,
+     "testPF": 0.04458079234703486,
+     "testAvgPct": -1.0990755841804734,
+     "testBars": 865
+    },
+    {
+     "key": "IREN@15m",
+     "testTrades": 16,
+     "testPF": 1.0808516067652452,
+     "testAvgPct": 0.025514046325686157,
+     "testBars": 1247
+    },
+    {
+     "key": "TSLA@30m",
+     "testTrades": 9,
+     "testPF": 1.7349062470490906,
+     "testAvgPct": 0.17273290082830434,
+     "testBars": 865
+    },
+    {
+     "key": "GOOGL@1h",
+     "testTrades": 27,
+     "testPF": 1.3085229387831636,
+     "testAvgPct": 0.08627225255153904,
+     "testBars": 2628
+    },
+    {
+     "key": "META@30m",
+     "testTrades": 10,
+     "testPF": 0.3540902721161424,
+     "testAvgPct": -0.2378445943601215,
+     "testBars": 865
+    },
+    {
+     "key": "META@4h",
+     "testTrades": 6,
+     "testPF": 1.3464872812712376,
+     "testAvgPct": 0.37675169779379636,
+     "testBars": 657
+    },
+    {
+     "key": "AMZN@15m",
+     "testTrades": 11,
+     "testPF": 1.5032845356236229,
+     "testAvgPct": 0.09111365798112553,
+     "testBars": 1728
+    },
+    {
+     "key": "MRNA@30m",
+     "testTrades": 9,
+     "testPF": 0.1954057256981738,
+     "testAvgPct": -0.32566553026207185,
+     "testBars": 865
+    },
+    {
+     "key": "MRNA@1h",
+     "testTrades": 10,
+     "testPF": 6.065261337817053,
+     "testAvgPct": 0.985388316119419,
+     "testBars": 871
+    },
+    {
+     "key": "HOOD@4h",
+     "testTrades": 9,
+     "testPF": 6.335388826047848,
+     "testAvgPct": 2.6319263616595094,
+     "testBars": 657
+    },
+    {
+     "key": "BMNR@4h",
+     "testTrades": 7,
+     "testPF": 26.699990821390394,
+     "testAvgPct": 4.60261717357178,
+     "testBars": 621
+    },
+    {
+     "key": "COIN@4h",
+     "testTrades": 6,
+     "testPF": 10.95528248563598,
+     "testAvgPct": 3.853124478498415,
+     "testBars": 657
+    },
+    {
+     "key": "CRCL@4h",
+     "testTrades": 11,
+     "testPF": 21.28535194035911,
+     "testAvgPct": 3.569556651336002,
+     "testBars": 621
+    },
+    {
+     "key": "BABA@1h",
+     "testTrades": 14,
+     "testPF": 1.0162778565062918,
+     "testAvgPct": 0.0063230953630296705,
+     "testBars": 1513
+    },
+    {
+     "key": "SPCX@1h",
+     "testTrades": 18,
+     "testPF": 0.40834681039198867,
+     "testAvgPct": -0.2778807916783219,
+     "testBars": 1363
+    },
+    {
+     "key": "BTC@30m",
+     "testTrades": 7,
+     "testPF": 0.35141157019809877,
+     "testAvgPct": -0.4638714583432092,
+     "testBars": 865
+    },
+    {
+     "key": "ETH@4h",
+     "testTrades": 8,
+     "testPF": 33.95646211402636,
+     "testAvgPct": 2.9767569870772195,
+     "testBars": 657
+    },
+    {
+     "key": "SOL@15m",
+     "testTrades": 11,
+     "testPF": 0.8273746130355285,
+     "testAvgPct": -0.06633560383319112,
+     "testBars": 1728
+    },
+    {
+     "key": "ADA@1d",
+     "testTrades": 8,
+     "testPF": 1.3213027462349871,
+     "testAvgPct": 1.0553630972909247,
+     "testBars": 548
+    },
+    {
+     "key": "AAVE@5m",
+     "testTrades": 13,
+     "testPF": 0.7908520836373538,
+     "testAvgPct": -0.03456671610365071,
+     "testBars": 1728
+    },
+    {
+     "key": "ZRO@5m",
+     "testTrades": 11,
+     "testPF": 0,
+     "testAvgPct": -0.7183646059758494,
+     "testBars": 1728
+    },
+    {
+     "key": "HYPE@5m",
+     "testTrades": 10,
+     "testPF": 0.7559334343506874,
+     "testAvgPct": -0.0480987544232212,
+     "testBars": 1728
+    },
+    {
+     "key": "ZEC@5m",
+     "testTrades": 15,
+     "testPF": 1.5733309988079482,
+     "testAvgPct": 0.11434358399144676,
+     "testBars": 1728
+    },
+    {
+     "key": "XRP@30m",
+     "testTrades": 7,
+     "testPF": 0.16285652102856696,
+     "testAvgPct": -1.1426556746522754,
+     "testBars": 865
+    },
+    {
+     "key": "XRP@4h",
+     "testTrades": 9,
+     "testPF": 5.100573530368331,
+     "testAvgPct": 2.00120866070767,
+     "testBars": 657
+    },
+    {
+     "key": "DOGE@30m",
+     "testTrades": 6,
+     "testPF": 0.026203958328872907,
+     "testAvgPct": -1.1145894625769797,
+     "testBars": 865
+    },
+    {
+     "key": "XMR@4h",
+     "testTrades": 1,
+     "testPF": 99,
+     "testAvgPct": 11.822839112535114,
+     "testBars": 658
+    },
+    {
+     "key": "APT@4h",
+     "testTrades": 3,
+     "testPF": 1.6062503715707432,
+     "testAvgPct": 1.225294479059378,
+     "testBars": 657
+    },
+    {
+     "key": "OP@4h",
+     "testTrades": 5,
+     "testPF": 31.76386536321339,
+     "testAvgPct": 3.084096778266938,
+     "testBars": 657
+    },
+    {
+     "key": "AAVE@4h",
+     "testTrades": 3,
+     "testPF": 1.6152717150106144,
+     "testAvgPct": 0.6522213042332625,
+     "testBars": 657
+    },
+    {
+     "key": "CRV@30m",
+     "testTrades": 8,
+     "testPF": 0.5375012896883529,
+     "testAvgPct": -0.3108760373444148,
+     "testBars": 865
+    },
+    {
+     "key": "ZK@4h",
+     "testTrades": 2,
+     "testPF": 99,
+     "testAvgPct": 6.280404811715028,
+     "testBars": 657
+    },
+    {
+     "key": "WLD@30m",
+     "testTrades": 6,
+     "testPF": 0.2723524985208557,
+     "testAvgPct": -1.0147930491814483,
+     "testBars": 865
+    },
+    {
+     "key": "HYPE@1h",
+     "testTrades": 5,
+     "testPF": 0,
+     "testAvgPct": -1.5713807374107138,
+     "testBars": 615
+    },
+    {
+     "key": "DYDX@30m",
+     "testTrades": 6,
+     "testPF": 0.5030957569475016,
+     "testAvgPct": -0.3393001340457699,
+     "testBars": 865
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 24,
+     "testPF": 2.350196342323873,
+     "testAvgPct": 1.05684907475212,
+     "testBars": 2628
+    },
+    {
+     "key": "1000FLOKI@4h",
+     "testTrades": 6,
+     "testPF": 2.248392744169866,
+     "testAvgPct": 1.4125208987484281,
+     "testBars": 657
+    },
+    {
+     "key": "TRUMP@4h",
+     "testTrades": 8,
+     "testPF": 1.7452974560693435,
+     "testAvgPct": 1.2330431435381441,
+     "testBars": 657
+    },
+    {
+     "key": "GRASS@1h",
+     "testTrades": 28,
+     "testPF": 1.283879215770738,
+     "testAvgPct": 0.2336032484619426,
+     "testBars": 2628
+    },
+    {
+     "key": "S@30m",
+     "testTrades": 6,
+     "testPF": 0,
+     "testAvgPct": -1.653944856281428,
+     "testBars": 865
+    },
+    {
+     "key": "MON@1h",
+     "testTrades": 27,
+     "testPF": 2.1509231465585725,
+     "testAvgPct": 1.0100219910055435,
+     "testBars": 2628
+    },
+    {
+     "key": "MEGA@30m",
+     "testTrades": 7,
+     "testPF": 0.623036289891146,
+     "testAvgPct": -0.5558807507627607,
+     "testBars": 865
+    },
+    {
+     "key": "MEGA@1h",
+     "testTrades": 12,
+     "testPF": 0.08462859758902633,
+     "testAvgPct": -1.8826525402093184,
+     "testBars": 1673
+    },
+    {
+     "key": "RIVER@1h",
+     "testTrades": 28,
+     "testPF": 0.40927388891985894,
+     "testAvgPct": -0.7939567800774141,
+     "testBars": 2378
+    },
+    {
+     "key": "BB@1h",
+     "testTrades": 33,
+     "testPF": 0.6534783122494952,
+     "testAvgPct": -0.40093596374437,
+     "testBars": 2628
+    },
+    {
+     "key": "SPX@4h",
+     "testTrades": 10,
+     "testPF": 25.620821895008696,
+     "testAvgPct": 4.170510671406662,
+     "testBars": 657
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 6,
+     "testPF": 0.23003284399964613,
+     "testAvgPct": -0.9000614631587333,
+     "testBars": 514
+    }
+   ]
+  },
+  {
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "side": "short",
+   "pickPass": 43,
+   "pickTested": 729,
+   "pickMedianPF": 1.8135504912757192,
+   "testTrades": 489,
+   "testPF": 1.245694087461795,
+   "testAvgPct": 0.27805512417810774,
+   "chosen": true,
+   "why": "Passed on 43 of 729 charts in the older data and still made money in the newer data (profit factor 1.25 over 489 trades).",
+   "charts": [
+    {
+     "key": "XAU@4h",
+     "testTrades": 10,
+     "testPF": 0.7504572002377444,
+     "testAvgPct": -0.20067748822538173,
+     "testBars": 657
+    },
+    {
+     "key": "NVDA@15m",
+     "testTrades": 12,
+     "testPF": 1.2778213226400816,
+     "testAvgPct": 0.13612370072574695,
+     "testBars": 1728
+    },
+    {
+     "key": "MU@15m",
+     "testTrades": 8,
+     "testPF": 0.8438271544109642,
+     "testAvgPct": -0.08170222233794622,
+     "testBars": 1728
+    },
+    {
+     "key": "MU@1h",
+     "testTrades": 16,
+     "testPF": 1.9279093181042959,
+     "testAvgPct": 1.2140246519615217,
+     "testBars": 1643
+    },
+    {
+     "key": "MRVL@15m",
+     "testTrades": 21,
+     "testPF": 0.2353120619441626,
+     "testAvgPct": -0.5372680585166132,
+     "testBars": 1728
+    },
+    {
+     "key": "NBIS@15m",
+     "testTrades": 14,
+     "testPF": 0.3206342114866426,
+     "testAvgPct": -0.6315910347272061,
+     "testBars": 1728
+    },
+    {
+     "key": "IREN@30m",
+     "testTrades": 11,
+     "testPF": 0.89483254985263,
+     "testAvgPct": -0.059235504721565274,
+     "testBars": 624
+    },
+    {
+     "key": "CRWV@15m",
+     "testTrades": 16,
+     "testPF": 0.02118382913607963,
+     "testAvgPct": -0.7325390454089287,
+     "testBars": 1728
+    },
+    {
+     "key": "TSLA@1h",
+     "testTrades": 12,
+     "testPF": 2.440723134461236,
+     "testAvgPct": 0.4487966263656303,
+     "testBars": 2628
+    },
+    {
+     "key": "MSFT@30m",
+     "testTrades": 11,
+     "testPF": 2.7172734167609773,
+     "testAvgPct": 0.32636888298773303,
+     "testBars": 865
+    },
+    {
+     "key": "META@4h",
+     "testTrades": 5,
+     "testPF": 0,
+     "testAvgPct": -1.793479855730909,
+     "testBars": 657
+    },
+    {
+     "key": "NBIS@5m",
+     "testTrades": 21,
+     "testPF": 0.36081680819393575,
+     "testAvgPct": -0.16905751221074145,
+     "testBars": 1728
+    },
+    {
+     "key": "HOOD@4h",
+     "testTrades": 9,
+     "testPF": 0.33835255141133785,
+     "testAvgPct": -2.2629707712928,
+     "testBars": 657
+    },
+    {
+     "key": "COIN@4h",
+     "testTrades": 10,
+     "testPF": 3.068498085354522,
+     "testAvgPct": 2.605616919801174,
+     "testBars": 657
+    },
+    {
+     "key": "SKHY@1h",
+     "testTrades": 14,
+     "testPF": 2.1695844755437363,
+     "testAvgPct": 1.2993995335818642,
+     "testBars": 1131
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 13,
+     "testPF": 3.8744277122264412,
+     "testAvgPct": 5.3333567268733955,
+     "testBars": 1283
+    },
+    {
+     "key": "US100@1h",
+     "testTrades": 18,
+     "testPF": 2.6126089391286444,
+     "testAvgPct": 0.5187117622800539,
+     "testBars": 1533
+    },
+    {
+     "key": "XAG@1h",
+     "testTrades": 28,
+     "testPF": 0.8756931586007592,
+     "testAvgPct": -0.07868408186669328,
+     "testBars": 2628
+    },
+    {
+     "key": "XAG@4h",
+     "testTrades": 12,
+     "testPF": 0.6222147120235855,
+     "testAvgPct": -0.43280305132867936,
+     "testBars": 657
+    },
+    {
+     "key": "CBRS@1h",
+     "testTrades": 21,
+     "testPF": 1.7251024701486255,
+     "testAvgPct": 0.7436075655411601,
+     "testBars": 1570
+    },
+    {
+     "key": "NEAR@30m",
+     "testTrades": 8,
+     "testPF": 1.3728378058921913,
+     "testAvgPct": 0.25862584977392084,
+     "testBars": 865
+    },
+    {
+     "key": "NEAR@1d",
+     "testTrades": 4,
+     "testPF": 1.6070990065098425,
+     "testAvgPct": 2.9906060507331125,
+     "testBars": 548
+    },
+    {
+     "key": "ADA@4h",
+     "testTrades": 5,
+     "testPF": 5.628297278150375,
+     "testAvgPct": 3.9040259277692626,
+     "testBars": 657
+    },
+    {
+     "key": "DOGE@4h",
+     "testTrades": 4,
+     "testPF": 1.583481803909987,
+     "testAvgPct": 0.23042684557707846,
+     "testBars": 657
+    },
+    {
+     "key": "LINK@30m",
+     "testTrades": 7,
+     "testPF": 0.40841040998665956,
+     "testAvgPct": -0.7242601783874056,
+     "testBars": 865
+    },
+    {
+     "key": "SUI@30m",
+     "testTrades": 6,
+     "testPF": 0.08981799694982275,
+     "testAvgPct": -1.0836855272414436,
+     "testBars": 865
+    },
+    {
+     "key": "UNI@15m",
+     "testTrades": 13,
+     "testPF": 0.4085629297247662,
+     "testAvgPct": -0.4695343208015669,
+     "testBars": 1728
+    },
+    {
+     "key": "EIGEN@30m",
+     "testTrades": 14,
+     "testPF": 0.33278993516806676,
+     "testAvgPct": -0.9471064834871372,
+     "testBars": 865
+    },
+    {
+     "key": "EIGEN@4h",
+     "testTrades": 3,
+     "testPF": 2.1907145349891657,
+     "testAvgPct": 2.0275204700789504,
+     "testBars": 657
+    },
+    {
+     "key": "ZRO@15m",
+     "testTrades": 16,
+     "testPF": 0.12878340865902105,
+     "testAvgPct": -0.9287705767976622,
+     "testBars": 1728
+    },
+    {
+     "key": "STRK@15m",
+     "testTrades": 10,
+     "testPF": 1.8407732296073187,
+     "testAvgPct": 0.8938077389797618,
+     "testBars": 1728
+    },
+    {
+     "key": "STRK@1h",
+     "testTrades": 20,
+     "testPF": 2.4439136277173423,
+     "testAvgPct": 2.0540262770948257,
+     "testBars": 2628
+    },
+    {
+     "key": "HYPE@30m",
+     "testTrades": 6,
+     "testPF": 0.35643980641063455,
+     "testAvgPct": -0.7984232847047649,
+     "testBars": 865
+    },
+    {
+     "key": "HYPE@1h",
+     "testTrades": 5,
+     "testPF": 6.158514679790418,
+     "testAvgPct": 1.8150070183378524,
+     "testBars": 615
+    },
+    {
+     "key": "MNT@4h",
+     "testTrades": 9,
+     "testPF": 0.9829929470907725,
+     "testAvgPct": -0.03592050913885034,
+     "testBars": 657
+    },
+    {
+     "key": "BERA@4h",
+     "testTrades": 7,
+     "testPF": 3.1845196885580247,
+     "testAvgPct": 6.761765732692682,
+     "testBars": 657
+    },
+    {
+     "key": "S@1h",
+     "testTrades": 25,
+     "testPF": 0.6033344419072221,
+     "testAvgPct": -0.5100317126380692,
+     "testBars": 2628
+    },
+    {
+     "key": "SYRUP@30m",
+     "testTrades": 5,
+     "testPF": 0,
+     "testAvgPct": -2.5785087747127875,
+     "testBars": 865
+    },
+    {
+     "key": "USELESS@4h",
+     "testTrades": 5,
+     "testPF": 0.4539724328301257,
+     "testAvgPct": -2.7074144411854504,
+     "testBars": 657
+    },
+    {
+     "key": "GRAM@1h",
+     "testTrades": 11,
+     "testPF": 4.577113314673387,
+     "testAvgPct": 1.347181082038293,
+     "testBars": 1220
+    },
+    {
+     "key": "RIVER@4h",
+     "testTrades": 15,
+     "testPF": 0.08649222471062791,
+     "testAvgPct": -2.2200437583614625,
+     "testBars": 595
+    },
+    {
+     "key": "MET@30m",
+     "testTrades": 4,
+     "testPF": 0.39004118628113404,
+     "testAvgPct": -0.5900909472137341,
+     "testBars": 865
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 5,
+     "testPF": 2.764910099427186,
+     "testAvgPct": 1.3580539842836195,
+     "testBars": 514
+    }
+   ]
+  },
+  {
+   "id": "donchian_trend_short",
+   "name": "20-bar breakdown (short)",
+   "side": "short",
+   "pickPass": 43,
+   "pickTested": 729,
+   "pickMedianPF": 1.6426503226683387,
+   "testTrades": 749,
+   "testPF": 0.9768645706993201,
+   "testAvgPct": -0.02842482826148181,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.98).",
+   "charts": [
+    {
+     "key": "XAU@30m",
+     "testTrades": 17,
+     "testPF": 0.42853957869198583,
+     "testAvgPct": -0.20417460560318362,
+     "testBars": 865
+    },
+    {
+     "key": "NVDA@15m",
+     "testTrades": 25,
+     "testPF": 1.2788748538794734,
+     "testAvgPct": 0.11197317722571373,
+     "testBars": 1728
+    },
+    {
+     "key": "NVDA@30m",
+     "testTrades": 14,
+     "testPF": 3.5142694704758086,
+     "testAvgPct": 1.0411252530835142,
+     "testBars": 865
+    },
+    {
+     "key": "MU@15m",
+     "testTrades": 22,
+     "testPF": 0.5529903516215394,
+     "testAvgPct": -0.25869035486155856,
+     "testBars": 1728
+    },
+    {
+     "key": "MU@30m",
+     "testTrades": 8,
+     "testPF": 1.0754568795590986,
+     "testAvgPct": 0.06876157478182698,
+     "testBars": 865
+    },
+    {
+     "key": "AVGO@30m",
+     "testTrades": 6,
+     "testPF": 0,
+     "testAvgPct": -1.1052640691535964,
+     "testBars": 519
+    },
+    {
+     "key": "IREN@30m",
+     "testTrades": 12,
+     "testPF": 0.8195231250182233,
+     "testAvgPct": -0.11070498283289644,
+     "testBars": 624
+    },
+    {
+     "key": "PLTR@4h",
+     "testTrades": 10,
+     "testPF": 0.3195037376015504,
+     "testAvgPct": -0.8148361485871103,
+     "testBars": 657
+    },
+    {
+     "key": "MSFT@4h",
+     "testTrades": 12,
+     "testPF": 0.5469984329048119,
+     "testAvgPct": -0.37049778383530235,
+     "testBars": 657
+    },
+    {
+     "key": "ORCL@4h",
+     "testTrades": 11,
+     "testPF": 0.464795466324183,
+     "testAvgPct": -1.1951839720968105,
+     "testBars": 409
+    },
+    {
+     "key": "COIN@4h",
+     "testTrades": 14,
+     "testPF": 1.37026547125279,
+     "testAvgPct": 0.7268707565224268,
+     "testBars": 657
+    },
+    {
+     "key": "RKLB@4h",
+     "testTrades": 6,
+     "testPF": 0.26963905833319424,
+     "testAvgPct": -3.5985000740560005,
+     "testBars": 366
+    },
+    {
+     "key": "AAOI@1h",
+     "testTrades": 7,
+     "testPF": 1.2698060856259237,
+     "testAvgPct": 0.1715560656893412,
+     "testBars": 312
+    },
+    {
+     "key": "LITE@4h",
+     "testTrades": 6,
+     "testPF": 2.04957636291807,
+     "testAvgPct": 2.6121911089880556,
+     "testBars": 371
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 19,
+     "testPF": 3.33499612876671,
+     "testAvgPct": 3.9954591243320348,
+     "testBars": 1283
+    },
+    {
+     "key": "WTI@1h",
+     "testTrades": 42,
+     "testPF": 0.8096554426360769,
+     "testAvgPct": -0.1336626622665133,
+     "testBars": 2182
+    },
+    {
+     "key": "XPD@1h",
+     "testTrades": 60,
+     "testPF": 0.7273374413064995,
+     "testAvgPct": -0.11115489277238573,
+     "testBars": 2182
+    },
+    {
+     "key": "CBRS@4h",
+     "testTrades": 5,
+     "testPF": 1.101650509810889,
+     "testAvgPct": 0.2768563582231149,
+     "testBars": 393
+    },
+    {
+     "key": "ZHIPU@4h",
+     "testTrades": 6,
+     "testPF": 2.046124437048271,
+     "testAvgPct": 2.2977652086751283,
+     "testBars": 320
+    },
+    {
+     "key": "BTC@30m",
+     "testTrades": 20,
+     "testPF": 0.9987564008185766,
+     "testAvgPct": -0.0012456028933629404,
+     "testBars": 865
+    },
+    {
+     "key": "BTC@4h",
+     "testTrades": 11,
+     "testPF": 1.6726915819009793,
+     "testAvgPct": 1.0706889683550906,
+     "testBars": 657
+    },
+    {
+     "key": "ETH@30m",
+     "testTrades": 15,
+     "testPF": 0.9014849660917644,
+     "testAvgPct": -0.10156996539048459,
+     "testBars": 865
+    },
+    {
+     "key": "SOL@1h",
+     "testTrades": 53,
+     "testPF": 1.1330767238334845,
+     "testAvgPct": 0.10045110548356628,
+     "testBars": 2628
+    },
+    {
+     "key": "LINK@30m",
+     "testTrades": 16,
+     "testPF": 0.8043047224470627,
+     "testAvgPct": -0.17106379919250894,
+     "testBars": 865
+    },
+    {
+     "key": "AAVE@15m",
+     "testTrades": 19,
+     "testPF": 0.6559827797169894,
+     "testAvgPct": -0.2077342430844636,
+     "testBars": 1728
+    },
+    {
+     "key": "CRV@30m",
+     "testTrades": 13,
+     "testPF": 0.7855236512903641,
+     "testAvgPct": -0.28465498999212807,
+     "testBars": 865
+    },
+    {
+     "key": "LDO@4h",
+     "testTrades": 14,
+     "testPF": 0.4471332789861807,
+     "testAvgPct": -1.770093619519676,
+     "testBars": 657
+    },
+    {
+     "key": "PENDLE@30m",
+     "testTrades": 16,
+     "testPF": 0.5883776587060651,
+     "testAvgPct": -0.47202345323748,
+     "testBars": 865
+    },
+    {
+     "key": "ENA@15m",
+     "testTrades": 19,
+     "testPF": 0.8200867880610389,
+     "testAvgPct": -0.1856290247520331,
+     "testBars": 1728
+    },
+    {
+     "key": "ENA@30m",
+     "testTrades": 10,
+     "testPF": 0.439165259799746,
+     "testAvgPct": -0.5882349503300788,
+     "testBars": 865
+    },
+    {
+     "key": "ETHFI@1h",
+     "testTrades": 40,
+     "testPF": 0.8128918968360693,
+     "testAvgPct": -0.2686487631003037,
+     "testBars": 2628
+    },
+    {
+     "key": "ZRO@4h",
+     "testTrades": 13,
+     "testPF": 0.2175712509048697,
+     "testAvgPct": -3.0785851528610686,
+     "testBars": 657
+    },
+    {
+     "key": "WLD@4h",
+     "testTrades": 7,
+     "testPF": 6.1519895296308205,
+     "testAvgPct": 4.979314618316017,
+     "testBars": 657
+    },
+    {
+     "key": "HYPE@30m",
+     "testTrades": 13,
+     "testPF": 0.9722578129603249,
+     "testAvgPct": -0.025981747788162483,
+     "testBars": 865
+    },
+    {
+     "key": "HYPE@1h",
+     "testTrades": 6,
+     "testPF": 1.7049064584522988,
+     "testAvgPct": 0.8937070158724776,
+     "testBars": 615
+    },
+    {
+     "key": "MORPHO@30m",
+     "testTrades": 11,
+     "testPF": 1.0502450857080774,
+     "testAvgPct": 0.06812494787099704,
+     "testBars": 865
+    },
+    {
+     "key": "ZEC@15m",
+     "testTrades": 31,
+     "testPF": 0.8348505062730217,
+     "testAvgPct": -0.13366800294549616,
+     "testBars": 1728
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 41,
+     "testPF": 0.9911195954939759,
+     "testAvgPct": -0.014635100764035514,
+     "testBars": 2628
+    },
+    {
+     "key": "TRUMP@30m",
+     "testTrades": 13,
+     "testPF": 0.5746284204951788,
+     "testAvgPct": -0.641803271345685,
+     "testBars": 865
+    },
+    {
+     "key": "FARTCOIN@4h",
+     "testTrades": 15,
+     "testPF": 1.0896436809519967,
+     "testAvgPct": 0.302273500430462,
+     "testBars": 657
+    },
+    {
+     "key": "SKY@30m",
+     "testTrades": 13,
+     "testPF": 0.5558303020317727,
+     "testAvgPct": -0.6024023326228735,
+     "testBars": 865
+    },
+    {
+     "key": "GRAM@1h",
+     "testTrades": 22,
+     "testPF": 2.0830278394945334,
+     "testAvgPct": 0.672409329380601,
+     "testBars": 1220
+    },
+    {
+     "key": "BB@4h",
+     "testTrades": 16,
+     "testPF": 0.41364232371974874,
+     "testAvgPct": -2.0192657596402666,
+     "testBars": 657
+    }
+   ]
+  },
+  {
+   "id": "donchian_trend_short_adx",
+   "name": "20-bar breakdown (short), strong trend only",
+   "side": "short",
+   "pickPass": 42,
+   "pickTested": 729,
+   "pickMedianPF": 1.7648326104959327,
+   "testTrades": 444,
+   "testPF": 0.9010351819071964,
+   "testAvgPct": -0.1656304011266038,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.90).",
+   "charts": [
+    {
+     "key": "XAU@1h",
+     "testTrades": 24,
+     "testPF": 1.1942866116196638,
+     "testAvgPct": 0.0706318378587505,
+     "testBars": 2628
+    },
+    {
+     "key": "AMD@30m",
+     "testTrades": 8,
+     "testPF": 0.13371349016588166,
+     "testAvgPct": -1.1111004764684904,
+     "testBars": 865
+    },
+    {
+     "key": "AVGO@30m",
+     "testTrades": 2,
+     "testPF": 0,
+     "testAvgPct": -0.9030933914933467,
+     "testBars": 519
+    },
+    {
+     "key": "INTC@30m",
+     "testTrades": 8,
+     "testPF": 0.28726856861439287,
+     "testAvgPct": -0.561197430853708,
+     "testBars": 865
+    },
+    {
+     "key": "CRWV@30m",
+     "testTrades": 11,
+     "testPF": 0.3496927112437294,
+     "testAvgPct": -0.5803597467140331,
+     "testBars": 865
+    },
+    {
+     "key": "MSFT@4h",
+     "testTrades": 6,
+     "testPF": 0.9382108310943976,
+     "testAvgPct": -0.052317167907331874,
+     "testBars": 657
+    },
+    {
+     "key": "RKLB@4h",
+     "testTrades": 4,
+     "testPF": 0,
+     "testAvgPct": -6.289538834355172,
+     "testBars": 366
+    },
+    {
+     "key": "SKHY@1h",
+     "testTrades": 10,
+     "testPF": 1.632011922193574,
+     "testAvgPct": 0.7608534290365975,
+     "testBars": 1131
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 11,
+     "testPF": 8.076520599268346,
+     "testAvgPct": 7.115680575630506,
+     "testBars": 1283
+    },
+    {
+     "key": "WTI@1h",
+     "testTrades": 24,
+     "testPF": 1.1306764421607065,
+     "testAvgPct": 0.07394511334861457,
+     "testBars": 2182
+    },
+    {
+     "key": "CBRS@4h",
+     "testTrades": 5,
+     "testPF": 0.2914241586430685,
+     "testAvgPct": -2.0552884779338325,
+     "testBars": 393
+    },
+    {
+     "key": "ZHIPU@4h",
+     "testTrades": 5,
+     "testPF": 1.7184987296703884,
+     "testAvgPct": 1.8204811221836283,
+     "testBars": 320
+    },
+    {
+     "key": "MINIMAX@1h",
+     "testTrades": 15,
+     "testPF": 1.7325659848124562,
+     "testAvgPct": 0.8435582709432645,
+     "testBars": 1281
+    },
+    {
+     "key": "BTC@30m",
+     "testTrades": 13,
+     "testPF": 0.6574873326150031,
+     "testAvgPct": -0.39336112655667377,
+     "testBars": 865
+    },
+    {
+     "key": "SOL@1h",
+     "testTrades": 26,
+     "testPF": 1.0945107151902276,
+     "testAvgPct": 0.07292368310318006,
+     "testBars": 2628
+    },
+    {
+     "key": "NEAR@30m",
+     "testTrades": 7,
+     "testPF": 0.8378529506517135,
+     "testAvgPct": -0.18349732160809956,
+     "testBars": 865
+    },
+    {
+     "key": "ADA@4h",
+     "testTrades": 8,
+     "testPF": 0.5811174154956154,
+     "testAvgPct": -1.0197819527465897,
+     "testBars": 657
+    },
+    {
+     "key": "BTC@5m",
+     "testTrades": 13,
+     "testPF": 1.7947934564330745,
+     "testAvgPct": 0.12967084734530215,
+     "testBars": 1728
+    },
+    {
+     "key": "DOT@4h",
+     "testTrades": 8,
+     "testPF": 0.7005339149461416,
+     "testAvgPct": -0.7886718650816469,
+     "testBars": 657
+    },
+    {
+     "key": "LINK@4h",
+     "testTrades": 8,
+     "testPF": 0.40709097115089793,
+     "testAvgPct": -1.5762271028251962,
+     "testBars": 657
+    },
+    {
+     "key": "LTC@4h",
+     "testTrades": 8,
+     "testPF": 0.9655346092129063,
+     "testAvgPct": -0.061943829484220836,
+     "testBars": 657
+    },
+    {
+     "key": "BCH@1h",
+     "testTrades": 25,
+     "testPF": 1.1375847471211364,
+     "testAvgPct": 0.12635822046131706,
+     "testBars": 2628
+    },
+    {
+     "key": "SUI@4h",
+     "testTrades": 9,
+     "testPF": 0.16122720757745104,
+     "testAvgPct": -3.4671576309441816,
+     "testBars": 657
+    },
+    {
+     "key": "APT@4h",
+     "testTrades": 7,
+     "testPF": 1.140372113513142,
+     "testAvgPct": 0.38957059988506476,
+     "testBars": 657
+    },
+    {
+     "key": "SEI@4h",
+     "testTrades": 11,
+     "testPF": 0.11002653813381448,
+     "testAvgPct": -3.5064091206920334,
+     "testBars": 657
+    },
+    {
+     "key": "UNI@30m",
+     "testTrades": 7,
+     "testPF": 0.319888188225123,
+     "testAvgPct": -1.4708428288527706,
+     "testBars": 865
+    },
+    {
+     "key": "AAVE@4h",
+     "testTrades": 6,
+     "testPF": 0.8541441137427969,
+     "testAvgPct": -0.49825953511145943,
+     "testBars": 657
+    },
+    {
+     "key": "LDO@4h",
+     "testTrades": 6,
+     "testPF": 0.49372928328125165,
+     "testAvgPct": -2.602609364983245,
+     "testBars": 657
+    },
+    {
+     "key": "ENA@30m",
+     "testTrades": 2,
+     "testPF": 0,
+     "testAvgPct": -4.017767983911812,
+     "testBars": 865
+    },
+    {
+     "key": "EIGEN@15m",
+     "testTrades": 12,
+     "testPF": 0.5983534996673212,
+     "testAvgPct": -0.44482629062241497,
+     "testBars": 1728
+    },
+    {
+     "key": "EIGEN@30m",
+     "testTrades": 7,
+     "testPF": 0.7697845350956458,
+     "testAvgPct": -0.3874915922601871,
+     "testBars": 865
+    },
+    {
+     "key": "WLD@4h",
+     "testTrades": 5,
+     "testPF": 2.633832869029497,
+     "testAvgPct": 3.91268891149857,
+     "testBars": 657
+    },
+    {
+     "key": "HYPE@30m",
+     "testTrades": 7,
+     "testPF": 0.29102757789100925,
+     "testAvgPct": -1.4228970911963124,
+     "testBars": 865
+    },
+    {
+     "key": "HYPE@1h",
+     "testTrades": 4,
+     "testPF": 0.204007617674896,
+     "testAvgPct": -1.667239133813672,
+     "testBars": 615
+    },
+    {
+     "key": "POL@4h",
+     "testTrades": 6,
+     "testPF": 0.7836146672030281,
+     "testAvgPct": -0.5117219070511029,
+     "testBars": 657
+    },
+    {
+     "key": "BERA@4h",
+     "testTrades": 10,
+     "testPF": 0.6774689793120174,
+     "testAvgPct": -0.8265732382021849,
+     "testBars": 657
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 21,
+     "testPF": 1.119773689945066,
+     "testAvgPct": 0.23303587819277394,
+     "testBars": 2628
+    },
+    {
+     "key": "TRUMP@1h",
+     "testTrades": 24,
+     "testPF": 0.6740701429749167,
+     "testAvgPct": -0.4427029833523693,
+     "testBars": 2628
+    },
+    {
+     "key": "FARTCOIN@1h",
+     "testTrades": 26,
+     "testPF": 0.985243875809448,
+     "testAvgPct": -0.024450540634639067,
+     "testBars": 2628
+    },
+    {
+     "key": "S@4h",
+     "testTrades": 2,
+     "testPF": 99,
+     "testAvgPct": 5.498371579094099,
+     "testBars": 657
+    },
+    {
+     "key": "WLFI@1h",
+     "testTrades": 13,
+     "testPF": 6.99084875068254,
+     "testAvgPct": 4.281311121457301,
+     "testBars": 2628
+    },
+    {
+     "key": "BB@4h",
+     "testTrades": 10,
+     "testPF": 0.21719047196419122,
+     "testAvgPct": -3.9949205097908176,
+     "testBars": 657
+    }
+   ]
+  },
+  {
+   "id": "ema_pullback_short_adx",
+   "name": "Bounce to the 20-bar average (short), strong trend only",
+   "side": "short",
+   "pickPass": 40,
+   "pickTested": 729,
+   "pickMedianPF": 1.8528066198957398,
+   "testTrades": 432,
+   "testPF": 0.8688877933465323,
+   "testAvgPct": -0.1569848959153839,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.87).",
+   "charts": [
+    {
+     "key": "XAU@15m",
+     "testTrades": 5,
+     "testPF": 1.6974990440574584,
+     "testAvgPct": 0.16046046857992483,
+     "testBars": 1728
+    },
+    {
+     "key": "XAU@30m",
+     "testTrades": 4,
+     "testPF": 0.06029861126855406,
+     "testAvgPct": -0.386163577640207,
+     "testBars": 865
+    },
+    {
+     "key": "AMD@30m",
+     "testTrades": 3,
+     "testPF": 5.311787050043269,
+     "testAvgPct": 0.7528794974312517,
+     "testBars": 865
+    },
+    {
+     "key": "MU@15m",
+     "testTrades": 6,
+     "testPF": 3.4266995101337465,
+     "testAvgPct": 0.5186208159197032,
+     "testBars": 1728
+    },
+    {
+     "key": "INTC@15m",
+     "testTrades": 10,
+     "testPF": 0.6575263458016098,
+     "testAvgPct": -0.1675409673051072,
+     "testBars": 1728
+    },
+    {
+     "key": "INTC@30m",
+     "testTrades": 4,
+     "testPF": 3.618786567613472,
+     "testAvgPct": 0.764047772026597,
+     "testBars": 865
+    },
+    {
+     "key": "NBIS@1h",
+     "testTrades": 16,
+     "testPF": 0.13043148044158492,
+     "testAvgPct": -1.1772125188963198,
+     "testBars": 1384
+    },
+    {
+     "key": "IREN@15m",
+     "testTrades": 5,
+     "testPF": 0.3947830680775891,
+     "testAvgPct": -0.3103405422925361,
+     "testBars": 1247
+    },
+    {
+     "key": "GOOGL@30m",
+     "testTrades": 4,
+     "testPF": 0.3839987829012771,
+     "testAvgPct": -0.22861611297594,
+     "testBars": 865
+    },
+    {
+     "key": "GOOGL@4h",
+     "testTrades": 7,
+     "testPF": 1.0980273665911735,
+     "testAvgPct": 0.046375811545632896,
+     "testBars": 657
+    },
+    {
+     "key": "XAG@4h",
+     "testTrades": 12,
+     "testPF": 2.870436198404186,
+     "testAvgPct": 1.0765651094172133,
+     "testBars": 657
+    },
+    {
+     "key": "XPT@4h",
+     "testTrades": 7,
+     "testPF": 2.483194515031761,
+     "testAvgPct": 0.9110677238356006,
+     "testBars": 546
+    },
+    {
+     "key": "CBRS@1h",
+     "testTrades": 18,
+     "testPF": 0.4513152477493144,
+     "testAvgPct": -0.5164832116023488,
+     "testBars": 1570
+    },
+    {
+     "key": "CBRS@4h",
+     "testTrades": 7,
+     "testPF": 0.5458206382159903,
+     "testAvgPct": -1.3975779872541592,
+     "testBars": 393
+    },
+    {
+     "key": "SOL@30m",
+     "testTrades": 4,
+     "testPF": 1.131042114954812,
+     "testAvgPct": 0.0873881710550414,
+     "testBars": 865
+    },
+    {
+     "key": "SOL@1h",
+     "testTrades": 26,
+     "testPF": 0.4892179067919731,
+     "testAvgPct": -0.5000478890115452,
+     "testBars": 2628
+    },
+    {
+     "key": "ADA@4h",
+     "testTrades": 11,
+     "testPF": 1.8138012570784088,
+     "testAvgPct": 0.7573622633861494,
+     "testBars": 657
+    },
+    {
+     "key": "ADA@1d",
+     "testTrades": 6,
+     "testPF": 1.8017758207505243,
+     "testAvgPct": 2.6280588511200063,
+     "testBars": 548
+    },
+    {
+     "key": "QNT@30m",
+     "testTrades": 7,
+     "testPF": 0,
+     "testAvgPct": -2.179560265908937,
+     "testBars": 865
+    },
+    {
+     "key": "BTC@5m",
+     "testTrades": 14,
+     "testPF": 0.17326765376544057,
+     "testAvgPct": -0.18416949922313605,
+     "testBars": 1728
+    },
+    {
+     "key": "STRK@5m",
+     "testTrades": 11,
+     "testPF": 0.5353288791514237,
+     "testAvgPct": -0.32745178898693433,
+     "testBars": 1728
+    },
+    {
+     "key": "ZEC@5m",
+     "testTrades": 12,
+     "testPF": 1.1858798971208642,
+     "testAvgPct": 0.06005995553002921,
+     "testBars": 1728
+    },
+    {
+     "key": "LTC@1h",
+     "testTrades": 26,
+     "testPF": 0.6647673109031165,
+     "testAvgPct": -0.25268312948242144,
+     "testBars": 2628
+    },
+    {
+     "key": "BCH@4h",
+     "testTrades": 8,
+     "testPF": 0.9282141658910734,
+     "testAvgPct": -0.11758499858104585,
+     "testBars": 657
+    },
+    {
+     "key": "SEI@1h",
+     "testTrades": 21,
+     "testPF": 0.4360210905097231,
+     "testAvgPct": -0.5954776511225883,
+     "testBars": 2628
+    },
+    {
+     "key": "UNI@1h",
+     "testTrades": 16,
+     "testPF": 1.1322783961081204,
+     "testAvgPct": 0.15849981107411543,
+     "testBars": 2628
+    },
+    {
+     "key": "UNI@4h",
+     "testTrades": 8,
+     "testPF": 0.9669149978193778,
+     "testAvgPct": -0.059263958040315645,
+     "testBars": 657
+    },
+    {
+     "key": "AAVE@30m",
+     "testTrades": 4,
+     "testPF": 0.24156157142782914,
+     "testAvgPct": -1.0949828314834376,
+     "testBars": 865
+    },
+    {
+     "key": "LDO@4h",
+     "testTrades": 5,
+     "testPF": 9.65652726247103,
+     "testAvgPct": 4.236890033468829,
+     "testBars": 657
+    },
+    {
+     "key": "ZK@1h",
+     "testTrades": 15,
+     "testPF": 0.0651516942011667,
+     "testAvgPct": -1.4992316564937889,
+     "testBars": 2628
+    },
+    {
+     "key": "PYTH@30m",
+     "testTrades": 8,
+     "testPF": 0.06319397602598026,
+     "testAvgPct": -1.9251510045197047,
+     "testBars": 865
+    },
+    {
+     "key": "WLD@4h",
+     "testTrades": 11,
+     "testPF": 1.8171644647355873,
+     "testAvgPct": 1.7853606513051323,
+     "testBars": 657
+    },
+    {
+     "key": "1000PEPE@1h",
+     "testTrades": 20,
+     "testPF": 0.5728842377925658,
+     "testAvgPct": -0.5415314918519645,
+     "testBars": 2628
+    },
+    {
+     "key": "PENGU@4h",
+     "testTrades": 9,
+     "testPF": 3.795598361462211,
+     "testAvgPct": 2.8022504292262536,
+     "testBars": 657
+    },
+    {
+     "key": "FARTCOIN@1h",
+     "testTrades": 25,
+     "testPF": 0.8495893859999056,
+     "testAvgPct": -0.2166927305038953,
+     "testBars": 2628
+    },
+    {
+     "key": "FARTCOIN@4h",
+     "testTrades": 8,
+     "testPF": 0.8080113767661031,
+     "testAvgPct": -0.44621258289311605,
+     "testBars": 657
+    },
+    {
+     "key": "S@30m",
+     "testTrades": 6,
+     "testPF": 0.26450634868896994,
+     "testAvgPct": -0.8638796758630071,
+     "testBars": 865
+    },
+    {
+     "key": "RIVER@1h",
+     "testTrades": 7,
+     "testPF": 0.25836372493878906,
+     "testAvgPct": -1.6223091416444917,
+     "testBars": 2378
+    },
+    {
+     "key": "BB@1h",
+     "testTrades": 24,
+     "testPF": 0.4262427093067785,
+     "testAvgPct": -0.952477831418269,
+     "testBars": 2628
+    },
+    {
+     "key": "BB@4h",
+     "testTrades": 12,
+     "testPF": 1.3486810839315408,
+     "testAvgPct": 0.7999287697724844,
+     "testBars": 657
+    }
+   ]
+  },
+  {
+   "id": "macd_cross_short",
+   "name": "MACD momentum cross down (short)",
+   "side": "short",
+   "pickPass": 40,
+   "pickTested": 729,
+   "pickMedianPF": 1.7685947440446337,
+   "testTrades": 461,
+   "testPF": 0.9899497217407459,
+   "testAvgPct": -0.013442473379906299,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.99).",
+   "charts": [
+    {
+     "key": "NVDA@30m",
+     "testTrades": 10,
+     "testPF": 1.769128067993127,
+     "testAvgPct": 0.36770159831740157,
+     "testBars": 865
+    },
+    {
+     "key": "AMD@30m",
+     "testTrades": 11,
+     "testPF": 0.5108276202453599,
+     "testAvgPct": -0.44071030383611465,
+     "testBars": 865
+    },
+    {
+     "key": "MRVL@30m",
+     "testTrades": 7,
+     "testPF": 0.5933314757316471,
+     "testAvgPct": -0.1579079218391008,
+     "testBars": 865
+    },
+    {
+     "key": "AVGO@30m",
+     "testTrades": 3,
+     "testPF": 0,
+     "testAvgPct": -0.26719941774005557,
+     "testBars": 519
+    },
+    {
+     "key": "NBIS@30m",
+     "testTrades": 12,
+     "testPF": 0.026664921922374574,
+     "testAvgPct": -1.0047126317261383,
+     "testBars": 865
+    },
+    {
+     "key": "NBIS@4h",
+     "testTrades": 7,
+     "testPF": 2.08838514413036,
+     "testAvgPct": 1.932817567955767,
+     "testBars": 346
+    },
+    {
+     "key": "MSTR@4h",
+     "testTrades": 15,
+     "testPF": 1.0926647049464207,
+     "testAvgPct": 0.18976702833195164,
+     "testBars": 621
+    },
+    {
+     "key": "TSLA@4h",
+     "testTrades": 4,
+     "testPF": 3.6993178146126833,
+     "testAvgPct": 1.9807065422191499,
+     "testBars": 657
+    },
+    {
+     "key": "MSFT@4h",
+     "testTrades": 10,
+     "testPF": 1.1211720578590612,
+     "testAvgPct": 0.04936277871451479,
+     "testBars": 657
+    },
+    {
+     "key": "GOOGL@15m",
+     "testTrades": 22,
+     "testPF": 0.15783713751838038,
+     "testAvgPct": -0.16800719829452337,
+     "testBars": 1728
+    },
+    {
+     "key": "META@4h",
+     "testTrades": 11,
+     "testPF": 1.1182795084998858,
+     "testAvgPct": 0.07144362731334424,
+     "testBars": 657
+    },
+    {
+     "key": "SKHYNIXUSD@4h",
+     "testTrades": 7,
+     "testPF": 1.7811231944323245,
+     "testAvgPct": 1.1414531580746108,
+     "testBars": 436
+    },
+    {
+     "key": "SOXL@4h",
+     "testTrades": 7,
+     "testPF": 1.6855289067536903,
+     "testAvgPct": 3.1932599422933623,
+     "testBars": 321
+    },
+    {
+     "key": "WTI@4h",
+     "testTrades": 6,
+     "testPF": 5.224845089659226,
+     "testAvgPct": 1.1854689183328107,
+     "testBars": 546
+    },
+    {
+     "key": "XAG@4h",
+     "testTrades": 9,
+     "testPF": 4.8515499563278555,
+     "testAvgPct": 1.8066081843531805,
+     "testBars": 657
+    },
+    {
+     "key": "SPCX@4h",
+     "testTrades": 4,
+     "testPF": 1.8278564803937938,
+     "testAvgPct": 0.9054727093716692,
+     "testBars": 341
+    },
+    {
+     "key": "ZHIPU@1h",
+     "testTrades": 14,
+     "testPF": 2.4456256400835006,
+     "testAvgPct": 0.8679937554531322,
+     "testBars": 1281
+    },
+    {
+     "key": "ZHIPU@4h",
+     "testTrades": 5,
+     "testPF": 11.81122812627938,
+     "testAvgPct": 2.7672846497930963,
+     "testBars": 320
+    },
+    {
+     "key": "ETH@4h",
+     "testTrades": 14,
+     "testPF": 0.5320570295078881,
+     "testAvgPct": -0.5404066342776457,
+     "testBars": 657
+    },
+    {
+     "key": "ETH@1d",
+     "testTrades": 7,
+     "testPF": 1.1357844539931132,
+     "testAvgPct": 0.6036708855115462,
+     "testBars": 548
+    },
+    {
+     "key": "SOL@30m",
+     "testTrades": 17,
+     "testPF": 0.5834925417147576,
+     "testAvgPct": -0.380746807883191,
+     "testBars": 865
+    },
+    {
+     "key": "NEAR@30m",
+     "testTrades": 21,
+     "testPF": 0.5389808537072663,
+     "testAvgPct": -0.5079633234673187,
+     "testBars": 865
+    },
+    {
+     "key": "NEAR@4h",
+     "testTrades": 13,
+     "testPF": 0.5209803237321964,
+     "testAvgPct": -1.3032355340731003,
+     "testBars": 657
+    },
+    {
+     "key": "NEAR@1d",
+     "testTrades": 5,
+     "testPF": 1.1511139396995917,
+     "testAvgPct": 0.28827988462890897,
+     "testBars": 548
+    },
+    {
+     "key": "ADA@4h",
+     "testTrades": 20,
+     "testPF": 1.2767269431892028,
+     "testAvgPct": 0.323507516897058,
+     "testBars": 657
+    },
+    {
+     "key": "VVV@5m",
+     "testTrades": 16,
+     "testPF": 1.2949683083457537,
+     "testAvgPct": 0.08903142713255771,
+     "testBars": 1728
+    },
+    {
+     "key": "BNB@1h",
+     "testTrades": 38,
+     "testPF": 0.8998581638514768,
+     "testAvgPct": -0.04698237891013103,
+     "testBars": 2628
+    },
+    {
+     "key": "SUI@4h",
+     "testTrades": 12,
+     "testPF": 1.2536584339903705,
+     "testAvgPct": 0.438717318513463,
+     "testBars": 657
+    },
+    {
+     "key": "ENA@30m",
+     "testTrades": 11,
+     "testPF": 1.180020884594244,
+     "testAvgPct": 0.228436797348703,
+     "testBars": 865
+    },
+    {
+     "key": "ETHFI@4h",
+     "testTrades": 8,
+     "testPF": 0.054214341494169926,
+     "testAvgPct": -3.823469560226917,
+     "testBars": 657
+    },
+    {
+     "key": "JUP@4h",
+     "testTrades": 14,
+     "testPF": 0.26263847721661543,
+     "testAvgPct": -2.2605242377705,
+     "testBars": 657
+    },
+    {
+     "key": "DYDX@4h",
+     "testTrades": 13,
+     "testPF": 1.3990396705840493,
+     "testAvgPct": 0.722066458809378,
+     "testBars": 657
+    },
+    {
+     "key": "1000PEPE@4h",
+     "testTrades": 5,
+     "testPF": 1.6354742571771468,
+     "testAvgPct": 0.6216210128403981,
+     "testBars": 657
+    },
+    {
+     "key": "1000SHIB@4h",
+     "testTrades": 12,
+     "testPF": 2.233505367701155,
+     "testAvgPct": 1.0573188074232505,
+     "testBars": 657
+    },
+    {
+     "key": "FARTCOIN@4h",
+     "testTrades": 15,
+     "testPF": 1.2318563755979384,
+     "testAvgPct": 0.5038942941154189,
+     "testBars": 657
+    },
+    {
+     "key": "S@4h",
+     "testTrades": 16,
+     "testPF": 0.4204827907441138,
+     "testAvgPct": -1.6103153056454862,
+     "testBars": 657
+    },
+    {
+     "key": "WEN@4h",
+     "testTrades": 0,
+     "testPF": 0,
+     "testAvgPct": 0,
+     "testBars": 298
+    },
+    {
+     "key": "GRAM@30m",
+     "testTrades": 12,
+     "testPF": 1.2596203252885119,
+     "testAvgPct": 0.210687910892684,
+     "testBars": 865
+    },
+    {
+     "key": "RIVER@4h",
+     "testTrades": 15,
+     "testPF": 0.5349900266168134,
+     "testAvgPct": -1.1251027746681947,
+     "testBars": 595
+    },
+    {
+     "key": "MET@30m",
+     "testTrades": 13,
+     "testPF": 0.6572032346815988,
+     "testAvgPct": -0.3515014914876815,
+     "testBars": 865
+    }
+   ]
+  },
+  {
+   "id": "ema_pullback_short",
+   "name": "Bounce to the 20-bar average (short)",
+   "side": "short",
+   "pickPass": 40,
+   "pickTested": 729,
+   "pickMedianPF": 1.5195559979121318,
+   "testTrades": 813,
+   "testPF": 1.0964819830933166,
+   "testAvgPct": 0.12466173597783983,
+   "chosen": true,
+   "why": "Passed on 40 of 729 charts in the older data and still made money in the newer data (profit factor 1.10 over 813 trades).",
+   "charts": [
+    {
+     "key": "XAU@30m",
+     "testTrades": 13,
+     "testPF": 0.978273496944429,
+     "testAvgPct": -0.006063066977604725,
+     "testBars": 865
+    },
+    {
+     "key": "AMD@30m",
+     "testTrades": 15,
+     "testPF": 0.6204993920234657,
+     "testAvgPct": -0.22163860330717264,
+     "testBars": 865
+    },
+    {
+     "key": "MU@15m",
+     "testTrades": 21,
+     "testPF": 0.6642307994389498,
+     "testAvgPct": -0.14308663234538826,
+     "testBars": 1728
+    },
+    {
+     "key": "INTC@15m",
+     "testTrades": 45,
+     "testPF": 0.9568399420958392,
+     "testAvgPct": -0.016127129776867866,
+     "testBars": 1728
+    },
+    {
+     "key": "INTC@30m",
+     "testTrades": 15,
+     "testPF": 2.611953407805762,
+     "testAvgPct": 0.5196705583839443,
+     "testBars": 865
+    },
+    {
+     "key": "NBIS@30m",
+     "testTrades": 21,
+     "testPF": 0.9388472329523506,
+     "testAvgPct": -0.036109604632538234,
+     "testBars": 865
+    },
+    {
+     "key": "NBIS@1h",
+     "testTrades": 42,
+     "testPF": 0.6738559105491532,
+     "testAvgPct": -0.32487996696521854,
+     "testBars": 1384
+    },
+    {
+     "key": "NBIS@4h",
+     "testTrades": 12,
+     "testPF": 0.5260608577535995,
+     "testAvgPct": -1.0258929117015618,
+     "testBars": 346
+    },
+    {
+     "key": "IREN@15m",
+     "testTrades": 29,
+     "testPF": 0.3970999844740072,
+     "testAvgPct": -0.32060968138248286,
+     "testBars": 1247
+    },
+    {
+     "key": "GOOGL@30m",
+     "testTrades": 23,
+     "testPF": 1.5575866874287476,
+     "testAvgPct": 0.11311807309133046,
+     "testBars": 865
+    },
+    {
+     "key": "META@4h",
+     "testTrades": 14,
+     "testPF": 1.112014905088165,
+     "testAvgPct": 0.10045743993182,
+     "testBars": 657
+    },
+    {
+     "key": "META@1d",
+     "testTrades": 16,
+     "testPF": 0.4187586937630276,
+     "testAvgPct": -1.2681377403916299,
+     "testBars": 411
+    },
+    {
+     "key": "AMZN@30m",
+     "testTrades": 20,
+     "testPF": 0.731390379328285,
+     "testAvgPct": -0.0893944316381648,
+     "testBars": 865
+    },
+    {
+     "key": "AMZN@1d",
+     "testTrades": 11,
+     "testPF": 0.2441532032949336,
+     "testAvgPct": -1.5969337808959558,
+     "testBars": 411
+    },
+    {
+     "key": "MRNA@1d",
+     "testTrades": 10,
+     "testPF": 0.1771443308221335,
+     "testAvgPct": -3.2521728259917446,
+     "testBars": 388
+    },
+    {
+     "key": "XIAOMI@4h",
+     "testTrades": 6,
+     "testPF": 0.7538151069157453,
+     "testAvgPct": -0.16793150502623555,
+     "testBars": 270
+    },
+    {
+     "key": "XAG@4h",
+     "testTrades": 23,
+     "testPF": 2.467105663471797,
+     "testAvgPct": 0.843924022106406,
+     "testBars": 657
+    },
+    {
+     "key": "CBRS@1h",
+     "testTrades": 32,
+     "testPF": 0.9202722888667318,
+     "testAvgPct": -0.06478309031552593,
+     "testBars": 1570
+    },
+    {
+     "key": "CBRS@4h",
+     "testTrades": 9,
+     "testPF": 0.8485499292540516,
+     "testAvgPct": -0.38328405947715444,
+     "testBars": 393
+    },
+    {
+     "key": "ZHIPU@1h",
+     "testTrades": 13,
+     "testPF": 2.3171492637252395,
+     "testAvgPct": 0.9731609376004797,
+     "testBars": 1281
+    },
+    {
+     "key": "ZHIPU@4h",
+     "testTrades": 6,
+     "testPF": 2.908666854982619,
+     "testAvgPct": 2.888506780954034,
+     "testBars": 320
+    },
+    {
+     "key": "ETH@1d",
+     "testTrades": 8,
+     "testPF": 2.083466728424639,
+     "testAvgPct": 2.9335971399644865,
+     "testBars": 548
+    },
+    {
+     "key": "ADA@4h",
+     "testTrades": 17,
+     "testPF": 2.407516970081667,
+     "testAvgPct": 1.5879144278893804,
+     "testBars": 657
+    },
+    {
+     "key": "ADA@1d",
+     "testTrades": 9,
+     "testPF": 1.8134980263676386,
+     "testAvgPct": 2.8938481886040077,
+     "testBars": 548
+    },
+    {
+     "key": "DOGE@4h",
+     "testTrades": 19,
+     "testPF": 2.948191125589288,
+     "testAvgPct": 1.7101323752205733,
+     "testBars": 657
+    },
+    {
+     "key": "BCH@4h",
+     "testTrades": 17,
+     "testPF": 1.589552980052786,
+     "testAvgPct": 0.9254463107900679,
+     "testBars": 657
+    },
+    {
+     "key": "LDO@4h",
+     "testTrades": 18,
+     "testPF": 3.107614258335451,
+     "testAvgPct": 2.1569222069829483,
+     "testBars": 657
+    },
+    {
+     "key": "ENA@4h",
+     "testTrades": 14,
+     "testPF": 0.9054936627712837,
+     "testAvgPct": -0.32904340334783233,
+     "testBars": 657
+    },
+    {
+     "key": "WLD@4h",
+     "testTrades": 19,
+     "testPF": 1.4741369350230347,
+     "testAvgPct": 0.8625583860746048,
+     "testBars": 657
+    },
+    {
+     "key": "1000PEPE@4h",
+     "testTrades": 20,
+     "testPF": 0.45701004997356354,
+     "testAvgPct": -1.1697840929467034,
+     "testBars": 657
+    },
+    {
+     "key": "PUMP@30m",
+     "testTrades": 25,
+     "testPF": 0.4392963743593952,
+     "testAvgPct": -0.6774070310210619,
+     "testBars": 865
+    },
+    {
+     "key": "SKY@4h",
+     "testTrades": 12,
+     "testPF": 1.446337044895673,
+     "testAvgPct": 0.7831174305445788,
+     "testBars": 657
+    },
+    {
+     "key": "SYRUP@4h",
+     "testTrades": 14,
+     "testPF": 1.4781722391063898,
+     "testAvgPct": 1.2258049378421874,
+     "testBars": 657
+    },
+    {
+     "key": "MON@30m",
+     "testTrades": 3,
+     "testPF": 0.47900721957705045,
+     "testAvgPct": -0.3883970718865937,
+     "testBars": 236
+    },
+    {
+     "key": "MON@1h",
+     "testTrades": 70,
+     "testPF": 1.2086445918525004,
+     "testAvgPct": 0.26160962239082547,
+     "testBars": 2628
+    },
+    {
+     "key": "PRL@1h",
+     "testTrades": 16,
+     "testPF": 1.0807727351073326,
+     "testAvgPct": 0.15864463745968663,
+     "testBars": 578
+    },
+    {
+     "key": "USELESS@1h",
+     "testTrades": 79,
+     "testPF": 0.6329728846039867,
+     "testAvgPct": -0.6940243865652067,
+     "testBars": 2628
+    },
+    {
+     "key": "GRAM@4h",
+     "testTrades": 10,
+     "testPF": 4.588144205972226,
+     "testAvgPct": 3.132414257609004,
+     "testBars": 305
+    },
+    {
+     "key": "MET@30m",
+     "testTrades": 20,
+     "testPF": 0.9830521783035675,
+     "testAvgPct": -0.018732204747544244,
+     "testBars": 865
+    },
+    {
+     "key": "BB@4h",
+     "testTrades": 27,
+     "testPF": 1.0830268138122048,
+     "testAvgPct": 0.1711655745101316,
+     "testBars": 657
+    }
+   ]
+  },
+  {
+   "id": "rsi2_dip_short_adx",
+   "name": "Short-term spike in a downtrend (short), no strong trend",
+   "side": "short",
+   "pickPass": 25,
+   "pickTested": 729,
+   "pickMedianPF": 1.8218517008930828,
+   "testTrades": 367,
+   "testPF": 0.8705699189996801,
+   "testAvgPct": -0.11699439418957833,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.87).",
+   "charts": [
+    {
+     "key": "AMD@4h",
+     "testTrades": 13,
+     "testPF": 0.5832922164600579,
+     "testAvgPct": -0.5324923386275556,
+     "testBars": 562
+    },
+    {
+     "key": "AMD@1d",
+     "testTrades": 1,
+     "testPF": 99,
+     "testAvgPct": 2.680837087760257,
+     "testBars": 405
+    },
+    {
+     "key": "MRVL@1d",
+     "testTrades": 3,
+     "testPF": 0.9188973712655489,
+     "testAvgPct": -0.4582373916379436,
+     "testBars": 397
+    },
+    {
+     "key": "IREN@1h",
+     "testTrades": 37,
+     "testPF": 0.6491357527472356,
+     "testAvgPct": -0.3815148094163971,
+     "testBars": 1772
+    },
+    {
+     "key": "AAPL@4h",
+     "testTrades": 3,
+     "testPF": 0.20664415744279252,
+     "testAvgPct": -0.37247634510211375,
+     "testBars": 657
+    },
+    {
+     "key": "SKHYNIXUSD@4h",
+     "testTrades": 12,
+     "testPF": 1.77929674017689,
+     "testAvgPct": 0.7223481694050866,
+     "testBars": 436
+    },
+    {
+     "key": "BRENTOIL@4h",
+     "testTrades": 7,
+     "testPF": 0.4672083305600858,
+     "testAvgPct": -0.34152273447020615,
+     "testBars": 485
+    },
+    {
+     "key": "SPCX@1h",
+     "testTrades": 20,
+     "testPF": 0.35921557836797574,
+     "testAvgPct": -0.3178600987597665,
+     "testBars": 1363
+    },
+    {
+     "key": "BTC@4h",
+     "testTrades": 12,
+     "testPF": 8.22815362275744,
+     "testAvgPct": 1.1355776322868902,
+     "testBars": 657
+    },
+    {
+     "key": "ETH@15m",
+     "testTrades": 24,
+     "testPF": 0.9264458449174333,
+     "testAvgPct": -0.020712990253394088,
+     "testBars": 1728
+    },
+    {
+     "key": "ETH@1h",
+     "testTrades": 51,
+     "testPF": 0.5525753154563947,
+     "testAvgPct": -0.1788908384037935,
+     "testBars": 2628
+    },
+    {
+     "key": "ADA@1h",
+     "testTrades": 63,
+     "testPF": 0.7513209521826735,
+     "testAvgPct": -0.09701256064074966,
+     "testBars": 2628
+    },
+    {
+     "key": "ADA@1d",
+     "testTrades": 9,
+     "testPF": 0.2936205331335127,
+     "testAvgPct": -2.865720601846346,
+     "testBars": 548
+    },
+    {
+     "key": "XMR@4h",
+     "testTrades": 3,
+     "testPF": 0.5194099079837147,
+     "testAvgPct": -0.47322329239076427,
+     "testBars": 658
+    },
+    {
+     "key": "APT@4h",
+     "testTrades": 7,
+     "testPF": 0.19946742135005488,
+     "testAvgPct": -2.043122569621143,
+     "testBars": 657
+    },
+    {
+     "key": "AAVE@4h",
+     "testTrades": 11,
+     "testPF": 0.6789590024978533,
+     "testAvgPct": -0.5217348417905995,
+     "testBars": 657
+    },
+    {
+     "key": "CRV@4h",
+     "testTrades": 2,
+     "testPF": 0.44089601920465576,
+     "testAvgPct": -1.8064280426507209,
+     "testBars": 657
+    },
+    {
+     "key": "LDO@4h",
+     "testTrades": 11,
+     "testPF": 1.6557869343620044,
+     "testAvgPct": 0.5568777245658243,
+     "testBars": 657
+    },
+    {
+     "key": "ENA@4h",
+     "testTrades": 12,
+     "testPF": 3.4218648195783787,
+     "testAvgPct": 1.9312827139389013,
+     "testBars": 657
+    },
+    {
+     "key": "ZRO@4h",
+     "testTrades": 14,
+     "testPF": 2.261206108954338,
+     "testAvgPct": 1.010816386322427,
+     "testBars": 657
+    },
+    {
+     "key": "BERA@4h",
+     "testTrades": 7,
+     "testPF": 1.5459356146390502,
+     "testAvgPct": 0.3755471490278413,
+     "testBars": 657
+    },
+    {
+     "key": "FARTCOIN@4h",
+     "testTrades": 12,
+     "testPF": 0.46621933794341364,
+     "testAvgPct": -0.9922720762155132,
+     "testBars": 657
+    },
+    {
+     "key": "GRASS@4h",
+     "testTrades": 11,
+     "testPF": 3.9634934129202555,
+     "testAvgPct": 1.3819757032472162,
+     "testBars": 657
+    },
+    {
+     "key": "PRL@1h",
+     "testTrades": 12,
+     "testPF": 0.36452456824778634,
+     "testAvgPct": -0.9695999545052539,
+     "testBars": 578
+    },
+    {
+     "key": "BB@4h",
+     "testTrades": 10,
+     "testPF": 0.5490559229472334,
+     "testAvgPct": -0.6777725583459671,
+     "testBars": 657
+    }
+   ]
+  },
+  {
+   "id": "macd_cross_short_adx",
+   "name": "MACD momentum cross down (short), strong trend only",
+   "side": "short",
+   "pickPass": 22,
+   "pickTested": 729,
+   "pickMedianPF": 1.6551338202365753,
+   "testTrades": 180,
+   "testPF": 0.8337030781946613,
+   "testAvgPct": -0.13638332545286833,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.83).",
+   "charts": [
+    {
+     "key": "NVDA@30m",
+     "testTrades": 5,
+     "testPF": 0.5902742703157209,
+     "testAvgPct": -0.29699466125810736,
+     "testBars": 865
+    },
+    {
+     "key": "MRVL@30m",
+     "testTrades": 1,
+     "testPF": 99,
+     "testAvgPct": 0.23636235347028828,
+     "testBars": 865
+    },
+    {
+     "key": "IREN@15m",
+     "testTrades": 3,
+     "testPF": 0,
+     "testAvgPct": -0.6974342200419142,
+     "testBars": 1247
+    },
+    {
+     "key": "MSFT@4h",
+     "testTrades": 1,
+     "testPF": 0,
+     "testAvgPct": -0.5903949917711371,
+     "testBars": 657
+    },
+    {
+     "key": "GOOGL@15m",
+     "testTrades": 13,
+     "testPF": 0.06554109797295196,
+     "testAvgPct": -0.17869972987921734,
+     "testBars": 1728
+    },
+    {
+     "key": "MSTR@5m",
+     "testTrades": 4,
+     "testPF": 1.3470768232887695,
+     "testAvgPct": 0.05911241755632385,
+     "testBars": 1728
+    },
+    {
+     "key": "COIN@1h",
+     "testTrades": 17,
+     "testPF": 0.7895510477917764,
+     "testAvgPct": -0.17882459881769844,
+     "testBars": 2628
+    },
+    {
+     "key": "XAG@4h",
+     "testTrades": 4,
+     "testPF": 13.46836230610996,
+     "testAvgPct": 3.457121388444839,
+     "testBars": 657
+    },
+    {
+     "key": "ZHIPU@1h",
+     "testTrades": 8,
+     "testPF": 4.702930338428707,
+     "testAvgPct": 1.6145345244924254,
+     "testBars": 1281
+    },
+    {
+     "key": "ETH@1h",
+     "testTrades": 15,
+     "testPF": 0.7167795538953435,
+     "testAvgPct": -0.30896108382888,
+     "testBars": 2628
+    },
+    {
+     "key": "SOL@30m",
+     "testTrades": 6,
+     "testPF": 0.023945870816859994,
+     "testAvgPct": -1.921251292495324,
+     "testBars": 865
+    },
+    {
+     "key": "NEAR@30m",
+     "testTrades": 6,
+     "testPF": 0.8319318870943626,
+     "testAvgPct": -0.3040082246335993,
+     "testBars": 865
+    },
+    {
+     "key": "ADA@1h",
+     "testTrades": 15,
+     "testPF": 0.3398177843616707,
+     "testAvgPct": -0.8273488045409603,
+     "testBars": 2628
+    },
+    {
+     "key": "NEAR@5m",
+     "testTrades": 13,
+     "testPF": 1.2249652966914784,
+     "testAvgPct": 0.07843542645097076,
+     "testBars": 1728
+    },
+    {
+     "key": "BNB@5m",
+     "testTrades": 7,
+     "testPF": 0.4173645264438032,
+     "testAvgPct": -0.21752043474806,
+     "testBars": 1728
+    },
+    {
+     "key": "HYPE@5m",
+     "testTrades": 8,
+     "testPF": 0.5829935731022919,
+     "testAvgPct": -0.10545780701768406,
+     "testBars": 1728
+    },
+    {
+     "key": "PENGU@5m",
+     "testTrades": 8,
+     "testPF": 0.5450243476339532,
+     "testAvgPct": -0.23673426251042518,
+     "testBars": 1728
+    },
+    {
+     "key": "VVV@5m",
+     "testTrades": 3,
+     "testPF": 1.1508648599599387,
+     "testAvgPct": 0.04095311581789679,
+     "testBars": 1728
+    },
+    {
+     "key": "SUI@4h",
+     "testTrades": 7,
+     "testPF": 1.3476742305890863,
+     "testAvgPct": 0.6155141029663678,
+     "testBars": 657
+    },
+    {
+     "key": "AAVE@1h",
+     "testTrades": 11,
+     "testPF": 1.0334710110343897,
+     "testAvgPct": 0.033677306732664516,
+     "testBars": 2628
+    },
+    {
+     "key": "ZRO@15m",
+     "testTrades": 10,
+     "testPF": 0.17576454541490513,
+     "testAvgPct": -0.7384108645399976,
+     "testBars": 1728
+    },
+    {
+     "key": "BB@1h",
+     "testTrades": 15,
+     "testPF": 0.5910957701245083,
+     "testAvgPct": -0.40112413609135306,
+     "testBars": 2628
+    }
+   ]
+  },
+  {
+   "id": "rsi2_dip_short",
+   "name": "Short-term spike in a downtrend (short)",
+   "side": "short",
+   "pickPass": 22,
+   "pickTested": 729,
+   "pickMedianPF": 1.5814897507330623,
+   "testTrades": 395,
+   "testPF": 1.1353878920250775,
+   "testAvgPct": 0.11948534297201231,
+   "chosen": true,
+   "why": "Passed on 22 of 729 charts in the older data and still made money in the newer data (profit factor 1.14 over 395 trades).",
+   "charts": [
+    {
+     "key": "AMD@1d",
+     "testTrades": 1,
+     "testPF": 99,
+     "testAvgPct": 2.680837087760257,
+     "testBars": 405
+    },
+    {
+     "key": "IREN@1h",
+     "testTrades": 54,
+     "testPF": 1.1340018198593513,
+     "testAvgPct": 0.13463629606611824,
+     "testBars": 1772
+    },
+    {
+     "key": "TSLA@4h",
+     "testTrades": 8,
+     "testPF": 1.3381799721813772,
+     "testAvgPct": 0.09370705248953146,
+     "testBars": 657
+    },
+    {
+     "key": "GOOGL@1d",
+     "testTrades": 4,
+     "testPF": 0.4760726806180181,
+     "testAvgPct": -0.8716770243406416,
+     "testBars": 411
+    },
+    {
+     "key": "MRNA@1d",
+     "testTrades": 6,
+     "testPF": 99,
+     "testAvgPct": 3.940658718781686,
+     "testBars": 388
+    },
+    {
+     "key": "XIAOMI@4h",
+     "testTrades": 9,
+     "testPF": 2.76038542062278,
+     "testAvgPct": 0.8674975774324908,
+     "testBars": 270
+    },
+    {
+     "key": "EWY@4h",
+     "testTrades": 16,
+     "testPF": 0.6245176079499121,
+     "testAvgPct": -0.27260825592324955,
+     "testBars": 417
+    },
+    {
+     "key": "BTC@4h",
+     "testTrades": 18,
+     "testPF": 1.6364771959024644,
+     "testAvgPct": 0.3332571381184062,
+     "testBars": 657
+    },
+    {
+     "key": "ETH@1h",
+     "testTrades": 82,
+     "testPF": 0.7296283000588475,
+     "testAvgPct": -0.10116923061676071,
+     "testBars": 2628
+    },
+    {
+     "key": "ETH@4h",
+     "testTrades": 18,
+     "testPF": 2.7838410901221367,
+     "testAvgPct": 0.46548576541636144,
+     "testBars": 657
+    },
+    {
+     "key": "SOL@1d",
+     "testTrades": 13,
+     "testPF": 1.107109045121364,
+     "testAvgPct": 0.19762390230896562,
+     "testBars": 548
+    },
+    {
+     "key": "AVAX@4h",
+     "testTrades": 16,
+     "testPF": 3.043794455708115,
+     "testAvgPct": 0.930832605571949,
+     "testBars": 657
+    },
+    {
+     "key": "LTC@4h",
+     "testTrades": 13,
+     "testPF": 0.3024332049125378,
+     "testAvgPct": -1.0489980088051056,
+     "testBars": 657
+    },
+    {
+     "key": "XMR@4h",
+     "testTrades": 6,
+     "testPF": 0.9770378260147673,
+     "testAvgPct": -0.017071146749279748,
+     "testBars": 658
+    },
+    {
+     "key": "AAVE@4h",
+     "testTrades": 15,
+     "testPF": 0.735401448755099,
+     "testAvgPct": -0.4178309589144976,
+     "testBars": 657
+    },
+    {
+     "key": "CRV@4h",
+     "testTrades": 8,
+     "testPF": 2.271462292852739,
+     "testAvgPct": 1.027002677442436,
+     "testBars": 657
+    },
+    {
+     "key": "LDO@4h",
+     "testTrades": 14,
+     "testPF": 1.0926778039599845,
+     "testAvgPct": 0.10729649083736506,
+     "testBars": 657
+    },
+    {
+     "key": "ZRO@4h",
+     "testTrades": 17,
+     "testPF": 2.134222875467971,
+     "testAvgPct": 1.0724184874250546,
+     "testBars": 657
+    },
+    {
+     "key": "ZK@4h",
+     "testTrades": 9,
+     "testPF": 0.49802964769010777,
+     "testAvgPct": -1.3817442177905945,
+     "testBars": 657
+    },
+    {
+     "key": "FARTCOIN@4h",
+     "testTrades": 19,
+     "testPF": 0.693975235482525,
+     "testAvgPct": -0.5108058094237279,
+     "testBars": 657
+    },
+    {
+     "key": "BB@4h",
+     "testTrades": 20,
+     "testPF": 0.5162915667770113,
+     "testAvgPct": -0.8656935217622914,
+     "testBars": 657
+    },
+    {
+     "key": "SPX@4h",
+     "testTrades": 29,
+     "testPF": 2.42648625846528,
+     "testAvgPct": 0.7193584987804754,
+     "testBars": 657
+    }
+   ]
+  },
+  {
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "side": "short",
+   "pickPass": 19,
+   "pickTested": 729,
+   "pickMedianPF": 1.754644879998407,
+   "testTrades": 111,
+   "testPF": 1.0968094776329214,
+   "testAvgPct": 0.08670719170085242,
+   "chosen": false,
+   "why": "Confirmed, but 6 better ones were already chosen.",
+   "charts": [
+    {
+     "key": "NVDA@15m",
+     "testTrades": 4,
+     "testPF": 0.614298974488432,
+     "testAvgPct": -0.07398552566302324,
+     "testBars": 1728
+    },
+    {
+     "key": "NVDA@30m",
+     "testTrades": 3,
+     "testPF": 25.273863600016206,
+     "testAvgPct": 2.145145663656389,
+     "testBars": 865
+    },
+    {
+     "key": "AMD@1h",
+     "testTrades": 9,
+     "testPF": 6.0887425237740915,
+     "testAvgPct": 1.4183544205229064,
+     "testBars": 2247
+    },
+    {
+     "key": "MU@15m",
+     "testTrades": 6,
+     "testPF": 0.18389304062346842,
+     "testAvgPct": -0.8697941327935887,
+     "testBars": 1728
+    },
+    {
+     "key": "NBIS@1h",
+     "testTrades": 5,
+     "testPF": 3.835615221475557,
+     "testAvgPct": 1.059038721802156,
+     "testBars": 1384
+    },
+    {
+     "key": "IREN@15m",
+     "testTrades": 2,
+     "testPF": 7.050299930224116,
+     "testAvgPct": 1.3288076591685813,
+     "testBars": 1247
+    },
+    {
+     "key": "HOOD@1h",
+     "testTrades": 19,
+     "testPF": 0.6112887220224208,
+     "testAvgPct": -0.31549670413148273,
+     "testBars": 2628
+    },
+    {
+     "key": "SAMSUNGUSD@1h",
+     "testTrades": 7,
+     "testPF": 15.731645408876883,
+     "testAvgPct": 1.5961151010962034,
+     "testBars": 1744
+    },
+    {
+     "key": "EWY@1h",
+     "testTrades": 7,
+     "testPF": 1.1735152652936476,
+     "testAvgPct": 0.1371557721348562,
+     "testBars": 1666
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 5,
+     "testPF": 6.649807297892674,
+     "testAvgPct": 2.742932470579419,
+     "testBars": 1283
+    },
+    {
+     "key": "US100@1h",
+     "testTrades": 7,
+     "testPF": 14.741960906018692,
+     "testAvgPct": 0.9467670441180369,
+     "testBars": 1533
+    },
+    {
+     "key": "ETH@1h",
+     "testTrades": 7,
+     "testPF": 0.8884344295339563,
+     "testAvgPct": -0.07879302973938361,
+     "testBars": 2628
+    },
+    {
+     "key": "APT@1h",
+     "testTrades": 4,
+     "testPF": 0.4304685789814332,
+     "testAvgPct": -0.8073019315573899,
+     "testBars": 2628
+    },
+    {
+     "key": "EIGEN@15m",
+     "testTrades": 4,
+     "testPF": 0.10543074572518508,
+     "testAvgPct": -1.8896149408714682,
+     "testBars": 1728
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 8,
+     "testPF": 0,
+     "testAvgPct": -2.386522073695412,
+     "testBars": 2628
+    },
+    {
+     "key": "WIF@1h",
+     "testTrades": 4,
+     "testPF": 0.47625219169655675,
+     "testAvgPct": -1.2177890093521604,
+     "testBars": 2628
+    },
+    {
+     "key": "GRASS@1h",
+     "testTrades": 3,
+     "testPF": 2.307333811649136,
+     "testAvgPct": 2.0298223231274144,
+     "testBars": 2628
+    },
+    {
+     "key": "MON@1h",
+     "testTrades": 5,
+     "testPF": 0,
+     "testAvgPct": -1.790185781477384,
+     "testBars": 2628
+    },
+    {
+     "key": "GRAM@1h",
+     "testTrades": 2,
+     "testPF": 0.7776662957161681,
+     "testAvgPct": -0.16535382889494488,
+     "testBars": 1220
+    }
+   ]
+  },
+  {
+   "id": "supertrend_short_adx",
+   "name": "Supertrend turns down (short), strong trend only",
+   "side": "short",
+   "pickPass": 13,
+   "pickTested": 729,
+   "pickMedianPF": 1.6863368692296037,
+   "testTrades": 65,
+   "testPF": 1.9941653821443261,
+   "testAvgPct": 0.7576054812013091,
+   "chosen": false,
+   "why": "Confirmed, but 6 better ones were already chosen.",
+   "charts": [
+    {
+     "key": "INTC@1h",
+     "testTrades": 6,
+     "testPF": 1.4204668216976992,
+     "testAvgPct": 0.3012447496444503,
+     "testBars": 2247
+    },
+    {
+     "key": "CRWV@15m",
+     "testTrades": 10,
+     "testPF": 0.04405858384020161,
+     "testAvgPct": -0.5503701028919383,
+     "testBars": 1728
+    },
+    {
+     "key": "TSLA@1h",
+     "testTrades": 5,
+     "testPF": 4.8925795796799205,
+     "testAvgPct": 0.8968243410324599,
+     "testBars": 2628
+    },
+    {
+     "key": "MSFT@15m",
+     "testTrades": 4,
+     "testPF": 2.489316816777947,
+     "testAvgPct": 0.4018342801139791,
+     "testBars": 1728
+    },
+    {
+     "key": "MSFT@30m",
+     "testTrades": 4,
+     "testPF": 4.962521669643744,
+     "testAvgPct": 0.43096314358713705,
+     "testBars": 865
+    },
+    {
+     "key": "NBIS@5m",
+     "testTrades": 1,
+     "testPF": 0,
+     "testAvgPct": -0.6710279255432772,
+     "testBars": 1728
+    },
+    {
+     "key": "ORCL@1h",
+     "testTrades": 5,
+     "testPF": 0.6854520233952789,
+     "testAvgPct": -0.5081373544095127,
+     "testBars": 1636
+    },
+    {
+     "key": "COIN@1h",
+     "testTrades": 15,
+     "testPF": 1.2332051992185935,
+     "testAvgPct": 0.1730415139120348,
+     "testBars": 2628
+    },
+    {
+     "key": "EWY@1h",
+     "testTrades": 2,
+     "testPF": 0.18257720401372463,
+     "testAvgPct": -0.40838745730779036,
+     "testBars": 1666
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 5,
+     "testPF": 4.533003522202929,
+     "testAvgPct": 6.372593818548604,
+     "testBars": 1283
+    },
+    {
+     "key": "WTI@1h",
+     "testTrades": 4,
+     "testPF": 1.1337949735096025,
+     "testAvgPct": 0.09429940455858124,
+     "testBars": 2182
+    },
+    {
+     "key": "ZK@1h",
+     "testTrades": 2,
+     "testPF": 8.511351191165955,
+     "testAvgPct": 5.757763378870642,
+     "testBars": 2628
+    },
+    {
+     "key": "TRUMP@1h",
+     "testTrades": 2,
+     "testPF": 2.093700069760276,
+     "testAvgPct": 1.401225421989142,
+     "testBars": 2628
+    }
+   ]
+  },
+  {
+   "id": "squeeze_break_short",
+   "name": "Breakdown after a quiet spell (short)",
+   "side": "short",
+   "pickPass": 11,
+   "pickTested": 729,
+   "pickMedianPF": 1.769560389723389,
+   "testTrades": 56,
+   "testPF": 0.9455261712294664,
+   "testAvgPct": -0.04230536481442337,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.95).",
+   "charts": [
+    {
+     "key": "XAU@15m",
+     "testTrades": 3,
+     "testPF": 0,
+     "testAvgPct": -0.3952173637723974,
+     "testBars": 1728
+    },
+    {
+     "key": "NBIS@15m",
+     "testTrades": 4,
+     "testPF": 1.5279188364799503,
+     "testAvgPct": 0.25540778809549525,
+     "testBars": 1728
+    },
+    {
+     "key": "BTC@1h",
+     "testTrades": 7,
+     "testPF": 1.6782616928433636,
+     "testAvgPct": 0.32490161325355615,
+     "testBars": 2628
+    },
+    {
+     "key": "SOL@15m",
+     "testTrades": 7,
+     "testPF": 4.117931823429203,
+     "testAvgPct": 0.5011019591967287,
+     "testBars": 1728
+    },
+    {
+     "key": "MON@5m",
+     "testTrades": 4,
+     "testPF": 0.2356619923255741,
+     "testAvgPct": -0.4352164238195808,
+     "testBars": 1416
+    },
+    {
+     "key": "XRP@15m",
+     "testTrades": 3,
+     "testPF": 2.861965187023333,
+     "testAvgPct": 0.3727908509259694,
+     "testBars": 1728
+    },
+    {
+     "key": "AAVE@15m",
+     "testTrades": 2,
+     "testPF": 0,
+     "testAvgPct": -0.3420969932062257,
+     "testBars": 1728
+    },
+    {
+     "key": "ENA@1h",
+     "testTrades": 8,
+     "testPF": 3.047798230623153,
+     "testAvgPct": 1.0026918454526395,
+     "testBars": 2628
+    },
+    {
+     "key": "ZRO@1h",
+     "testTrades": 6,
+     "testPF": 0,
+     "testAvgPct": -1.7302186005578515,
+     "testBars": 2628
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 8,
+     "testPF": 1.1718061595236164,
+     "testAvgPct": 0.25126499549442094,
+     "testBars": 2628
+    },
+    {
+     "key": "XPL@15m",
+     "testTrades": 4,
+     "testPF": 0,
+     "testAvgPct": -1.5826901232852502,
+     "testBars": 1728
+    }
+   ]
+  }
+ ],
+ "sig": "[{\"mode\":\"ladder\",\"tpR\":[1,2,3],\"fractions\":[0.3333,0.3333,0.3334],\"trailAtr\":3,\"slR\":[0.5,0.75],\"slFractions\":[0.3333,0.3333]},{\"maxLosingBars\":10,\"minTrades\":10,\"minProfitFactor\":1.2},{\"maxStrategies\":6,\"testShare\":0.3,\"refreshDays\":7},{\"stock\":10,\"crypto\":15,\"metal\":10,\"index\":5},{\"costBps\":5},[\"15m\",\"30m\",\"1h\",\"4h\",\"1d\"],[\"donchian_trend\",\"ema_pullback\",\"ma_cross\",\"rsi2_dip\",\"bollinger_dip\",\"supertrend\",\"macd_cross\",\"squeeze_break\",\"donchian_trend_short\",\"ema_pullback_short\",\"ma_cross_short\",\"rsi2_dip_short\",\"bollinger_dip_short\",\"supertrend_short\",\"macd_cross_short\",\"squeeze_break_short\",\"donchian_trend_adx\",\"ema_pullback_adx\",\"ma_cross_adx\",\"rsi2_dip_adx\",\"bollinger_dip_adx\",\"supertrend_adx\",\"macd_cross_adx\",\"donchian_trend_short_adx\",\"ema_pullback_short_adx\",\"ma_cross_short_adx\",\"rsi2_dip_short_adx\",\"bollinger_dip_short_adx\",\"supertrend_short_adx\",\"macd_cross_short_adx\"],\"short\",false,true,[{\"minOiUsd\":100000000,\"bps\":3},{\"minOiUsd\":10000000,\"bps\":5},{\"minOiUsd\":2000000,\"bps\":8},{\"minOiUsd\":500000,\"bps\":15},{\"minOiUsd\":100000,\"bps\":25},{\"minOiUsd\":0,\"bps\":40}],null,\"weekend-v3\",\"24/7\"]",
+ "seen": 736
+}
