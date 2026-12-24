@@ -56,3 +56,17 @@ test("what genes do when they trade", () => {
   expect(GENES.every(g => g.built !== false)).toBe(true); // every gene trades now (owner, 2026-11-29)
   const every = expression(GENES.map(g => g.id)); expect(Object.entries(every).filter(([, v]) => !v)).toEqual([]); // and each one switches something on
 });
+
+import { restoreBorn } from "../src/bot/genes";
+test("a bold hire's first week: style tests made in it are undone and Bold comes back (owner, 2026-12-24)", () => {
+  const B = "born bold in the Players Guild", hired = Date.parse("2026-12-24T11:17:00Z"), isStyle = (id: string) => id.startsWith("style-");
+  const p = (id: string, why: string, at = "2026-12-24T11:17") => ({ id, at, why, by: "bot" as const });
+  // Theo 17: born Bold + Big targets, the hire-day test swapped Bold for Careful
+  const theo = [p("style-tp-far", B), p("style-risk-careful", "a mutation found in my weekly test: Risk: Careful"), p("second-screen", "it wants more to trade")];
+  const r = restoreBorn(theo, hired, B, ["style-risk-bold"], isStyle)!;
+  expect(r.map(x => x.id).sort()).toEqual(["second-screen", "style-risk-bold", "style-tp-far"]); expect(r.find(x => x.id === "style-risk-bold")!.why).toBe(B);
+  expect(restoreBorn(r, hired, B, ["style-risk-bold"], isStyle)).toBeNull(); // once only
+  expect(restoreBorn([p("style-risk-careful", "a mutation")], hired, B, null, isStyle)).toBeNull(); // not a bold hire: untouched
+  const later = [p("style-risk-bold", B), p("style-tp-far", "a mutation", "2027-01-04T08:00")];
+  expect(restoreBorn(later, hired, B, ["style-risk-bold"], isStyle)).toBeNull(); // after the first week the test's choices stand
+});

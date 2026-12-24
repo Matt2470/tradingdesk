@@ -176,6 +176,18 @@ describe("the owner's orders and the Goods (owner, 2026-11-30)", () => {
     const again = runEvil(bars, spec("neutral-grid"), { ...O, leverage: 1, accountant: { a: newAccountant(250, "2026-11-15T04:00", DEFAULT_RULES), rules: DEFAULT_RULES }, actions: acts });
     expect(again.cash).toBeCloseTo(r.cash, 6);
   });
+  test("'Send profits' with a position open (owner, 2026-12-24): it waits and pays everything above the grant, never leaving 0", () => {
+    const bars = hours(900, up); const plain = runEvil(bars, spec("trailing"), { ...O, accountant: { a: newAccountant(250, "2026-11-15T04:00", DEFAULT_RULES), rules: DEFAULT_RULES } });
+    const open = plain.closed.length ? plain : null; expect(open).not.toBeNull();
+    // pick an hour when the trailing engine holds a position and is above the grant
+    const mid = "2026-11-17T06:00"; // the trailing engine holds a position here: the old code sent nothing (cash was spent on it)
+    const a = newAccountant(250, "2026-11-15T04:00", DEFAULT_RULES);
+    const r = runEvil(bars, spec("trailing"), { ...O, accountant: { a, rules: DEFAULT_RULES }, actions: [{ at: mid, kind: "payout" }] });
+    const sent = a.events.filter(e => e.kind === "repay").reduce((t, e) => t + (e.amount ?? 0), 0);
+    expect(sent).toBeGreaterThan(150); expect(a.delivered).toBeGreaterThan(150);
+    const again = newAccountant(250, "2026-11-15T04:00", DEFAULT_RULES); runEvil(bars, spec("trailing"), { ...O, accountant: { a: again, rules: DEFAULT_RULES }, actions: [{ at: mid, kind: "payout" }] });
+    expect(again.delivered).toBeCloseTo(a.delivered, 6); expect(r.equity).toBeGreaterThan(0);
+  });
   test("a Good: the evil engine until it joins its angel, the angel's engine after, on one account", () => {
     const bars = hours(900, up); const evil = runEvil(bars, spec("trailing"), O);
     const good = runAngel(bars, spec("trailing"), O, "Evil X", "2026-11-28T00:00");

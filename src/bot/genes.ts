@@ -167,3 +167,13 @@ export function evolve(g: Genome, s: GeneStats, era: number, at: string, planned
   }
   return out;
 }
+
+/** A bold hire's first week is played with the genes it was born with (owner, 2026-12-24): style picks made in that
+ *  week are dropped and born style genes that went missing come back. Returns the new picks, or null when nothing changes. */
+export function restoreBorn<P extends { id: string; at: string; why: string; by: string }>(picks: P[], hiredMs: number, born: string, bornStyle: string[] | null, isStyle: (id: string) => boolean): P[] | null {
+  const mine = picks.filter(p => p.why === born); if (!mine.length) return null;
+  const early = picks.filter(p => isStyle(p.id) && p.why !== born && Date.parse(p.at + ":00Z") - hiredMs < 7 * 864e5);
+  const kept = picks.filter(p => !early.includes(p)); const lost = (bornStyle ?? []).filter(id => !kept.some(p => p.id === id));
+  if (!early.length && !lost.length) return null;
+  return [...kept, ...lost.map(id => ({ ...mine[0], id }))];
+}

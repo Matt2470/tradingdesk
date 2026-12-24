@@ -23,7 +23,8 @@ export const COMPETITION = () => join(P.derived, "competition.json");
 /** Traders hired from the Players Guild with their own seat (owner, 2026-11-27), kept in data/bot/roster.json. */
 export interface GuildHire { id: string; key: string; cand: string; name: string; genes: StrategistGenes; hiredAt: string; firedAt?: string; /** A hired devil or angel (src/bot/genes.ts): it trades with its genome; `of` is its participant. */ kin?: "devil" | "angel" | "good"; of?: string;
   /** A Good: a hired devil and its angel joined their forces (their genes together, the devil's account). */ good?: { at: string; from: string; angel: string };
-  /** Hired as a bot builder: the ready-made engine it was bred with (it trades strategies like everyone now). */ builder?: { kind: EvilKind; sym: string } }
+  /** Hired as a bot builder: the ready-made engine it was bred with (it trades strategies like everyone now). */ builder?: { kind: EvilKind; sym: string };
+  /** The style genes a bold candidate was born with (its first week is played with them). */ style?: string[] }
 const GOOD_WORD: Record<EvilKind, string> = { trailing: "Trailing", "neutral-grid": "Grids", "short-grid": "Reverse Grids", "dca-short": "Martingales" };
 const animalOf = (seat: string) => (/bear/.test(seat) ? "Bears" : /bull/.test(seat) ? "Bulls" : "Traders");
 /** A Good's name: "The Good of Trailing Bulls" (a hired evil twin's engine and its participant's animal). */

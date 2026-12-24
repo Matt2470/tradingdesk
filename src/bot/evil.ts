@@ -160,15 +160,23 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
   };
   let wasPaused = false;
   const acts = [...(o.actions ?? [])].sort((x, y) => (x.at < y.at ? -1 : 1)); let ai = 0;
+  // "Send profits" (owner, 2026-12-24: sent while the Good held a position, and nothing came): the engines count a
+  // position's cost out of cash, so the order waits and pays what is free now (profit above the grant, keeping an open
+  // position within the leverage limit), then the rest at later bars, until everything above the grant is sent.
+  let payoutDue = false;
+  const payNow = (d: string, p: number) => { if (!payoutDue || !A) return; const e = eq(p); const free = Math.min(e - A.a.grant, e - Math.abs(u * p) / Math.max(1, Math.min(o.leverage, 3)));
+    if (free >= 0.01) { const paid = payOut(A.a, d, e, free); if (paid > 0) { cash -= paid; prevEq -= paid; note(d, A.a.events.at(-1)!.msg); } }
+    if (u === 0 || eq(p) - A.a.grant < 0.01) payoutDue = false; };
   const ownerAct = (ac: { kind: string }, b: Bar) => {
     if (ac.kind === "close" && u !== 0) { why = "owner-close"; explain = "Closed by the owner."; fill(0, b.o); why = "grid"; explain = ""; built = false; dcaBase = 0; lo = hi = best = b.o; note(b.d, "The owner closed the position."); }
-    if (ac.kind === "payout" && A) { const paid = payOut(A.a, b.d, eq(b.o), cash); if (paid > 0) { cash -= paid; prevEq -= paid; note(b.d, A.a.events.at(-1)!.msg); } }
+    if (ac.kind === "payout" && A) payoutDue = true;
     if (ac.kind === "fire" && A) { if (u !== 0) { why = "fired"; explain = "Fired by the owner: everything was closed."; fill(0, b.o); why = "grid"; explain = ""; }
       const e = eq(b.o); track(A.a, b.d, e); cash = settle(A.a, b.d, e, { kind: "fired", why: "owner" }); const ev = A.a.events.at(-1)!; note(b.d, ev.msg); firedAt = { at: b.d, reason: ev.msg }; }
   };
   for (let i = Math.max(first, 0); first >= 0 && i < bars.length; i++) {
     const b = bars[i]; const end = startMs(b.d) + 3600_000; curD = b.d; if (firedAt) break;
     while (ai < acts.length && startMs(acts[ai].at) <= startMs(b.d)) ownerAct(acts[ai++], b);
+    payNow(b.d, b.o);
     if (firedAt) break;
     if (o.paused?.(end)) { if (!wasPaused) { if (u !== 0) note(b.d, "Weekend pause: everything closed."); why = "weekend"; fill(0, b.o); why = "grid"; built = false; dcaBase = 0; lo = hi = 0; } wasPaused = true; curve.push({ d: b.d, equity: +eq(b.c).toFixed(2) }); continue; }
     wasPaused = false;

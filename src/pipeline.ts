@@ -29,7 +29,7 @@ import { newDesk, deskCheck, playerCheck, correlation, correlationBlock, tierBps
 import { readApprovals, mergeAnswers, ask, mondayOf, APPROVALS, ANSWERS } from "./bot/office";
 import { lighterFile, type LighterSnapshot } from "./data/lighter";
 import { runEvil, runAngel, runRandom, angelName, evilMarket, hireKey, EVIL_FOR, type EvilSpec } from "./bot/evil";
-import { DEVIL_TEXT, ANGEL_TEXT, mutate, neighbours, expression, styleOf, styleMutations, GENES, type GeneStore } from "./bot/genes";
+import { DEVIL_TEXT, ANGEL_TEXT, mutate, neighbours, expression, styleOf, styleMutations, restoreBorn, GENES, type GeneStore } from "./bot/genes";
 import { breed, strategyFits, chartFits, type Guild, type StrategistGenes, type BuilderGenes, type Tryout, type ScoutedBot } from "./bot/guild";
 import { writeBoard } from "./desk/board";
 import { COMPETITION, DESK, FiredRecord, GENOMES, GUILD, LEAGUE, ROSTER, RUNS, STATUS, TWINS, View, activeHires, bankOf, botFiles, builderStyle, competitors, deskFull, evalFile, evilBot, files, firedNotes, goodName, goodRecord, nextMondayMadrid, participants, readRoster, rulesOf } from "./desk/roster";
@@ -64,6 +64,8 @@ export async function pullRemote(st: Settings): Promise<{ ok: number; failed: st
   writeJson(join(P.derived, "remote.json"), out);
   return out;
 }
+/** The mark on genes a bold guild hire was born with (src/bot/guild.ts boldStyle). */
+const BORN = "born bold in the Players Guild";
 export const timeframes = (st: Settings): Timeframe[] => TIMEFRAMES.filter(t => st.timeframes.includes(t));
 const inView = (v: View, s: Sym) => (v === "crypto" ? s.class === "crypto" : s.class !== "crypto");
 const tradedBy = (v: View, s: Sym) => (v === "crypto" ? s.class === "crypto" : s.class === "stock" || s.class === "metal");
@@ -284,11 +286,11 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     let rch = false;
     for (const c of guild.candidates) { const key = `hire-guild-${c.id}`;
       if (!ordered.includes(c.id) || (roster0.guild ?? []).some(h => h.key === key) || (roster0.evil ?? []).some(h => h.key === key) || bankOf(st).available < st.competition.startGrant || deskFull(st)) continue;
-      if (c.type === "strategist") (roster0.guild ??= []).push({ id: `guild-${c.id}`, key, cand: c.id, name: c.name, genes: c.genes as StrategistGenes, hiredAt: stamp });
-      else { const g = c.genes as BuilderGenes; (roster0.guild ??= []).push({ id: `guild-${c.id}`, key, cand: c.id, name: c.name, genes: builderStyle(g, allSyms[g.sym]?.class === "crypto" ? "crypto" : "market"), hiredAt: stamp, builder: { kind: g.kind, sym: g.sym } }); }
+      if (c.type === "strategist") (roster0.guild ??= []).push({ id: `guild-${c.id}`, key, cand: c.id, name: c.name, genes: c.genes as StrategistGenes, hiredAt: stamp, ...(c.style ? { style: c.style } : {}) });
+      else { const g = c.genes as BuilderGenes; (roster0.guild ??= []).push({ id: `guild-${c.id}`, key, cand: c.id, name: c.name, genes: builderStyle(g, allSyms[g.sym]?.class === "crypto" ? "crypto" : "market"), hiredAt: stamp, builder: { kind: g.kind, sym: g.sym }, ...(c.style ? { style: c.style } : {}) }); }
       // A bold candidate brings its style genes (src/bot/guild.ts): its genome starts with them.
       if (c.style?.length) { const gs = readJson<GeneStore>(GENOMES(), { genomes: {} }); const gid = `guild-${c.id}`;
-        if (!gs.genomes[gid]) { gs.genomes[gid] = { who: `${gid}|1`, picks: c.style.map(sid => ({ id: sid, at: stamp, why: "born bold in the Players Guild", by: "bot" as const })) }; writeJson(GENOMES(), gs); } }
+        if (!gs.genomes[gid]) { gs.genomes[gid] = { who: `${gid}|1`, picks: c.style.map(sid => ({ id: sid, at: stamp, why: BORN, by: "bot" as const })) }; writeJson(GENOMES(), gs); } }
       if (!roster0.used.includes(c.name)) roster0.used.push(c.name); rch = true; writeJson(ROSTER(), roster0);
     }
     // Someone was hired: the guild fills the place at once (a new generation, with the next scouted bot from the online
@@ -420,7 +422,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     const order = [...bots].sort((p, q) => Number(p.b.side === "both") - Number(q.b.side === "both")); const taken = new Set<string>();
     // ---- Genes that trade (devils, angels, and the players hired from them) ----
     const geneStore = readJson<GeneStore>(GENOMES(), { genomes: {} }); let genesChanged = false; const answersNow = readJson<Record<string, { answer: string }>>(ANSWERS(), {});
-    const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p.id);
+const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p.id);
     const today = madridDay(stamp); const famOf = (id: string) => (STRATEGIES.find(x => x.id === id) as { family?: string } | undefined)?.family;
     const adxMemo = new Map<string, number>(); const adxNow = (k: string, m: MarketView) => { if (!adxMemo.has(k)) { const b = m.complete.slice(-120); const a = adxSeries(b.map(x => x.h), b.map(x => x.l), b.map(x => x.c), 14); adxMemo.set(k, a[a.length - 1] ?? NaN); } return adxMemo.get(k)!; };
     const slOf = (id: string) => readJson<Shortlist | null>(botFiles(id).shortlist, null);
@@ -605,9 +607,21 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
      *  mutation and add the gene to his dna"): on Mondays each player replays the last 14 days with its genes and with 4
      *  one-change mutations of its style genes, and keeps a mutation only when it did at least 0.5 points better. */
     const isStyleId = (id: string) => GENES.find(g => g.id === id)?.branch === "style";
+    // The style a bold guild hire was born with (Candidate.style, kept in the roster at the hire; "style-risk-bold" when
+    // only the born mark is left, which is how every bold candidate started).
+    const bornStyleOf = (id: string): string[] | null => { const h = (readRoster().guild ?? []).find(x => x.id === id);
+      if (h?.style?.length) return h.style; const g0 = geneStore.genomes[id]; return g0?.picks.some(p => p.why === BORN) ? ["style-risk-bold"] : null; };
     const styleWeek = (b: CompetitionBot, s: BotState, mk: Record<string, MarketView>) => {
-      const week = mondayOf(now); if (!s.accountant || s.styleTest?.week === week) return;
-      const who = `${b.id}|${s.persona?.recruit ?? 1}`; const g = geneStore.genomes[b.id]?.who === who ? geneStore.genomes[b.id] : (geneStore.genomes[b.id] = { who, picks: [] });
+      const week = mondayOf(now); if (!s.accountant) return;
+      const who = `${b.id}|${s.persona?.recruit ?? 1}`;
+      // A player's first week is played with the genes it was born with (owner, 2026-12-24: the bold class lost Bold to a
+      // test of the 14 days before it was hired). A test already made in that week is undone once: born genes come back.
+      const hired = s.startedAt ? Date.parse(s.startedAt + ":00Z") : NaN; const young = Number.isFinite(hired) && now - hired < 7 * 864e5;
+      if (young) { const g0 = geneStore.genomes[b.id]; if (g0?.who === who) { const r = restoreBorn(g0.picks, hired, BORN, bornStyleOf(b.id), isStyleId);
+          if (r) { g0.picks = r; genesChanged = true; s.log.push({ d: stamp, msg: `My first week is played with the genes I was born with: ${r.filter(p => p.why === BORN).map(p => GENES.find(x => x.id === p.id)?.name ?? p.id).join(", ")}.` }); } }
+        return; }
+      if (s.styleTest?.week === week) return;
+      const g = geneStore.genomes[b.id]?.who === who ? geneStore.genomes[b.id] : (geneStore.genomes[b.id] = { who, picks: [] });
       const ids = g.picks.map(p => p.id); const plain = ids.filter(id => !isStyleId(id)); const from = now - 14 * 864e5;
       const score = (gids: string[]) => { const gp = genePlan(b, gids, freshLife(), mk, stBot); return +replayPct(gp.settings, gp.allowed, gp.mk, from, gp.opts).toFixed(2); };
       const muts = styleMutations(ids.filter(isStyleId)).map(m => ({ change: m.change, ids: [...plain, ...m.ids] })).sort((p, q) => unitHash(`${b.id}|${week}|${p.change}`) - unitHash(`${b.id}|${week}|${q.change}`)).slice(0, 4);
