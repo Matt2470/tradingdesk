@@ -45,7 +45,7 @@ tr.sel td{background:var(--sel)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:0 0 4px}
+.legend{flex-wrap:wrap;display:flex;gap:16px;font-size:13px;color:var(--muted);margin:0 0 4px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .tip{position:fixed;pointer-events:none;background:#F1DCA0;color:#16110A;font-size:12.5px;padding:6px 9px;border-radius:4px;z-index:5;white-space:nowrap;font-variant-numeric:tabular-nums}
 .src a{color:var(--accent)}
@@ -438,6 +438,11 @@ main{min-width:0}
 @media (max-width:800px){.pixel-scene{padding:10px 12px 0}}
 /* Active trades on the Competition screen (owner, 2026-12-02). */
 .table-wrap{overflow-x:auto}
+/* A table wider than the window scrolls inside its own box (audit 2026-12-24: the Accountant screen ran 890 px off the side). */
+.table-wrap{max-width:100%;overflow-x:auto;position:relative}
+.table-wrap .open-trades{overflow:visible;display:table}
+.open-trades th:last-child,.open-trades td:last-child{position:sticky;right:0;background:var(--panel)}
+main{min-width:0}
 .open-trades td{vertical-align:middle}
 .open-trades .tag.buy{background:rgba(47,160,90,.18);color:#7fe0a0;border:1px solid rgba(127,224,160,.4)}
 .open-trades .tag.sell{background:rgba(214,80,64,.18);color:#ff9d8f;border:1px solid rgba(255,157,143,.4)}
@@ -468,3 +473,7 @@ main, .game, .pixel-scene { max-width: none }
 @keyframes gdflash{0%{box-shadow:0 0 0 3px #F1DCA0}100%{box-shadow:0 0 0 0 rgba(241,220,160,0)}}
 @media (prefers-reduced-motion: reduce){.gd-card.flash{animation:none;outline:3px solid #F1DCA0}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+.lessons{list-style:none;padding:0;margin:0 0 14px}
+.lessons li{padding:7px 0;border-bottom:1px solid var(--line)}
+.lessons .tag{margin-right:6px}

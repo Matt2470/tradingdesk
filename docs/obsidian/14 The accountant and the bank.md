@@ -34,3 +34,10 @@ Before, profit was locked in an "award" that refilled the account at the stop li
 delivering the profit to the bank. Old locked awards were moved to the bank at the next check.
 
 See [[15 The competition]], [[30 Audit 2026-12-01]].
+
+## New books (24 December 2026)
+- The bank opened again with **100,000**. Every Monday it gives the accountant a **hiring budget of 5,000**; what is not spent goes back.
+- Each hire (250) comes out of the budget. Loans paid back, profit and interest go to the bank. Prizes come only out of profit.
+- The Bank screen shows every movement as a numbered line, one row per week, and what each player got and gave back.
+- The older rules above about 1,500 and the deposits belong to the old books, which are kept at the bottom of the Bank screen.
+Source: `src/bot/books.ts`.

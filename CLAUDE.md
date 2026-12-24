@@ -87,6 +87,8 @@ see "Stop and ask".
 | `src/bot/desk.ts` | The desk guard: daily loss limit, drawdown rule, correlation cap, cost tiers by Lighter open interest. Pure. | accountant |
 | `src/bot/evil.ts` | The evil twins: Pionex-style bots (neutral grid, short grid, trailing buy/sell, martingale short) replayed on hourly bars with the participants' rules. Pure. | strategies (types) |
 | `src/bot/fame.ts` | Era stars (7 medallions x 3 stars per tier-era), fame and the desk's competitive deeds. A game layer counted from the ledgers. Pure. | nothing |
+| `src/bot/books.ts` | The bank's books: opening, the accountant's weekly hiring budget, one numbered line per movement, sheets per player, checks. Pure. | accountant |
+| `src/bot/memory.ts` | The desk's memory: every distinct whole trade the players closed, which strategies are winning and which chart-and-strategy pairs keep losing. Pure. | nothing |
 | `src/bot/voice.ts` | The participants' characters, their thought about the week and the evil twins' taunts. Flavour only. Pure. | nothing |
 | `src/bot/office.ts` | The accountant's office: the owner's yes/no decisions (`data/bot/approvals.json`, answers in `data/owner-answers.json`), the bots' weekly reports and the accountant's daily and weekly reports. | config, accountant |
 | `src/journal/csv.ts`, `src/journal/lighter.ts`, `src/journal/tradingview.ts`, `src/journal/stats.ts` | Read the owner's exports, build round trips, summaries and rule checks. Not shown on any screen since 2026-11-15. | config |
@@ -95,6 +97,7 @@ see "Stop and ask".
 | `src/desk/roster.ts` | Who plays: roster, participants, hires, `competitors`, `deskFull`, `bankOf` (cached per state file), file paths. Split out of pipeline.ts (2026-12-01); pipeline.ts re-exports every module. | config, bot |
 | `src/desk/views.ts` | What one bot's screen shows: `botView`, `dailyRows`, `liveCurve`, `explainTrade`, `strategyOf`, `wholeTrades`, `madridDay`. | roster |
 | `src/desk/scoreboard.ts` | `writeCompetition` (also the `feed` for "While you were away" and the `gaps` without a check), `writeOffice`, duels, league duties, locker room. | roster, views, pipeline |
+| `src/desk/tape.ts` | The append-only price tape of a hired engine and the prices inside each hour. | config |
 | `src/desk/board.ts` | `tick()` and `writeBoard()` for Today. | roster, views, pipeline |
 | `src/server.ts` | HTTP server: JSON routes, static files in `web/`, and the minute loop. | pipeline, feedback |
 | `web/index.html`, `web/app.js`, `web/app.css` | The dashboard. Plain JS, no libraries, works offline. | the API only |
@@ -116,14 +119,14 @@ Data folders (created at run time, never edited by hand except `imports`):
 `data/cache/bars` price cache (`SYMBOL.json` daily, `SYMBOL.15m.json`, `SYMBOL.30m.json`, `SYMBOL.1h.json`),
 `data/derived` what the dashboard reads (`board.json`, `today*.json`, `indicators*.json`, `bot-<id>.json`,
 `competition.json`, `office.json`, `twins.json`, `live.json`, `status.json`, `shortlist-<id>.json`, `lighter.json`, `remote.json`, `evals/<view>/SYMBOL@tf.json`),
-`data/bot/desk.json` the desk guard, `data/bot/approvals.json` decisions asked of the owner (both shared through bot-data),
+`data/bot/tape-<id>.json` a hired engine's price tape (shared), `data/bot/books.json` the bank's books (shared), `data/bot/memory.json` what the desk learned from its closed trades (shared), `data/bot/desk.json` the desk guard, `data/bot/approvals.json` decisions asked of the owner (both shared through bot-data),
 `data/owner-answers.json` the owner's answers (this PC only, never published), `data/bot/state-<id>.json` the competition bots' ledgers (ids in `settings.competition.bots`); `data/bot/state.json`,
 `state-crypto.json` and `data/derived/bot.json`, `bot-crypto.json`, `shortlist.json`, `shortlist-crypto.json` belong to the two retired
 bots (kept, never stepped, never deleted), `data/briefs/YYYY-MM-DD.json` morning briefs,
 `data/feedback.json` the owner's test answers, `data/imports` the owner's CSV exports.
 
 API routes: `/api/ping`, `/api/board`, `/api/today`, `/api/eval`, `/api/indicators`, `/api/strategies`,
-`/api/bot`, `/api/bots`, `/api/competition`, `/api/office`, `/api/twins`, `/api/positions`, `/api/portraits`, `/api/hire` (POST `{key, yes}`), `/api/approve` (POST `{id, yes}`), `/api/lighter`, `/api/resume` (POST), `/api/feedback` (GET and POST), `/api/status`, `/api/refresh` (POST).
+`/api/bot`, `/api/bots`, `/api/competition`, `/api/books`, `/api/office`, `/api/twins`, `/api/positions`, `/api/portraits`, `/api/hire` (POST `{key, yes}`), `/api/approve` (POST `{id, yes}`), `/api/lighter`, `/api/resume` (POST), `/api/feedback` (GET and POST), `/api/status`, `/api/refresh` (POST).
 `/api/today`, `/api/eval` and `/api/indicators` take `?view=market` (default) or `?view=crypto`; `/api/eval` also takes `key=SYMBOL@tf`.
 `/api/bot` and `/api/resume` take `?bot=<id>` (`/api/bot?view=crypto` gives that world's first bot).
 
@@ -292,7 +295,7 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    - the loan has no interest and never grows (owner, 2026-11-23: "the bots can't owe money ... we are not an infinite
      bank"); badges and the owner's "Send profits" (`payOut`, also after the loan is repaid) pay it (superseded on
      2026-12-01 by 8zc: 1% interest a week on the debt, from the account, paid to the bank; the debt still never grows);
-   - tiers from the best streak of badges in a row: Pro at `tiers[0]` (4), Master at `tiers[1]` (8), Experienced
+   - tiers from all the stars (badges) collected, never in a row (owner, 2026-12-24; it was the best streak before): Pro at `tiers[0]` (4), Master at `tiers[1]` (8), Experienced
      trader at `tiers[2]` (12). A title once earned stays; the goal is four Experienced traders;
    - weekend pause, Friday 22:00 to Monday 00:00 Madrid time (`inWeekendPause`): everything is closed (reason
      "weekend"), orders cancelled, nothing opens (superseded on 2026-12-01 by 8zc: no weekend pause from
@@ -696,6 +699,70 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    Same day: "Send profits" on a replayed hire or Good holding a position sent nothing (the engines count a position's cost
    out of cash). Now the order waits in the replay and pays what is free at each bar (profit above the grant, keeping an
    open position within 3x) until everything above the grant is sent.
+8zr. **The audit of 24 December** (owner: "audit the app, fix the errors ... when a trader doubles his initial loan ... more
+   bold because he is working with his money ... is not a 4 star in a row to evolve, is the accumulation of stars ... the only
+   profitable trader has been The Good, mix this in the new strategist list ... we need to be profitable every week").
+   What the ledgers said (3,176 whole trades of the stepped players, 23 Nov to 24 Dec): -1,445 USD; 1m and 5m charts -1,555,
+   everything slower +110; 97% of the trades were shorts.
+   - **The Good's profit was mostly a simulation error.** The ready-made engines (`src/bot/evil.ts`) trade inside the hour but
+     knew only its high and low, and `pathOf` guessed the order that suits them; after a gap they filled at the missed price
+     (against invariant 4). MON, 5 to 24 Dec at 1x: +144% guessed, about -21% with the real 5-minute order. With honest fills
+     the improved trailing engine made money on 7 of 34 markets over 60 days (15m order, 1x). Fixed: `EvilOpts.inside` (real order from 5m or
+     15m candles), `worstPath` when unknown, the open after a gap. Never bring the old guess back for new hours.
+   - **Tapes** (`src/desk/tape.ts`, `data/bot/tape-<id>.json`, shared): a hired engine is replayed on its own append-only hours
+     (candle, cost, funding, inside prices). Hours before `honestFrom` keep the result booked then, so no closed trade changed.
+     The day-end rule is off for honest hours, like for everyone. `loadBinance` joins Lighter's older candles when Binance lists
+     a coin later (MON lost a year of history on 2 Dec and the Good its first nine days).
+   - **Stars add up** (`tierOf`, `toNextTier` use `badges`); level badges now count in the reports, the deeds and the locker room.
+   - **Own money** (`competition.ownMoney`, `noteOwn`): once `debtFree`, size x1.5 and the leverage a proven chart earns x1.25,
+     still at most 20x, the market's limit and 0.4 / stop distance. It replaces Bold's 3%. The engines stay at 3x.
+   - **Entry charts** (`competition.entryTimeframes` ["1h"]): short lists, playbooks and probes only open trades there; open trades
+     elsewhere run to their exit. Walk-forward on 26 unseen weeks (rule: the app's own pick, each week, on past data only):
+     1h +0.19% a trade, PF 1.21, 16 of 26 weeks green (t 1.8: weak); 15m and 30m PF 0.91; 1h and 4h mixed PF 0.97.
+   - **The 4-hour fade** (`competition.fade`, `fadeRecord`): `bollinger_dip_short` on the 18 most liquid markets together, 45 weeks:
+     +1.02% a trade, PF 1.90, 25 weeks green; it lost July to September 2026 (rising market), so it rests while its last
+     120 days are under PF 1.1. Others get 5 of its charts at half risk; guild specialists (`genes.fade`) trade all of one world.
+   - **The guild teaches the record**: bold newcomers trade both ways or short, trend or any, never ADX-only; Big targets left the birth genes
+     (1h PF 1.21 with the desk's targets, 0.96 with it) and hires born with it lose it once. A hired strategist now really plays
+     its family of strategies. A builder's text says that a hire trades our strategies, not the engine.
+   These are results on past data, some chosen among many tests. No setting makes every week green; never tell the owner so.
+8zs. **Learning and evolution** (owner, 2026-12-24: "make them learn from their mistakes and wins and from the other traders
+   too, and in the new people copy the characteristics and genes or invent them so we can follow a progress and evolve").
+   - **The desk's memory** (`src/bot/memory.ts`, `data/bot/memory.json`): each distinct whole trade (chart, strategy and entry; however
+     many players took it) of the last 60 days on the entry charts, with who took it. Players who left stay in it. Engines
+     (the Good) are left out. Updated at each trading check, append-only until 60 days old.
+   - **Wins** (own or others'): a strategy with 10+ different trades in 30 days and a profit factor above 1.5 has its charts
+     put first in everyone's `genePlan`. **Mistakes**: a chart whose every strategy there lost (3+ trades in 45 days, profit
+     factor under 0.7) trades at half size (`riskScale`) until its record recovers. Nothing is ever forbidden: on 26 unseen
+     weeks, banning losing pairs, strategies or markets made results worse (+0.16%, +0.10%, +0.01% a trade against +0.19%),
+     and following winners helped a little (+0.21%, 17 green weeks instead of 16). A small effect, not proof.
+   - Each player writes what it takes from it (`BotState.lessons`, its log as "Lesson: ...", its profile).
+   - **Inheritance** (`heirsOf`, `childOf` in `src/bot/guild.ts`): traders with 20+ real whole trades and a positive index, working
+     or gone, are parents. Each generation has nine strategists: two fade specialists, two children (each characteristic and
+     style gene from one parent or the other; half of the children get one invented gene), an inventor (two invented genes)
+     and mutants or newcomers. With no parents there are no children. Kept from the audit: no ADX-only, Big targets, Wide
+     trail or Scalper genes for children, hourly charts only.
+   - **Invented genes**: style genes with `val` in `src/bot/genes.ts` (risk 1.75/2.25/2.75%, trail 2.5/3.5 ATR, targets 0.85/1.1x, fast
+     exit 0.75/1.5R). They change sizing and exits, never a strategy's textbook numbers (invariant 5).
+   - **The family tree** (`tree` in `/api/guild`, Guild screen): per step of the line (1 = first traders and inventors, a child = its
+     furthest parent + 1) the real results, and every trader with parents, inventions and its result against its random twin.
+   - Try-outs that were empty because the week's short lists were not ready are scored again at the next check; no two
+     candidates of a generation share a name.
+8zt. **New books** (owner, 2026-12-24: "restart all the accountant and bank accounts, give the bank 100.000 and the accountant
+   5000 each week to hire new trainees. Keep a tight book about spend and the give back from the users").
+   `competition.books` {id, bankUsd 100000, weeklyUsd 5000}; `src/bot/books.ts`, `keepBooks` and `bankOf` in `src/desk/roster.ts`,
+   `data/bot/books.json` (shared), `/api/books`, the Bank screen. Replaces `bankUsd` and the older deposits (8zi) once open.
+   - The first trading check opens the books: 100,000 in the bank. The old ones are kept whole in `previous`. A new `id` closes
+     these and opens new ones; never edit or delete `books.json`. The players' accounts were not restarted: what they still
+     owed is `carried` (its repayments come in here; lending it is in the old books and is not profit or loss).
+   - Two accounts: the bank, and the accountant's hiring budget, given every Monday 00:00 Madrid. `bankOf().available` is what is
+     left of this week's budget: every hire and rehire needs it. What is not spent goes back to the bank on Monday
+     (our choice: a budget does not pile up). Repayments, profit and interest go to the bank; prizes come out of it, and
+     only out of the profit of these books.
+   - Append-only: `post` compares each player's running totals with what is written and adds only the difference, so running
+     twice writes nothing; money taken back (a firing undone) is a new "correction" line. `readBooks` checks that every line
+     adds up to the balances and that the players' sheets add up to the profit.
+   - `competition.deposits` dated after the opening are posted once. `maxPlayers` (20) still limits hiring.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

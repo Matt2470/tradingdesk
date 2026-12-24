@@ -9,8 +9,9 @@
 //  - BUST LINE: at half the grant the bot closes everything and its streak goes back to 0. If the locked award can
 //    refill the account to the grant, it pays and the bot keeps its job (a "save"). If not, the bot is FIRED: it
 //    never trades again and a new recruit takes its place (src/pipeline.ts).
-//  - TIERS: badges in a row (no save in between): Pro at 4, Master at 8, Experienced trader at 12. A title, once
-//    earned, stays. The goal: four Experienced traders.
+//  - TIERS: stars (badges) collected in all, not in a row (owner, 2026-12-24: "is not a 4 star in a row to evolve, is the
+//    accumulation of stars that they earn growing their account"): Pro at 4, Master at 8, Experienced trader at 12.
+//    Each time the account doubles its loan, or grows by another grant once the loan is repaid, is one star.
 //  - Monthly winner (Madrid months): most badges earned in the month, ties to the best % return, then fewest saves.
 // Money the accountant moves never counts as performance: `index` (starts at 100) moves only with trading.
 // Only paper money. Nothing here can send an order.
@@ -54,11 +55,13 @@ export function newAccountant(grant: number, hiredAt: string, rules: AccountantR
   return { startGrant: grant, grant, badges: 0, streak: 0, bestStreak: 0, saves: 0, award: 0, debt: grant, repaid: 0, interestPaid: 0,
     hiredAt, nextInterestAt: iso(ms(hiredAt) + rules.graceDays * 864e5), index: 100, lastEquity: grant, events: [], months: {}, daily: {} };
 }
-/** Tier from the best streak of badges in a row: 0 Rookie, 1 Pro, 2 Master, 3 Experienced trader. */
-export const tierOf = (a: Pick<Accountant, "bestStreak">, rules: AccountantRules = DEFAULT_RULES) => rules.tiers.filter(t => a.bestStreak >= t).length;
-export const tierName = (a: Pick<Accountant, "bestStreak">, rules: AccountantRules = DEFAULT_RULES) => TIER_NAMES[tierOf(a, rules)];
-/** Badges still needed in the current streak for the next tier, or null at the top. */
-export const toNextTier = (a: Pick<Accountant, "bestStreak" | "streak">, rules: AccountantRules = DEFAULT_RULES) => { const next = rules.tiers[tierOf(a, rules)]; return next == null ? null : next - a.streak; };
+/** Tier from all the stars (badges) collected: 0 Rookie, 1 Pro, 2 Master, 3 Experienced trader. */
+export const tierOf = (a: Pick<Accountant, "badges">, rules: AccountantRules = DEFAULT_RULES) => rules.tiers.filter(t => a.badges >= t).length;
+export const tierName = (a: Pick<Accountant, "badges">, rules: AccountantRules = DEFAULT_RULES) => TIER_NAMES[tierOf(a, rules)];
+/** Stars still to collect for the next tier, or null at the top. */
+export const toNextTier = (a: Pick<Accountant, "badges">, rules: AccountantRules = DEFAULT_RULES) => { const next = rules.tiers[tierOf(a, rules)]; return next == null ? null : next - a.badges; };
+/** Events that earn a star (badge): doubling the loan, or one more grant of the player's own money. */
+export const isBadge = (e: { kind: string }) => e.kind === "milestone" || e.kind === "level";
 
 const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", ...o });
 const DAY = fmt({ year: "numeric", month: "2-digit", day: "2-digit" });
@@ -113,7 +116,7 @@ export function settle(a: Accountant, d: string, equity: number, dec: NonNullabl
   const r = monthRow(a, d);
   if (dec.kind === "level") { // nothing closes and no money moves: a badge, and the next level 1 grant higher
     const lv = nextLevel(a); a.badges++; a.streak++; a.bestStreak = Math.max(a.bestStreak, a.streak); r.badges++; a.level = lv + a.grant;
-    log(a, { d, kind: "level", equity: +equity.toFixed(2), badges: a.badges, msg: `Level: ${money(equity)} is ${(lv / a.grant).toFixed(0)} times the grant. Badge ${a.badges} (${a.streak} in a row); the loan is repaid, so the money stays in the account. Next level: ${money(a.level)}.` });
+    log(a, { d, kind: "level", equity: +equity.toFixed(2), badges: a.badges, msg: `Level: ${money(equity)} is ${(lv / a.grant).toFixed(0)} times the grant. Star ${a.badges}; the loan is repaid, so the money stays in the account. Next level: ${money(a.level)}.` });
     a.lastEquity = equity; return equity;
   }
   if (dec.kind === "milestone") {
@@ -121,12 +124,12 @@ export function settle(a: Accountant, d: string, equity: number, dec: NonNullabl
     // profits to the bank". The profit pays the loan first, the rest goes to the bank; the bot's award is what it delivered.
     const profit = equity - a.grant; const toLoan = Math.min(profit, a.debt); a.debt -= toLoan; a.repaid += toLoan; r.repaid += toLoan; if (a.debt < 1e-9) a.debt = 0;
     const toBank = profit - toLoan; a.returned = (a.returned ?? 0) + toBank; a.delivered = (a.delivered ?? 0) + profit; a.badges++; a.streak++; a.bestStreak = Math.max(a.bestStreak, a.streak); r.badges++;
-    log(a, { d, kind: "milestone", amount: +profit.toFixed(2), equity: +equity.toFixed(2), badges: a.badges, msg: `Milestone: ${money(equity)} is twice the grant. Badge ${a.badges} (${a.streak} in a row); ${money(profit)} delivered to the bank${toLoan > 0.005 ? ` (${money(toLoan)} paid the loan${a.debt > 0 ? `, ${money(a.debt)} still owed` : ", now repaid"})` : ""}; back to ${money(a.grant)}.` });
+    log(a, { d, kind: "milestone", amount: +profit.toFixed(2), equity: +equity.toFixed(2), badges: a.badges, msg: `Milestone: ${money(equity)} is twice the grant. Star ${a.badges}; ${money(profit)} delivered to the bank${toLoan > 0.005 ? ` (${money(toLoan)} paid the loan${a.debt > 0 ? `, ${money(a.debt)} still owed` : ", now repaid"})` : ""}; back to ${money(a.grant)}.` });
     repay(a, d); a.lastEquity = a.grant; return a.grant;
   }
   if (dec.kind === "save") {
     const need = a.grant - equity; a.award -= need; a.saves++; a.streak = 0; r.saves++;
-    log(a, { d, kind: "save", amount: +need.toFixed(2), equity: +equity.toFixed(2), badges: a.badges, msg: `Bust line: ${money(equity)} is half the grant. The award paid ${money(need)} to refill it to ${money(a.grant)}; the streak starts again at 0.` });
+    log(a, { d, kind: "save", amount: +need.toFixed(2), equity: +equity.toFixed(2), badges: a.badges, msg: `Bust line: ${money(equity)} is half the grant. The award paid ${money(need)} to refill it to ${money(a.grant)}; the stars already earned stay.` });
     a.lastEquity = a.grant; return a.grant;
   }
   // Fired: what is left in the account and in the award goes back to the accountant against the loan; the rest is a loss to the accountant.

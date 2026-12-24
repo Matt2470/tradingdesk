@@ -1,9 +1,10 @@
 // roster.ts: split out of src/pipeline.ts (audit 2026-12-01), moved verbatim.
 import { join } from "node:path";
 import { statSync } from "node:fs";
-import { P, settings, readJson, type Settings, type CompetitionBot } from "../config";
+import { P, settings, readJson, writeJson, type Settings, type CompetitionBot } from "../config";
 import { type Accountant, type AccountantRules } from "../bot/accountant";
 import { type BotState } from "../bot/bot";
+import { openBooks, post, postDeposits, readBooks, rollWeek, type Books, type PlayerMoney } from "../bot/books";
 import { EVIL_PLAIN, EVIL_NAMES, type EvilKind } from "../bot/evil";
 import { describeStrategist, type Guild, type StrategistGenes } from "../bot/guild";
 import { wholeTrades } from "./views";
@@ -24,6 +25,7 @@ export const COMPETITION = () => join(P.derived, "competition.json");
 export interface GuildHire { id: string; key: string; cand: string; name: string; genes: StrategistGenes; hiredAt: string; firedAt?: string; /** A hired devil or angel (src/bot/genes.ts): it trades with its genome; `of` is its participant. */ kin?: "devil" | "angel" | "good"; of?: string;
   /** A Good: a hired devil and its angel joined their forces (their genes together, the devil's account). */ good?: { at: string; from: string; angel: string };
   /** Hired as a bot builder: the ready-made engine it was bred with (it trades strategies like everyone now). */ builder?: { kind: EvilKind; sym: string };
+  /** Its place in the family tree (src/bot/guild.ts): the real traders it was bred from, its step in the line, what was new in it. */ parents?: string[]; line?: number; invented?: string[];
   /** The style genes a bold candidate was born with (its first week is played with them). */ style?: string[] }
 const GOOD_WORD: Record<EvilKind, string> = { trailing: "Trailing", "neutral-grid": "Grids", "short-grid": "Reverse Grids", "dca-short": "Martingales" };
 const animalOf = (seat: string) => (/bear/.test(seat) ? "Bears" : /bull/.test(seat) ? "Bulls" : "Traders");
@@ -37,6 +39,8 @@ export const builderStyle = (g: { kind: EvilKind }, world: StrategistGenes["worl
 const guildBot = (h: GuildHire): CompetitionBot => ({ id: h.id, name: h.name, view: h.genes.world, side: h.genes.side, motto: h.good ? `The Good of ${h.good.from} and ${h.good.angel}: their genes together, on ${h.good.from}'s account.` : h.kin ? `A ${h.kin} grown from a participant's genes, hired by the owner: it trades with its own genes.` : describeStrategist(h.genes), ...(h.genes.world === "crypto" ? { lighterCrypto: true } : { allLighter: true }), guild: h.genes, ...(h.kin ? { kin: h.kin, kinOf: h.of } : {}) });
 /** The seats that trade with our strategy library: the four from config/settings.json (each with its recruits), then the guild's. */
 export const participants = (st: Settings = settings()) => { const r = readRoster(); return [...st.competition.bots.filter(b => !(r.closed ?? []).includes(b.id)), ...(r.guild ?? []).filter(h => !h.firedAt).map(guildBot)]; };
+/** What the whole desk learned from its closed trades (src/bot/memory.ts), shared through bot-data. */
+export const MEMORY = () => join(P.bot, "memory.json");
 export const GUILD = () => join(P.bot, "guild.json");
 /** Every player's genome (src/bot/genes.ts): the genes it chose, when and why. Shared through bot-data. */
 export const GENOMES = () => join(P.bot, "genes.json");
@@ -88,30 +92,44 @@ export function nextMondayMadrid(d: string): string {
  *  ever hired and pays the prizes, and gets back what the bots repay (including what is recovered from a stopped bot). */
 /** The accountant's figures of one state file, re-read only when the file changed (audit 2026-12-01: bankOf read every
  *  player's whole file at each call, several times a check; the cost grew with the square of the number of players). */
-const acctCache = new Map<string, { key: string; s: Pick<BotState, "accountant" | "fired"> | null }>();
-function acctOf(file: string): Pick<BotState, "accountant" | "fired"> | null {
+const acctCache = new Map<string, { key: string; s: Pick<BotState, "accountant" | "fired" | "persona"> | null }>();
+function acctOf(file: string): Pick<BotState, "accountant" | "fired" | "persona"> | null {
   let key = ""; try { const f = statSync(file); key = `${f.mtimeMs}|${f.size}`; } catch { return null; }
   const hit = acctCache.get(file); if (hit && hit.key === key) return hit.s;
-  const full = readJson<BotState | null>(file, null); const s = full ? { accountant: full.accountant, fired: full.fired } : null;
+  const full = readJson<BotState | null>(file, null); const s = full ? { accountant: full.accountant, fired: full.fired, persona: full.persona } : null;
   acctCache.set(file, { key, s }); return s;
 }
+/** The open books, shared through bot-data; null until the first trading check opens them. */
+export const BOOKS = () => join(P.bot, "books.json");
+let booksCache: { key: string; b: Books } | null = null;
+export function readBooksFile(st: Settings = settings()): Books | null {
+  if (!st.competition.books) return null; let key = ""; try { const f = statSync(BOOKS()); key = `${BOOKS()}|${f.mtimeMs}|${f.size}`; } catch { return null; }
+  if (booksCache?.key !== key) { const b = readJson<Books | null>(BOOKS(), null); if (!b?.lines) return null; booksCache = { key, b }; }
+  return booksCache.b.id === st.competition.books.id ? booksCache.b : null;
+}
+/** Every player ever hired with its money totals: the working ones, the stopped ones still in a seat, and the records. */
+export function playersMoney(st: Settings): (PlayerMoney & { /** It has played at least one check. */ known: boolean })[] { const roster = readRoster(); const g = st.competition.startGrant; const c2 = (x?: number) => +(x ?? 0).toFixed(2);
+  const now = competitors(st).map(b => { const s = acctOf(botFiles(b.id).state), a = s?.accountant; return { key: `${b.id}|${b.guild || b.evil ? 1 : s?.persona?.recruit ?? 1}`, name: s?.persona?.name ?? b.name, known: !!s, working: !s?.fired, owed: a ? a.debt : g, lent: g, repaid: c2(a?.repaid), returned: c2(a?.returned), interest: c2(a?.interestPaid), prizes: c2(a?.bonuses), lost: s?.fired ? c2(a?.writtenOff) : 0 }; });
+  return [...now, ...roster.fired.map(f => ({ key: `${f.slot}|${f.recruit}`, name: f.name, known: true, working: false, owed: 0, lent: g, repaid: f.repaid, returned: f.returned ?? 0, interest: f.interestCharged ?? 0, prizes: f.prizes ?? 0, lost: f.debtLeft }))];
+}
+/** Bring the books up to date (trading checks only): open them, Monday's budget, the owner's deposits, what the players moved. */
+export function keepBooks(st: Settings, now: number, closing: unknown = null) {
+  if (!st.competition.books) return; const d = new Date(now).toISOString().slice(0, 16); const players = playersMoney(st); const old = readJson<Books | null>(BOOKS(), null);
+  let b = readBooksFile(st); if (b) b = structuredClone(b); else { const { previous, ...rest } = old ?? { previous: [] as unknown[] }; b = openBooks(st.competition.books, d, players.filter(p => p.known), [...(previous ?? []), ...(old ? [{ closedAt: d, books: rest }] : closing ? [{ closedAt: d, first: closing }] : [])]); }
+  const n = b.lines.length; post(b, d, players); rollWeek(b, d); postDeposits(b, d, st.competition.deposits ?? []); if (b.lines.length !== n || !readBooksFile(st)) writeJson(BOOKS(), b);
+}
 export function bankOf(st: Settings = settings()) {
-  const roster = readRoster(); const states = competitors(st).map(b => acctOf(botFiles(b.id).state));
-  const hires = competitors(st).length + roster.fired.length; const lent = st.competition.startGrant * hires;
-  const repaid = states.reduce((t, s) => t + (s?.accountant?.repaid ?? 0), 0) + roster.fired.reduce((t, f) => t + f.repaid, 0);
-  const prizes = states.reduce((t, s) => t + (s?.accountant?.bonuses ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.prizes ?? 0), 0);
-  const owed = states.reduce((t, s) => t + (s?.accountant?.debt ?? 0), 0);
-  // Lost loans: fired players on record, and a fired player still in its seat waiting for a recruit (audit of the owner's
-  // review, 2026-12-01: Nico's $21.02 was missing from "lost" while his seat waited).
-  const lost = roster.fired.reduce((t, f) => t + f.debtLeft, 0) + states.reduce((t, s) => t + (s?.fired ? s.accountant?.writtenOff ?? 0 : 0), 0);
-  const interest = states.reduce((t, s) => t + (s?.accountant?.interestPaid ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.interestCharged ?? 0), 0);
-  const returned = states.reduce((t, s) => t + (s?.accountant?.returned ?? 0), 0) + roster.fired.reduce((t, f) => t + (f.returned ?? 0), 0);
-  // Money the owner added later (owner, 2026-12-03: "give the accountant 1000 dollars more so I can hire more recruits").
-  const deposits = (st.competition.deposits ?? []).reduce((t, x) => t + x.usd, 0);
-  const available = st.competition.bankUsd + deposits - lent + repaid + returned + interest - prizes;
-  // The most the accountant can still lose: on each bot, what it is still owed, up to half the grant (the stop line).
-  const atRisk = states.reduce((t, s) => t + (s?.fired ? 0 : Math.min(s?.accountant?.debt ?? 0, st.competition.startGrant / 2)), 0);
+  const books = readBooksFile(st); const players = playersMoney(st); const sum = (f: "lent" | "repaid" | "returned" | "interest" | "prizes" | "lost" | "owed") => players.reduce((t, p) => t + p[f], 0); const r2 = (x: number) => +x.toFixed(2);
+  // The most the accountant can still lose: on each player, what it is still owed, up to half the grant (the stop line).
+  const atRisk = players.reduce((t, p) => t + (p.working ? Math.min(p.owed, st.competition.startGrant / 2) : 0), 0);
+  if (books) { // the open books, plus what moved in this check and is not written yet
+    const seen = Object.values(books.seen); const m = (f: "lent" | "repaid" | "returned" | "interest" | "prizes") => sum(f) - seen.reduce((t, s) => t + s[f], 0);
+    const v = readBooks(books, players); const lentNow = Math.max(0, m("lent")), inNow = m("repaid") + m("returned") + m("interest") - m("prizes"); const bank = books.bank + inNow, budget = books.budget - lentNow;
+    return { start: books.start, deposits: v.deposits, lent: r2(v.lent + lentNow), repaid: r2(v.repaid + m("repaid")), returned: r2(v.returned + m("returned")), prizes: r2(v.prizes + m("prizes")), interest: r2(v.interest + m("interest")), owed: r2(sum("owed")), lost: v.lost, carried: v.carried,
+      /** Free for hiring: what is left of this week's budget. */ available: r2(budget), bank: r2(bank), budget: r2(budget), weekly: books.weekly, week: books.week, atRisk: r2(atRisk), profit: r2(bank + budget + sum("owed") - books.start - v.deposits - v.carried) };
+  }
+  const lent = sum("lent"), deposits = (st.competition.deposits ?? []).reduce((t, x) => t + x.usd, 0);
+  const available = st.competition.bankUsd + deposits - lent + sum("repaid") + sum("returned") + sum("interest") - sum("prizes");
   // Profit: what the bank has plus what it is owed, above what it started with. Prizes are paid only out of this.
-  const profit = available + owed - st.competition.bankUsd - deposits; // the owner's deposits are not profit
-  return { start: st.competition.bankUsd, deposits: +deposits.toFixed(2), lent, repaid: +repaid.toFixed(2), returned: +returned.toFixed(2), prizes: +prizes.toFixed(2), interest: +interest.toFixed(2), owed: +owed.toFixed(2), lost: +lost.toFixed(2), available: +available.toFixed(2), atRisk: +atRisk.toFixed(2), profit: +profit.toFixed(2) };
+  return { start: st.competition.bankUsd, deposits: r2(deposits), lent, repaid: r2(sum("repaid")), returned: r2(sum("returned")), prizes: r2(sum("prizes")), interest: r2(sum("interest")), owed: r2(sum("owed")), lost: r2(sum("lost")), carried: 0, available: r2(available), bank: r2(available), budget: r2(available), weekly: 0, week: "", atRisk: r2(atRisk), profit: r2(available + sum("owed") - st.competition.bankUsd - deposits) };
 }

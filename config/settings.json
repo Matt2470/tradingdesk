@@ -78,7 +78,11 @@
     "graceDays": 7,
     "maxStrikes": 3,
     "bankUsd": 1500,
-    "guildBold": true, "guildFresh": "2026-12-16 bold class", "deposits": [{ "at": "2026-12-03T18:52", "usd": 1000, "why": "more money to hire recruits" }, { "at": "2026-12-16T06:55", "usd": 2000, "why": "more money to hire trainees" }],
+    "books": { "id": "2026-12-24", "bankUsd": 100000, "weeklyUsd": 5000 },
+    "guildBold": true, "guildFresh": "2026-12-24 taught by the record",
+    "ownMoney": { "size": 1.5, "leverage": 1.25 },
+    "entryTimeframes": ["1h"],
+    "fade": { "id": "bollinger_dip_short", "tf": "4h", "charts": 18, "share": 5, "days": 120, "minPF": 1.1 }, "deposits": [{ "at": "2026-12-03T18:52", "usd": 1000, "why": "more money to hire recruits" }, { "at": "2026-12-16T06:55", "usd": 2000, "why": "more money to hire trainees" }],
     "tiers": [
       4,
       8,

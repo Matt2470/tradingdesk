@@ -30,3 +30,9 @@ At most 20 working players and 30 candidates on the guild list (see [[30 Audit 2
 - The scouting file is a bench: the guild shows its first 4 bots that are not hired yet. When one is hired, the next one comes in.
 - A daily research task (6:38 Madrid) adds trending online bots when fewer than 6 are waiting.
 - The Guild screen opens with the break room (`web/cozy/guild.html`, on the PC only): click a candidate to see the stats and hire.
+
+## Children, inventors and the family tree (24 December 2026)
+- Traders with 20 or more real trades and a profit are the **parents** of two children in every new generation. A child takes each characteristic and style gene from one parent or the other; half of them also carry one invented gene.
+- One candidate is an **inventor**: two invented genes, a new line.
+- The **family tree** on the Guild screen shows the real results of each step of the line. We are evolving when each step does better than the one before.
+Source: `src/bot/guild.ts`, `src/bot/memory.ts`.

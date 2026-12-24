@@ -3,6 +3,8 @@ import { readdirSync } from "node:fs";
 import { join, normalize } from "node:path";
 import { ROOT, DATA, P, settings, readJson, writeJson, universe } from "./config";
 import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition, goodRecord, deskFull } from "./pipeline";
+import { readBooks } from "./bot/books";
+import { readBooksFile, playersMoney } from "./desk/roster";
 import { answer, ANSWERS, readApprovals, mergeAnswers } from "./bot/office";
 import { STRATEGIES } from "./core/strategies";
 import { GENES } from "./bot/genes";
@@ -55,6 +57,9 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   // The Accountant screen, and the owner's yes or no on a decision waiting there.
   // The decisions are read live (owner, 2026-12-01: "Waiting for your decision does not work": office.json is rewritten
   // only at the next check, so an answer did not show until then).
+  // The bank's books (src/bot/books.ts): every line, one sheet per player, one row per week, the checks and the closed books.
+  "/api/books": () => { const st = settings(), b = readBooksFile(st); if (!b) return { open: false, bank: bankOf(st) }; const v = readBooks(b, playersMoney(st));
+    return { open: true, bank: bankOf(st), openedAt: b.openedAt, lines: [...b.lines].reverse().slice(0, 1000), count: b.lines.length, ...v, previous: b.previous, seats: { players: competitors(st).length, max: st.competition.maxPlayers }, grant: st.competition.startGrant }; },
   "/api/office": () => { const o = readJson<Record<string, unknown> | null>(OFFICE(), null); if (!o) return null; const list = readApprovals(); mergeAnswers(list);
     // The owner's orders not carried out yet (they leave the answers file when the check does them): shown as "on its way".
     const orders = Object.entries(readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {})).filter(([k, x]) => x.answer === "yes" && /^(payout|close|fire|unfire|rehire)-/.test(k)).map(([k, x]) => ({ key: k, at: x.at }));
@@ -87,6 +92,10 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
           why = old?.fired?.reason ?? ""; const byTrade = new Map<string, { exitDate: string; pnl: number }>(); for (const t of old?.trades ?? []) { const k = `${t.symbol}|${t.entryDate}`; const w = byTrade.get(k); byTrade.set(k, { exitDate: w && w.exitDate > t.exitDate ? w.exitDate : t.exitDate, pnl: (w?.pnl ?? 0) + t.pnl }); }
           lastPnl = +([...byTrade.values()].sort((x, y) => (x.exitDate < y.exitDate ? -1 : 1)).at(-1)?.pnl ?? 0).toFixed(2); }
         return { key: `rehire-${f.slot}-${f.recruit}`, slot: f.slot, name: f.name, badges: f.badges, bestStreak: f.bestStreak, tier: f.tier, trades: f.trades, delivered: f.delivered ?? 0, returned: f.returned ?? 0, lastPnl: lastPnl ?? 0, why: why ?? "", hiredAt: f.hiredAt, firedAt: f.firedAt, side: f.genes?.side ?? null, world: f.genes?.world ?? null, ordered: answers[`rehire-${f.slot}-${f.recruit}`]?.answer === "yes" }; }),
+      // The family tree: every trader of the guild, the real traders it came from, and how its own trading really went.
+      tree: (() => { const bots = readJson<{ bots?: { id: string; index: number; totalReturnPct: number; badges: number; stopped: unknown; twin: { returnPct: number } | null; report?: unknown; month?: unknown }[] } | null>(COMPETITION(), null)?.bots ?? [];
+        return (r.guild ?? []).map(h => { const b = bots.find(x => x.id === h.id), f = r.fired.find(x => x.slot === h.id); return { id: h.id, name: h.name, line: h.line ?? 1, parents: h.parents ?? (h.of ? [competitors(settings()).find(x => x.id === h.of)?.name ?? r.guild?.find(x => x.id === h.of)?.name ?? ""].filter(Boolean) : []), invented: (h.invented ?? []).map(id => GENES.find(x => x.id === id)?.name ?? id),
+          hiredAt: h.hiredAt, stopped: !!h.firedAt, returnPct: +(f?.returnPct ?? b?.totalReturnPct ?? 0).toFixed(2), stars: f?.badges ?? b?.badges ?? 0, twinPct: h.firedAt ? null : b?.twin?.returnPct ?? null }; }); })(),
       hired: [...(r.guild ?? []).filter(h => !h.kin).map(h => ({ id: h.id, cand: h.cand, name: h.name, hiredAt: h.hiredAt, firedAt: h.firedAt ?? null, type: "strategist" })), ...(r.evil ?? []).filter(h => h.style === "angel").map(h => ({ id: h.id, cand: h.key.slice(11), name: h.name, hiredAt: h.hiredAt, firedAt: h.firedAt ?? null, type: "builder" }))] }; },
   // Pictures the owner put in web/portraits/ to replace the drawn portraits.
   "/api/portraits": () => { try { return readdirSync(join(ROOT, "web", "portraits")).filter(f => /\.(png|jpe?g|webp)$/i.test(f)); } catch { return []; } },

@@ -4,8 +4,8 @@ tags: [tradingdesk, competition]
 # The competition
 Back to [[00 TradingDesk - Home]]
 
-## Tiers (eras), from badges in a row
-| Era | Title | Badges in a row |
+## Tiers (eras), from stars collected (they add up, never in a row)
+| Era | Title | Stars in all |
 |---|---|---|
 | I | Rookie | 0 |
 | II | Pro | 4 |
@@ -22,7 +22,7 @@ Most badges, then best % return, then fewest saves. The winner gets the 25 USD p
 and clearly behind is **hungry**: 2 extra charts.
 
 ## Era stars, fame and experience (`fame.ts`)
-Each era has 8 medallions × 3 stars: badges in a row, trades closed, winning trades, green days, green weeks, best single
+Each era has 8 medallions × 3 stars: stars collected, trades closed, winning trades, green days, green weeks, best single
 trade, duels won, and **great trades** (a trade that made half the grant or more, since 1 Dec 2026).
 **Experience (XP)**: 10 a trade, +15 a winner, 100 a badge, 150 a great trade (+300 more when it made the whole grant), 5 a star; the level is on the profile and the Players cards. Fame = stars + 200 per badge + 300 per deed held (desk records and firsts). Purely a game layer: never
 changes money or rules.

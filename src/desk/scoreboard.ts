@@ -1,7 +1,7 @@
 // scoreboard.ts: split out of src/pipeline.ts (audit 2026-12-01), moved verbatim.
 import { join } from "node:path";
 import { P, settings, readJson, writeJson, type Settings, type CompetitionBot } from "../config";
-import { newAccountant, standings, madridMonth, addBonus, tierOf, tierName, toNextTier, inWeekendPause, TIER_NAMES, type Accountant } from "../bot/accountant";
+import { newAccountant, standings, madridMonth, addBonus, tierOf, tierName, toNextTier, isBadge, inWeekendPause, TIER_NAMES, type Accountant } from "../bot/accountant";
 import { type PlaybookPair } from "../core/select";
 import { underlying, type BotState } from "../bot/bot";
 import { unitHash } from "../bot/bot";
@@ -128,9 +128,9 @@ function lockerRoom(bots: { id: string; name: string; allEvents: { d: string; ki
     const rival = (d: string) => bots.filter(x => x.id !== b.id)[Math.floor(unitHash(b.id + d) * (bots.length - 1))];
     for (const e of b.allEvents) {
       const seed = b.id + e.d + e.kind;
-      if (e.kind === "milestone") { out.push({ d: e.d, id: b.id, text: pick(seed, [`Badge number ${e.badges}. Who's next?`, `Another $500 day. Badge ${e.badges} locked in.`, `That's ${e.badges}. The accountant knows my name now.`]) });
+      if (isBadge(e)) { out.push({ d: e.d, id: b.id, text: pick(seed, [`Star number ${e.badges}. Who's next?`, `My account keeps growing. Star ${e.badges} is mine.`, `That's ${e.badges}. The accountant knows my name now.`]) });
         const r = rival(e.d); if (r) out.push({ d: e.d, id: r.id, text: pick(seed + "r", [`${b.name} got lucky. My turn is coming.`, `Fine, ${b.name}. Enjoy it while it lasts.`, `Noted, ${b.name}. I'm hunting the next one.`]) }); }
-      else if (e.kind === "save") out.push({ d: e.d, id: b.id, text: pick(seed, ["Ouch. The award saved me this time. Streak back to zero.", "Bad run. Back to $250 and back to work.", "Bruised, not fired. Starting the streak again."]) });
+      else if (e.kind === "save") out.push({ d: e.d, id: b.id, text: pick(seed, ["Ouch. The award saved me this time.", "Bad run. Back to $250 and back to work.", "Bruised, not fired. Back to work."]) });
       else if (e.kind === "fired") out.push({ d: e.d, id: b.id, text: pick(seed, ["That's it for me. Good luck, team.", "Clearing my desk. Beat them for me, recruit.", "Stopped. The market won this one."]) });
       else if (e.kind === "hired") out.push({ d: e.d, id: b.id, text: "New on the desk. Watch me." });
       else if (e.kind === "bonus") out.push({ d: e.d, id: b.id, text: `Monthly title and a $${(e.amount ?? 0).toFixed(0)} prize. Thank you, accountant.` });
@@ -188,8 +188,8 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
   const allMonths = [...new Set([month, ...bots.flatMap(b => Object.keys(b.months))])].sort().reverse();
   const table = (mo: string) => standings(bots.map(b => ({ id: b.id, row: mo === month && b.months[mo] ? { ...b.months[mo], indexEnd: b.index } : b.months[mo] })));
   const months = allMonths.map(mo => ({ month: mo, finished: mo < month, standings: table(mo), fired: roster.fired.filter(f => madridMonth(f.firedAt) === mo).map(f => f.name) }));
-  // The ladder: highest tier first, then the longest streak, then badges, then the trading result.
-  const ladder = [...bots].sort((a, b) => b.tier - a.tier || b.streak - a.streak || b.badges - a.badges || b.index - a.index).map((b, i) => ({ id: b.id, rank: i + 1 }));
+  // The ladder: highest tier first, then the most stars, then the trading result.
+  const ladder = [...bots].sort((a, b) => b.tier - a.tier || b.badges - a.badges || b.index - a.index).map((b, i) => ({ id: b.id, rank: i + 1 }));
   const tw0 = readJson<{ hires?: { id: string; angelId: string; angelName: string; since: string; angel: { index: number; daily: Record<string, number>; resultPct: number; name: string; lessons: { d: string; text: string }[] } }[] } | null>(TWINS(), null);
   const duels = duelsOf(bots.filter(b => !b.evilHire || b.evilHire.good).map(b => ({ ...b, closes: b.report.trades.map(t => t.exitDate) })), now, (tw0?.hires ?? []).map(h => ({ evil: h.id, id: h.angelId, name: h.angelName, index: h.angel.index, daily: h.angel.daily, hiredAt: h.since })));
   const locker = lockerRoom(bots, duels, roster);
@@ -259,10 +259,10 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
     rows: rp ? participants(st).map(b => ({ b, s: loadBot(b, st, now) })).filter(x => !x.s.fired).map(x => ({ id: x.b.id, name: x.b.name, ...rewardRow(rw, x.s, rp.start, rp.end, rp.today, now) })).sort((x, y) => y.made - x.made) : [],
     past: Object.entries(readJson<{ rewards?: RewardLedger }>(LEAGUE(), {}).rewards ?? {}).sort((x, y) => (x[0] < y[0] ? 1 : -1)).map(([start, p]) => ({ start, ...p })) } : null;
   writeJson(COMPETITION(), { at: new Date(now).toISOString(), month, duels, reward, locker, checks, feed, freeTrading: freeTrading(st, now), freeExtraCharts: st.competition.freeExtraCharts ?? 4, weekend: !!st.competition.weekendPause && inWeekendPause(now), startGrant: st.competition.startGrant, riskPct: st.competition.riskPctPerTrade,
-    rules: { ...rules, maxCharts: st.competition.maxCharts, tierNames: TIER_NAMES }, bots: bots.map(({ months: _m, allEvents: _e, bigTrades: _t, report: _r, ...b }) => ({ ...b, ...voices[b.id], ...fameOf[b.id], evilHire: b.evilHire })), months, ladder, deeds, genes, geneTree: { branches: BRANCHES, genes: GENES, devil: DEVIL_TEXT, angel: ANGEL_TEXT },
+    rules: { ...rules, entry: st.competition.entryTimeframes ?? null, ownMoney: st.competition.ownMoney ?? null, fade: st.competition.fade ? { tf: st.competition.fade.tf } : null, maxCharts: st.competition.maxCharts, tierNames: TIER_NAMES }, bots: bots.map(({ months: _m, allEvents: _e, bigTrades: _t, report: _r, ...b }) => ({ ...b, ...voices[b.id], ...fameOf[b.id], evilHire: b.evilHire })), months, ladder, deeds, genes, geneTree: { branches: BRANCHES, genes: GENES, devil: DEVIL_TEXT, angel: ANGEL_TEXT },
     // The accountant's own books: loans (lent = repaid + lost + still owed) and the bank (start - lent + repaid - prizes = available).
     books: (() => { const k = bankOf(st); return { ...k, funding: +bots.reduce((t, b) => t + b.fundingPaid, 0).toFixed(2),
-      difference: +(k.lent - k.repaid - k.lost - k.owed).toFixed(2), statements: bankStatements(st, bots.map(b => ({ id: b.id, name: b.name, hiredAt: b.hiredAt, events: b.allEvents, grant: b.grant })), roster, k.available) }; })(),
+      difference: +(k.carried + k.lent - k.repaid - k.lost - k.owed).toFixed(2), statements: k.week ? null : bankStatements(st, bots.map(b => ({ id: b.id, name: b.name, hiredAt: b.hiredAt, events: b.allEvents, grant: b.grant })), roster, k.available) }; })(),
     experienced: bots.filter(b => b.tier >= 3).length, recruitsTried: competitors(st).length + roster.fired.length, seats: { players: competitors(st).length, maxPlayers: st.competition.maxPlayers, maxGuild: st.competition.maxGuild, full: deskFull(st) }, fired: [...roster.fired].reverse() });
   writeOffice(st, bots.map(b => b.report), months, now);
 }
@@ -275,7 +275,7 @@ function writeOffice(st: Settings, bots: ReportBot[], months: unknown, now: numb
   const weekly = (weeks[bots[0]?.id] ?? []).map((w, i) => { const all = bots.map(b => weeks[b.id][i]).filter(Boolean);
     return { week: w.week, live: w.live, trades: all.reduce((t, x) => t + x.trades, 0), pnl: +all.reduce((t, x) => t + x.pnl, 0).toFixed(2), badges: all.reduce((t, x) => t + x.badges, 0), saves: all.reduce((t, x) => t + x.saves, 0), strikes: all.filter(x => x.strike).length,
       best: all.some(x => x.trades || x.returnPct) ? [...all].sort((x, y) => y.returnPct - x.returnPct).map(x => bots.find(b => weeks[b.id].includes(x))?.name)[0] ?? null : null }; });
-  const risk = bots.map(b => ({ id: b.id, name: b.name, equity: +b.equity.toFixed(2), bustLine: b.grant / 2, cushion: +(b.equity - b.grant / 2).toFixed(2), award: +b.award.toFixed(2), delivered: +(b.delivered ?? 0).toFixed(2), debt: +b.debt.toFixed(2), strikes: b.strikes, tier: b.tierName, streak: b.streak, stopped: !!b.stopped,
+  const risk = bots.map(b => ({ id: b.id, name: b.name, equity: +b.equity.toFixed(2), bustLine: b.grant / 2, cushion: +(b.equity - b.grant / 2).toFixed(2), award: +b.award.toFixed(2), delivered: +(b.delivered ?? 0).toFixed(2), debt: +b.debt.toFixed(2), strikes: b.strikes, tier: b.tierName, streak: b.streak, badges: b.badges, stopped: !!b.stopped,
     // What the accountant itself can still lose on this bot: what it is owed, up to the money above the stop line (half the grant).
     accountantAtRisk: b.stopped ? 0 : +Math.min(b.debt, b.grant / 2).toFixed(2) }));
   const pending = readApprovals();

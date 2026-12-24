@@ -12,7 +12,8 @@
 //   preview what genes would do.
 
 export type Branch = "gadgets" | "techniques" | "skills" | "fortune";
-export interface Gene { id: string; branch: Branch | "capstone" | "style"; name: string; text: string; era: number; needs: string[]; cost: number; /** False: drawn in the tree, not traded with yet. */ built?: boolean; /** Style genes: one per group. */ group?: string }
+export interface Gene { id: string; branch: Branch | "capstone" | "style"; name: string; text: string; era: number; needs: string[]; cost: number; /** False: drawn in the tree, not traded with yet. */ built?: boolean; /** Style genes: one per group. */ group?: string;
+  /** An invented style gene (owner, 2026-12-24: "copy the characteristics and genes or invent them"): the number it sets. */ val?: number }
 export const BRANCHES: { id: Branch; name: string; text: string }[] = [
   { id: "gadgets", name: "Gadgets", text: "More to trade: more charts, faster charts, other markets." },
   { id: "techniques", name: "Techniques", text: "Better trades: reading the market, smarter exits, confirmation." },
@@ -44,7 +45,7 @@ export const GENES: Gene[] = [
   // when it would have done clearly better. One gene per group; without one, the desk's default rule applies.
   ...([
     ["risk", "style-risk-careful", "Careful", "Risks 1.5% a trade instead of 2%."],
-    ["risk", "style-risk-bold", "Bold", "Risks 2.5% a trade instead of 2% (3% once its loan is repaid)."],
+    ["risk", "style-risk-bold", "Bold", "Risks 2.5% a trade instead of 2% (more once its loan is repaid, like everyone)."],
     ["fast", "style-fast-early", "Early exit", "The fast exit acts from 0.5R in profit instead of 1R."],
     ["fast", "style-fast-off", "Patient", "No fast exit: winners ride the stepped exits and the rising stop."],
     ["trail", "style-trail-tight", "Tight trail", "After the first take-profit the stop trails 2 ATR behind the best close (3 otherwise)."],
@@ -55,6 +56,11 @@ export const GENES: Gene[] = [
     ["entry", "style-entry-chase", "Chaser", "Enters even when the price ran away from the signal."],
     ["scalp", "style-scalp-first", "Scalper at heart", "Puts its 1- and 5-minute charts first when it chooses its charts."],
   ] as const).map(([group, id, name, text]) => ({ id, branch: "style" as const, group, name, text, era: 0, needs: [], cost: 0 })),
+  // Invented genes: steps between the named ones, so a line of traders can find its own place. No wider take-profits than
+  // 1.1x: far targets turned the hourly trades into a loss (audit, 2026-12-24). Strategies' own numbers are never touched.
+  ...([["risk", [1.75, 2.25, 2.75], "Risk", (v: number) => `Risks ${v}% a trade instead of 2%.`], ["trail", [2.5, 3.5], "Trail", (v: number) => `After the first take-profit the stop trails ${v} ATR behind the best close (3 otherwise).`],
+    ["tp", [0.85, 1.1], "Targets", (v: number) => `Take-profits at ${+v.toFixed(2)}R, ${+(2 * v).toFixed(2)}R and ${+(3 * v).toFixed(2)}R.`], ["fast", [0.75, 1.5], "Fast exit", (v: number) => `The fast exit acts from ${v}R in profit instead of 1R.`]] as [string, number[], string, (v: number) => string][])
+    .flatMap(([group, vals, name, text]) => vals.map(v => ({ id: `new-${group}-${v}`, branch: "style" as const, group, name: `${name} ${v}`, text: text(v), era: 0, needs: [], cost: 0, val: v }))),
 ];
 export const STYLE_GROUPS: { id: string; name: string }[] = [{ id: "risk", name: "Risk" }, { id: "fast", name: "Fast exit" }, { id: "trail", name: "Trailing stop" }, { id: "tp", name: "Take-profits" }, { id: "entry", name: "Entries" }, { id: "scalp", name: "Scalping" }];
 const isStyle = (id: string) => GENES.find(g => g.id === id)?.branch === "style";
@@ -70,9 +76,9 @@ export function styleMutations(ids: string[]): { ids: string[]; change: string }
 }
 /** What the style genes change (src/pipeline.ts applies them). */
 export function styleOf(ids: string[], debtFree = false) {
-  const has = (id: string) => ids.includes(id);
-  return { riskPct: has("style-risk-careful") ? 1.5 : has("style-risk-bold") ? (debtFree ? 3 : 2.5) : null, fastR: has("style-fast-early") ? 0.5 : 1, fastExit: !has("style-fast-off"),
-    trailAtr: has("style-trail-tight") ? 2 : has("style-trail-wide") ? 4 : null, tpScale: has("style-tp-near") ? 0.75 : has("style-tp-far") ? 1.5 : 1,
+  const has = (id: string) => ids.includes(id); const inv = (group: string) => GENES.find(g => g.group === group && g.val != null && ids.includes(g.id))?.val ?? null;
+  return { riskPct: inv("risk") ?? (has("style-risk-careful") ? 1.5 : has("style-risk-bold") ? (debtFree ? 3 : 2.5) : null), fastR: inv("fast") ?? (has("style-fast-early") ? 0.5 : 1), fastExit: !has("style-fast-off"),
+    trailAtr: inv("trail") ?? (has("style-trail-tight") ? 2 : has("style-trail-wide") ? 4 : null), tpScale: inv("tp") ?? (has("style-tp-near") ? 0.75 : has("style-tp-far") ? 1.5 : 1),
     slipAtr: has("style-entry-strict") ? 0.25 : has("style-entry-chase") ? 0 : null, scalpFirst: has("style-scalp-first") };
 }
 /** Devils and angels (owner, 2026-11-27: "strategist, devil and angel are the evolutions of the trader that take better

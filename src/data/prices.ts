@@ -290,10 +290,22 @@ export function parseBinanceIntraday(rows: any, scale = 1): Bar[] {
   return rows.map((k: any[]) => ({ d: new Date(+k[0]).toISOString().slice(0, 16), o: +k[1] * scale, h: +k[2] * scale, l: +k[3] * scale, c: +k[4] * scale, v: +k[5] / scale }));
 }
 /** Binance's bars for a crypto symbol and timeframe (30m from 15m, 4h from 1h), or null when Binance does not list it or too few are saved. */
-export function loadBinance(symbol: string, tf: Timeframe): Cached | null {
+/** Binance's own bars only, as saved. */
+export const loadBinanceOnly = (symbol: string, tf: Timeframe): Cached | null => loadBinance(symbol, tf, false);
+/** A coin Binance listed after Lighter keeps the history Lighter had (audit, 2026-12-24: on 2 Dec Binance listed MON and a
+ *  year of its candles vanished, with the first nine days of the Good's trades). Lighter's candles also stand in for
+ *  Binance's first day, when a new listing opens far from the market (MON opened 11% under Lighter's price). */
+function withOlderLighter(symbol: string, b: BinanceCache): Bar[] {
+  const first = Date.parse(b.bars[0].d + ":00Z"); if (Date.now() - first > (BINANCE_DAYS["1h"] - 2) * 864e5) return b.bars; // a full history: nothing to add
+  const old = readJson<LighterCache | null>(lighterPath(symbol, "1h"), null)?.bars ?? []; if (!old.length || old[0].d >= b.bars[0].d) return b.bars;
+  const settled = new Date(first + 864e5).toISOString().slice(0, 16); const cut = old.at(-1)!.d >= settled ? settled : b.bars[0].d;
+  return [...old.filter(x => x.d < cut), ...b.bars.filter(x => x.d >= cut)];
+}
+export function loadBinance(symbol: string, tf: Timeframe, join = true): Cached | null {
   const res: BinanceTf | null = tf === "1m" || tf === "5m" || tf === "15m" || tf === "1h" ? tf : tf === "30m" ? "15m" : tf === "4h" ? "1h" : null; if (!res) return null;
   const b = readJson<BinanceCache | null>(binancePath(symbol, res), null); if (!b?.listed || b.bars.length < BINANCE_MIN[res]) return null;
-  const bars = tf === "30m" ? aggregateUtc(b.bars, 30) : tf === "4h" ? aggregateUtc(b.bars, 240) : b.bars;
+  const base = res === "1h" && join ? withOlderLighter(symbol, b) : b.bars;
+  const bars = tf === "30m" ? aggregateUtc(base, 30) : tf === "4h" ? aggregateUtc(base, 240) : base;
   return { symbol, source: tf === res ? `binance ${tf}` : `binance ${tf} (built from ${res})`, fetchedAt: b.fetchedAt, meta: { gmtoffset: 0, regularEnd: null, price: b.bars.at(-1)?.c ?? null, currency: "USD" }, bars, clock: "utc" } as Cached;
 }
 /** True when Binance is known not to list this coin (checked in the last week). */

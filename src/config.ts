@@ -47,11 +47,11 @@ export interface Settings {
 export interface CompetitionBot { id: string; name: string; view: "market" | "crypto";
   /** "long" bullish, "short" bearish, "both" free to choose. */ side: "long" | "short" | "both"; motto?: string;
   /** Also trades every liquid crypto on Lighter listed in config/lighter-crypto.json (owner, 2026-11-23, for Catalina). */ lighterCrypto?: boolean;
-  /** Also trades every liquid non-crypto perp on Lighter listed in config/lighter-other.json: more stocks, indices, commodities, currencies, pre-IPO (owner, 2026-11-24, for Nico and Lucas). */ allLighter?: boolean ; /** A hired evil twin (src/bot/evil.ts): replayed, not stepped. */ evil?: { kind: string; sym: string; of: string; good?: boolean }; /** A trader hired from the Players Guild (src/bot/guild.ts): its genes. */ guild?: { side: "long" | "short" | "both"; family: "trend" | "mean-reversion" | "any"; adx: "only" | "never" | "any"; speed: "scalp" | "intraday" | "swing" | "any"; world: "crypto" | "market" }; /** A hired devil or angel: trades with its genome (src/bot/genes.ts). */ kin?: "devil" | "angel" | "good"; kinOf?: string }
+  /** Also trades every liquid non-crypto perp on Lighter listed in config/lighter-other.json: more stocks, indices, commodities, currencies, pre-IPO (owner, 2026-11-24, for Nico and Lucas). */ allLighter?: boolean ; /** A hired evil twin (src/bot/evil.ts): replayed, not stepped. */ evil?: { kind: string; sym: string; of: string; good?: boolean }; /** A trader hired from the Players Guild (src/bot/guild.ts): its genes. */ guild?: { side: "long" | "short" | "both"; family: "trend" | "mean-reversion" | "any"; adx: "only" | "never" | "any"; speed: "scalp" | "intraday" | "swing" | "any"; world: "crypto" | "market"; fade?: boolean }; /** A hired devil or angel: trades with its genome (src/bot/genes.ts). */ kin?: "devil" | "angel" | "good"; kinOf?: string }
 /** Paper competition leverage (owner, 2026-12-03: "they also can trade between 3 and 20x", answer "1": paper only, the 3:1
  *  ceiling stays for anything real). Each trade gets min..max by how well its chart and strategy did on the newer data,
  *  never more than the Lighter market allows and never so much that the liquidation price comes before the stop. */
-export interface TradeLeverage { min: number; max: number; /** The competition's normal risk %, so risk genes and guards scale the margin. */ baseRisk?: number; /** Margin a trade puts up, % of the account (scaled by the risk genes and guards). */ marginPct: number; /** Most leverage per symbol on Lighter. */ caps?: Record<string, number | null> }
+export interface TradeLeverage { min: number; max: number; /** The competition's normal risk %, so risk genes and guards scale the margin. */ baseRisk?: number; /** Own money (Competition.ownMoney): the leverage a proven chart earns, times this, still at most max. */ boost?: number; /** Margin a trade puts up, % of the account (scaled by the risk genes and guards). */ marginPct: number; /** Most leverage per symbol on Lighter. */ caps?: Record<string, number | null> }
 /** The two-week reward (owner, 2026-12-03: "everyone must do at least 25 dollars a day, and after 2 weeks we give them the
  *  bonus"; "a bad day can be made up later"). */
 export interface Reward { from: string; days: number; perDay: number; bonus: number; behindExtraCharts: number }
@@ -60,7 +60,7 @@ export interface Competition {
   /** Days after hiring before the first weekly activity check. */ graceDays: number;
   /** Quiet weeks in a row that get a bot replaced. */ maxStrikes: number;
   /** The accountant's money: it lends grants and pays prizes from it, and gets repayments back. No recruit or prize without the money (owner: "we are not an infinite bank"). */ bankUsd: number;
-  /** Badges in a row for Pro, Master and Experienced trader. */ tiers: number[];
+  /** Stars (badges) collected in all for Pro, Master and Experienced trader. */ tiers: number[];
   /** Most charts (symbol and timeframe) a bot chooses to trade. */ maxCharts: number;
   /** Names given to recruits, in order, when a bot is fired. */ recruitNames: string[];
   /** Most players working at once (participants and hires; owner, 2026-12-01: "max 20 working and 30 on the guild, MAX"). At most 20. */ maxPlayers: number;
@@ -85,7 +85,20 @@ export interface Competition {
    *  ceiling, stop-losses, the accountant (badge, stop line, strikes) and the weekend pause stay. Null or past = normal. */
   freeTradingUntil?: string | null; freeExtraCharts?: number;
   leverage?: TradeLeverage; reward?: Reward | null;
+  /** A player that doubled and repaid its loan trades its own money (owner, 2026-12-24: "when a trader doubles his initial
+   *  loan pick up and make more bold because he is working with his money and not the accountant's"): its size and leverage
+   *  are multiplied by these. Leverage stays under competition.leverage.max and the stop still comes before liquidation. */
+  ownMoney?: { size: number; leverage: number } | null;
+  /** Charts new trades may open on (audit, 2026-12-24: of 3,176 trades, the 1m and 5m charts lost 1,555 USD and all the
+   *  others together made 110). Open trades on other charts are managed to their exit. Missing = every timeframe. */
+  entryTimeframes?: string[];
+  /** The desk's 4-hour fade (audit, 2026-12-24): one strategy traded on the most liquid markets together, because it held up
+   *  over all of them (45 weeks: +1.0% a trade after costs, profit factor 1.90). It rests while its own trades of the last
+   *  `days` days have a profit factor under minPF. Every player that may trade its side gets `share` of its charts at half
+   *  risk; a fade specialist from the guild trades all of them at full risk. */
+  fade?: { id: string; tf: string; charts: number; share: number; days: number; minPF: number } | null;
   /** Every player may pick from every Lighter market, both worlds (owner, 2026-12-11; default true). */ allMarkets?: boolean;
+  /** The books open now (src/bot/books.ts; owner, 2026-12-24): a new `id` closes the old books and opens new ones with `bankUsd` in the bank and `weeklyUsd` a week for the accountant to hire with. */ books?: { id: string; bankUsd: number; weeklyUsd: number };
   /** Money the owner added to the accountant after the start (ISO time in UTC, USD, why). */ deposits?: { at: string; usd: number; why: string }[];
   /** Bold guild candidates (owner, 2026-12-16: "we want the bold and fierce for the money"). */ guildBold?: boolean;
   /** Start the guild over: when this changes (any text, e.g. a date), the next trading check breeds a whole new set of
@@ -171,6 +184,7 @@ export function settings(): Settings {
   if (!(Array.isArray(c.costTiers) && c.costTiers.length && c.costTiers.every((t, i) => t.minOiUsd >= 0 && t.bps >= 0 && t.bps <= 200 && (i === 0 || t.minOiUsd < c.costTiers[i - 1].minOiUsd)) && c.costTiers.at(-1)!.minOiUsd === 0))
     throw new Error("config/settings.json: competition.costTiers needs falling minOiUsd values ending at 0, bps 0-200 each");
   const lv = c.leverage; if (lv && !(lv.min >= 1 && lv.max >= lv.min && lv.max <= PAPER_LEVERAGE_CEILING && lv.marginPct > 0 && lv.marginPct <= 50)) throw new Error(`config/settings.json: competition.leverage needs 1 <= min <= max <= ${PAPER_LEVERAGE_CEILING} and marginPct between 0 and 50`);
+  if (c.books && !(c.books.id && c.books.bankUsd > 0 && c.books.weeklyUsd >= 0 && c.books.weeklyUsd <= c.books.bankUsd)) throw new Error("config/settings.json: competition.books needs an id, a positive bankUsd and a weeklyUsd no larger than it");
   if ((c.deposits ?? []).some(x => !(x.usd > 0 && Number.isFinite(Date.parse(x.at + (x.at.length === 16 ? ":00Z" : "")))))) throw new Error("config/settings.json: competition.deposits needs at (YYYY-MM-DDTHH:MM, UTC) and a positive usd for each");
   const rw = c.reward; if (rw && !(Number.isFinite(Date.parse(rw.from + "T00:00:00Z")) && rw.days >= 1 && rw.perDay > 0 && rw.bonus >= 0 && rw.behindExtraCharts >= 0)) throw new Error("config/settings.json: competition.reward needs from (YYYY-MM-DD), days, perDay, bonus and behindExtraCharts");
   if (c.freeTradingUntil != null && !Number.isFinite(Date.parse(c.freeTradingUntil))) throw new Error("config/settings.json: competition.freeTradingUntil must be a date and time (ISO) or null");
@@ -178,6 +192,9 @@ export function settings(): Settings {
   if (c.interestPctWeek != null && !(c.interestPctWeek >= 0 && c.interestPctWeek <= 5)) throw new Error("config/settings.json: competition.interestPctWeek must be 0-5");
   if (c.probes != null && !(Number.isInteger(c.probes) && c.probes >= 0 && c.probes <= 6)) throw new Error("config/settings.json: competition.probes must be 0-6");
   if (c.alwaysOpenFrom != null && !Number.isFinite(Date.parse(c.alwaysOpenFrom.slice(0, 16) + ":00Z"))) throw new Error("config/settings.json: competition.alwaysOpenFrom must be a date and time (UTC)");
+  if (c.ownMoney && !(c.ownMoney.size >= 1 && c.ownMoney.size <= 2 && c.ownMoney.leverage >= 1 && c.ownMoney.leverage <= 2)) throw new Error("config/settings.json: competition.ownMoney needs size and leverage between 1 and 2");
+  if (c.entryTimeframes && !(c.entryTimeframes.length && c.entryTimeframes.every(t => ["1m", "5m", "15m", "30m", "1h", "4h", "1d"].includes(t)))) throw new Error("config/settings.json: competition.entryTimeframes may hold 1m, 5m, 15m, 30m, 1h, 4h and 1d");
+  const fd = c.fade; if (fd && !(typeof fd.id === "string" && ["15m", "30m", "1h", "4h", "1d"].includes(fd.tf) && fd.charts >= 1 && fd.charts <= 30 && fd.share >= 0 && fd.share <= fd.charts && fd.days >= 14 && fd.minPF >= 1)) throw new Error("config/settings.json: competition.fade needs id, tf, charts 1-30, share up to charts, days of at least 14 and minPF of at least 1");
   if (!(c.maxSlipAtr >= 0 && c.maxSlipAtr <= 10)) throw new Error("config/settings.json: competition.maxSlipAtr must be 0-10 (0 = off)");
   if (!(Number.isInteger(c.maxPlayers) && c.maxPlayers >= c.bots.length && c.maxPlayers <= MAX_PLAYERS_CEILING)) throw new Error(`config/settings.json: competition.maxPlayers must be ${c.bots.length}-${MAX_PLAYERS_CEILING}`);
   if (!(Number.isInteger(c.maxGuild) && c.maxGuild >= 9 && c.maxGuild <= MAX_GUILD_CEILING)) throw new Error(`config/settings.json: competition.maxGuild must be 9-${MAX_GUILD_CEILING}`);

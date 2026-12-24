@@ -30,12 +30,14 @@ describe("the accountant", () => {
   test("a part of the loan is repaid when the award cannot cover all of it", () => {
     const a = newAccountant(250, T0); a.award = 100; accrue(a, "2026-11-03T10:00"); expect(a).toMatchObject({ award: 0, debt: 150, repaid: 100 });
   });
-  test("tiers: 4, 8 and 12 badges in a row; a save resets the streak but not the title", () => {
+  test("tiers: 4, 8 and 12 stars collected in all, not in a row (owner, 2026-12-24): a bad run never takes stars away", () => {
     const a = newAccountant(250, T0); a.debt = 0;
     for (let k = 0; k < 4; k++) settle(a, T0, 500, { kind: "milestone" });
     expect(tierName(a)).toBe("Pro"); expect(toNextTier(a)).toBe(4);
-    settle(a, T0, 125, { kind: "save" }); expect(a.streak).toBe(0); expect(tierName(a)).toBe("Pro"); expect(toNextTier(a)).toBe(8);
-    for (let k = 0; k < 12; k++) settle(a, T0, 500, { kind: "milestone" }); expect(tierName(a)).toBe("Experienced trader"); expect(toNextTier(a)).toBeNull();
+    settle(a, T0, 125, { kind: "save" }); expect(a.streak).toBe(0); expect(tierName(a)).toBe("Pro"); expect(toNextTier(a)).toBe(4);
+    for (let k = 0; k < 3; k++) settle(a, T0, 500, { kind: "milestone" }); expect(tierName(a)).toBe("Pro"); expect(toNextTier(a)).toBe(1);
+    settle(a, T0, 500, { kind: "level" }); expect(tierName(a)).toBe("Master"); // a star earned by growing its own money counts the same
+    for (let k = 0; k < 4; k++) settle(a, T0, 500, { kind: "milestone" }); expect(tierName(a)).toBe("Experienced trader"); expect(toNextTier(a)).toBeNull();
   });
   test("the index counts only trading, never the accountant's money", () => {
     const a = newAccountant(250, T0); a.award = 200; track(a, T0, 125); settle(a, T0, 125, { kind: "save" });

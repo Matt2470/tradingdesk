@@ -87,7 +87,7 @@
     "id": "comp-board2",
     "screen": "Competition",
     "title": "The scoreboard shows tiers, award and loan",
-    "how": "Open Competition. Each card should show the bot's tier (Rookie at first), badges in a row, money between the $125 bust line and the $500 badge, its locked award, what it still owes, and the charts it chose."
+    "how": "Open Competition. Each card should show the bot's tier (Rookie at first), its stars, money between the $125 stop line and the $500 star, what it delivered, what it still owes, and the charts it chose."
   },
   {
     "id": "comp-weekend",
@@ -142,5 +142,41 @@
     "screen": "Profile",
     "title": "A profile fits the window",
     "how": "Open any profile at your usual window size: nothing is cut off on the right (the account box moves under the others on narrower windows)."
+  },
+  {
+    "id": "stars-add-up",
+    "screen": "Competition",
+    "title": "Stars add up",
+    "how": "Open Competition and any profile: the text says '2 of 4 stars to Pro' (never 'in a row'). When a player stops or has a bad run its stars stay."
+  },
+  {
+    "id": "own-money",
+    "screen": "Profile",
+    "title": "Bolder with its own money",
+    "how": "When a player doubles its loan, its log says 'My loan is repaid: from now on I trade my own money' and its next trades are bigger."
+  },
+  {
+    "id": "guild-record",
+    "screen": "Guild",
+    "title": "The new class of the guild",
+    "how": "Open the Guild: two fade specialists (one for crypto, one for stocks and gold) and four hourly strategists, none with Big targets."
+  },
+  {
+    "id": "lessons",
+    "screen": "Profile",
+    "title": "What a player learned",
+    "how": "Open a player's profile: when it has learned something, 'What ... learned' lists its own wins, what it took from others and its mistakes. Empty at first is normal: a win needs 10 trades with one strategy."
+  },
+  {
+    "id": "family-tree",
+    "screen": "Guild",
+    "title": "Children, inventors and the family tree",
+    "how": "Open the Guild: some candidates say 'child of ...' or 'inventor, a new line'. The family tree at the top shows the real results of each step."
+  },
+  {
+    "id": "new-books",
+    "screen": "Bank",
+    "title": "The new books",
+    "how": "Open Bank: it starts with $100,000 and a $5,000 hiring budget, and 'Books check' says balanced. Hire someone in the Guild: a new line of -$250 appears after the next check."
   }
 ]

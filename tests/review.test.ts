@@ -53,7 +53,7 @@ describe("the accountant", () => {
 
 describe("genes, great trades and experience", () => {
   test("style genes cost no DNA, are not bought or filled at random, one per group", () => {
-    const style = GENES.filter(g => g.branch === "style"); expect(style.length).toBe(11); expect(style.every(g => g.cost === 0)).toBe(true);
+    const style = GENES.filter(g => g.branch === "style"); expect(style.filter(g => g.val == null).length).toBe(11); expect(style.filter(g => g.val != null).length).toBe(9); expect(style.every(g => g.cost === 0)).toBe(true); // 11 named, 9 invented steps between them (2026-12-24)
     expect(canTake("style-risk-bold", { who: "x", picks: [] }, 3, 99).ok).toBe(false);
     const filled = mutate(["second-screen"], 6, 1, "seed"); expect(filled.filter(id => id.startsWith("style-")).length).toBeLessThanOrEqual(1);
     for (const n of neighbours(["second-screen", "style-tp-far"], 6, 1, "s")) expect(n).toContain("style-tp-far");

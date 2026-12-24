@@ -91,7 +91,7 @@ export function botView(b: CompetitionBot, s: BotState, st: Settings, px: (k: st
     books: s.accountant ? { difference: +reconcile(s.accountant, s.cash, s.trades.reduce((t, x) => t + x.pnl, 0), s.fundingPaid ?? 0).toFixed(4) } : null,
     fundingPaid: +(s.fundingPaid ?? 0).toFixed(4), hungry: !!s.hungry, fired: s.fired ?? null, strikes: s.accountant?.strikes ?? 0,
     // Probes and the weekly style test (owner review 2026-12-01): what it is trying and what its own rules are.
-    probes: (s.probes ?? []).slice(-20).reverse(), styleTest: s.styleTest ?? null, interestPaid: +(s.accountant?.interestPaid ?? 0).toFixed(2), level: s.accountant?.level ?? null,
+    probes: (s.probes ?? []).slice(-20).reverse(), styleTest: s.styleTest ?? null, lessons: (s.lessons ?? []).slice(-12).reverse(), interestPaid: +(s.accountant?.interestPaid ?? 0).toFixed(2), level: s.accountant?.level ?? null,
     // The trading result now, at live prices (the stored index only moves at bar closes).
     resultPct: s.accountant ? (s.accountant.lastEquity > 0 ? s.accountant.index * equityOf(s, px) / s.accountant.lastEquity : s.accountant.index) - 100 : (equityOf(s, px) / s.startEquity - 1) * 100,
     view: v, at, startedAt: s.startedAt, startEquity: s.startEquity, cash: s.cash, equity: equityOf(s, px), exposure: exposureOf(s, px),

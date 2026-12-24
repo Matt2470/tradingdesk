@@ -51,3 +51,5 @@ mutation, so new ideas keep appearing.
 | Entries | Strict (0.25 ATR) · Chaser (no limit) |
 | Scalping | Scalper at heart (1m and 5m charts first) |
 Source: `src/bot/genes.ts`. See [[16 Twins, devils, angels and Goods]].
+
+**Invented genes (24 December 2026):** risk 1.75%, 2.25% or 2.75% · fast exit from 0.75R or 1.5R · trail 2.5 or 3.5 ATR · targets 0.85x or 1.1x. Children and inventors of the guild bring them, and the weekly style test may choose them.

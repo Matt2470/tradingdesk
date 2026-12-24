@@ -48,6 +48,16 @@ export interface EvilOpts {
   /** The owner's orders, applied at the first bar from their time (owner, 2026-11-30): close the position, send the profit
    *  above the grant to the accountant, or fire. Kept with the hire so every replay applies them the same way. */
   actions?: { at: string; kind: "close" | "payout" | "fire" }[];
+  /** The prices inside an hourly bar in their real order (from faster candles), or null when only the hour is known (audit,
+   *  2026-12-24). Without it the path is guessed: see `pathOf`. */
+  inside?: (d: string) => number[] | null;
+  /** From this hour on (ISO, UTC) fills are honest: the real order of prices inside the hour when `inside` knows it, the
+   *  order that hurts the bot when it does not, and after a gap the open price instead of the missed trigger. Before it
+   *  the hour is replayed as it was booked at the time (the ledger is append-only). Undefined: honest from the start. */
+  honestFrom?: string;
+  /** The day-end rule (default on). The competition turned it off for everyone on 2026-12-01; honest hours follow that. */ dayEnd?: boolean;
+  /** Cost per side for one hour (bps), when it is kept hour by hour (a hired engine's tape); else costBps. */
+  costAt?: (d: string) => number | undefined;
   rangeBars?: number; grids?: number; rebound?: number; trail?: number; dcaStep?: number; dcaScale?: number; dcaOrders?: number; dcaTp?: number;
 }
 export type EvilParams = Pick<EvilOpts, "grids" | "rangeBars" | "rebound" | "trail" | "dcaStep" | "dcaTp" | "dcaOrders" | "trendFilter" | "adxMax" | "dcaStop">;
@@ -60,13 +70,19 @@ export interface EvilResult {
   /** Performance index at the end of each Madrid day (for duels). */ daily: Record<string, number>; curve: { d: string; equity: number }[]; notes: { d: string; msg: string }[]; plain: string;
 }
 
+/** Only the hour is known: the order that hurts a holder first (as the backtester does: the stop before the target), and for
+ *  a bot with no position the order that makes a trailing entry chase the wrong way. */
+const worstPath = (b: Bar, u: number): number[] => (u > 0 || (u === 0 && b.c < b.o) ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c]);
+/** The guess used until 24 Dec 2026: an up candle fell first and a down candle rose first. It flattered every engine that
+ *  trades inside the hour (the Good on MON, 5 to 24 Dec at 1x: +144% guessed, -22% with the real 5-minute order). */
+const pathOf = (b: Bar): number[] => (b.c >= b.o ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c]);
 const startMs = (d: string) => Date.parse((d.length === 13 ? d + ":00" : d.slice(0, 16)) + ":00Z");
 
 /** Replay one evil twin over hourly bars. `bars` must include up to `rangeBars` bars before `spec.since` for the first ladder. */
 export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
   let N = o.grids ?? 20, RB = o.rangeBars ?? 336, rb = o.rebound ?? 0.02, tr = o.trail ?? 0.03, step = o.dcaStep ?? 0.02, orders = o.dcaOrders ?? 5, tp = o.dcaTp ?? 0.015;
   let trend = !!o.trendFilter, adxMax = o.adxMax ?? 0, dcaStop = o.dcaStop ?? 0;
-  const lev = Math.min(o.leverage, 3), cost = o.costBps / 1e4, scale = o.dcaScale ?? 1.5;
+  const lev = Math.min(o.leverage, 3), scale = o.dcaScale ?? 1.5; let cost = o.costBps / 1e4; let honest = !o.honestFrom, gapOpen = false;
   const filters = !!(o.trendFilter || o.adxMax || o.tune);
   const E50 = filters ? emaOf(bars.map(b => b.c), 50) : [], ADX = filters ? adxOf(bars.map(b => b.h), bars.map(b => b.l), bars.map(b => b.c), 14) : [];
   const daily: Record<string, number> = {}; let allowLong = true, allowShort = true, idle = false;
@@ -125,6 +141,9 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
     index *= eq(p) / prevEq; cash = o.grant; prevEq = o.grant;
   };
   /** One price on the bar's path. Returns false after a stop. */
+  // A trailing order or a stop is a market order: when the bar opens beyond its trigger it fills at the open, never at the
+  // missed price (invariant 4).
+  const buyAt = (x: number, p: number) => (honest && gapOpen ? Math.max(x, p) : x), sellAt = (x: number, p: number) => (honest && gapOpen ? Math.min(x, p) : x);
   const at = (p: number, d: string): boolean => {
     if (spec.kind === "neutral-grid" || spec.kind === "short-grid") {
       if (!built || idle) return true;
@@ -132,14 +151,14 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
       while (lev0 > 0 && p <= lines[lev0 - 1]) { lev0--; fill(target(lev0), lines[lev0]); }
     } else if (spec.kind === "trailing") {
       if (u === 0) {
-        if (allowLong && lo > 0 && p >= lo * (1 + rb)) { fill(eq(lo * (1 + rb)) * lev / (lo * (1 + rb)), lo * (1 + rb)); best = p; }
-        else if (allowShort && hi > 0 && p <= hi * (1 - rb)) { fill(-eq(hi * (1 - rb)) * lev / (hi * (1 - rb)), hi * (1 - rb)); best = p; }
+        if (allowLong && lo > 0 && p >= lo * (1 + rb)) { const x = buyAt(lo * (1 + rb), p); fill(eq(x) * lev / x, x); best = p; }
+        else if (allowShort && hi > 0 && p <= hi * (1 - rb)) { const x = sellAt(hi * (1 - rb), p); fill(-eq(x) * lev / x, x); best = p; }
         else { lo = lo > 0 ? Math.min(lo, p) : p; hi = Math.max(hi, p); }
-      } else if (u > 0) { best = Math.max(best, p); if (p <= best * (1 - tr)) { explain = `Trailing sell: after buying at ${avg.toFixed(2)} the price reached ${best.toFixed(2)}, then fell ${(tr * 100).toFixed(1)}% from there, so it sold at ${(best * (1 - tr)).toFixed(2)}.`; fill(0, best * (1 - tr)); explain = ""; lo = hi = best * (1 - tr); } }
-      else { best = Math.min(best, p); if (p >= best * (1 + tr)) { explain = `Trailing buy-back: after selling short at ${avg.toFixed(2)} the price fell to ${best.toFixed(2)}, then rose ${(tr * 100).toFixed(1)}% from there, so it bought back at ${(best * (1 + tr)).toFixed(2)}.`; fill(0, best * (1 + tr)); explain = ""; lo = hi = best * (1 + tr); } }
+      } else if (u > 0) { best = Math.max(best, p); if (p <= best * (1 - tr)) { const x = sellAt(best * (1 - tr), p); explain = `Trailing sell: after buying at ${avg.toFixed(2)} the price reached ${best.toFixed(2)}, then fell ${(tr * 100).toFixed(1)}% from there, so it sold at ${x.toFixed(2)}.`; fill(0, x); explain = ""; lo = hi = x; } }
+      else { best = Math.min(best, p); if (p >= best * (1 + tr)) { const x = buyAt(best * (1 + tr), p); explain = `Trailing buy-back: after selling short at ${avg.toFixed(2)} the price fell to ${best.toFixed(2)}, then rose ${(tr * 100).toFixed(1)}% from there, so it bought back at ${x.toFixed(2)}.`; fill(0, x); explain = ""; lo = hi = x; } }
     } else {
       if (dcaBase === 0) { if (idle) return true; startDca(p); }
-      if (dcaStop && u < 0 && p >= dcaFirst * (1 + dcaStop)) { const x = dcaFirst * (1 + dcaStop); why = "stop"; explain = `Angel stop: the price rose ${(dcaStop * 100).toFixed(0)}% above the first short (${dcaFirst.toFixed(4)}), so it closed all the shorts at a loss instead of adding more.`; fill(0, x); explain = ""; why = "grid"; dcaBase = 0; note(d, `Angel stop: closed the shorts ${(dcaStop * 100).toFixed(0)}% above the first entry.`); return eq(x) > o.grant / 2 || (A ? (book(d, x), !firedAt) : (reset(d, x, "stop"), false)); }
+      if (dcaStop && u < 0 && p >= dcaFirst * (1 + dcaStop)) { const x = buyAt(dcaFirst * (1 + dcaStop), p); why = "stop"; explain = `Angel stop: the price rose ${(dcaStop * 100).toFixed(0)}% above the first short (${dcaFirst.toFixed(4)}), so it closed all the shorts at a loss instead of adding more.`; fill(0, x); explain = ""; why = "grid"; dcaBase = 0; note(d, `Angel stop: closed the shorts ${(dcaStop * 100).toFixed(0)}% above the first entry.`); return eq(x) > o.grant / 2 || (A ? (book(d, x), !firedAt) : (reset(d, x, "stop"), false)); }
       while (dcaNext <= orders && p >= dcaFirst * (1 + step * dcaNext)) { const x = dcaFirst * (1 + step * dcaNext); fill(u - dcaBase * scale ** dcaNext / x, x); dcaNext++; }
       if (u < 0 && p <= avg * (1 - tp)) { const x = avg * (1 - tp); explain = `Martingale take-profit: the price fell ${(tp * 100).toFixed(1)}% under the average short price (${avg.toFixed(4)}) of its ${dcaNext} short${dcaNext === 1 ? "" : "s"}, so it bought them all back.`; fill(0, x); explain = ""; dcaBase = 0; startDca(x); }
     }
@@ -152,7 +171,7 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
     const a = A!.a; let e = eq(p); track(a, d, e); const fee = accrue(a, d, A!.rules); if (fee > 0) { cash -= fee; prevEq -= fee; note(d, a.events.at(-1)!.msg); e = eq(p); }
     const dec = decide(a, e, A!.rules); if (!dec) return;
     if (dec.kind === "level") { settle(a, d, e, dec); badges++; note(d, a.events.at(-1)!.msg); return; } // the loan is repaid: a badge, nothing closes
-    why = dec.kind === "milestone" ? "milestone" : "bust"; explain = dec.kind === "milestone" ? `Badge: the account reached ${e.toFixed(0)} USD, twice the grant; everything closed and the profit was locked in the award.` : `Stop line: the account fell to ${e.toFixed(0)} USD, half the grant; everything closed for the accountant.`; fill(0, p); explain = ""; why = "grid"; built = false; lo = hi = best = p; dcaBase = 0; e = eq(p); track(a, d, e);
+    why = dec.kind === "milestone" ? "milestone" : "bust"; explain = dec.kind === "milestone" ? `Badge: the account reached ${e.toFixed(0)} USD, twice the grant; everything closed and the profit was delivered to the accountant.` : `Stop line: the account fell to ${e.toFixed(0)} USD, half the grant; everything closed for the accountant.`; fill(0, p); explain = ""; why = "grid"; built = false; lo = hi = best = p; dcaBase = 0; e = eq(p); track(a, d, e);
     const final = dec.kind === "milestone" || dec.why === "strikes" ? dec : { kind: a.award >= a.grant - e ? "save" as const : "fired" as const };
     cash = settle(a, d, e, final); const ev = a.events.at(-1)!; note(d, ev.msg);
     if (final.kind === "milestone") badges++; if (ev.kind === "fired") firedAt = { at: d, reason: ev.msg }; else if (final.kind === "save") stops++;
@@ -191,14 +210,15 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
     if (idle && !wasIdle && (spec.kind === "neutral-grid" || spec.kind === "short-grid")) { if (u !== 0) { why = "filter"; fill(0, b.o); why = "grid"; } built = false; note(b.d, spec.kind === "neutral-grid" ? "Angel: strong trend (ADX), grid paused and closed." : "Angel: the trend turned up, short grid paused and closed."); }
     if ((spec.kind === "neutral-grid" || spec.kind === "short-grid") && !built && !idle) build(i, b.o, b.d);
     if (spec.kind === "trailing" && lo === 0) lo = hi = b.o;
-    const path = b.c >= b.o ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c];
-    for (const p of path) if (!at(p, b.d)) break;
+    honest = !o.honestFrom || b.d.slice(0, 16) >= o.honestFrom; cost = (o.costAt?.(b.d.slice(0, 16)) ?? o.costBps) / 1e4;
+    const path = (honest ? o.inside?.(b.d.slice(0, 16)) ?? worstPath(b, u) : null) ?? pathOf(b);
+    for (let k = 0; k < path.length; k++) { gapOpen = k === 0; if (!at(path[k], b.d)) break; }
     const f = (o.fundingPerHour?.(end) ?? 0) * u * b.c; cash -= f; funding += f;
     // The ladder follows the price when it leaves the range (Pionex's Trailing Move).
     if ((spec.kind === "neutral-grid" || spec.kind === "short-grid") && built && !idle && (b.c > lines[N] || b.c < lines[0])) build(i, b.c, b.d);
     // Day-end rule (owner, 2026-11-27), the same for every player: holding more than the account (borrowed money) at the
     // last bar of a Madrid day, in profit or at a loss, it closes everything and starts again the next day.
-    if (u !== 0 && !idle && Math.abs(u) * b.c > 1.02 * eq(b.c) && madridDay(new Date(end).toISOString().slice(0, 16)) !== madridDay(b.d.length === 10 ? b.d + "T12:00" : b.d.slice(0, 16))) {
+    if (u !== 0 && !idle && !(o.dayEnd === false && honest) && Math.abs(u) * b.c > 1.02 * eq(b.c) && madridDay(new Date(end).toISOString().slice(0, 16)) !== madridDay(b.d.length === 10 ? b.d + "T12:00" : b.d.slice(0, 16))) {
       const held = Math.abs(u) * b.c, had = eq(b.c); why = "day-end"; explain = `Day-end rule: it held ${held.toFixed(0)} USD with an account of ${had.toFixed(0)} USD, more than its own money, so it closed everything at the end of the day (${u * (b.c - avg) >= 0 ? "profit taken" : "loss cut"}).`; fill(0, b.c); explain = ""; why = "grid"; built = false; dcaBase = 0; lo = hi = best = b.c;
       note(b.d, `Day-end rule: held ${held.toFixed(0)} USD with an account of ${had.toFixed(0)} USD, more than its own money, so it closed everything (${u * (b.c - avg) >= 0 ? "profit taken" : "loss cut"}). It starts again tomorrow.`);
     }
@@ -253,7 +273,8 @@ export function runAngel(bars: Bar[], spec: EvilSpec, o: EvilOpts, evilName = "t
     const t = startMs(bars[i].d); if (t < nextAt) return null; nextAt = t + 7 * 864e5;
     const from = bars.findIndex(b => startMs(b.d) >= t - 14 * 864e5); if (from < 0 || i - from < 72) return null;
     const win = bars.slice(Math.max(0, from - 336), i); const since = bars[from].d;
-    const score = (p: EvilParams) => { const r = runEvil(win, { ...spec, since }, { ...o, accountant: undefined, tune: undefined, ...p }); return r.resultPct + 0.5 * r.worstDropPct - 25 * r.stops; };
+    const guess = !!o.honestFrom && bars[i].d.slice(0, 16) < o.honestFrom; // a lesson booked before the fills were honest stays as it was
+    const score = (p: EvilParams) => { const r = runEvil(win, { ...spec, since }, { ...o, accountant: undefined, tune: undefined, honestFrom: guess ? "9999" : undefined, ...p }); return r.resultPct + 0.5 * r.worstDropPct - 25 * r.stops; };
     const ranked = tries.map(p => ({ p, s: score(p) })).sort((a, b) => b.s - a.s); const best = ranked[0].p;
     const text = `Lesson of the week: copied ${evilName}'s ${EVIL_NAMES[spec.kind].toLowerCase()} and tested ${tries.length} versions on the last 14 days. Best: ${describe(spec.kind, best)}.`;
     lessons.push({ d: bars[i].d, text }); return { ...best, lesson: text };

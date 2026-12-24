@@ -60,6 +60,8 @@ export interface BotState {
   /** The evil twin it faces (src/bot/evil.ts): a Pionex-style bot replayed on one market from the hire. */ evil?: import("./evil").EvilSpec;
   /** Probe pairs (owner review 2026-12-01): untested chart-and-strategy pairs at half risk, kept when they make money. */
   probes?: { key: string; id: string; since: string; status: "testing" | "kept" | "dropped" | "expired"; trades: number; pnl: number; ended?: string }[];
+  /** What it learned from its own trades and the other traders' (src/bot/memory.ts). */ lessons?: { d: string; id: string; kind: "win" | "copy" | "mistake"; text: string }[];
+  /** Its log already says that it trades its own money (the loan is repaid). */ ownNoted?: boolean;
   /** The week its style genes were last tested (one-change mutations on the last 14 days), and what that test found. */
   styleTest?: { week: string; note: string; tried: { change: string; pct: number }[] };
 }
@@ -70,7 +72,7 @@ export interface MarketView { cls: AssetClass; group?: string; tf?: Timeframe; c
  *  before the stop: the stop may use at most 40% of the margin, so leverage <= 0.4 / stop distance. */
 export function tradeLeverage(lev: TradeLeverage, playbook: BotState["playbook"], key: string, stopFrac: number, probe: boolean): number {
   const pf = playbook?.find(p => p.key === key)?.testPF;
-  let L = probe || pf == null ? lev.min : lev.min + (lev.max - lev.min) * Math.max(0, Math.min(1, pf - 1));
+  let L = probe || pf == null ? lev.min : Math.min(lev.max, (lev.min + (lev.max - lev.min) * Math.max(0, Math.min(1, pf - 1))) * (lev.boost ?? 1));
   const cap = lev.caps?.[key.split("@")[0]]; if (cap) L = Math.min(L, cap);
   if (stopFrac > 0) L = Math.min(L, 0.4 / stopFrac);
   return Math.max(1, Math.floor(L * 10) / 10);
