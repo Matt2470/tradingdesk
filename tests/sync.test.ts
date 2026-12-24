@@ -23,3 +23,22 @@ test("taking turns: a stale push is refused, a fresh one is accepted, and nothin
   expect(g(["--git-dir", bare, "show", "bot-data:bot/roster.json"]).stdout.trim()).toBe('{"v":"pc2"}');
   delete process.env.TD_SYNC_BASE; delete process.env.TD_SYNC_DIR;
 });
+
+// The PC watched for a week (Dec 2026) because its copy had "reference broken": it must repair itself.
+test("a broken copy repairs itself: a broken ref or a leftover lock does not stop the next pull", async () => {
+  const root = mkdtempSync(join(tmpdir(), "td-sync-")); const bare = join(root, "me", "td.git"); mkdirSync(join(root, "me"));
+  const g = (args: string[], cwd = root) => spawnSync("git", args, { cwd, encoding: "utf8" });
+  if (g(["--version"]).status !== 0) return;
+  g(["init", "-q", "--bare", bare]); const seed = join(root, "seed"); mkdirSync(join(seed, "bot"), { recursive: true });
+  g(["init", "-q"], seed); g(["checkout", "-q", "-b", "bot-data"], seed); writeFileSync(join(seed, "bot", "roster.json"), '{"v":1}');
+  g(["add", "-A"], seed); g(["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "seed"], seed); g(["push", "-q", bare, "bot-data"], seed);
+  process.env.TD_SYNC_BASE = root + "/"; process.env.TD_SYNC_DIR = join(root, "sync");
+  const { syncPull } = await import(`../src/data/sync.ts?broken${Date.now()}`);
+  const local = join(root, "data", "bot", "roster.json"); const files: [string, string][] = [["bot/roster.json", local]];
+  expect((await syncPull("me/td", "bot-data", files)).sha).toBeTruthy();
+  const ref = join(root, "sync", ".git", "refs", "remotes", "origin", "bot-data");
+  writeFileSync(ref, ""); expect(g(["fetch", "-q", "origin", "+refs/heads/bot-data:refs/remotes/origin/bot-data"], join(root, "sync")).status).not.toBe(0); // the PC's error
+  const a = await syncPull("me/td", "bot-data", files); expect(a.error).toBeUndefined(); expect(a.sha).toBeTruthy();
+  writeFileSync(ref + ".lock", ""); const b = await syncPull("me/td", "bot-data", files); expect(b.error).toBeUndefined(); expect(readFileSync(local, "utf8").trim()).toBe('{"v":1}');
+  delete process.env.TD_SYNC_BASE; delete process.env.TD_SYNC_DIR;
+});

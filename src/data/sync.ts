@@ -7,7 +7,7 @@
 //      meantime the push is refused, this run's result is thrown away and the next run starts from theirs.
 // So the bots are never stepped twice from the same state and no trade is lost. Git signs in with the credentials the
 // owner gave it during github-setup (Git Credential Manager); nothing is stored in the project. Paper money only.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, renameSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { DATA } from "../config";
 
@@ -42,10 +42,27 @@ async function ensureRepo(repo: string): Promise<string | null> {
   return null;
 }
 
+const BROKEN = /reference broken|cannot lock ref|unable to resolve reference|bad object|corrupt|loose object|unable to read|index\.lock|shallow\.lock|File exists|did not send all necessary objects/i;
+function clearBroken(branch: string) {
+  const g = join(SYNC_DIR(), ".git"); const ref = join(g, "refs", "remotes", "origin", branch);
+  for (const f of [ref, ref + ".lock", join(g, "index.lock"), join(g, "shallow.lock"), join(g, "packed-refs.lock"), join(g, "HEAD.lock")]) { try { if (existsSync(f)) rmSync(f, { force: true }); } catch { /* best effort */ } }
+  try { const pr = join(g, "packed-refs"); if (existsSync(pr)) { const t = readFileSync(pr, "utf8"); const keep = t.split("\n").filter(l => !l.endsWith(` refs/remotes/origin/${branch}`)).join("\n"); if (keep !== t) writeFileSync(pr, keep); } } catch { /* best effort */ }
+}
+async function freshCopy(repo: string): Promise<string | null> {
+  const dir = SYNC_DIR(); try { if (existsSync(dir) && statSync(dir).isDirectory()) renameSync(dir, `${dir}-broken-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}`); } catch (e) { return `could not set the broken copy aside: ${e instanceof Error ? e.message : String(e)}`; }
+  return ensureRepo(repo);
+}
+
 /** Copy the bots' files from the newest bot-data commit. Returns that commit (the lease for the push) or an error. */
 export async function syncPull(repo: string, branch: string, files: [string, string][]): Promise<{ sha: string | null; error?: string; copied: number }> {
   const bad = await ensureRepo(repo); if (bad) return { sha: null, error: bad, copied: 0 };
-  const f = await git(["fetch", "-q", "--depth=1", "origin", `+refs/heads/${branch}:refs/remotes/origin/${branch}`]);
+  const fetch = () => git(["fetch", "-q", "--depth=1", "origin", `+refs/heads/${branch}:refs/remotes/origin/${branch}`]);
+  let f = await fetch();
+  // A broken copy repairs itself (the PC, about 17-24 Dec 2026: "reference broken" after a git call was cut off or the
+  // PC lost power mid-write; it only watched for a week and the owner's hires and payouts waited). First the broken ref
+  // and stale lock files go; if that is not enough the whole copy is set aside (renamed, never deleted) and fetched anew.
+  if (!f.ok && BROKEN.test(f.err)) { clearBroken(branch); f = await fetch(); }
+  if (!f.ok && BROKEN.test(f.err)) { const bad2 = await freshCopy(repo); if (bad2) return { sha: null, error: bad2, copied: 0 }; f = await fetch(); }
   if (!f.ok) return { sha: null, error: `fetch failed: ${f.err.slice(0, 200)}`, copied: 0 };
   const sha = (await git(["rev-parse", `refs/remotes/origin/${branch}`])).out; if (!sha) return { sha: null, error: "bot-data branch not found", copied: 0 };
   // Every file in one git process: "<id> blob <size>\n<bytes>\n" per file, "<name> missing\n" when it is not there.

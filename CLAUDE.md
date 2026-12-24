@@ -683,6 +683,13 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    `src/bot/guild.ts`); a hire starts its genome with them, and the weekly style test may change them like anyone else's.
    Leverage stays 3x-20x (8zh), stops, the accountant and the guards are unchanged. The scouting bench was replaced the
    same day with aggressive bots (short futures grids from Bitsgap's weekly list, futures martingales, a meme grid).
+8zq. **A broken shared copy repairs itself** (owner, 2026-12-24: "I hired a lot of new people from the guild but they are
+   not working, also sent the money from the Good to the accountant and it is not reflected in the bank"). From about
+   17 Dec the PC's git copy in `data/sync` had "reference broken" for bot-data, so every check was "PC (watching)" and the
+   owner's orders (hires, closes, payouts: kept only on the PC) waited while GitHub traded. `syncPull` in
+   `src/data/sync.ts` now clears a broken ref and stale lock files and fetches again; if that fails it renames the copy
+   (`data/sync-broken-<time>`, never deleted) and starts a fresh one. The checks panel says plainly when the PC can only
+   watch and that the orders wait.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all
