@@ -763,6 +763,9 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
      twice writes nothing; money taken back (a firing undone) is a new "correction" line. `readBooks` checks that every line
      adds up to the balances and that the players' sheets add up to the profit.
    - `competition.deposits` dated after the opening are posted once. `maxPlayers` (20) still limits hiring.
+8zu. **Money in each trade** (owner, 2026-12-25). The profile's open trades show the position's worth now, the player's own part
+   (size at entry / leverage) and the leverage; closed trades show the position's worth at entry, all parts together. A ready-made engine
+   keeps no `lev`: its leverage is worked out from its one position against its account (`ownIn` in `web/app.js`).
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

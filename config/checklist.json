@@ -178,5 +178,11 @@
     "screen": "Bank",
     "title": "The new books",
     "how": "Open Bank: it starts with $100,000 and a $5,000 hiring budget, and 'Books check' says balanced. Hire someone in the Guild: a new line of -$250 appears after the next check."
+  },
+  {
+    "id": "position-money",
+    "screen": "Profile",
+    "title": "The money in each trade",
+    "how": "Open a player with an open trade: 'Position' is the whole trade in dollars, 'Own money in it' is the part that is not borrowed. Closed trades show the position too."
   }
 ]

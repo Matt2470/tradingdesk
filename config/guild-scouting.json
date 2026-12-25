@@ -1,7 +1,7 @@
 {
-  "week": "2026-12-14",
-  "at": "2026-12-16T07:10",
-  "note": "Written by the scouting (Claude, every day). Public reviews and marketplaces only; each bot runs on our own engine of its kind, with our costs, on a Lighter market. Paper only. The guild shows the first four bots of the bench; when one is hired the next one takes its place. Bench replaced on 2026-12-16 at the owner's request: bold, aggressive bots.",
+  "week": "2026-12-21",
+  "at": "2026-12-24T17:55",
+  "note": "Written by the scouting (Claude, every day). Public reviews and marketplaces only; each bot runs on our own engine of its kind, with our costs, on a Lighter market. Paper only. The guild shows the first four bots of the bench; when one is hired the next one takes its place.",
   "bots": [
     {
       "name": "ZRO Short Grid",
@@ -82,6 +82,66 @@
       "week": "2026-12-14",
       "why": "Pionex's futures grid in long mode rides a rising price with leverage; our trailing engine is the closest. SOL is one of Lighter's deepest markets.",
       "url": "https://tradersunion.com/news/brokers-news/show/2743654-pionex-unveils-futures-grid-bot/"
+    },
+    {
+      "name": "ZEC Short Grid",
+      "platform": "Bitsgap",
+      "original": "GRID Futures, short",
+      "kind": "short-grid",
+      "sym": "ZEC",
+      "week": "2026-12-21",
+      "why": "On Bitsgap's short futures grid list (week of 7 Dec 2026, the latest published): median +13.7% over 30 days on 7 exchanges, the widest agreement on the list. ZEC is one of Lighter's deepest markets.",
+      "url": "https://bitsgap.com/crypto-trading-bot/grid-futures-bot/best-pairs"
+    },
+    {
+      "name": "WLFI Short Grid",
+      "platform": "Bitsgap",
+      "original": "GRID Futures, short",
+      "kind": "short-grid",
+      "sym": "WLFI",
+      "week": "2026-12-21",
+      "why": "Bitsgap's short futures grid list, week of 7 Dec 2026: median +14.6% over 30 days and +11.8% in the last 7, second-best recent week of the list.",
+      "url": "https://bitsgap.com/crypto-trading-bot/grid-futures-bot/best-pairs"
+    },
+    {
+      "name": "LIT Short Grid",
+      "platform": "Bitsgap",
+      "original": "GRID Futures, short",
+      "kind": "short-grid",
+      "sym": "LIT",
+      "week": "2026-12-21",
+      "why": "Bitsgap's short futures grid list, week of 7 Dec 2026: median +14.2% over 30 days on 5 exchanges. LIT is Lighter's third-largest market by open interest.",
+      "url": "https://bitsgap.com/crypto-trading-bot/grid-futures-bot/best-pairs"
+    },
+    {
+      "name": "VVV Range Grid",
+      "platform": "Bitsgap",
+      "original": "Grid bot (spot)",
+      "kind": "neutral-grid",
+      "sym": "VVV",
+      "week": "2026-12-21",
+      "why": "Third on Bitsgap's spot grid list for the week of 7 Dec 2026: median +8.9% over 30 days of completed grids, +7.1% in the last 7; run here as a neutral grid.",
+      "url": "https://bitsgap.com/crypto-trading-bot/grid-bot/best-pairs"
+    },
+    {
+      "name": "NEAR Range Grid",
+      "platform": "Bitsgap",
+      "original": "Grid bot (spot)",
+      "kind": "neutral-grid",
+      "sym": "NEAR",
+      "week": "2026-12-21",
+      "why": "On Bitsgap's spot grid list for the week of 7 Dec 2026: median +6.2% over 30 days, agreed on 9 exchanges, the most of any coin on the list.",
+      "url": "https://bitsgap.com/crypto-trading-bot/grid-bot/best-pairs"
+    },
+    {
+      "name": "STRK Range Grid",
+      "platform": "Bitsgap",
+      "original": "Grid bot (spot)",
+      "kind": "neutral-grid",
+      "sym": "STRK",
+      "week": "2026-12-21",
+      "why": "Second on Bitsgap's spot grid list for the week of 7 Dec 2026: median +9.6% over 30 days and +7.5% in the last 7, on 5 exchanges.",
+      "url": "https://bitsgap.com/crypto-trading-bot/grid-bot/best-pairs"
     }
   ]
 }
