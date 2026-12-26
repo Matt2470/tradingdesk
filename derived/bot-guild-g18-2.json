@@ -1,0 +1,4414 @@
+{
+ "id": "guild-g18-2",
+ "name": "Theo 18",
+ "recruit": 1,
+ "side": "short",
+ "motto": "Crypto: only sells short with trend strategies, on any chart.",
+ "accountant": {
+  "startGrant": 250,
+  "grant": 250,
+  "badges": 0,
+  "streak": 0,
+  "bestStreak": 0,
+  "saves": 0,
+  "award": 0,
+  "debt": 250,
+  "repaid": 0,
+  "interestPaid": 0,
+  "hiredAt": "2026-12-24T11:17",
+  "nextInterestAt": "2026-12-31T11:17",
+  "index": 94.55319528671185,
+  "lastEquity": 236.38298821677716,
+  "events": [
+   {
+    "d": "2026-12-24T11:17",
+    "kind": "hired",
+    "badges": 0,
+    "msg": "Theo 18 hired with a 250 USD loan."
+   }
+  ],
+  "months": {
+   "2026-12": {
+    "badges": 0,
+    "saves": 0,
+    "interest": 0,
+    "repaid": 0,
+    "indexStart": 100,
+    "indexEnd": 94.55319528671185,
+    "trades": 4,
+    "wins": 0,
+    "pnl": -13.35465534511977
+   }
+  },
+  "daily": {
+   "2026-12-01": 100,
+   "2026-12-23": 100,
+   "2026-12-24": 93.0999,
+   "2026-12-25": 95.2138,
+   "2026-12-26": 94.5532
+  },
+  "weekTrades": 4
+ },
+ "evil": null,
+ "tier": {
+  "level": 0,
+  "name": "Rookie",
+  "toNext": 4,
+  "tiers": [
+   4,
+   8,
+   12
+  ],
+  "names": [
+   "Rookie",
+   "Pro",
+   "Master",
+   "Experienced trader"
+  ]
+ },
+ "playbook": [
+  {
+   "key": "SOXL@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 12,
+   "testPF": 4.766395498445405,
+   "testAvgPct": 6.153961241562809,
+   "score": 5.309494579958491,
+   "rate": 0.030211480362537766,
+   "ids": [
+    "supertrend_short",
+    "ma_cross_short_adx",
+    "supertrend_short_adx",
+    "ma_cross_short"
+   ],
+   "perDay": 0.73
+  },
+  {
+   "key": "DRV@1h",
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "testTrades": 5,
+   "testPF": 43.17074382465176,
+   "testAvgPct": 3.7158923112059647,
+   "score": 3.8907562519182184,
+   "rate": 0.032432432432432434,
+   "ids": [
+    "ma_cross_short",
+    "supertrend_short",
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.78
+  },
+  {
+   "key": "NBIS@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 5,
+   "testPF": 10.0762882239494,
+   "testAvgPct": 2.350056245025246,
+   "score": 3.8907562519182184,
+   "rate": 0.017543859649122806,
+   "ids": [
+    "ma_cross_short_adx",
+    "ma_cross_short"
+   ],
+   "perDay": 0.42
+  },
+  {
+   "key": "STRK@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 19,
+   "testPF": 2.662865383291073,
+   "testAvgPct": 2.3188439847888893,
+   "score": 3.4644677380769506,
+   "rate": 0.007229832572298325,
+   "ids": [
+    "supertrend_short"
+   ],
+   "perDay": 0.17
+  },
+  {
+   "key": "ZRO@1h",
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "testTrades": 32,
+   "testPF": 1.953767269527944,
+   "testAvgPct": 1.2715652336718297,
+   "score": 2.966822834055341,
+   "rate": 0.0121765601217656,
+   "ids": [
+    "ma_cross_short"
+   ],
+   "perDay": 0.29
+  },
+  {
+   "key": "CBRS@1h",
+   "id": "supertrend_short_adx",
+   "name": "Supertrend turns down (short), strong trend only",
+   "testTrades": 10,
+   "testPF": 1.993935230566767,
+   "testAvgPct": 1.0003797302986164,
+   "score": 2.0764695637915103,
+   "rate": 0.028535980148883373,
+   "ids": [
+    "supertrend_short_adx",
+    "supertrend_short",
+    "ma_cross_short"
+   ],
+   "perDay": 0.68
+  },
+  {
+   "key": "MU@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 15,
+   "testPF": 1.8962528904242792,
+   "testAvgPct": 1.2507809627659272,
+   "score": 2.2833159975289306,
+   "rate": 0.008907363420427554,
+   "ids": [
+    "supertrend_short"
+   ],
+   "perDay": 0.21
+  },
+  {
+   "key": "MINIMAX@1h",
+   "id": "donchian_trend_short_adx",
+   "name": "20-bar breakdown (short), strong trend only",
+   "testTrades": 13,
+   "testPF": 1.9449745883262661,
+   "testAvgPct": 1.0628841458800151,
+   "score": 2.2291899043624728,
+   "rate": 0.009833585476550681,
+   "ids": [
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.24
+  },
+  {
+   "key": "SKHY@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 12,
+   "testPF": 1.8542085769065484,
+   "testAvgPct": 0.9449988131822668,
+   "score": 2.0654833180353696,
+   "rate": 0.01877133105802048,
+   "ids": [
+    "supertrend_short",
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.45
+  },
+  {
+   "key": "FARTCOIN@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 30,
+   "testPF": 1.5246351777740883,
+   "testAvgPct": 0.5856509593226857,
+   "score": 2.2737825012044817,
+   "rate": 0.01141552511415525,
+   "ids": [
+    "supertrend_short"
+   ],
+   "perDay": 0.27
+  },
+  {
+   "key": "LITE@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 8,
+   "testPF": 2.991083509882573,
+   "testAvgPct": 1.2315336453452739,
+   "score": 2.8542190344129303,
+   "rate": 0.005245901639344262,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.13
+  },
+  {
+   "key": "AMD@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 9,
+   "testPF": 6.0887425237740915,
+   "testAvgPct": 1.4183544205229064,
+   "score": 5,
+   "rate": 0.003933566433566434,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.09
+  },
+  {
+   "key": "GRAM@1h",
+   "id": "donchian_trend_short",
+   "name": "20-bar breakdown (short)",
+   "testTrades": 43,
+   "testPF": 1.5911570149812777,
+   "testAvgPct": 0.3541732416842548,
+   "score": 2.6149912549807537,
+   "rate": 0.015401146131805158,
+   "ids": [
+    "donchian_trend_short"
+   ],
+   "perDay": 0.37
+  },
+  {
+   "key": "ETH@1h",
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "testTrades": 31,
+   "testPF": 1.8841306266218605,
+   "testAvgPct": 0.43880309688414565,
+   "score": 2.8358991718117643,
+   "rate": 0.011796042617960426,
+   "ids": [
+    "ma_cross_short"
+   ],
+   "perDay": 0.28
+  },
+  {
+   "key": "SAMSUNGUSD@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 9,
+   "testPF": 3.017534529559025,
+   "testAvgPct": 0.9370939798400921,
+   "score": 3.017534529559025,
+   "rate": 0.005042016806722689,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.12
+  },
+  {
+   "key": "US100@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 17,
+   "testPF": 2.0969903624512147,
+   "testAvgPct": 0.4052308656803814,
+   "score": 2.632294345451626,
+   "rate": 0.010800508259212199,
+   "ids": [
+    "supertrend_short"
+   ],
+   "perDay": 0.26
+  },
+  {
+   "key": "TSLA@1h",
+   "id": "supertrend_short_adx",
+   "name": "Supertrend turns down (short), strong trend only",
+   "testTrades": 5,
+   "testPF": 4.8925795796799205,
+   "testAvgPct": 0.8968243410324599,
+   "score": 3.8071669175294116,
+   "rate": 0.006468797564687975,
+   "ids": [
+    "supertrend_short_adx",
+    "supertrend_short"
+   ],
+   "perDay": 0.16
+  },
+  {
+   "key": "ZEC@1h",
+   "id": "donchian_trend_short",
+   "name": "20-bar breakdown (short)",
+   "testTrades": 41,
+   "testPF": 1.0972959171156609,
+   "testAvgPct": 0.159378314338197,
+   "score": 1.78118481881451,
+   "rate": 0.023972602739726026,
+   "ids": [
+    "donchian_trend_short",
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.58
+  },
+  {
+   "key": "MSFT@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 14,
+   "testPF": 3.661141373796616,
+   "testAvgPct": 0.48854430087742745,
+   "score": 4.3058363678893095,
+   "rate": 0.00532724505327245,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.13
+  },
+  {
+   "key": "BCH@1h",
+   "id": "donchian_trend_short_adx",
+   "name": "20-bar breakdown (short), strong trend only",
+   "testTrades": 25,
+   "testPF": 1.2557152921253334,
+   "testAvgPct": 0.21275632913718162,
+   "score": 1.7768036709967368,
+   "rate": 0.009512937595129375,
+   "ids": [
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.23
+  },
+  {
+   "key": "HYPE@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 10,
+   "testPF": 1.8187212857605526,
+   "testAvgPct": 0.49568479557991596,
+   "score": 1.8940030433326016,
+   "rate": 0.0035816618911174787,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.09
+  },
+  {
+   "key": "SOL@1h",
+   "id": "donchian_trend_short",
+   "name": "20-bar breakdown (short)",
+   "testTrades": 52,
+   "testPF": 1.0701565608543684,
+   "testAvgPct": 0.05557465307990887,
+   "score": 1.8452451345761556,
+   "rate": 0.02968036529680365,
+   "ids": [
+    "donchian_trend_short",
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.71
+  },
+  {
+   "key": "XAG@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  },
+  {
+   "key": "BNB@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  }
+ ],
+ "strategy": {
+  "engine": null,
+  "following": [
+   {
+    "key": "SOXL@1h",
+    "symbol": "SOXL",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "DRV@1h",
+    "symbol": "DRV",
+    "tf": "1h",
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "NBIS@1h",
+    "symbol": "NBIS",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "STRK@1h",
+    "symbol": "STRK",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ZRO@1h",
+    "symbol": "ZRO",
+    "tf": "1h",
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "CBRS@1h",
+    "symbol": "CBRS",
+    "tf": "1h",
+    "id": "supertrend_short_adx",
+    "name": "Supertrend turns down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MU@1h",
+    "symbol": "MU",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 1,
+    "wins": 0,
+    "pnl": -6.52
+   },
+   {
+    "key": "MINIMAX@1h",
+    "symbol": "MINIMAX",
+    "tf": "1h",
+    "id": "donchian_trend_short_adx",
+    "name": "20-bar breakdown (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "SKHY@1h",
+    "symbol": "SKHY",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "FARTCOIN@1h",
+    "symbol": "FARTCOIN",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "LITE@1h",
+    "symbol": "LITE",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "AMD@1h",
+    "symbol": "AMD",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "GRAM@1h",
+    "symbol": "GRAM",
+    "tf": "1h",
+    "id": "donchian_trend_short",
+    "name": "20-bar breakdown (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ETH@1h",
+    "symbol": "ETH",
+    "tf": "1h",
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "SAMSUNGUSD@1h",
+    "symbol": "SAMSUNGUSD",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "US100@1h",
+    "symbol": "US100",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "TSLA@1h",
+    "symbol": "TSLA",
+    "tf": "1h",
+    "id": "supertrend_short_adx",
+    "name": "Supertrend turns down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ZEC@1h",
+    "symbol": "ZEC",
+    "tf": "1h",
+    "id": "donchian_trend_short",
+    "name": "20-bar breakdown (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MSFT@1h",
+    "symbol": "MSFT",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "BCH@1h",
+    "symbol": "BCH",
+    "tf": "1h",
+    "id": "donchian_trend_short_adx",
+    "name": "20-bar breakdown (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "HYPE@1h",
+    "symbol": "HYPE",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "SOL@1h",
+    "symbol": "SOL",
+    "tf": "1h",
+    "id": "donchian_trend_short",
+    "name": "20-bar breakdown (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "XAG@4h",
+    "symbol": "XAG",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "BNB@4h",
+    "symbol": "BNB",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   }
+  ],
+  "leaning": {
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "family": "trend",
+   "side": "short",
+   "share": 50,
+   "trades": 2,
+   "pnl": -1.47,
+   "of": 4
+  },
+  "next": [
+   {
+    "key": "SOXL@1h",
+    "symbol": "SOXL",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short"
+   },
+   {
+    "key": "SOXL@1h",
+    "symbol": "SOXL",
+    "tf": "1h",
+    "id": "supertrend_short_adx",
+    "name": "Supertrend turns down (short), strong trend only",
+    "family": "trend",
+    "side": "short"
+   },
+   {
+    "key": "TSLA@1h",
+    "symbol": "TSLA",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short"
+   }
+  ]
+ },
+ "weekend": false,
+ "lighterCrypto": true,
+ "allLighter": false,
+ "twin": {
+  "equity": 251.70009545933493,
+  "indexPct": 0.6800381837339664,
+  "trades": 0,
+  "wins": 0,
+  "positions": 2
+ },
+ "kin": {
+  "kind": "devil",
+  "name": "Evil Theo 18",
+  "resultPct": -5.35,
+  "trades": 4
+ },
+ "books": {
+  "difference": 0
+ },
+ "fundingPaid": 2.3777,
+ "hungry": false,
+ "fired": null,
+ "strikes": 0,
+ "probes": [
+  {
+   "key": "FIL@1h",
+   "id": "donchian_trend_short_adx",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "key": "FF@1h",
+   "id": "donchian_trend_short_adx",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "key": "FOLKS@1h",
+   "id": "donchian_trend_short_adx",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "key": "FARTCOIN@4h",
+   "id": "squeeze_break_short",
+   "since": "2026-12-24T11:17",
+   "status": "expired",
+   "trades": 0,
+   "pnl": 0,
+   "ended": "2026-12-24T12:51"
+  },
+  {
+   "key": "FF@30m",
+   "id": "donchian_trend_short_adx",
+   "since": "2026-12-24T11:17",
+   "status": "expired",
+   "trades": 0,
+   "pnl": 0,
+   "ended": "2026-12-24T12:51"
+  },
+  {
+   "key": "FIL@1m",
+   "id": "donchian_trend_short_adx",
+   "since": "2026-12-24T11:17",
+   "status": "expired",
+   "trades": 0,
+   "pnl": 0,
+   "ended": "2026-12-24T12:51"
+  }
+ ],
+ "styleTest": {
+  "week": "2026-12-21",
+  "note": "Style test on the last 14 days: my rules made -26.8%; Scalping: Scalper at heart -20.5%, Entries: Strict entry -26.8%, Fast exit: Patient -26.8%, Trailing stop: Wide trail -22.7%. I keep the mutation: Scalping: Scalper at heart.",
+  "tried": [
+   {
+    "change": "Scalping: Scalper at heart",
+    "pct": -20.53
+   },
+   {
+    "change": "Entries: Strict entry",
+    "pct": -26.82
+   },
+   {
+    "change": "Fast exit: Patient",
+    "pct": -26.82
+   },
+   {
+    "change": "Trailing stop: Wide trail",
+    "pct": -22.72
+   }
+  ]
+ },
+ "lessons": [],
+ "interestPaid": 0,
+ "level": null,
+ "resultPct": -5.317751135618366,
+ "view": "crypto",
+ "at": "2026-12-26T18:16:33.873Z",
+ "startedAt": "2026-12-24T11:17",
+ "startEquity": 250,
+ "cash": 234.267692153609,
+ "equity": 236.7056221609516,
+ "exposure": 959.8760773318434,
+ "shortlist": {
+  "pickedAt": "2026-12-24T12:51:34.448Z",
+  "chosen": [
+   "ma_cross_short_adx",
+   "ma_cross_short",
+   "supertrend_short",
+   "donchian_trend_short_adx",
+   "supertrend_short_adx",
+   "donchian_trend_short"
+  ],
+  "candidates": [
+   {
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "side": "short",
+    "pickPass": 15,
+    "pickTested": 166,
+    "pickMedianPF": 1.9295503684105613,
+    "testTrades": 120,
+    "testPF": 1.2182720662793718,
+    "testAvgPct": 0.18961136687394395,
+    "chosen": true,
+    "why": "Passed on 15 of 166 charts in the older data and still made money in the newer data (profit factor 1.22 over 120 trades).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 7,
+      "testPF": 0.8884344295339563,
+      "testAvgPct": -0.07879302973938361,
+      "testBars": 2628
+     },
+     {
+      "key": "APT@1h",
+      "testTrades": 5,
+      "testPF": 1.364990250741506,
+      "testAvgPct": 0.4138944030814102,
+      "testBars": 2628
+     },
+     {
+      "key": "HYPE@1h",
+      "testTrades": 10,
+      "testPF": 1.8187212857605526,
+      "testAvgPct": 0.49568479557991596,
+      "testBars": 2792
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 8,
+      "testPF": 0,
+      "testAvgPct": -2.386522073695412,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 5,
+      "testPF": 1.1385763441620034,
+      "testAvgPct": 0.2707497905453334,
+      "testBars": 2628
+     },
+     {
+      "key": "SKY@1h",
+      "testTrades": 4,
+      "testPF": 0,
+      "testAvgPct": -2.545834704621951,
+      "testBars": 2628
+     },
+     {
+      "key": "MON@1h",
+      "testTrades": 5,
+      "testPF": 0,
+      "testAvgPct": -1.7235092174115045,
+      "testBars": 2741
+     },
+     {
+      "key": "VVV@1h",
+      "testTrades": 9,
+      "testPF": 0.6370097383180344,
+      "testAvgPct": -0.26881141447379653,
+      "testBars": 2628
+     },
+     {
+      "key": "AMD@1h",
+      "testTrades": 9,
+      "testPF": 6.0887425237740915,
+      "testAvgPct": 1.4183544205229064,
+      "testBars": 2288
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 5,
+      "testPF": 10.0762882239494,
+      "testAvgPct": 2.350056245025246,
+      "testBars": 1425
+     },
+     {
+      "key": "MSFT@1h",
+      "testTrades": 14,
+      "testPF": 3.661141373796616,
+      "testAvgPct": 0.48854430087742745,
+      "testBars": 2628
+     },
+     {
+      "key": "HOOD@1h",
+      "testTrades": 17,
+      "testPF": 0.4744697268444685,
+      "testAvgPct": -0.4691223445037117,
+      "testBars": 2628
+     },
+     {
+      "key": "LITE@1h",
+      "testTrades": 8,
+      "testPF": 2.991083509882573,
+      "testAvgPct": 1.2315336453452739,
+      "testBars": 1525
+     },
+     {
+      "key": "SAMSUNGUSD@1h",
+      "testTrades": 9,
+      "testPF": 3.017534529559025,
+      "testAvgPct": 0.9370939798400921,
+      "testBars": 1785
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 5,
+      "testPF": 6.27845210583407,
+      "testAvgPct": 2.714216837522515,
+      "testBars": 1324
+     }
+    ]
+   },
+   {
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "side": "short",
+    "pickPass": 11,
+    "pickTested": 166,
+    "pickMedianPF": 1.7833854984528643,
+    "testTrades": 231,
+    "testPF": 1.333386298346097,
+    "testAvgPct": 0.4138925209917701,
+    "chosen": true,
+    "why": "Passed on 11 of 166 charts in the older data and still made money in the newer data (profit factor 1.33 over 231 trades).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 31,
+      "testPF": 1.8841306266218605,
+      "testAvgPct": 0.43880309688414565,
+      "testBars": 2628
+     },
+     {
+      "key": "BNB@1h",
+      "testTrades": 35,
+      "testPF": 1.12171262527052,
+      "testAvgPct": 0.049792087009955986,
+      "testBars": 2628
+     },
+     {
+      "key": "ZRO@1h",
+      "testTrades": 32,
+      "testPF": 1.953767269527944,
+      "testAvgPct": 1.2715652336718297,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 33,
+      "testPF": 0.5184682614330565,
+      "testAvgPct": -0.783140494101192,
+      "testBars": 2628
+     },
+     {
+      "key": "USELESS@1h",
+      "testTrades": 31,
+      "testPF": 0.9895312545185626,
+      "testAvgPct": -0.02655180322935383,
+      "testBars": 2628
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 5,
+      "testPF": 43.17074382465176,
+      "testAvgPct": 3.7158923112059647,
+      "testBars": 555
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 20,
+      "testPF": 1.5556501493484491,
+      "testAvgPct": 0.6084717830629611,
+      "testBars": 1425
+     },
+     {
+      "key": "AAOI@1h",
+      "testTrades": 6,
+      "testPF": 1.02864924730482,
+      "testAvgPct": 0.0293241289830443,
+      "testBars": 353
+     },
+     {
+      "key": "KIOXIA@1h",
+      "testTrades": 4,
+      "testPF": 0.8255970521585204,
+      "testAvgPct": -0.14392080819268227,
+      "testBars": 359
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 17,
+      "testPF": 1.9591468506828311,
+      "testAvgPct": 1.8938266106514665,
+      "testBars": 1324
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 17,
+      "testPF": 1.2203883262592725,
+      "testAvgPct": 0.21741158169418492,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "side": "short",
+    "pickPass": 10,
+    "pickTested": 166,
+    "pickMedianPF": 1.664731898361091,
+    "testTrades": 168,
+    "testPF": 1.9569578974363244,
+    "testAvgPct": 1.0434690649116942,
+    "chosen": true,
+    "why": "Passed on 10 of 166 charts in the older data and still made money in the newer data (profit factor 1.96 over 168 trades).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 19,
+      "testPF": 2.662865383291073,
+      "testAvgPct": 2.3188439847888893,
+      "testBars": 2628
+     },
+     {
+      "key": "FARTCOIN@1h",
+      "testTrades": 30,
+      "testPF": 1.5246351777740883,
+      "testAvgPct": 0.5856509593226857,
+      "testBars": 2628
+     },
+     {
+      "key": "S@1h",
+      "testTrades": 25,
+      "testPF": 0.6033344419072221,
+      "testAvgPct": -0.5100317126380692,
+      "testBars": 2628
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 7,
+      "testPF": 1.786837182297993,
+      "testAvgPct": 0.6691867268595174,
+      "testBars": 555
+     },
+     {
+      "key": "MU@1h",
+      "testTrades": 15,
+      "testPF": 1.8962528904242792,
+      "testAvgPct": 1.2507809627659272,
+      "testBars": 1684
+     },
+     {
+      "key": "TSLA@1h",
+      "testTrades": 12,
+      "testPF": 2.440723134461236,
+      "testAvgPct": 0.4487966263656303,
+      "testBars": 2628
+     },
+     {
+      "key": "SKHY@1h",
+      "testTrades": 12,
+      "testPF": 1.8542085769065484,
+      "testAvgPct": 0.9449988131822668,
+      "testBars": 1172
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 12,
+      "testPF": 4.766395498445405,
+      "testAvgPct": 6.153961241562809,
+      "testBars": 1324
+     },
+     {
+      "key": "US100@1h",
+      "testTrades": 17,
+      "testPF": 2.0969903624512147,
+      "testAvgPct": 0.4052308656803814,
+      "testBars": 1574
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 19,
+      "testPF": 1.259412192498652,
+      "testAvgPct": 0.29042130584454734,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "donchian_trend_short_adx",
+    "name": "20-bar breakdown (short), strong trend only",
+    "side": "short",
+    "pickPass": 9,
+    "pickTested": 166,
+    "pickMedianPF": 1.47641425444381,
+    "testTrades": 172,
+    "testPF": 1.0817452627643618,
+    "testAvgPct": 0.08278107860730087,
+    "chosen": true,
+    "why": "Passed on 9 of 166 charts in the older data and still made money in the newer data (profit factor 1.08 over 172 trades).",
+    "charts": [
+     {
+      "key": "SOL@1h",
+      "testTrades": 26,
+      "testPF": 1.0334365883019292,
+      "testAvgPct": 0.027324088766977193,
+      "testBars": 2628
+     },
+     {
+      "key": "BCH@1h",
+      "testTrades": 25,
+      "testPF": 1.2557152921253334,
+      "testAvgPct": 0.21275632913718162,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 22,
+      "testPF": 1.0667902634855568,
+      "testAvgPct": 0.13020340666220745,
+      "testBars": 2628
+     },
+     {
+      "key": "TRUMP@1h",
+      "testTrades": 25,
+      "testPF": 0.6185768117486039,
+      "testAvgPct": -0.5419735384538954,
+      "testBars": 2628
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 6,
+      "testPF": 1.3573504893173964,
+      "testAvgPct": 0.3439912897900304,
+      "testBars": 555
+     },
+     {
+      "key": "XAU@1h",
+      "testTrades": 24,
+      "testPF": 1.178764756636377,
+      "testAvgPct": 0.06236530763060083,
+      "testBars": 2628
+     },
+     {
+      "key": "SKHY@1h",
+      "testTrades": 10,
+      "testPF": 1.0163036029313985,
+      "testAvgPct": 0.022144037438931407,
+      "testBars": 1172
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 21,
+      "testPF": 1.113840714230102,
+      "testAvgPct": 0.061629766959976365,
+      "testBars": 2223
+     },
+     {
+      "key": "MINIMAX@1h",
+      "testTrades": 13,
+      "testPF": 1.9449745883262661,
+      "testAvgPct": 1.0628841458800151,
+      "testBars": 1322
+     }
+    ]
+   },
+   {
+    "id": "ema_pullback_short_adx",
+    "name": "Bounce to the 20-bar average (short), strong trend only",
+    "side": "short",
+    "pickPass": 9,
+    "pickTested": 166,
+    "pickMedianPF": 1.3820057582605128,
+    "testTrades": 160,
+    "testPF": 0.867172219462691,
+    "testAvgPct": -0.16401178787712895,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.87).",
+    "charts": [
+     {
+      "key": "SOL@1h",
+      "testTrades": 26,
+      "testPF": 0.5120246963826213,
+      "testAvgPct": -0.4564415946790922,
+      "testBars": 2628
+     },
+     {
+      "key": "UNI@1h",
+      "testTrades": 16,
+      "testPF": 1.1322783961081204,
+      "testAvgPct": 0.15849981107411543,
+      "testBars": 2628
+     },
+     {
+      "key": "ZK@1h",
+      "testTrades": 15,
+      "testPF": 0.0651516942011667,
+      "testAvgPct": -1.4992316564937889,
+      "testBars": 2628
+     },
+     {
+      "key": "AERO@1h",
+      "testTrades": 25,
+      "testPF": 0.5930638560256564,
+      "testAvgPct": -0.6924501595465385,
+      "testBars": 2792
+     },
+     {
+      "key": "PUMP@1h",
+      "testTrades": 18,
+      "testPF": 1.7031885734693961,
+      "testAvgPct": 0.8171185912913883,
+      "testBars": 2628
+     },
+     {
+      "key": "RIVER@1h",
+      "testTrades": 13,
+      "testPF": 0.6936658250925122,
+      "testAvgPct": -0.47565865044575134,
+      "testBars": 2419
+     },
+     {
+      "key": "MU@1h",
+      "testTrades": 15,
+      "testPF": 0.8055938290545054,
+      "testAvgPct": -0.12703089324849723,
+      "testBars": 1684
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 15,
+      "testPF": 0.0673693262847487,
+      "testAvgPct": -1.3672139187230152,
+      "testBars": 1425
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 17,
+      "testPF": 3.522110125661011,
+      "testAvgPct": 2.1634368971954503,
+      "testBars": 1809
+     }
+    ]
+   },
+   {
+    "id": "supertrend_short_adx",
+    "name": "Supertrend turns down (short), strong trend only",
+    "side": "short",
+    "pickPass": 8,
+    "pickTested": 166,
+    "pickMedianPF": 1.750508869297946,
+    "testTrades": 46,
+    "testPF": 1.4747927530021292,
+    "testAvgPct": 0.6608294454662346,
+    "chosen": true,
+    "why": "Passed on 8 of 166 charts in the older data and still made money in the newer data (profit factor 1.47 over 46 trades).",
+    "charts": [
+     {
+      "key": "ZK@1h",
+      "testTrades": 2,
+      "testPF": 8.511351191165955,
+      "testAvgPct": 5.757763378870642,
+      "testBars": 2628
+     },
+     {
+      "key": "USELESS@1h",
+      "testTrades": 8,
+      "testPF": 0,
+      "testAvgPct": -3.3730832601460796,
+      "testBars": 2628
+     },
+     {
+      "key": "INTC@1h",
+      "testTrades": 6,
+      "testPF": 1.4204668216976992,
+      "testAvgPct": 0.3012447496444503,
+      "testBars": 2288
+     },
+     {
+      "key": "TSLA@1h",
+      "testTrades": 5,
+      "testPF": 4.8925795796799205,
+      "testAvgPct": 0.8968243410324599,
+      "testBars": 2628
+     },
+     {
+      "key": "ORCL@1h",
+      "testTrades": 6,
+      "testPF": 1.0831262488563465,
+      "testAvgPct": 0.10459399076221872,
+      "testBars": 1677
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 6,
+      "testPF": 4.24500911148791,
+      "testAvgPct": 5.208519228903732,
+      "testBars": 1324
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 3,
+      "testPF": 0.17929794149892908,
+      "testAvgPct": -0.7689243363789141,
+      "testBars": 2223
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 10,
+      "testPF": 1.993935230566767,
+      "testAvgPct": 1.0003797302986164,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "macd_cross_short_adx",
+    "name": "MACD momentum cross down (short), strong trend only",
+    "side": "short",
+    "pickPass": 7,
+    "pickTested": 166,
+    "pickMedianPF": 1.3139726365586653,
+    "testTrades": 91,
+    "testPF": 0.7753244199409716,
+    "testAvgPct": -0.19299706756437846,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.78).",
+    "charts": [
+     {
+      "key": "ADA@1h",
+      "testTrades": 16,
+      "testPF": 0.30750794690141653,
+      "testAvgPct": -0.8990847955373773,
+      "testBars": 2628
+     },
+     {
+      "key": "AAVE@1h",
+      "testTrades": 11,
+      "testPF": 1.0334710110343897,
+      "testAvgPct": 0.033677306732664516,
+      "testBars": 2628
+     },
+     {
+      "key": "AERO@1h",
+      "testTrades": 15,
+      "testPF": 0.49505268122835083,
+      "testAvgPct": -0.6170959708763829,
+      "testBars": 2792
+     },
+     {
+      "key": "XAU@1h",
+      "testTrades": 11,
+      "testPF": 2.277781576067888,
+      "testAvgPct": 0.3213650468467099,
+      "testBars": 2628
+     },
+     {
+      "key": "AMZN@1h",
+      "testTrades": 14,
+      "testPF": 0.3470740263076858,
+      "testAvgPct": -0.3484333317030167,
+      "testBars": 2628
+     },
+     {
+      "key": "COIN@1h",
+      "testTrades": 16,
+      "testPF": 0.84303933153189,
+      "testAvgPct": -0.12861957975912602,
+      "testBars": 2628
+     },
+     {
+      "key": "ZHIPU@1h",
+      "testTrades": 8,
+      "testPF": 2.9598637095186766,
+      "testAvgPct": 1.1386971467500575,
+      "testBars": 1322
+     }
+    ]
+   },
+   {
+    "id": "squeeze_break_short",
+    "name": "Breakdown after a quiet spell (short)",
+    "side": "short",
+    "pickPass": 5,
+    "pickTested": 166,
+    "pickMedianPF": 1.5785695721918382,
+    "testTrades": 37,
+    "testPF": 0.805599050381757,
+    "testAvgPct": -0.21416789274990486,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.81).",
+    "charts": [
+     {
+      "key": "BTC@1h",
+      "testTrades": 7,
+      "testPF": 1.6782616928433636,
+      "testAvgPct": 0.32490161325355615,
+      "testBars": 2628
+     },
+     {
+      "key": "ENA@1h",
+      "testTrades": 8,
+      "testPF": 3.047798230623153,
+      "testAvgPct": 1.0026918454526395,
+      "testBars": 2628
+     },
+     {
+      "key": "ZRO@1h",
+      "testTrades": 7,
+      "testPF": 0,
+      "testAvgPct": -1.8570243128016688,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 8,
+      "testPF": 1.1718061595236164,
+      "testAvgPct": 0.25126499549442094,
+      "testBars": 2628
+     },
+     {
+      "key": "AVNT@1h",
+      "testTrades": 7,
+      "testPF": 0.1776226948014805,
+      "testAvgPct": -1.0330011232123106,
+      "testBars": 2628
+     }
+    ]
+   },
+   {
+    "id": "donchian_trend_short",
+    "name": "20-bar breakdown (short)",
+    "side": "short",
+    "pickPass": 5,
+    "pickTested": 166,
+    "pickMedianPF": 1.4152172760791373,
+    "testTrades": 184,
+    "testPF": 1.078297764274346,
+    "testAvgPct": 0.07350811816705763,
+    "chosen": true,
+    "why": "Passed on 5 of 166 charts in the older data and still made money in the newer data (profit factor 1.08 over 184 trades).",
+    "charts": [
+     {
+      "key": "SOL@1h",
+      "testTrades": 52,
+      "testPF": 1.0701565608543684,
+      "testAvgPct": 0.05557465307990887,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 41,
+      "testPF": 1.0972959171156609,
+      "testAvgPct": 0.159378314338197,
+      "testBars": 2628
+     },
+     {
+      "key": "GRAM@1h",
+      "testTrades": 43,
+      "testPF": 1.5911570149812777,
+      "testAvgPct": 0.3541732416842548,
+      "testBars": 2792
+     },
+     {
+      "key": "AAOI@1h",
+      "testTrades": 9,
+      "testPF": 0.5547036183559466,
+      "testAvgPct": -0.5631886426593973,
+      "testBars": 353
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 39,
+      "testPF": 0.7775977670933344,
+      "testAvgPct": -0.1553756593274643,
+      "testBars": 2223
+     }
+    ]
+   },
+   {
+    "id": "ema_pullback_short",
+    "name": "Bounce to the 20-bar average (short)",
+    "side": "short",
+    "pickPass": 4,
+    "pickTested": 166,
+    "pickMedianPF": 1.866009384330034,
+    "testTrades": 158,
+    "testPF": 0.8512789925690868,
+    "testAvgPct": -0.18158065601121806,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.85).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 66,
+      "testPF": 0.8903048413116199,
+      "testAvgPct": -0.1483633684145266,
+      "testBars": 2628
+     },
+     {
+      "key": "PRL@1h",
+      "testTrades": 20,
+      "testPF": 0.8895468974924737,
+      "testAvgPct": -0.2022811254923062,
+      "testBars": 619
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 38,
+      "testPF": 0.5266417225002494,
+      "testAvgPct": -0.5137339243083334,
+      "testBars": 1425
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 34,
+      "testPF": 1.1811690108497914,
+      "testAvgPct": 0.1373455970337972,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "macd_cross_short",
+    "name": "MACD momentum cross down (short)",
+    "side": "short",
+    "pickPass": 2,
+    "pickTested": 166,
+    "pickMedianPF": 1.2172169774500607,
+    "testTrades": 85,
+    "testPF": 0.8450395465994149,
+    "testAvgPct": -0.12297309254287361,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.85).",
+    "charts": [
+     {
+      "key": "ADA@1h",
+      "testTrades": 48,
+      "testPF": 0.8116539014591937,
+      "testAvgPct": -0.1980114618601417,
+      "testBars": 2628
+     },
+     {
+      "key": "BNB@1h",
+      "testTrades": 37,
+      "testPF": 0.9441956869142879,
+      "testAvgPct": -0.025626018833985294,
+      "testBars": 2628
+     }
+    ]
+   }
+  ],
+  "charts": 166,
+  "testShare": 0.3
+ },
+ "exits": {
+  "mode": "ladder",
+  "tpR": [
+   1,
+   2,
+   3
+  ],
+  "fractions": [
+   0.3333,
+   0.3333,
+   0.3334
+  ],
+  "trailAtr": 3,
+  "slR": [
+   0.5,
+   0.75
+  ],
+  "slFractions": [
+   0.3333,
+   0.3333
+  ]
+ },
+ "hours": {
+  "total": 30,
+  "allDay": 30,
+  "marketHoursOnly": [],
+  "notTraded": []
+ },
+ "daily": [
+  {
+   "day": "2026-12-24",
+   "equity": 250,
+   "pnl": -5.36,
+   "opened": 3,
+   "closed": 1,
+   "wins": 0,
+   "losses": 1
+  },
+  {
+   "day": "2026-12-25",
+   "equity": 238.03,
+   "pnl": -6.93,
+   "opened": 3,
+   "closed": 2,
+   "wins": 0,
+   "losses": 2
+  },
+  {
+   "day": "2026-12-26",
+   "equity": 236.38,
+   "pnl": -1.06,
+   "opened": 1,
+   "closed": 1,
+   "wins": 0,
+   "losses": 1
+  }
+ ],
+ "nextCheck": "2026-12-26T18:31:00.000Z",
+ "pricesAt": "2026-12-26T18:16:33.873Z",
+ "maxLeverage": 20,
+ "riskPct": 2,
+ "maxDrawdownPct": 10,
+ "peak": 250,
+ "halted": null,
+ "checked": {
+  "at": "2026-12-26T18:16:33.873Z",
+  "markets": 760,
+  "withStrategy": 27,
+  "newBars": 2026,
+  "by": "PC"
+ },
+ "positions": [
+  {
+   "key": "BNB@4h",
+   "symbol": "BNB",
+   "tf": "4h",
+   "side": "short",
+   "qty": 0.1967703575101384,
+   "qty0": 0.1967703575101384,
+   "entry": 466.22672,
+   "entryDate": "2026-12-24T16:00",
+   "stop": 488.2974882236362,
+   "target": 444.90251177636384,
+   "strategyId": "bollinger_dip_short",
+   "held": 12,
+   "legs": {
+    "dir": -1,
+    "ref": 466.6,
+    "risk": 21.697488223636185,
+    "stop": 488.2974882236362,
+    "target": null,
+    "hits": 0,
+    "left": 1,
+    "best": 461.2
+   },
+   "nextStop": {
+    "px": 477.4487441118181,
+    "name": "SL1"
+   },
+   "funding": -0.17681115306645515,
+   "fundingAt": 1798308960000,
+   "lev": 3,
+   "price": 466.6,
+   "pnl": -0.07345043905138889
+  },
+  {
+   "key": "NBIS@1h",
+   "symbol": "NBIS",
+   "tf": "1h",
+   "side": "short",
+   "qty": 6.0741729951981585,
+   "qty0": 6.0741729951981585,
+   "entry": 94.62424,
+   "entryDate": "2026-12-25T12:00",
+   "stop": 96.25293381281665,
+   "target": 93.14706618718336,
+   "strategyId": "ma_cross_short",
+   "held": 30,
+   "legs": {
+    "dir": -1,
+    "ref": 94.7,
+    "risk": 1.5529338128166472,
+    "stop": 96.25293381281665,
+    "target": null,
+    "hits": 0,
+    "left": 1,
+    "best": 93.75
+   },
+   "nextStop": {
+    "px": 95.47646690640832,
+    "name": "SL1"
+   },
+   "funding": 0.4917388660056321,
+   "fundingAt": 1798308960000,
+   "lev": 10,
+   "price": 94.19,
+   "pnl": 2.637648881434864
+  },
+  {
+   "key": "DRV@1h",
+   "symbol": "DRV",
+   "tf": "1h",
+   "side": "short",
+   "qty": 908.8964192257315,
+   "qty0": 908.8964192257315,
+   "entry": 0.32546107500000004,
+   "entryDate": "2026-12-25T23:00",
+   "stop": 0.33542222082713896,
+   "target": 0.3164777791728611,
+   "strategyId": "ma_cross_short",
+   "held": 19,
+   "legs": {
+    "dir": -1,
+    "ref": 0.32595,
+    "risk": 0.009472220827138944,
+    "stop": 0.33542222082713896,
+    "target": null,
+    "hits": 0,
+    "left": 1,
+    "best": 0.32316
+   },
+   "nextStop": {
+    "px": 0.3306861104135695,
+    "name": "SL1"
+   },
+   "funding": -0.28192596308581996,
+   "fundingAt": 1798308960000,
+   "lev": 5,
+   "price": 0.3256,
+   "pnl": -0.12626843504089516
+  }
+ ],
+ "pending": [
+  {
+   "key": "ETH@1h",
+   "symbol": "ETH",
+   "tf": "1h",
+   "type": "entry",
+   "signalDate": "2026-12-26T17:00",
+   "strategyId": "ma_cross_short",
+   "stopDist": 31.853449164331717,
+   "signalPx": 1578.64,
+   "atr": 10.617816388110572
+  }
+ ],
+ "trades": [
+  {
+   "symbol": "DRV",
+   "side": "short",
+   "strategyId": "supertrend_short",
+   "entryDate": "2026-12-24T15:00",
+   "exitDate": "2026-12-24T15:00",
+   "entry": 0.32191640000000005,
+   "exit": 0.3274430076841938,
+   "qty": 970.748927361265,
+   "pnl": -5.364948481377631,
+   "retPct": -1.7167835140408316,
+   "reason": "sl1",
+   "funding": -0.0039,
+   "key": "DRV@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short). Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.3219, closed at 0.3274 (-1.72%)."
+  },
+  {
+   "symbol": "MU",
+   "side": "short",
+   "strategyId": "supertrend_short",
+   "entryDate": "2026-12-24T19:00",
+   "exitDate": "2026-12-25T05:00",
+   "entry": 757.453552,
+   "exit": 762.569568,
+   "qty": 1.275206107534493,
+   "pnl": -6.5239748494442615,
+   "retPct": -0.6754230654132609,
+   "reason": "time-stop",
+   "funding": -0.2211,
+   "key": "MU@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 757.45, closed at 762.57 (-0.68%)."
+  },
+  {
+   "symbol": "SOXL",
+   "side": "short",
+   "strategyId": "ma_cross_short",
+   "entryDate": "2026-12-25T10:00",
+   "exitDate": "2026-12-25T22:00",
+   "entry": 38.159448,
+   "exit": 38.180519999999994,
+   "qty": 19.093841994144135,
+   "pnl": -0.4023454385005412,
+   "retPct": -0.0552209245794133,
+   "reason": "time-stop",
+   "funding": 2.0439,
+   "key": "SOXL@1h",
+   "tf": "1h",
+   "explain": "Opened by 20/50 average cross down (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 38.16, closed at 38.18 (-0.06%)."
+  },
+  {
+   "symbol": "CBRS",
+   "side": "short",
+   "strategyId": "ma_cross_short",
+   "entryDate": "2026-12-25T12:00",
+   "exitDate": "2026-12-26T12:00",
+   "entry": 129.555375,
+   "exit": 129.7944,
+   "qty": 4.448850855757115,
+   "pnl": -1.0633865757973358,
+   "retPct": -0.18449639777584625,
+   "reason": "time-stop",
+   "funding": 0.5258,
+   "key": "CBRS@1h",
+   "tf": "1h",
+   "explain": "Opened by 20/50 average cross down (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 129.56, closed at 129.79 (-0.18%)."
+  }
+ ],
+ "equityCurve": [
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 238.38
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 238.36
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 238.36
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 238.34
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 238.3
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 238.24
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 238.24
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 238.06
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 238.06
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 238.06
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 238.08
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 238.39
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 238.5
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 238.5
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 238.52
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 238.5
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 238.49
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 237.37
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 238.49
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 238.55
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 238.59
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 238.41
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 238.43
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 238.07
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 238.02
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 237.6
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 237.52
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 237.43
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 237.25
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 237.37
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 237.39
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 237.37
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 237.25
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 237.13
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 237.15
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 237.19
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 237.19
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 237.28
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 237.28
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 237.28
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 237.38
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 237.34
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 237.36
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 237.32
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 237.34
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 237.4
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 237.48
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 237.5
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 237.52
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 237.5
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 237.64
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 237.74
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 238.09
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 238.08
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 238.06
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 238.01
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 237.99
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 238.1
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 238.22
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 237.88
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 237.86
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 237.74
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 237.74
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 237.72
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 237.76
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 237.72
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 237.72
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 237.76
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 237.78
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 237.76
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 237.8
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 237.76
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 237.48
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 237.56
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 237.54
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 237.52
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 237.52
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 237.52
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 237.54
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 237.81
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 237.83
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 237.81
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 237.81
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 237.94
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 237.74
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 237.82
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 237.8
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 237.87
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 237.82
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 237.76
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 237.62
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 237.58
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 237.58
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 237.58
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 237.6
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 237.68
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 237.68
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 237.72
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 237.72
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 237.7
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 237.71
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 237.77
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 238.91
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 238.79
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 238.75
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 238.77
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 238.75
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 238.37
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 238.25
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 238.21
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 238.29
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 238.25
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 238.01
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 238.03
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 238.09
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 238.93
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 238.87
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 239.03
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 239.01
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 239.15
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 239.29
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 238.37
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 238.33
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 238.1
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 238.08
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 238.08
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 238.06
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 238.06
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 238.15
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 238.03
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 237.86
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 237.85
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 237.86
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 237.9
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 237.92
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 237.94
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 238.1
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 238.08
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 238.02
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 238.02
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 238
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 238
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 238
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 237.98
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 238.02
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 237.86
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 237.88
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 237.88
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:17",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T17:18",
+   "equity": 238.2
+  },
+  {
+   "d": "2026-12-26T17:19",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:20",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:21",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T17:22",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T17:23",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T17:24",
+   "equity": 238.24
+  },
+  {
+   "d": "2026-12-26T17:25",
+   "equity": 238.22
+  },
+  {
+   "d": "2026-12-26T17:26",
+   "equity": 238.2
+  },
+  {
+   "d": "2026-12-26T17:27",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T17:28",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:29",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:30",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T17:31",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T17:32",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T17:33",
+   "equity": 238.14
+  },
+  {
+   "d": "2026-12-26T17:34",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T17:35",
+   "equity": 238.18
+  },
+  {
+   "d": "2026-12-26T17:36",
+   "equity": 238.16
+  },
+  {
+   "d": "2026-12-26T17:37",
+   "equity": 238.24
+  },
+  {
+   "d": "2026-12-26T17:38",
+   "equity": 238.24
+  },
+  {
+   "d": "2026-12-26T17:39",
+   "equity": 238.22
+  },
+  {
+   "d": "2026-12-26T17:40",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T17:41",
+   "equity": 238.34
+  },
+  {
+   "d": "2026-12-26T17:42",
+   "equity": 238.38
+  },
+  {
+   "d": "2026-12-26T17:43",
+   "equity": 238.34
+  },
+  {
+   "d": "2026-12-26T17:44",
+   "equity": 238.32
+  },
+  {
+   "d": "2026-12-26T17:45",
+   "equity": 238.32
+  },
+  {
+   "d": "2026-12-26T17:46",
+   "equity": 238.32
+  },
+  {
+   "d": "2026-12-26T17:47",
+   "equity": 238.3
+  },
+  {
+   "d": "2026-12-26T17:48",
+   "equity": 238.1
+  },
+  {
+   "d": "2026-12-26T17:49",
+   "equity": 238.08
+  },
+  {
+   "d": "2026-12-26T17:50",
+   "equity": 238.12
+  },
+  {
+   "d": "2026-12-26T17:51",
+   "equity": 238.1
+  },
+  {
+   "d": "2026-12-26T17:52",
+   "equity": 238.12
+  },
+  {
+   "d": "2026-12-26T17:53",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T17:54",
+   "equity": 238.26
+  },
+  {
+   "d": "2026-12-26T17:55",
+   "equity": 238.3
+  },
+  {
+   "d": "2026-12-26T17:56",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T17:57",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T17:58",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T17:59",
+   "equity": 238.28
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 238.27
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 238.32
+  },
+  {
+   "d": "2026-12-26T18:01",
+   "equity": 238.32
+  },
+  {
+   "d": "2026-12-26T18:02",
+   "equity": 237.73
+  },
+  {
+   "d": "2026-12-26T18:03",
+   "equity": 237.83
+  },
+  {
+   "d": "2026-12-26T18:04",
+   "equity": 237.55
+  },
+  {
+   "d": "2026-12-26T18:05",
+   "equity": 237.33
+  },
+  {
+   "d": "2026-12-26T18:06",
+   "equity": 236.85
+  },
+  {
+   "d": "2026-12-26T18:07",
+   "equity": 236.4
+  },
+  {
+   "d": "2026-12-26T18:08",
+   "equity": 236.66
+  },
+  {
+   "d": "2026-12-26T18:09",
+   "equity": 236.78
+  },
+  {
+   "d": "2026-12-26T18:10",
+   "equity": 236.86
+  },
+  {
+   "d": "2026-12-26T18:11",
+   "equity": 236.86
+  },
+  {
+   "d": "2026-12-26T18:12",
+   "equity": 237.08
+  },
+  {
+   "d": "2026-12-26T18:13",
+   "equity": 237.08
+  },
+  {
+   "d": "2026-12-26T18:14",
+   "equity": 236.38
+  },
+  {
+   "d": "2026-12-26T18:15",
+   "equity": 236.4
+  },
+  {
+   "d": "2026-12-26T18:16",
+   "equity": 236.38
+  },
+  {
+   "d": "2026-12-26T18:20",
+   "equity": 236.71
+  }
+ ],
+ "log": [
+  {
+   "d": "2026-12-26T12:00",
+   "msg": "CBRS 1h: closed at 129.79 (time-stop), -1.06."
+  },
+  {
+   "d": "2026-12-26T11:00",
+   "msg": "FF 1h: short sale skipped, already 2 short positions in \"Lighter crypto\" (they tend to move together)."
+  },
+  {
+   "d": "2026-12-26T10:00",
+   "msg": "FF 1h: short sale skipped, already 2 short positions in \"Lighter crypto\" (they tend to move together)."
+  },
+  {
+   "d": "2026-12-26T09:00",
+   "msg": "FF 1h: short sale skipped, already 2 short positions in \"Lighter crypto\" (they tend to move together)."
+  },
+  {
+   "d": "2026-12-26T05:00",
+   "msg": "ZRO 1h: short sale skipped, already 2 short positions in \"Lighter crypto\" (they tend to move together)."
+  },
+  {
+   "d": "2026-12-25T23:00",
+   "msg": "DRV 1h: sold short 908.8964 at 0.33 at 5x (margin 59.16), stop 0.34, first take-profit 0.32 (20/50 average cross down (short))."
+  },
+  {
+   "d": "2026-12-25T22:00",
+   "msg": "SOXL 1h: closed at 38.18 (time-stop), -0.40."
+  },
+  {
+   "d": "2026-12-25T12:00",
+   "msg": "NBIS 1h: sold short 6.0742 at 94.62 at 10x (margin 57.48), stop 96.25, first take-profit 93.15 (20/50 average cross down (short))."
+  },
+  {
+   "d": "2026-12-25T12:00",
+   "msg": "CBRS 1h: sold short 4.4489 at 129.56 at 10x (margin 57.64), stop 131.69, first take-profit 127.81 (20/50 average cross down (short))."
+  },
+  {
+   "d": "2026-12-25T10:00",
+   "msg": "SOXL 1h: sold short 19.0938 at 38.16 at 12.3x (margin 59.24), stop 39.43, first take-profit 36.95 (20/50 average cross down (short))."
+  },
+  {
+   "d": "2026-12-25T05:00",
+   "msg": "MU 1h: closed at 762.57 (time-stop), -6.52."
+  },
+  {
+   "d": "2026-12-24T19:00",
+   "msg": "MU 1h: sold short 1.2752 at 757.45 at 15.7x (margin 61.52), stop 777.29, first take-profit 738.83 (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-24T16:00",
+   "msg": "BNB 4h: sold short 0.1968 at 466.23 at 3x (margin 30.58), stop 488.30, first take-profit 444.90 (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T15:00",
+   "msg": "DRV 1h: closed at 0.33 (sl1), -5.36."
+  },
+  {
+   "d": "2026-12-24T15:00",
+   "msg": "DRV 1h: sold short 970.7489 at 0.32 at 5x (margin 62.50), stop 0.33, first take-profit 0.31 (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Now watching 24 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), NBIS 1h (20/50 average cross down (short), strong trend only), STRK 1h (Supertrend turns down (short)), ZRO 1h (20/50 average cross down (short)), CBRS 1h (Supertrend turns down (short), strong trend only), MU 1h (Supertrend turns down (short)), MINIMAX 1h (20-bar breakdown (short), strong trend only), SKHY 1h (Supertrend turns down (short)), FARTCOIN 1h (Supertrend turns down (short)), LITE 1h (20/50 average cross down (short), strong trend only), AMD 1h (20/50 average cross down (short), strong trend only), GRAM 1h (20-bar breakdown (short)), ETH 1h (20/50 average cross down (short)), SAMSUNGUSD 1h (20/50 average cross down (short), strong trend only), US100 1h (Supertrend turns down (short)), TSLA 1h (Supertrend turns down (short), strong trend only), ZEC 1h (20-bar breakdown (short)), MSFT 1h (20/50 average cross down (short), strong trend only), BCH 1h (20-bar breakdown (short), strong trend only), HYPE 1h (20/50 average cross down (short), strong trend only), SOL 1h (20-bar breakdown (short)), XAG 4h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: 20-bar breakdown (short), strong trend only on FIL 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: 20-bar breakdown (short), strong trend only on FF 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: 20-bar breakdown (short), strong trend only on FOLKS 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "I gave up my Big targets gene: over the last 26 weeks it turned the desk's hourly trades from a small profit into a loss. I take profits at 1R, 2R and 3R now."
+  },
+  {
+   "d": "2026-12-24T11:57",
+   "msg": "Now watching 24 charts: SOXL 1h (Supertrend turns down (short)), IREN 15m (20/50 average cross down (short), strong trend only), NVDA 30m (20/50 average cross down (short)), DRV 1h (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), AERO 1h (Supertrend turns down (short)), CRCL 4h (Upper Bollinger band fade (short)), HYPE 1h (Supertrend turns down (short)), NEAR 30m (20/50 average cross down (short)), ZHIPU 4h (MACD momentum cross down (short)), LDO 4h (Bounce to the 20-bar average (short)), ADA 4h (Supertrend turns down (short)), BTC 15m (Bounce to the 20-bar average (short)), STRK 15m (Supertrend turns down (short)), TRUMP 4h (MACD momentum cross down (short)), COIN 4h (Upper Bollinger band fade (short)), CBRS 1h (Supertrend turns down (short), strong trend only), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), EIGEN 30m (Upper Bollinger band fade (short), no strong trend), PUMP 5m (Bounce to the 20-bar average (short), strong trend only), DOGE 5m (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-24T11:57",
+   "msg": "My first week is played with the genes I was born with: Bold, Big targets."
+  },
+  {
+   "d": "2026-12-24T11:20",
+   "msg": "Now watching 22 charts: ZEC 5m (Upper Bollinger band fade (short)), PUMP 5m (Bounce to the 20-bar average (short), strong trend only), BTC 5m (MACD momentum cross down (short)), DOGE 5m (Supertrend turns down (short)), SOXL 1h (Supertrend turns down (short)), IREN 15m (20/50 average cross down (short), strong trend only), NVDA 30m (20/50 average cross down (short)), DRV 1h (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), AERO 1h (Supertrend turns down (short)), CRCL 4h (Upper Bollinger band fade (short)), HYPE 1h (Supertrend turns down (short)), NEAR 30m (20/50 average cross down (short)), ZHIPU 4h (MACD momentum cross down (short)), LDO 4h (Bounce to the 20-bar average (short)), ADA 4h (Supertrend turns down (short)), STRK 15m (Supertrend turns down (short)), TRUMP 4h (MACD momentum cross down (short)), COIN 4h (Upper Bollinger band fade (short)), CBRS 1h (Supertrend turns down (short), strong trend only), BERA 4h (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-24T11:17",
+   "msg": "Now watching 18 charts: ZEC 5m (Upper Bollinger band fade (short)), PUMP 5m (Bounce to the 20-bar average (short), strong trend only), BTC 5m (MACD momentum cross down (short)), DOGE 5m (Supertrend turns down (short)), SOXL 1h (Supertrend turns down (short)), IREN 15m (20/50 average cross down (short), strong trend only), NVDA 30m (20/50 average cross down (short)), DRV 1h (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), AERO 1h (Supertrend turns down (short)), CRCL 4h (Upper Bollinger band fade (short)), HYPE 1h (Supertrend turns down (short)), NEAR 30m (20/50 average cross down (short)), ZHIPU 4h (MACD momentum cross down (short)), LDO 4h (Bounce to the 20-bar average (short)), ADA 4h (Supertrend turns down (short)), STRK 15m (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-24T11:17",
+   "msg": "Probe started: Breakdown after a quiet spell (short) on FARTCOIN 4h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T11:17",
+   "msg": "Probe started: 20-bar breakdown (short), strong trend only on FF 30m (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T11:17",
+   "msg": "Probe started: 20-bar breakdown (short), strong trend only on FIL 1m (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T11:17",
+   "msg": "Style test on the last 14 days: my rules made -26.8%; Scalping: Scalper at heart -20.5%, Entries: Strict entry -26.8%, Fast exit: Patient -26.8%, Trailing stop: Wide trail -22.7%. I keep the mutation: Scalping: Scalper at heart."
+  },
+  {
+   "d": "2026-12-24T11:17",
+   "msg": "Theo 18 joins the competition with a 250 USD grant (a loan from the accountant)."
+  }
+ ]
+}

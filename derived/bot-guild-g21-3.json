@@ -1,0 +1,3476 @@
+{
+ "id": "guild-g21-3",
+ "name": "Milo 21",
+ "recruit": 1,
+ "side": "long",
+ "motto": "Crypto: only buys with trend strategies, without the ADX filter, on 1- and 5-minute charts.",
+ "accountant": {
+  "startGrant": 250,
+  "grant": 250,
+  "badges": 0,
+  "streak": 0,
+  "bestStreak": 0,
+  "saves": 0,
+  "award": 0,
+  "debt": 250,
+  "repaid": 0,
+  "interestPaid": 0,
+  "hiredAt": "2026-12-24T13:04",
+  "nextInterestAt": "2026-12-31T13:04",
+  "index": 99.75975660452944,
+  "lastEquity": 249.39939151132347,
+  "events": [
+   {
+    "d": "2026-12-24T13:04",
+    "kind": "hired",
+    "badges": 0,
+    "msg": "Milo 21 hired with a 250 USD loan."
+   }
+  ],
+  "months": {
+   "2026-12": {
+    "badges": 0,
+    "saves": 0,
+    "interest": 0,
+    "repaid": 0,
+    "indexStart": 100,
+    "indexEnd": 99.75975660452944,
+    "trades": 4,
+    "wins": 2,
+    "pnl": -0.5472506584711841
+   }
+  },
+  "daily": {
+   "2026-12-01": 100,
+   "2026-12-23": 100,
+   "2026-12-24": 100.0631,
+   "2026-12-25": 99.7598,
+   "2026-12-26": 99.7598
+  },
+  "weekTrades": 4
+ },
+ "evil": null,
+ "tier": {
+  "level": 0,
+  "name": "Rookie",
+  "toNext": 4,
+  "tiers": [
+   4,
+   8,
+   12
+  ],
+  "names": [
+   "Rookie",
+   "Pro",
+   "Master",
+   "Experienced trader"
+  ]
+ },
+ "playbook": [
+  {
+   "key": "ZEC@1h",
+   "id": "supertrend",
+   "name": "Supertrend turns up",
+   "testTrades": 13,
+   "testPF": 2.437242139578016,
+   "testAvgPct": 1.9073815982425644,
+   "score": 2.7933915459067777,
+   "rate": 0.004946727549467275,
+   "ids": [
+    "supertrend"
+   ],
+   "perDay": 0.12
+  },
+  {
+   "key": "SOXL@1h",
+   "id": "rsi2_dip_adx",
+   "name": "Short-term dip in an uptrend, no strong trend",
+   "testTrades": 17,
+   "testPF": 1.5130691253644772,
+   "testAvgPct": 0.487870150582622,
+   "score": 1.8993140713907355,
+   "rate": 0.01283987915407855,
+   "ids": [
+    "rsi2_dip_adx"
+   ],
+   "perDay": 0.31
+  },
+  {
+   "key": "IREN@1h",
+   "id": "rsi2_dip_adx",
+   "name": "Short-term dip in an uptrend, no strong trend",
+   "testTrades": 17,
+   "testPF": 1.8207545880532938,
+   "testAvgPct": 0.4961214587163314,
+   "score": 2.285543172923996,
+   "rate": 0.009397457158651189,
+   "ids": [
+    "rsi2_dip_adx"
+   ],
+   "perDay": 0.23
+  },
+  {
+   "key": "AMD@1h",
+   "id": "supertrend",
+   "name": "Supertrend turns up",
+   "testTrades": 19,
+   "testPF": 1.5971963607525375,
+   "testAvgPct": 0.3841429369560866,
+   "score": 2.0780003743044007,
+   "rate": 0.008304195804195804,
+   "ids": [
+    "supertrend"
+   ],
+   "perDay": 0.2
+  },
+  {
+   "key": "ARB@1h",
+   "id": "supertrend",
+   "name": "Supertrend turns up",
+   "testTrades": 10,
+   "testPF": 1.9453005904993292,
+   "testAvgPct": 0.6145173965150267,
+   "score": 2.0258218053799775,
+   "rate": 0.00380517503805175,
+   "ids": [
+    "supertrend"
+   ],
+   "perDay": 0.09
+  },
+  {
+   "key": "NBIS@1h",
+   "id": "supertrend",
+   "name": "Supertrend turns up",
+   "testTrades": 6,
+   "testPF": 1.0113905702560408,
+   "testAvgPct": 0.009658207073894809,
+   "score": 0.8547241886122816,
+   "rate": 0.004210526315789474,
+   "ids": [
+    "supertrend"
+   ],
+   "perDay": 0.1
+  }
+ ],
+ "strategy": {
+  "engine": null,
+  "following": [
+   {
+    "key": "ZEC@1h",
+    "symbol": "ZEC",
+    "tf": "1h",
+    "id": "supertrend",
+    "name": "Supertrend turns up",
+    "family": "trend",
+    "side": "long",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "SOXL@1h",
+    "symbol": "SOXL",
+    "tf": "1h",
+    "id": "rsi2_dip_adx",
+    "name": "Short-term dip in an uptrend, no strong trend",
+    "family": "mean-reversion",
+    "side": "long",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "IREN@1h",
+    "symbol": "IREN",
+    "tf": "1h",
+    "id": "rsi2_dip_adx",
+    "name": "Short-term dip in an uptrend, no strong trend",
+    "family": "mean-reversion",
+    "side": "long",
+    "trades": 1,
+    "wins": 1,
+    "pnl": 0.01
+   },
+   {
+    "key": "AMD@1h",
+    "symbol": "AMD",
+    "tf": "1h",
+    "id": "supertrend",
+    "name": "Supertrend turns up",
+    "family": "trend",
+    "side": "long",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ARB@1h",
+    "symbol": "ARB",
+    "tf": "1h",
+    "id": "supertrend",
+    "name": "Supertrend turns up",
+    "family": "trend",
+    "side": "long",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "NBIS@1h",
+    "symbol": "NBIS",
+    "tf": "1h",
+    "id": "supertrend",
+    "name": "Supertrend turns up",
+    "family": "trend",
+    "side": "long",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   }
+  ],
+  "leaning": {
+   "id": "macd_cross",
+   "name": "MACD momentum cross",
+   "family": "trend",
+   "side": "long",
+   "share": 75,
+   "trades": 3,
+   "pnl": -0.56,
+   "of": 4
+  },
+  "next": []
+ },
+ "weekend": false,
+ "lighterCrypto": true,
+ "allLighter": false,
+ "twin": {
+  "equity": 250,
+  "indexPct": 0,
+  "trades": 0,
+  "wins": 0,
+  "positions": 0
+ },
+ "kin": {
+  "kind": "devil",
+  "name": "Evil Milo 21",
+  "resultPct": 0,
+  "trades": 1
+ },
+ "books": {
+  "difference": 0
+ },
+ "fundingPaid": 0.0534,
+ "hungry": false,
+ "fired": null,
+ "strikes": 0,
+ "probes": [
+  {
+   "key": "SOL@1h",
+   "id": "macd_cross",
+   "since": "2026-12-24T13:04",
+   "status": "testing",
+   "trades": 1,
+   "pnl": 0.47
+  },
+  {
+   "key": "SMIC@1h",
+   "id": "macd_cross",
+   "since": "2026-12-24T13:04",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "key": "SNDK@1h",
+   "id": "macd_cross",
+   "since": "2026-12-24T13:04",
+   "status": "testing",
+   "trades": 2,
+   "pnl": -1.03
+  }
+ ],
+ "styleTest": null,
+ "lessons": [],
+ "interestPaid": 0,
+ "level": null,
+ "resultPct": -0.24024339547055718,
+ "view": "crypto",
+ "at": "2026-12-26T18:16:33.873Z",
+ "startedAt": "2026-12-24T13:04",
+ "startEquity": 250,
+ "cash": 249.39939151132347,
+ "equity": 249.39939151132347,
+ "exposure": 0,
+ "shortlist": {
+  "pickedAt": "2026-12-24T13:04:33.433Z",
+  "chosen": [
+   "supertrend"
+  ],
+  "candidates": [
+   {
+    "id": "donchian_trend",
+    "name": "20-bar breakout",
+    "side": "long",
+    "pickPass": 18,
+    "pickTested": 166,
+    "pickMedianPF": 1.512682539236625,
+    "testTrades": 500,
+    "testPF": 0.6960810538055026,
+    "testAvgPct": -0.39290544207845385,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.70).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 21,
+      "testPF": 1.0781431321436334,
+      "testAvgPct": 0.05147864061966224,
+      "testBars": 2628
+     },
+     {
+      "key": "SOL@1h",
+      "testTrades": 26,
+      "testPF": 1.2028856207374161,
+      "testAvgPct": 0.14645867219398528,
+      "testBars": 2628
+     },
+     {
+      "key": "NEAR@1h",
+      "testTrades": 36,
+      "testPF": 0.8257072543915234,
+      "testAvgPct": -0.3164427864087297,
+      "testBars": 2628
+     },
+     {
+      "key": "XRP@1h",
+      "testTrades": 31,
+      "testPF": 0.5028481850479503,
+      "testAvgPct": -0.4911028062500923,
+      "testBars": 2628
+     },
+     {
+      "key": "LINK@1h",
+      "testTrades": 22,
+      "testPF": 1.076102619767839,
+      "testAvgPct": 0.08346697242016075,
+      "testBars": 2628
+     },
+     {
+      "key": "XLM@1h",
+      "testTrades": 25,
+      "testPF": 0.4562181343255592,
+      "testAvgPct": -0.8745732444157508,
+      "testBars": 2628
+     },
+     {
+      "key": "ENA@1h",
+      "testTrades": 27,
+      "testPF": 1.365306579225463,
+      "testAvgPct": 0.5442016270092799,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 40,
+      "testPF": 0.9192514115821904,
+      "testAvgPct": -0.12979234251034888,
+      "testBars": 2628
+     },
+     {
+      "key": "DASH@1h",
+      "testTrades": 24,
+      "testPF": 0.26741268356279957,
+      "testAvgPct": -1.581667693372964,
+      "testBars": 2628
+     },
+     {
+      "key": "VVV@1h",
+      "testTrades": 45,
+      "testPF": 0.42269260736515835,
+      "testAvgPct": -1.0798856105901555,
+      "testBars": 2628
+     },
+     {
+      "key": "USELESS@1h",
+      "testTrades": 32,
+      "testPF": 0.5582910247622938,
+      "testAvgPct": -1.0514477665766173,
+      "testBars": 2628
+     },
+     {
+      "key": "NVDA@1h",
+      "testTrades": 28,
+      "testPF": 1.9732711801495006,
+      "testAvgPct": 0.28885282069499496,
+      "testBars": 2628
+     },
+     {
+      "key": "INTC@1h",
+      "testTrades": 29,
+      "testPF": 0.7848051692455017,
+      "testAvgPct": -0.16405026110426552,
+      "testBars": 2288
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 19,
+      "testPF": 0.7437421284883832,
+      "testAvgPct": -0.3899404517503521,
+      "testBars": 1807
+     },
+     {
+      "key": "KIOXIA@1h",
+      "testTrades": 7,
+      "testPF": 1.0776387534944405,
+      "testAvgPct": 0.06883231720081093,
+      "testBars": 359
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 33,
+      "testPF": 0.664241085516295,
+      "testAvgPct": -0.17636154347184557,
+      "testBars": 2224
+     },
+     {
+      "key": "SPCX@1h",
+      "testTrades": 27,
+      "testPF": 0.3494037124541868,
+      "testAvgPct": -0.5176284991941306,
+      "testBars": 1404
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 28,
+      "testPF": 0.3648621904157375,
+      "testAvgPct": -0.7359120057255574,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "macd_cross",
+    "name": "MACD momentum cross",
+    "side": "long",
+    "pickPass": 14,
+    "pickTested": 166,
+    "pickMedianPF": 1.4234776200018386,
+    "testTrades": 285,
+    "testPF": 0.8873097209865836,
+    "testAvgPct": -0.10165520303004998,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.89).",
+    "charts": [
+     {
+      "key": "NEAR@1h",
+      "testTrades": 22,
+      "testPF": 0.9193773316349587,
+      "testAvgPct": -0.09507109612365773,
+      "testBars": 2628
+     },
+     {
+      "key": "ADA@1h",
+      "testTrades": 25,
+      "testPF": 0.42073656737930915,
+      "testAvgPct": -0.6013603670410946,
+      "testBars": 2628
+     },
+     {
+      "key": "XRP@1h",
+      "testTrades": 27,
+      "testPF": 0.8870819409578066,
+      "testAvgPct": -0.0835005070073815,
+      "testBars": 2628
+     },
+     {
+      "key": "XLM@1h",
+      "testTrades": 29,
+      "testPF": 0.13018346561604732,
+      "testAvgPct": -1.0211272137197303,
+      "testBars": 2628
+     },
+     {
+      "key": "AAVE@1h",
+      "testTrades": 31,
+      "testPF": 0.8102812545116976,
+      "testAvgPct": -0.1570656008455393,
+      "testBars": 2628
+     },
+     {
+      "key": "ONDO@1h",
+      "testTrades": 27,
+      "testPF": 0.2757797249550778,
+      "testAvgPct": -0.7482736930404895,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 29,
+      "testPF": 1.6780961422125384,
+      "testAvgPct": 0.6077673784201152,
+      "testBars": 2628
+     },
+     {
+      "key": "PRL@1h",
+      "testTrades": 4,
+      "testPF": 4.272445159064658,
+      "testAvgPct": 1.4576692606467077,
+      "testBars": 620
+     },
+     {
+      "key": "AMD@1h",
+      "testTrades": 34,
+      "testPF": 1.5559757515036754,
+      "testAvgPct": 0.295826207967151,
+      "testBars": 2288
+     },
+     {
+      "key": "MRNA@1h",
+      "testTrades": 16,
+      "testPF": 0.08577182760926223,
+      "testAvgPct": -0.6931486667873008,
+      "testBars": 913
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 16,
+      "testPF": 0.965665600818643,
+      "testAvgPct": -0.0615649402190781,
+      "testBars": 1325
+     },
+     {
+      "key": "KORU@1h",
+      "testTrades": 2,
+      "testPF": 8.07282281741619,
+      "testAvgPct": 2.8259071243447034,
+      "testBars": 359
+     },
+     {
+      "key": "MINIMAX@1h",
+      "testTrades": 16,
+      "testPF": 2.1094835722497387,
+      "testAvgPct": 0.5662156139975106,
+      "testBars": 1322
+     },
+     {
+      "key": "ANT@1h",
+      "testTrades": 7,
+      "testPF": 5.531638220151055,
+      "testAvgPct": 1.277656886337033,
+      "testBars": 266
+     }
+    ]
+   },
+   {
+    "id": "ma_cross",
+    "name": "20/50 average crossover",
+    "side": "long",
+    "pickPass": 12,
+    "pickTested": 166,
+    "pickMedianPF": 1.62999732799692,
+    "testTrades": 271,
+    "testPF": 0.8114933075799171,
+    "testAvgPct": -0.20462387618963196,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.81).",
+    "charts": [
+     {
+      "key": "SOL@1h",
+      "testTrades": 29,
+      "testPF": 1.1038015805609063,
+      "testAvgPct": 0.07491879215580104,
+      "testBars": 2628
+     },
+     {
+      "key": "ENA@1h",
+      "testTrades": 27,
+      "testPF": 0.8816185348792821,
+      "testAvgPct": -0.20449396578085757,
+      "testBars": 2628
+     },
+     {
+      "key": "HYPE@1h",
+      "testTrades": 32,
+      "testPF": 0.7515958536180991,
+      "testAvgPct": -0.20891897383965136,
+      "testBars": 2792
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 33,
+      "testPF": 0.7569415294831681,
+      "testAvgPct": -0.34858564978535955,
+      "testBars": 2628
+     },
+     {
+      "key": "PRL@1h",
+      "testTrades": 8,
+      "testPF": 1.731113168659889,
+      "testAvgPct": 1.0056369057774028,
+      "testBars": 620
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 5,
+      "testPF": 1.1981731484629863,
+      "testAvgPct": 0.14600641221046037,
+      "testBars": 556
+     },
+     {
+      "key": "AVGO@1h",
+      "testTrades": 23,
+      "testPF": 1.156934073648728,
+      "testAvgPct": 0.12436097394240217,
+      "testBars": 1767
+     },
+     {
+      "key": "INTC@1h",
+      "testTrades": 27,
+      "testPF": 0.6425017359902336,
+      "testAvgPct": -0.30297933096525603,
+      "testBars": 2288
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 21,
+      "testPF": 0.5662651246046441,
+      "testAvgPct": -0.819125214953453,
+      "testBars": 1807
+     },
+     {
+      "key": "MSTR@1h",
+      "testTrades": 27,
+      "testPF": 1.1343544865024169,
+      "testAvgPct": 0.11828067443419714,
+      "testBars": 2526
+     },
+     {
+      "key": "SKHYNIXUSD@1h",
+      "testTrades": 19,
+      "testPF": 0.5142882934007554,
+      "testAvgPct": -0.34010312213820787,
+      "testBars": 1786
+     },
+     {
+      "key": "SAMSUNGUSD@1h",
+      "testTrades": 20,
+      "testPF": 0.14768044376516912,
+      "testAvgPct": -0.845031094249966,
+      "testBars": 1785
+     }
+    ]
+   },
+   {
+    "id": "supertrend",
+    "name": "Supertrend turns up",
+    "side": "long",
+    "pickPass": 12,
+    "pickTested": 166,
+    "pickMedianPF": 1.5932192461582821,
+    "testTrades": 156,
+    "testPF": 1.0011415995739563,
+    "testAvgPct": 0.0009475796836699622,
+    "chosen": true,
+    "why": "Passed on 12 of 166 charts in the older data and still made money in the newer data (profit factor 1.00 over 156 trades).",
+    "charts": [
+     {
+      "key": "XRP@1h",
+      "testTrades": 14,
+      "testPF": 0.514292877668293,
+      "testAvgPct": -0.28896254378690955,
+      "testBars": 2628
+     },
+     {
+      "key": "ARB@1h",
+      "testTrades": 10,
+      "testPF": 1.9453005904993292,
+      "testAvgPct": 0.6145173965150267,
+      "testBars": 2628
+     },
+     {
+      "key": "WLD@1h",
+      "testTrades": 7,
+      "testPF": 0.8599387278697798,
+      "testAvgPct": -0.23467623221107572,
+      "testBars": 2628
+     },
+     {
+      "key": "AERO@1h",
+      "testTrades": 11,
+      "testPF": 0.8382103452487161,
+      "testAvgPct": -0.22950044997408828,
+      "testBars": 2792
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 13,
+      "testPF": 2.437242139578016,
+      "testAvgPct": 1.9073815982425644,
+      "testBars": 2628
+     },
+     {
+      "key": "AMD@1h",
+      "testTrades": 19,
+      "testPF": 1.5971963607525375,
+      "testAvgPct": 0.3841429369560866,
+      "testBars": 2288
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 6,
+      "testPF": 1.0113905702560408,
+      "testAvgPct": 0.009658207073894809,
+      "testBars": 1425
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 10,
+      "testPF": 0.332260661852546,
+      "testAvgPct": -1.3066174798161507,
+      "testBars": 1807
+     },
+     {
+      "key": "BRENTOIL@1h",
+      "testTrades": 16,
+      "testPF": 0.09132045236240098,
+      "testAvgPct": -0.43634046665472814,
+      "testBars": 1980
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 18,
+      "testPF": 0.7039503429091744,
+      "testAvgPct": -0.12861999877634275,
+      "testBars": 2224
+     },
+     {
+      "key": "XAG@1h",
+      "testTrades": 18,
+      "testPF": 0.8932137760333074,
+      "testAvgPct": -0.05637273754813135,
+      "testBars": 2628
+     },
+     {
+      "key": "SPCX@1h",
+      "testTrades": 14,
+      "testPF": 0.19906722563281187,
+      "testAvgPct": -0.4685551178266554,
+      "testBars": 1404
+     }
+    ]
+   },
+   {
+    "id": "squeeze_break",
+    "name": "Breakout after a quiet spell",
+    "side": "long",
+    "pickPass": 10,
+    "pickTested": 166,
+    "pickMedianPF": 2.1834560512826258,
+    "testTrades": 52,
+    "testPF": 0.37554675781495506,
+    "testAvgPct": -0.6466847275531388,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.38).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 4,
+      "testPF": 0.8828183874682202,
+      "testAvgPct": -0.062199904088487024,
+      "testBars": 2628
+     },
+     {
+      "key": "SOL@1h",
+      "testTrades": 6,
+      "testPF": 1.3181994042004603,
+      "testAvgPct": 0.2143802996492379,
+      "testBars": 2628
+     },
+     {
+      "key": "XRP@1h",
+      "testTrades": 5,
+      "testPF": 0.3612590057838067,
+      "testAvgPct": -0.4831088923819422,
+      "testBars": 2628
+     },
+     {
+      "key": "AVAX@1h",
+      "testTrades": 3,
+      "testPF": 0,
+      "testAvgPct": -1.2635845086520987,
+      "testBars": 2628
+     },
+     {
+      "key": "AAVE@1h",
+      "testTrades": 4,
+      "testPF": 2.6964518568295004,
+      "testAvgPct": 0.6641779647261549,
+      "testBars": 2628
+     },
+     {
+      "key": "WLD@1h",
+      "testTrades": 5,
+      "testPF": 0.39550153955132694,
+      "testAvgPct": -0.7859723928846994,
+      "testBars": 2628
+     },
+     {
+      "key": "HYPE@1h",
+      "testTrades": 5,
+      "testPF": 1.332564253789833,
+      "testAvgPct": 0.16722321093624162,
+      "testBars": 2792
+     },
+     {
+      "key": "PUMP@1h",
+      "testTrades": 6,
+      "testPF": 0.09780065133439933,
+      "testAvgPct": -2.210796669374885,
+      "testBars": 2628
+     },
+     {
+      "key": "VVV@1h",
+      "testTrades": 8,
+      "testPF": 0.0052337782376737614,
+      "testAvgPct": -1.718096691168003,
+      "testBars": 2628
+     },
+     {
+      "key": "AMZN@1h",
+      "testTrades": 6,
+      "testPF": 0,
+      "testAvgPct": -0.16870040500128025,
+      "testBars": 2628
+     }
+    ]
+   },
+   {
+    "id": "ema_pullback",
+    "name": "Pullback to the 20-bar average",
+    "side": "long",
+    "pickPass": 1,
+    "pickTested": 166,
+    "pickMedianPF": 2.0047799621158604,
+    "testTrades": 7,
+    "testPF": 2.3106402287972636,
+    "testAvgPct": 1.2313618809353764,
+    "chosen": false,
+    "why": "Only 7 trades in the newer data, too few to confirm.",
+    "charts": [
+     {
+      "key": "PRL@1h",
+      "testTrades": 7,
+      "testPF": 2.3106402287972636,
+      "testAvgPct": 1.2313618809353764,
+      "testBars": 620
+     }
+    ]
+   }
+  ],
+  "charts": 166,
+  "testShare": 0.3
+ },
+ "exits": {
+  "mode": "ladder",
+  "tpR": [
+   1,
+   2,
+   3
+  ],
+  "fractions": [
+   0.3333,
+   0.3333,
+   0.3334
+  ],
+  "trailAtr": 3,
+  "slR": [
+   0.5,
+   0.75
+  ],
+  "slFractions": [
+   0.3333,
+   0.3333
+  ]
+ },
+ "hours": {
+  "total": 30,
+  "allDay": 30,
+  "marketHoursOnly": [],
+  "notTraded": []
+ },
+ "daily": [
+  {
+   "day": "2026-12-24",
+   "equity": 250,
+   "pnl": 0,
+   "opened": 0,
+   "closed": 0,
+   "wins": 0,
+   "losses": 0
+  },
+  {
+   "day": "2026-12-25",
+   "equity": 249.4,
+   "pnl": 0.47,
+   "opened": 1,
+   "closed": 1,
+   "wins": 1,
+   "losses": 0
+  },
+  {
+   "day": "2026-12-26",
+   "equity": 249.4,
+   "pnl": -1.02,
+   "opened": 3,
+   "closed": 3,
+   "wins": 1,
+   "losses": 2
+  }
+ ],
+ "nextCheck": "2026-12-26T18:31:00.000Z",
+ "pricesAt": "2026-12-26T18:16:33.873Z",
+ "maxLeverage": 20,
+ "riskPct": 2,
+ "maxDrawdownPct": 10,
+ "peak": 252.07838532178337,
+ "halted": null,
+ "checked": {
+  "at": "2026-12-26T18:16:33.873Z",
+  "markets": 760,
+  "withStrategy": 9,
+  "newBars": 2026,
+  "by": "PC"
+ },
+ "positions": [],
+ "pending": [],
+ "trades": [
+  {
+   "symbol": "SOL",
+   "side": "long",
+   "strategyId": "macd_cross",
+   "entryDate": "2026-12-25T01:00",
+   "exitDate": "2026-12-25T14:00",
+   "entry": 61.300635,
+   "exit": 61.60918,
+   "qty": 1.5293479423174001,
+   "pnl": 0.4718726608623257,
+   "retPct": 0.5033308382531576,
+   "reason": "rule",
+   "funding": 0.0429,
+   "key": "SOL@1h",
+   "tf": "1h",
+   "explain": "Opened by MACD momentum cross. Why it closed: the strategy's own exit signal fired. Bought at 61.30, closed at 61.61 (+0.50%)."
+  },
+  {
+   "symbol": "SNDK",
+   "side": "long",
+   "strategyId": "macd_cross",
+   "entryDate": "2026-12-26T00:00",
+   "exitDate": "2026-12-26T03:00",
+   "entry": 87.9317,
+   "exit": 87.28887,
+   "qty": 1.0679980147088506,
+   "pnl": -0.6865411637952942,
+   "retPct": -0.7310560355366813,
+   "reason": "rule",
+   "funding": 0,
+   "key": "SNDK@1h",
+   "tf": "1h",
+   "explain": "Opened by MACD momentum cross. Why it closed: the strategy's own exit signal fired. Bought at 87.93, closed at 87.29 (-0.73%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "long",
+   "strategyId": "rsi2_dip_adx",
+   "entryDate": "2026-12-26T05:00",
+   "exitDate": "2026-12-26T07:00",
+   "entry": 13.587861599999998,
+   "exit": 13.5881208,
+   "qty": 45.949551273676654,
+   "pnl": 0.011910123690234604,
+   "retPct": 0.001907584928617645,
+   "reason": "rule",
+   "funding": 0.0075,
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term dip in an uptrend, no strong trend. Why it closed: the strategy's own exit signal fired. Bought at 13.59, closed at 13.59 (+0.00%)."
+  },
+  {
+   "symbol": "SNDK",
+   "side": "long",
+   "strategyId": "macd_cross",
+   "entryDate": "2026-12-26T14:00",
+   "exitDate": "2026-12-26T17:00",
+   "entry": 87.741415,
+   "exit": 87.41867500000001,
+   "qty": 1.067398770615525,
+   "pnl": -0.3444922792284503,
+   "retPct": -0.36783085843782315,
+   "reason": "rule",
+   "funding": 0.003,
+   "key": "SNDK@1h",
+   "tf": "1h",
+   "explain": "Opened by MACD momentum cross. Why it closed: the strategy's own exit signal fired. Bought at 87.74, closed at 87.42 (-0.37%)."
+  }
+ ],
+ "equityCurve": [
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 249.63
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 249.65
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 249.65
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 249.62
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 249.53
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 249.53
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 249.56
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:17",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:18",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:19",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:20",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:21",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:22",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:23",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:24",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:25",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:26",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:27",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:28",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:29",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:30",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:31",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:32",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:33",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:34",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:35",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:36",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:37",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:38",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:39",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:40",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:41",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:42",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:43",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:44",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:45",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:46",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:47",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:48",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:49",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:50",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:51",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:52",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:53",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:54",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:55",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:56",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:57",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:58",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T17:59",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:01",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:02",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:03",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:04",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:05",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:06",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:07",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:08",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:09",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:10",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:11",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:12",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:13",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:14",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:15",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:16",
+   "equity": 249.4
+  },
+  {
+   "d": "2026-12-26T18:20",
+   "equity": 249.4
+  }
+ ],
+ "log": [
+  {
+   "d": "2026-12-26T17:00",
+   "msg": "SNDK 1h: closed at 87.42 (rule), -0.34."
+  },
+  {
+   "d": "2026-12-26T14:00",
+   "msg": "SNDK 1h: bought 1.0674 at 87.74 at 3x (margin 31.22), stop 86.91, first take-profit 88.31 (MACD momentum cross)."
+  },
+  {
+   "d": "2026-12-26T07:00",
+   "msg": "IREN 1h: closed at 13.59 (rule), +0.01."
+  },
+  {
+   "d": "2026-12-26T05:00",
+   "msg": "IREN 1h: bought 45.9496 at 13.59 at 10x (margin 62.44), stop 13.37, first take-profit 13.78 (Short-term dip in an uptrend, no strong trend)."
+  },
+  {
+   "d": "2026-12-26T03:00",
+   "msg": "SNDK 1h: closed at 87.29 (rule), -0.69."
+  },
+  {
+   "d": "2026-12-26T00:00",
+   "msg": "SNDK 1h: bought 1.0680 at 87.93 at 3x (margin 31.30), stop 86.70, first take-profit 88.90 (MACD momentum cross)."
+  },
+  {
+   "d": "2026-12-25T14:00",
+   "msg": "SOL 1h: closed at 61.61 (rule), +0.47."
+  },
+  {
+   "d": "2026-12-25T01:00",
+   "msg": "SOL 1h: bought 1.5293 at 61.30 at 3x (margin 31.25), stop 59.34, first take-profit 63.20 (MACD momentum cross)."
+  },
+  {
+   "d": "2026-12-24T13:04",
+   "msg": "Now watching 6 charts: ZEC 1h (Supertrend turns up), SOXL 1h (Short-term dip in an uptrend, no strong trend), IREN 1h (Short-term dip in an uptrend, no strong trend), AMD 1h (Supertrend turns up), ARB 1h (Supertrend turns up), NBIS 1h (Supertrend turns up)."
+  },
+  {
+   "d": "2026-12-24T13:04",
+   "msg": "Probe started: MACD momentum cross on SOL 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T13:04",
+   "msg": "Probe started: MACD momentum cross on SMIC 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T13:04",
+   "msg": "Probe started: MACD momentum cross on SNDK 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T13:04",
+   "msg": "Milo 21 joins the competition with a 250 USD grant (a loan from the accountant)."
+  }
+ ]
+}

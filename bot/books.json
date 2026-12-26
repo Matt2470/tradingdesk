@@ -1,0 +1,1085 @@
+{
+ "id": "2026-12-24",
+ "openedAt": "2026-12-24T12:51",
+ "start": 100000,
+ "weekly": 5000,
+ "bank": 95127.35,
+ "budget": 4000,
+ "week": "2026-12-21",
+ "lines": [
+  {
+   "n": 1,
+   "d": "2026-12-24T12:51",
+   "kind": "open",
+   "who": "The owner",
+   "bank": 100000,
+   "budget": 0,
+   "bankAfter": 100000,
+   "budgetAfter": 0,
+   "text": "New books: the bank opens with $100,000.00. 13 players still owe $3,250.00 from the old books; what they pay back comes in here."
+  },
+  {
+   "n": 2,
+   "d": "2026-12-24T12:51",
+   "kind": "budget",
+   "who": "The accountant",
+   "bank": -5000,
+   "budget": 5000,
+   "bankAfter": 95000,
+   "budgetAfter": 5000,
+   "text": "Hiring budget for the week of 2026-12-21: $5,000.00."
+  },
+  {
+   "n": 3,
+   "d": "2026-12-24T12:51",
+   "kind": "loan",
+   "key": "guild-g18-9|1",
+   "who": "Phemex Meme Grid",
+   "bank": 0,
+   "budget": -250,
+   "bankAfter": 95000,
+   "budgetAfter": 4750,
+   "text": "Phemex Meme Grid was hired with a loan of $250.00."
+  },
+  {
+   "n": 4,
+   "d": "2026-12-24T12:51",
+   "kind": "loan",
+   "key": "guild-g18-7|1",
+   "who": "Bybit Martingale",
+   "bank": 0,
+   "budget": -250,
+   "bankAfter": 95000,
+   "budgetAfter": 4500,
+   "text": "Bybit Martingale was hired with a loan of $250.00."
+  },
+  {
+   "n": 5,
+   "d": "2026-12-24T12:51",
+   "kind": "profit",
+   "key": "evil-crypto-bull-1|1",
+   "who": "The Good of Trailing Bulls",
+   "bank": 0.07,
+   "budget": 0,
+   "bankAfter": 95000.07,
+   "budgetAfter": 4500,
+   "text": "The Good of Trailing Bulls gave $0.07 of profit to the bank."
+  },
+  {
+   "n": 6,
+   "d": "2026-12-24T13:04",
+   "kind": "loan",
+   "key": "guild-g21-3|1",
+   "who": "Milo 21",
+   "bank": 0,
+   "budget": -250,
+   "bankAfter": 95000.07,
+   "budgetAfter": 4250,
+   "text": "Milo 21 was hired with a loan of $250.00."
+  },
+  {
+   "n": 7,
+   "d": "2026-12-25T02:06",
+   "kind": "repay",
+   "key": "guild-g1-5|1",
+   "who": "Luna",
+   "bank": 127.28,
+   "budget": 0,
+   "bankAfter": 95127.35,
+   "budgetAfter": 4250,
+   "text": "Luna paid back $127.28 of its loan when it stopped."
+  },
+  {
+   "n": 8,
+   "d": "2026-12-25T02:06",
+   "kind": "lost",
+   "key": "guild-g1-5|1",
+   "lost": 122.72,
+   "who": "Luna",
+   "bank": 0,
+   "budget": 0,
+   "bankAfter": 95127.35,
+   "budgetAfter": 4250,
+   "text": "Luna stopped: $122.72 of its loan is lost."
+  },
+  {
+   "n": 9,
+   "d": "2026-12-26T12:42",
+   "kind": "loan",
+   "key": "guild-g24-12|1",
+   "who": "WLFI Short Grid",
+   "bank": 0,
+   "budget": -250,
+   "bankAfter": 95127.35,
+   "budgetAfter": 4000,
+   "text": "WLFI Short Grid was hired with a loan of $250.00."
+  }
+ ],
+ "seen": {
+  "stocks-bear|1": {
+   "lent": 250,
+   "repaid": 220.19,
+   "returned": 0,
+   "interest": 2.36,
+   "prizes": 0,
+   "lost": 29.81
+  },
+  "crypto-bull|1": {
+   "lent": 250,
+   "repaid": 123.43,
+   "returned": 0,
+   "interest": 2.5,
+   "prizes": 0,
+   "lost": 126.57
+  },
+  "crypto-bear|1": {
+   "lent": 250,
+   "repaid": 143.8,
+   "returned": 0,
+   "interest": 2.34,
+   "prizes": 0,
+   "lost": 106.2
+  },
+  "guild-g1-5|1": {
+   "lent": 250,
+   "repaid": 127.28,
+   "returned": 0,
+   "interest": 2.5,
+   "prizes": 0,
+   "lost": 122.72
+  },
+  "devil-guild-g1-5-1-1|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 2.5,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g17-3|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-2|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g17-1|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g17-5|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-1|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-3|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g17-7|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-5|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-8|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-6|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-4|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "evil-crypto-bull-1|1": {
+   "lent": 250,
+   "repaid": 250,
+   "returned": 271.88,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "stocks-bull|1": {
+   "lent": 250,
+   "repaid": 228.98,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 21.02
+  },
+  "guild-g3-4|1": {
+   "lent": 250,
+   "repaid": 124.2,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 125.8
+  },
+  "guild-g1-8|1": {
+   "lent": 250,
+   "repaid": 126.27,
+   "returned": 0,
+   "interest": 2.5,
+   "prizes": 0,
+   "lost": 123.73
+  },
+  "guild-g2-4|1": {
+   "lent": 250,
+   "repaid": 128.32,
+   "returned": 0,
+   "interest": 2.5,
+   "prizes": 0,
+   "lost": 121.68
+  },
+  "guild-g3-2|1": {
+   "lent": 250,
+   "repaid": 250,
+   "returned": 125.48,
+   "interest": 0.01,
+   "prizes": 0,
+   "lost": 0
+  },
+  "devil-guild-g2-4-1-1|1": {
+   "lent": 250,
+   "repaid": 127.45,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 122.55
+  },
+  "guild-g2-2|1": {
+   "lent": 250,
+   "repaid": 170.16,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 79.84
+  },
+  "guild-g3-6|1": {
+   "lent": 250,
+   "repaid": 158.78,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 91.22
+  },
+  "guild-g6-5|1": {
+   "lent": 250,
+   "repaid": 143.85,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 106.15
+  },
+  "devil-stocks-bear-1-1|1": {
+   "lent": 250,
+   "repaid": 250,
+   "returned": 15.42,
+   "interest": 5,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g9-1|1": {
+   "lent": 250,
+   "repaid": 191.39,
+   "returned": 0,
+   "interest": 2.5,
+   "prizes": 0,
+   "lost": 58.61
+  },
+  "guild-g3-1|1": {
+   "lent": 250,
+   "repaid": 122.84,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 127.16
+  },
+  "guild-g13-7|1": {
+   "lent": 250,
+   "repaid": 123.16,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 126.84
+  },
+  "guild-g13-6|1": {
+   "lent": 250,
+   "repaid": 152.58,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 97.42
+  },
+  "guild-g13-1|1": {
+   "lent": 250,
+   "repaid": 133.19,
+   "returned": 0,
+   "interest": 2.5,
+   "prizes": 0,
+   "lost": 116.81
+  },
+  "guild-g18-9|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g18-7|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g21-3|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  },
+  "guild-g24-12|1": {
+   "lent": 250,
+   "repaid": 0,
+   "returned": 0,
+   "interest": 0,
+   "prizes": 0,
+   "lost": 0
+  }
+ },
+ "names": {
+  "stocks-bear|1": "Lucas",
+  "crypto-bull|1": "Catalina",
+  "crypto-bear|1": "Valeria",
+  "guild-g1-5|1": "Luna",
+  "devil-guild-g1-5-1-1|1": "Evil Luna",
+  "guild-g17-3|1": "Theo 17",
+  "guild-g18-2|1": "Theo 18",
+  "guild-g17-1|1": "Elena 17",
+  "guild-g17-5|1": "Aria 17",
+  "guild-g18-1|1": "Hugo 18",
+  "guild-g18-3|1": "Dario 18",
+  "guild-g17-7|1": "Noa 17",
+  "guild-g18-5|1": "Mila 18",
+  "guild-g18-8|1": "Phemex Futures DCA",
+  "guild-g18-6|1": "EIGEN Short Grid",
+  "guild-g18-4|1": "Aria 18",
+  "evil-crypto-bull-1|1": "The Good of Trailing Bulls",
+  "stocks-bull|1": "Nico",
+  "guild-g3-4|1": "Ravi",
+  "guild-g1-8|1": "Gala",
+  "guild-g2-4|1": "Omar",
+  "guild-g3-2|1": "Aria",
+  "devil-guild-g2-4-1-1|1": "Evil Omar",
+  "guild-g2-2|1": "Ivo",
+  "guild-g3-6|1": "Infinity Trail",
+  "guild-g6-5|1": "Nora",
+  "devil-stocks-bear-1-1|1": "Evil Lucas",
+  "guild-g9-1|1": "Finn",
+  "guild-g3-1|1": "Ines",
+  "guild-g13-7|1": "XPL Short Grid",
+  "guild-g13-6|1": "ZRO Short Grid",
+  "guild-g13-1|1": "Yara",
+  "guild-g18-9|1": "Phemex Meme Grid",
+  "guild-g18-7|1": "Bybit Martingale",
+  "guild-g21-3|1": "Milo 21",
+  "guild-g24-12|1": "WLFI Short Grid"
+ },
+ "carried": {
+  "guild-g1-5|1": 250,
+  "devil-guild-g1-5-1-1|1": 250,
+  "guild-g17-3|1": 250,
+  "guild-g18-2|1": 250,
+  "guild-g17-1|1": 250,
+  "guild-g17-5|1": 250,
+  "guild-g18-1|1": 250,
+  "guild-g18-3|1": 250,
+  "guild-g17-7|1": 250,
+  "guild-g18-5|1": 250,
+  "guild-g18-8|1": 250,
+  "guild-g18-6|1": 250,
+  "guild-g18-4|1": 250
+ },
+ "deposits": [],
+ "previous": [
+  {
+   "closedAt": "2026-12-24T12:51",
+   "first": {
+    "start": 1500,
+    "deposits": 3000,
+    "lent": 8000,
+    "repaid": 3168.59,
+    "returned": 412.71,
+    "prizes": 0,
+    "interest": 27.22,
+    "owed": 3250,
+    "lost": 1581.41,
+    "available": 108.52,
+    "atRisk": 1625,
+    "profit": -1141.48,
+    "funding": -25.03,
+    "difference": 0,
+    "statements": {
+     "days": [
+      {
+       "day": "2026-12-24",
+       "net": -2480.31,
+       "balance": 108.52,
+       "lines": [
+        {
+         "d": "2026-12-24T10:00",
+         "who": "The Good of Trailing Bulls",
+         "kind": "repay",
+         "amount": 269.69,
+         "text": "The owner sent $269.69 of profit to the accountant: $0.00 against the loan and $269.69 to the bank; the loan is repaid."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Theo 17",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Theo 17."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Theo 18",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Theo 18."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Elena 17",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Elena 17."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Aria 17",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Aria 17."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Hugo 18",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Hugo 18."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Dario 18",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Dario 18."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Noa 17",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Noa 17."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Mila 18",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Mila 18."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "Phemex Futures DCA",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Phemex Futures DCA."
+        },
+        {
+         "d": "2026-12-24T11:17",
+         "who": "EIGEN Short Grid",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to EIGEN Short Grid."
+        },
+        {
+         "d": "2026-12-24T12:06",
+         "who": "Aria 18",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Aria 18."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-23",
+       "net": 135.69,
+       "balance": 2588.83,
+       "lines": [
+        {
+         "d": "2026-12-23T07:22",
+         "who": "Yara",
+         "kind": "left",
+         "amount": 135.69,
+         "text": "Yara left the desk: over its time it paid back 135.69 USD; 116.81 USD of its loan was lost."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-22",
+       "net": 152.58,
+       "balance": 2453.14,
+       "lines": [
+        {
+         "d": "2026-12-22T22:22",
+         "who": "ZRO Short Grid",
+         "kind": "left",
+         "amount": 152.58,
+         "text": "ZRO Short Grid left the desk: over its time it paid back 152.58 USD; 97.42 USD of its loan was lost."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-21",
+       "net": 2.5,
+       "balance": 2300.56,
+       "lines": [
+        {
+         "d": "2026-12-21T18:46",
+         "who": "Evil Luna",
+         "kind": "interest",
+         "amount": 2.5,
+         "text": "Interest: $2.50 (1% of the $250.00 still owed) paid to the bank."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-20",
+       "net": 248.5,
+       "balance": 2298.06,
+       "lines": [
+        {
+         "d": "2026-12-20T10:00",
+         "who": "Luna",
+         "kind": "interest",
+         "amount": 2.5,
+         "text": "Interest: $2.50 (1% of the $250.00 still owed) paid to the bank."
+        },
+        {
+         "d": "2026-12-20T13:55",
+         "who": "Ines",
+         "kind": "left",
+         "amount": 122.84,
+         "text": "Ines left the desk: over its time it paid back 122.84 USD; 127.16 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-20T13:55",
+         "who": "XPL Short Grid",
+         "kind": "left",
+         "amount": 123.16,
+         "text": "XPL Short Grid left the desk: over its time it paid back 123.16 USD; 126.84 USD of its loan was lost."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-16",
+       "net": 1000,
+       "balance": 2049.56,
+       "lines": [
+        {
+         "d": "2026-12-16T06:55",
+         "who": "The owner",
+         "kind": "deposit",
+         "amount": 2000,
+         "text": "The owner added 2000 USD to the bank: more money to hire trainees."
+        },
+        {
+         "d": "2026-12-16T07:08",
+         "who": "Ines",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Ines."
+        },
+        {
+         "d": "2026-12-16T07:08",
+         "who": "XPL Short Grid",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to XPL Short Grid."
+        },
+        {
+         "d": "2026-12-16T07:08",
+         "who": "ZRO Short Grid",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to ZRO Short Grid."
+        },
+        {
+         "d": "2026-12-16T07:08",
+         "who": "Yara",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Yara."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-14",
+       "net": 20.42,
+       "balance": 1049.56,
+       "lines": [
+        {
+         "d": "2026-12-14T04:00",
+         "who": "Evil Lucas",
+         "kind": "left",
+         "amount": 270.42,
+         "text": "Evil Lucas left the desk: over its time it paid back 270.42 USD."
+        },
+        {
+         "d": "2026-12-14T18:46",
+         "who": "Evil Luna",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Evil Luna."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-13",
+       "net": -250,
+       "balance": 1029.14,
+       "lines": [
+        {
+         "d": "2026-12-13T10:00",
+         "who": "Luna",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Luna."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-11",
+       "net": 322.11,
+       "balance": 1279.14,
+       "lines": [
+        {
+         "d": "2026-12-11T14:00",
+         "who": "Finn",
+         "kind": "left",
+         "amount": 193.89,
+         "text": "Finn left the desk: over its time it paid back 193.89 USD; 58.61 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-11T15:21",
+         "who": "Valeria",
+         "kind": "fired",
+         "amount": 128.22,
+         "text": "Stopped: $128.22 is half the grant. $128.22 went back to the accountant; $106.20 of the loan is lost. A recruit takes this seat at the end of the week."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-10",
+       "net": 350.24,
+       "balance": 957.03,
+       "lines": [
+        {
+         "d": "2026-12-10T12:03",
+         "who": "Evil Omar",
+         "kind": "left",
+         "amount": 127.45,
+         "text": "Evil Omar left the desk: over its time it paid back 127.45 USD; 122.55 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-10T14:40",
+         "who": "Infinity Trail",
+         "kind": "left",
+         "amount": 158.78,
+         "text": "Infinity Trail left the desk: over its time it paid back 158.78 USD; 91.22 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-10T14:40",
+         "who": "Nora",
+         "kind": "left",
+         "amount": 143.85,
+         "text": "Nora left the desk: over its time it paid back 143.85 USD; 106.15 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-10T14:45",
+         "who": "Ivo",
+         "kind": "left",
+         "amount": 170.16,
+         "text": "Ivo left the desk: over its time it paid back 170.16 USD; 79.84 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-10T18:10",
+         "who": "Finn",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Finn."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-09",
+       "net": 375.49,
+       "balance": 606.79,
+       "lines": [
+        {
+         "d": "2026-12-09T12:40",
+         "who": "Aria",
+         "kind": "left",
+         "amount": 375.49,
+         "text": "Aria left the desk: over its time it paid back 375.49 USD."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-08",
+       "net": 89.32,
+       "balance": 231.3,
+       "lines": [
+        {
+         "d": "2026-12-08T04:40",
+         "who": "Gala",
+         "kind": "left",
+         "amount": 128.77,
+         "text": "Gala left the desk: over its time it paid back 128.77 USD; 123.73 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-08T05:50",
+         "who": "Omar",
+         "kind": "left",
+         "amount": 130.82,
+         "text": "Omar left the desk: over its time it paid back 130.82 USD; 121.68 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-08T08:46",
+         "who": "Lucas",
+         "kind": "fired",
+         "amount": 206.3,
+         "text": "Fired by the owner. $206.30 went back to the accountant; $29.81 of the loan is lost."
+        },
+        {
+         "d": "2026-12-08T08:58",
+         "who": "Ivo",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Ivo."
+        },
+        {
+         "d": "2026-12-08T08:58",
+         "who": "Nora",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Nora."
+        },
+        {
+         "d": "2026-12-08T17:25",
+         "who": "Catalina",
+         "kind": "fired",
+         "amount": 123.43,
+         "text": "Stopped: $123.43 is half the grant. $123.43 went back to the accountant; $126.57 of the loan is lost. A recruit takes this seat at the end of the week."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-07",
+       "net": -242.8,
+       "balance": 141.98,
+       "lines": [
+        {
+         "d": "2026-12-07T07:22",
+         "who": "Infinity Trail",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Infinity Trail."
+        },
+        {
+         "d": "2026-12-07T19:13",
+         "who": "Lucas",
+         "kind": "interest",
+         "amount": 2.36,
+         "text": "Interest: $2.36 (1% of the $236.11 still owed) paid to the bank."
+        },
+        {
+         "d": "2026-12-07T19:13",
+         "who": "Catalina",
+         "kind": "interest",
+         "amount": 2.5,
+         "text": "Interest: $2.50 (1% of the $250.00 still owed) paid to the bank."
+        },
+        {
+         "d": "2026-12-07T19:13",
+         "who": "Valeria",
+         "kind": "interest",
+         "amount": 2.34,
+         "text": "Interest: $2.34 (1% of the $234.42 still owed) paid to the bank."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-06",
+       "net": 124.2,
+       "balance": 384.78,
+       "lines": [
+        {
+         "d": "2026-12-06T20:48",
+         "who": "Ravi",
+         "kind": "left",
+         "amount": 124.2,
+         "text": "Ravi left the desk: over its time it paid back 124.20 USD; 125.80 USD of its loan was lost."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-05",
+       "net": 252.12,
+       "balance": 260.58,
+       "lines": [
+        {
+         "d": "2026-12-05T12:00",
+         "who": "The Good of Trailing Bulls",
+         "kind": "milestone",
+         "amount": 252.12,
+         "text": "Milestone: $502.12 is twice the grant. Badge 1 (1 in a row); $252.12 delivered to the bank ($250.00 paid the loan, now repaid); back to $250.00."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-04",
+       "net": -250,
+       "balance": 8.46,
+       "lines": [
+        {
+         "d": "2026-12-04T07:10",
+         "who": "Ravi",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Ravi."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-03",
+       "net": 1000,
+       "balance": 258.46,
+       "lines": [
+        {
+         "d": "2026-12-03T18:52",
+         "who": "The owner",
+         "kind": "deposit",
+         "amount": 1000,
+         "text": "The owner added 1000 USD to the bank: more money to hire recruits."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-02",
+       "net": -220.53,
+       "balance": -741.54,
+       "lines": [
+        {
+         "d": "2026-12-02T07:25",
+         "who": "Valeria",
+         "kind": "repay",
+         "amount": 15.58,
+         "text": "The owner sent $15.58 of profit to the accountant: $15.58 against the loan; $234.42 still owed."
+        },
+        {
+         "d": "2026-12-02T07:28",
+         "who": "Lucas",
+         "kind": "repay",
+         "amount": 13.89,
+         "text": "The owner sent $13.89 of profit to the accountant: $13.89 against the loan; $236.11 still owed."
+        },
+        {
+         "d": "2026-12-02T07:30",
+         "who": "Aria",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Aria."
+        }
+       ]
+      },
+      {
+       "day": "2026-12-01",
+       "net": 228.98,
+       "balance": -521.01,
+       "lines": [
+        {
+         "d": "2026-12-01T17:01",
+         "who": "Nico",
+         "kind": "left",
+         "amount": 228.98,
+         "text": "Nico left the desk: over its time it paid back 228.98 USD; 21.02 USD of its loan was lost."
+        },
+        {
+         "d": "2026-12-01T18:42",
+         "who": "Lucas",
+         "kind": "fired",
+         "amount": 257.86,
+         "text": "Fired by the owner. $257.86 went back to the accountant."
+        },
+        {
+         "d": "2026-12-01T19:44",
+         "who": "Lucas",
+         "kind": "unfire",
+         "amount": -257.86,
+         "text": "Back at work: the owner took back the firing of 2026-12-01 18:42. The loan of 250.00 USD is owed again and the 257.86 USD handed back is in the account; the positions closed then stay closed."
+        }
+       ]
+      },
+      {
+       "day": "2026-11-30",
+       "net": -750,
+       "balance": -749.99,
+       "lines": [
+        {
+         "d": "2026-11-30T18:18",
+         "who": "Gala",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Gala."
+        },
+        {
+         "d": "2026-11-30T18:18",
+         "who": "Omar",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Omar."
+        },
+        {
+         "d": "2026-11-30T18:55",
+         "who": "Evil Omar",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Evil Omar."
+        }
+       ]
+      },
+      {
+       "day": "2026-11-28",
+       "net": -250,
+       "balance": 0.01,
+       "lines": [
+        {
+         "d": "2026-11-28T07:45",
+         "who": "Evil Lucas",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Evil Lucas."
+        }
+       ]
+      },
+      {
+       "day": "2026-11-23",
+       "net": -1250,
+       "balance": 250.01,
+       "lines": [
+        {
+         "d": "2026-11-23T19:13",
+         "who": "Lucas",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Lucas."
+        },
+        {
+         "d": "2026-11-23T19:13",
+         "who": "Catalina",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Catalina."
+        },
+        {
+         "d": "2026-11-23T19:13",
+         "who": "Valeria",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Valeria."
+        },
+        {
+         "d": "2026-11-23T19:13",
+         "who": "The Good of Trailing Bulls",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to The Good of Trailing Bulls."
+        },
+        {
+         "d": "2026-11-23T19:13",
+         "who": "Nico",
+         "kind": "loan",
+         "amount": -250,
+         "text": "Loan of 250 USD to Nico."
+        }
+       ]
+      }
+     ],
+     "opening": 1500.01,
+     "start": 1500,
+     "matches": true
+    }
+   }
+  }
+ ]
+}

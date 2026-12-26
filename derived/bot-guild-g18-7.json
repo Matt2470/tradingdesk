@@ -1,0 +1,3351 @@
+{
+ "id": "guild-g18-7",
+ "name": "Bybit Martingale",
+ "recruit": 1,
+ "side": "short",
+ "motto": "Crypto: only sells short with dip-buying (mean-reversion) strategies, on 15-minute to 1-hour charts.",
+ "accountant": {
+  "startGrant": 250,
+  "grant": 250,
+  "badges": 0,
+  "streak": 0,
+  "bestStreak": 0,
+  "saves": 0,
+  "award": 0,
+  "debt": 250,
+  "repaid": 0,
+  "interestPaid": 0,
+  "hiredAt": "2026-12-24T12:51",
+  "nextInterestAt": "2026-12-31T12:51",
+  "index": 99.88269809663869,
+  "lastEquity": 249.70674524159688,
+  "events": [
+   {
+    "d": "2026-12-24T12:51",
+    "kind": "hired",
+    "badges": 0,
+    "msg": "Bybit Martingale hired with a 250 USD loan."
+   }
+  ],
+  "months": {
+   "2026-12": {
+    "badges": 0,
+    "saves": 0,
+    "interest": 0,
+    "repaid": 0,
+    "indexStart": 100,
+    "indexEnd": 99.88269809663869,
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   }
+  },
+  "daily": {
+   "2026-12-01": 100,
+   "2026-12-23": 100,
+   "2026-12-24": 99.9263,
+   "2026-12-25": 100.0176,
+   "2026-12-26": 99.8827
+  }
+ },
+ "evil": null,
+ "tier": {
+  "level": 0,
+  "name": "Rookie",
+  "toNext": 4,
+  "tiers": [
+   4,
+   8,
+   12
+  ],
+  "names": [
+   "Rookie",
+   "Pro",
+   "Master",
+   "Experienced trader"
+  ]
+ },
+ "playbook": [
+  {
+   "key": "STRK@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 24,
+   "testPF": 2.5584203993103127,
+   "testAvgPct": 1.084646350935255,
+   "score": 3.5765182351985767,
+   "rate": 0.0091324200913242,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.22
+  },
+  {
+   "key": "MRNA@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 9,
+   "testPF": 5.637792248376463,
+   "testAvgPct": 1.0024768032356945,
+   "score": 5,
+   "rate": 0.009868421052631578,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.24
+  },
+  {
+   "key": "ZEC@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 25,
+   "testPF": 2.147758317662133,
+   "testAvgPct": 0.9437489089457388,
+   "score": 3.03902077737456,
+   "rate": 0.009512937595129375,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.23
+  },
+  {
+   "key": "MON@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 29,
+   "testPF": 1.554014516387167,
+   "testAvgPct": 0.5963564581151711,
+   "score": 2.2954678722983815,
+   "rate": 0.010580080262677856,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.25
+  },
+  {
+   "key": "GRASS@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 27,
+   "testPF": 1.4304730008935165,
+   "testAvgPct": 0.3335087667558429,
+   "score": 2.0701204918612577,
+   "rate": 0.010273972602739725,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.25
+  },
+  {
+   "key": "MINIMAX@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 9,
+   "testPF": 1.5328826903092634,
+   "testAvgPct": 0.40053613785343856,
+   "score": 1.5328826903092634,
+   "rate": 0.00680786686838124,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.16
+  },
+  {
+   "key": "GOOGL@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 24,
+   "testPF": 1.3113772857517199,
+   "testAvgPct": 0.09447973173557883,
+   "score": 1.8332267742160726,
+   "rate": 0.0091324200913242,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.22
+  },
+  {
+   "key": "BABA@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 13,
+   "testPF": 1.1123095018095999,
+   "testAvgPct": 0.042926009359540024,
+   "score": 1.274849104375276,
+   "rate": 0.008365508365508366,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.2
+  },
+  {
+   "key": "BNB@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  },
+  {
+   "key": "ENA@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  },
+  {
+   "key": "ETH@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  }
+ ],
+ "strategy": {
+  "engine": null,
+  "following": [
+   {
+    "key": "STRK@1h",
+    "symbol": "STRK",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MRNA@1h",
+    "symbol": "MRNA",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ZEC@1h",
+    "symbol": "ZEC",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MON@1h",
+    "symbol": "MON",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "GRASS@1h",
+    "symbol": "GRASS",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MINIMAX@1h",
+    "symbol": "MINIMAX",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "GOOGL@1h",
+    "symbol": "GOOGL",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "BABA@1h",
+    "symbol": "BABA",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "BNB@4h",
+    "symbol": "BNB",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ENA@4h",
+    "symbol": "ENA",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ETH@4h",
+    "symbol": "ETH",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   }
+  ],
+  "leaning": null,
+  "next": []
+ },
+ "weekend": false,
+ "lighterCrypto": true,
+ "allLighter": false,
+ "twin": {
+  "equity": 243.98123692695916,
+  "indexPct": -2.4075052292163335,
+  "trades": 1,
+  "wins": 0,
+  "positions": 0
+ },
+ "kin": {
+  "kind": "devil",
+  "name": "Evil Bybit Martingale",
+  "resultPct": 0.04,
+  "trades": 0
+ },
+ "books": {
+  "difference": 0
+ },
+ "fundingPaid": -0.1807,
+ "hungry": false,
+ "fired": null,
+ "strikes": 0,
+ "probes": [
+  {
+   "key": "PENGU@1h",
+   "id": "ema_pullback_short",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "key": "PAXG@1h",
+   "id": "ema_pullback_short",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "key": "PENDLE@1h",
+   "id": "ema_pullback_short",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  }
+ ],
+ "styleTest": null,
+ "lessons": [
+  {
+   "d": "2026-12-24T12:51",
+   "id": "mistake|MON@1h|bollinger_dip_short",
+   "kind": "mistake",
+   "text": "Evil Omar's mistake with Upper Bollinger band fade (short) on MON 1h (1 of 5 won, -3.06% on average). Half size there until it recovers."
+  }
+ ],
+ "interestPaid": 0,
+ "level": null,
+ "resultPct": 0.12014451155066297,
+ "view": "crypto",
+ "at": "2026-12-26T18:16:33.873Z",
+ "startedAt": "2026-12-24T12:51",
+ "startEquity": 250,
+ "cash": 250.1806858313478,
+ "equity": 250.30036127887684,
+ "exposure": 187.38977185728737,
+ "shortlist": {
+  "pickedAt": "2026-12-24T12:51:34.448Z",
+  "chosen": [
+   "bollinger_dip_short"
+  ],
+  "candidates": [
+   {
+    "id": "bollinger_dip_short_adx",
+    "name": "Upper Bollinger band fade (short), no strong trend",
+    "side": "short",
+    "pickPass": 13,
+    "pickTested": 166,
+    "pickMedianPF": 1.6733437090894914,
+    "testTrades": 226,
+    "testPF": 0.8824467239831537,
+    "testAvgPct": -0.11395011684294605,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.88).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 19,
+      "testPF": 2.7922383189243676,
+      "testAvgPct": 1.1868439808728923,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 18,
+      "testPF": 2.0867105161589623,
+      "testAvgPct": 0.6914238209141794,
+      "testBars": 2628
+     },
+     {
+      "key": "1000PEPE@1h",
+      "testTrades": 14,
+      "testPF": 0.4523298482527876,
+      "testAvgPct": -0.9107869510339797,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 21,
+      "testPF": 1.2393317856860937,
+      "testAvgPct": 0.2149297396607633,
+      "testBars": 2628
+     },
+     {
+      "key": "S@1h",
+      "testTrades": 20,
+      "testPF": 1.6282914534544584,
+      "testAvgPct": 0.3682887296878892,
+      "testBars": 2628
+     },
+     {
+      "key": "MON@1h",
+      "testTrades": 22,
+      "testPF": 1.2029390305601266,
+      "testAvgPct": 0.24659155471933614,
+      "testBars": 2741
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 15,
+      "testPF": 0.15804796323585055,
+      "testAvgPct": -1.181507882883694,
+      "testBars": 2792
+     },
+     {
+      "key": "RIVER@1h",
+      "testTrades": 14,
+      "testPF": 0.3444831881358859,
+      "testAvgPct": -1.086192503128845,
+      "testBars": 2419
+     },
+     {
+      "key": "BB@1h",
+      "testTrades": 26,
+      "testPF": 0.411404990514956,
+      "testAvgPct": -0.8170788326551554,
+      "testBars": 2628
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 17,
+      "testPF": 0.7937662433682128,
+      "testAvgPct": -0.23506717125899734,
+      "testBars": 1809
+     },
+     {
+      "key": "GOOGL@1h",
+      "testTrades": 20,
+      "testPF": 1.018407286604564,
+      "testAvgPct": 0.005411237912611067,
+      "testBars": 2628
+     },
+     {
+      "key": "BABA@1h",
+      "testTrades": 10,
+      "testPF": 0.33864206732795477,
+      "testAvgPct": -0.19537029111426243,
+      "testBars": 1554
+     },
+     {
+      "key": "SPCX@1h",
+      "testTrades": 10,
+      "testPF": 0.10253856044098819,
+      "testAvgPct": -0.5286703835142873,
+      "testBars": 1404
+     }
+    ]
+   },
+   {
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "side": "short",
+    "pickPass": 11,
+    "pickTested": 166,
+    "pickMedianPF": 1.7706399101663883,
+    "testTrades": 210,
+    "testPF": 1.2066170727149594,
+    "testAvgPct": 0.18250842927677502,
+    "chosen": true,
+    "why": "Passed on 11 of 166 charts in the older data and still made money in the newer data (profit factor 1.21 over 210 trades).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 24,
+      "testPF": 2.5584203993103127,
+      "testAvgPct": 1.084646350935255,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 25,
+      "testPF": 2.147758317662133,
+      "testAvgPct": 0.9437489089457388,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 27,
+      "testPF": 1.4304730008935165,
+      "testAvgPct": 0.3335087667558429,
+      "testBars": 2628
+     },
+     {
+      "key": "MON@1h",
+      "testTrades": 29,
+      "testPF": 1.554014516387167,
+      "testAvgPct": 0.5963564581151711,
+      "testBars": 2741
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 19,
+      "testPF": 0.09684524843200382,
+      "testAvgPct": -1.5072088089282252,
+      "testBars": 2792
+     },
+     {
+      "key": "RIVER@1h",
+      "testTrades": 24,
+      "testPF": 0.3825426689683091,
+      "testAvgPct": -0.9369729843158053,
+      "testBars": 2419
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 7,
+      "testPF": 0.7254130821502126,
+      "testAvgPct": -0.2751268779470006,
+      "testBars": 555
+     },
+     {
+      "key": "GOOGL@1h",
+      "testTrades": 24,
+      "testPF": 1.3113772857517199,
+      "testAvgPct": 0.09447973173557883,
+      "testBars": 2628
+     },
+     {
+      "key": "MRNA@1h",
+      "testTrades": 9,
+      "testPF": 5.637792248376463,
+      "testAvgPct": 1.0024768032356945,
+      "testBars": 912
+     },
+     {
+      "key": "BABA@1h",
+      "testTrades": 13,
+      "testPF": 1.1123095018095999,
+      "testAvgPct": 0.042926009359540024,
+      "testBars": 1554
+     },
+     {
+      "key": "MINIMAX@1h",
+      "testTrades": 9,
+      "testPF": 1.5328826903092634,
+      "testAvgPct": 0.40053613785343856,
+      "testBars": 1322
+     }
+    ]
+   },
+   {
+    "id": "rsi2_dip_short_adx",
+    "name": "Short-term spike in a downtrend (short), no strong trend",
+    "side": "short",
+    "pickPass": 6,
+    "pickTested": 166,
+    "pickMedianPF": 1.3963943351249726,
+    "testTrades": 272,
+    "testPF": 0.5800015338280986,
+    "testAvgPct": -0.23116178791412104,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.58).",
+    "charts": [
+     {
+      "key": "BTC@1h",
+      "testTrades": 57,
+      "testPF": 0.5047715302476592,
+      "testAvgPct": -0.21247326683343448,
+      "testBars": 2628
+     },
+     {
+      "key": "ETH@1h",
+      "testTrades": 50,
+      "testPF": 0.5629048208337825,
+      "testAvgPct": -0.17498501515390344,
+      "testBars": 2628
+     },
+     {
+      "key": "ADA@1h",
+      "testTrades": 61,
+      "testPF": 0.7923624935415148,
+      "testAvgPct": -0.07872790122714779,
+      "testBars": 2628
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 48,
+      "testPF": 0.30083147784295367,
+      "testAvgPct": -0.6316358823651593,
+      "testBars": 2792
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 36,
+      "testPF": 0.9659965748519747,
+      "testAvgPct": -0.027689062788057384,
+      "testBars": 1809
+     },
+     {
+      "key": "SPCX@1h",
+      "testTrades": 20,
+      "testPF": 0.37426831783257103,
+      "testAvgPct": -0.2949024378343136,
+      "testBars": 1404
+     }
+    ]
+   },
+   {
+    "id": "rsi2_dip_short",
+    "name": "Short-term spike in a downtrend (short)",
+    "side": "short",
+    "pickPass": 5,
+    "pickTested": 166,
+    "pickMedianPF": 1.3212100347386742,
+    "testTrades": 314,
+    "testPF": 0.9807975474173442,
+    "testAvgPct": -0.011561960342857325,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.98).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 79,
+      "testPF": 0.7359725519635216,
+      "testAvgPct": -0.10106716505431228,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 76,
+      "testPF": 1.2490232809392798,
+      "testAvgPct": 0.14915110919743438,
+      "testBars": 2628
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 66,
+      "testPF": 0.5421547101968754,
+      "testAvgPct": -0.38204473922084925,
+      "testBars": 2792
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 55,
+      "testPF": 1.5667205036799052,
+      "testAvgPct": 0.4377071240293457,
+      "testBars": 1809
+     },
+     {
+      "key": "OPENAI@1h",
+      "testTrades": 38,
+      "testPF": 0.6291575224480915,
+      "testAvgPct": -0.15369928527393467,
+      "testBars": 1455
+     }
+    ]
+   }
+  ],
+  "charts": 166,
+  "testShare": 0.3
+ },
+ "exits": {
+  "mode": "ladder",
+  "tpR": [
+   1,
+   2,
+   3
+  ],
+  "fractions": [
+   0.3333,
+   0.3333,
+   0.3334
+  ],
+  "trailAtr": 3,
+  "slR": [
+   0.5,
+   0.75
+  ],
+  "slFractions": [
+   0.3333,
+   0.3333
+  ]
+ },
+ "hours": {
+  "total": 30,
+  "allDay": 30,
+  "marketHoursOnly": [],
+  "notTraded": []
+ },
+ "daily": [
+  {
+   "day": "2026-12-24",
+   "equity": 250,
+   "pnl": 0,
+   "opened": 1,
+   "closed": 0,
+   "wins": 0,
+   "losses": 0
+  },
+  {
+   "day": "2026-12-25",
+   "equity": 250.04,
+   "pnl": 0,
+   "opened": 0,
+   "closed": 0,
+   "wins": 0,
+   "losses": 0
+  },
+  {
+   "day": "2026-12-26",
+   "equity": 249.71,
+   "pnl": 0,
+   "opened": 1,
+   "closed": 0,
+   "wins": 0,
+   "losses": 0
+  }
+ ],
+ "nextCheck": "2026-12-26T18:31:00.000Z",
+ "pricesAt": "2026-12-26T18:16:33.873Z",
+ "maxLeverage": 20,
+ "riskPct": 2,
+ "maxDrawdownPct": 10,
+ "peak": 251.96927588684753,
+ "halted": null,
+ "checked": {
+  "at": "2026-12-26T18:16:33.873Z",
+  "markets": 760,
+  "withStrategy": 14,
+  "newBars": 2026,
+  "by": "PC"
+ },
+ "positions": [
+  {
+   "key": "BNB@4h",
+   "symbol": "BNB",
+   "tf": "4h",
+   "side": "short",
+   "qty": 0.20108242616382005,
+   "qty0": 0.20108242616382005,
+   "entry": 466.22672,
+   "entryDate": "2026-12-24T16:00",
+   "stop": 488.2974882236362,
+   "target": 444.90251177636384,
+   "strategyId": "bollinger_dip_short",
+   "held": 12,
+   "legs": {
+    "dir": -1,
+    "ref": 466.6,
+    "risk": 21.697488223636185,
+    "stop": 488.2974882236362,
+    "target": null,
+    "hits": 0,
+    "left": 1,
+    "best": 461.2
+   },
+   "nextStop": {
+    "px": 477.4487441118181,
+    "name": "SL1"
+   },
+   "funding": -0.1806858313483195,
+   "fundingAt": 1798308960000,
+   "lev": 3,
+   "price": 466.6,
+   "pnl": -0.07506004803843527
+  },
+  {
+   "key": "PENGU@1h",
+   "symbol": "PENGU",
+   "tf": "1h",
+   "side": "short",
+   "qty": 28648.105269212785,
+   "qty0": 28648.105269212785,
+   "entry": 0.0032727975,
+   "entryDate": "2026-12-26T17:00",
+   "stop": 0.0033505676258938897,
+   "target": 0.0032114323741061104,
+   "strategyId": "ema_pullback_short",
+   "held": 1,
+   "legs": {
+    "dir": -1,
+    "ref": 0.003281,
+    "risk": 0.00006956762589388965,
+    "stop": 0.0033505676258938897,
+    "target": null,
+    "hits": 0,
+    "left": 1,
+    "best": 0.003266
+   },
+   "nextStop": {
+    "px": 0.003315783812946945,
+    "name": "SL1"
+   },
+   "funding": 0,
+   "fundingAt": 1798308960000,
+   "lev": 3,
+   "price": 0.003266,
+   "pnl": 0.1947354955674853
+  }
+ ],
+ "pending": [],
+ "trades": [],
+ "equityCurve": [
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 250.17
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 250.17
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 250.17
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 250.21
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 250.21
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 249.99
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 249.91
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 249.87
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 249.91
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 249.91
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 249.95
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 249.95
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 249.95
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 249.93
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 249.95
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 249.97
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 249.93
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 249.95
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 249.89
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 249.97
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 249.99
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 249.99
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 250.07
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 250.21
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 250.05
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 250.01
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 250.15
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 250.2
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 250.22
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 250.2
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 250.2
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 250.08
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 250.22
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 250.2
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 250.22
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 250.24
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 250.22
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 250.22
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 250.2
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 250.04
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 250.08
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 250.04
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 250.04
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 250.02
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 250.02
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 250.02
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 250
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 250.04
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 250
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 250.02
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 250.02
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:17",
+   "equity": 250.08
+  },
+  {
+   "d": "2026-12-26T17:18",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:19",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:20",
+   "equity": 250.06
+  },
+  {
+   "d": "2026-12-26T17:21",
+   "equity": 250.08
+  },
+  {
+   "d": "2026-12-26T17:22",
+   "equity": 250.08
+  },
+  {
+   "d": "2026-12-26T17:23",
+   "equity": 250.08
+  },
+  {
+   "d": "2026-12-26T17:24",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:25",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:26",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:27",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T17:28",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:29",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:30",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:31",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:32",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:33",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:34",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:35",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:36",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T17:37",
+   "equity": 250.21
+  },
+  {
+   "d": "2026-12-26T17:38",
+   "equity": 250.21
+  },
+  {
+   "d": "2026-12-26T17:39",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T17:40",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T17:41",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T17:42",
+   "equity": 250.23
+  },
+  {
+   "d": "2026-12-26T17:43",
+   "equity": 250.18
+  },
+  {
+   "d": "2026-12-26T17:44",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T17:45",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T17:46",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T17:47",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:48",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:49",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:50",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:51",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:52",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:53",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:54",
+   "equity": 250.1
+  },
+  {
+   "d": "2026-12-26T17:55",
+   "equity": 250.14
+  },
+  {
+   "d": "2026-12-26T17:56",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:57",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:58",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T17:59",
+   "equity": 250.12
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 250.11
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 250.16
+  },
+  {
+   "d": "2026-12-26T18:01",
+   "equity": 250.03
+  },
+  {
+   "d": "2026-12-26T18:02",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T18:03",
+   "equity": 250.09
+  },
+  {
+   "d": "2026-12-26T18:04",
+   "equity": 250.13
+  },
+  {
+   "d": "2026-12-26T18:05",
+   "equity": 249.95
+  },
+  {
+   "d": "2026-12-26T18:06",
+   "equity": 249.48
+  },
+  {
+   "d": "2026-12-26T18:07",
+   "equity": 249.7
+  },
+  {
+   "d": "2026-12-26T18:08",
+   "equity": 249.68
+  },
+  {
+   "d": "2026-12-26T18:09",
+   "equity": 249.7
+  },
+  {
+   "d": "2026-12-26T18:10",
+   "equity": 249.61
+  },
+  {
+   "d": "2026-12-26T18:11",
+   "equity": 249.64
+  },
+  {
+   "d": "2026-12-26T18:12",
+   "equity": 249.79
+  },
+  {
+   "d": "2026-12-26T18:13",
+   "equity": 249.76
+  },
+  {
+   "d": "2026-12-26T18:14",
+   "equity": 249.76
+  },
+  {
+   "d": "2026-12-26T18:15",
+   "equity": 249.78
+  },
+  {
+   "d": "2026-12-26T18:16",
+   "equity": 249.71
+  },
+  {
+   "d": "2026-12-26T18:20",
+   "equity": 250.3
+  }
+ ],
+ "log": [
+  {
+   "d": "2026-12-26T17:00",
+   "msg": "PENGU 1h: sold short 28648.1053 at 0.00 at 3x (margin 31.25), stop 0.00, first take-profit 0.00 (Bounce to the 20-bar average (short))."
+  },
+  {
+   "d": "2026-12-25T07:51",
+   "msg": "Now watching 11 charts: STRK 1h (Upper Bollinger band fade (short)), MRNA 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), MON 1h (Upper Bollinger band fade (short)), GRASS 1h (Upper Bollinger band fade (short)), MINIMAX 1h (Upper Bollinger band fade (short)), GOOGL 1h (Upper Bollinger band fade (short)), BABA 1h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), ENA 4h (Upper Bollinger band fade (short)), ETH 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T22:51",
+   "msg": "Now watching 12 charts: STRK 1h (Upper Bollinger band fade (short)), MRNA 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), MON 1h (Upper Bollinger band fade (short)), GRASS 1h (Upper Bollinger band fade (short)), MINIMAX 1h (Upper Bollinger band fade (short)), GOOGL 1h (Upper Bollinger band fade (short)), BABA 1h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), META 4h (Upper Bollinger band fade (short)), ENA 4h (Upper Bollinger band fade (short)), ETH 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T18:46",
+   "msg": "Now watching 11 charts: STRK 1h (Upper Bollinger band fade (short)), MRNA 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), MON 1h (Upper Bollinger band fade (short)), GRASS 1h (Upper Bollinger band fade (short)), MINIMAX 1h (Upper Bollinger band fade (short)), GOOGL 1h (Upper Bollinger band fade (short)), BABA 1h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), ENA 4h (Upper Bollinger band fade (short)), ETH 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T18:16",
+   "msg": "Now watching 12 charts: STRK 1h (Upper Bollinger band fade (short)), MRNA 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), MON 1h (Upper Bollinger band fade (short)), GRASS 1h (Upper Bollinger band fade (short)), MINIMAX 1h (Upper Bollinger band fade (short)), GOOGL 1h (Upper Bollinger band fade (short)), BABA 1h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), META 4h (Upper Bollinger band fade (short)), ENA 4h (Upper Bollinger band fade (short)), ETH 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T16:00",
+   "msg": "BNB 4h: sold short 0.2011 at 466.23 at 3x (margin 31.25), stop 488.30, first take-profit 444.90 (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T14:16",
+   "msg": "Now watching 12 charts: STRK 1h (Upper Bollinger band fade (short)), MRNA 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), MON 1h (Upper Bollinger band fade (short)), GRASS 1h (Upper Bollinger band fade (short)), MINIMAX 1h (Upper Bollinger band fade (short)), GOOGL 1h (Upper Bollinger band fade (short)), BABA 1h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), SOXL 4h (Upper Bollinger band fade (short)), ENA 4h (Upper Bollinger band fade (short)), ETH 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T13:31",
+   "msg": "Now watching 11 charts: STRK 1h (Upper Bollinger band fade (short)), MRNA 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), MON 1h (Upper Bollinger band fade (short)), GRASS 1h (Upper Bollinger band fade (short)), MINIMAX 1h (Upper Bollinger band fade (short)), GOOGL 1h (Upper Bollinger band fade (short)), BABA 1h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), ENA 4h (Upper Bollinger band fade (short)), ETH 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Lesson: Evil Omar's mistake with Upper Bollinger band fade (short) on MON 1h (1 of 5 won, -3.06% on average). Half size there until it recovers."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Now watching 12 charts: STRK 1h (Upper Bollinger band fade (short)), MRNA 1h (Upper Bollinger band fade (short)), ZEC 1h (Upper Bollinger band fade (short)), MON 1h (Upper Bollinger band fade (short)), GRASS 1h (Upper Bollinger band fade (short)), MINIMAX 1h (Upper Bollinger band fade (short)), GOOGL 1h (Upper Bollinger band fade (short)), BABA 1h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), META 4h (Upper Bollinger band fade (short)), ENA 4h (Upper Bollinger band fade (short)), ETH 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: Bounce to the 20-bar average (short) on PENGU 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: Bounce to the 20-bar average (short) on PAXG 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: Bounce to the 20-bar average (short) on PENDLE 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Bybit Martingale joins the competition with a 250 USD grant (a loan from the accountant)."
+  }
+ ]
+}

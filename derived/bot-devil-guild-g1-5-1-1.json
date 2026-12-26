@@ -1,0 +1,6790 @@
+{
+ "id": "devil-guild-g1-5-1-1",
+ "name": "Evil Luna",
+ "recruit": 1,
+ "side": "short",
+ "motto": "A devil grown from a participant's genes, hired by the owner: it trades with its own genes.",
+ "accountant": {
+  "startGrant": 250,
+  "grant": 250,
+  "badges": 0,
+  "streak": 0,
+  "bestStreak": 0,
+  "saves": 0,
+  "award": 0,
+  "debt": 250,
+  "repaid": 0,
+  "interestPaid": 2.5,
+  "hiredAt": "2026-12-14T18:46",
+  "nextInterestAt": "2026-12-28T18:46",
+  "index": 63.26970475168373,
+  "lastEquity": 156.2050859922606,
+  "events": [
+   {
+    "d": "2026-12-21T18:46",
+    "kind": "interest",
+    "amount": 2.5,
+    "badges": 0,
+    "msg": "Interest: $2.50 (1% of the $250.00 still owed) paid to the bank."
+   }
+  ],
+  "months": {
+   "2026-12": {
+    "badges": 0,
+    "saves": 0,
+    "interest": 2.5,
+    "repaid": 0,
+    "indexStart": 100,
+    "indexEnd": 63.26970475168373,
+    "trades": 67,
+    "wins": 19,
+    "pnl": -121.33177257712856
+   }
+  },
+  "daily": {
+   "2026-12-14": 63.1617,
+   "2026-12-15": 63.1617,
+   "2026-12-16": 63.1617,
+   "2026-12-17": 63.1617,
+   "2026-12-18": 63.1617,
+   "2026-12-19": 63.1617,
+   "2026-12-08": 63.1617,
+   "2026-12-09": 63.1617,
+   "2026-12-10": 63.1617,
+   "2026-12-11": 63.1617,
+   "2026-12-12": 63.1617,
+   "2026-12-13": 63.1617,
+   "2026-12-20": 63.1617,
+   "2026-12-21": 63.1617,
+   "2026-12-22": 63.1617,
+   "2026-12-23": 63.049,
+   "2026-12-24": 63.0508,
+   "2026-12-25": 63.1185,
+   "2026-12-26": 63.2697
+  },
+  "weekTrades": 22,
+  "strikes": 0
+ },
+ "evil": null,
+ "tier": {
+  "level": 0,
+  "name": "Rookie",
+  "toNext": 4,
+  "tiers": [
+   4,
+   8,
+   12
+  ],
+  "names": [
+   "Rookie",
+   "Pro",
+   "Master",
+   "Experienced trader"
+  ]
+ },
+ "playbook": [
+  {
+   "key": "SOXL@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 12,
+   "testPF": 4.766395498445405,
+   "testAvgPct": 6.153961241562809,
+   "score": 5.309494579958491,
+   "rate": 0.030211480362537766,
+   "ids": [
+    "supertrend_short",
+    "ma_cross_short_adx",
+    "supertrend_short_adx",
+    "ma_cross_short"
+   ],
+   "perDay": 0.73
+  },
+  {
+   "key": "DRV@1h",
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "testTrades": 5,
+   "testPF": 43.17074382465176,
+   "testAvgPct": 3.7158923112059647,
+   "score": 3.8907562519182184,
+   "rate": 0.032432432432432434,
+   "ids": [
+    "ma_cross_short",
+    "supertrend_short",
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.78
+  },
+  {
+   "key": "STRK@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 24,
+   "testPF": 2.5584203993103127,
+   "testAvgPct": 1.084646350935255,
+   "score": 3.5765182351985767,
+   "rate": 0.016362252663622526,
+   "ids": [
+    "bollinger_dip_short",
+    "supertrend_short"
+   ],
+   "perDay": 0.39
+  },
+  {
+   "key": "NBIS@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 5,
+   "testPF": 10.0762882239494,
+   "testAvgPct": 2.350056245025246,
+   "score": 3.8907562519182184,
+   "rate": 0.017543859649122806,
+   "ids": [
+    "ma_cross_short_adx",
+    "ma_cross_short"
+   ],
+   "perDay": 0.42
+  },
+  {
+   "key": "ZRO@1h",
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "testTrades": 32,
+   "testPF": 1.953767269527944,
+   "testAvgPct": 1.2715652336718297,
+   "score": 2.966822834055341,
+   "rate": 0.0121765601217656,
+   "ids": [
+    "ma_cross_short"
+   ],
+   "perDay": 0.29
+  },
+  {
+   "key": "MINIMAX@1h",
+   "id": "donchian_trend_short_adx",
+   "name": "20-bar breakdown (short), strong trend only",
+   "testTrades": 13,
+   "testPF": 1.9449745883262661,
+   "testAvgPct": 1.0628841458800151,
+   "score": 2.2291899043624728,
+   "rate": 0.01664145234493192,
+   "ids": [
+    "donchian_trend_short_adx",
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.4
+  },
+  {
+   "key": "ZEC@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 25,
+   "testPF": 2.147758317662133,
+   "testAvgPct": 0.9437489089457388,
+   "score": 3.03902077737456,
+   "rate": 0.0334855403348554,
+   "ids": [
+    "bollinger_dip_short",
+    "donchian_trend_short",
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.8
+  },
+  {
+   "key": "CBRS@1h",
+   "id": "supertrend_short_adx",
+   "name": "Supertrend turns down (short), strong trend only",
+   "testTrades": 10,
+   "testPF": 1.993935230566767,
+   "testAvgPct": 1.0003797302986164,
+   "score": 2.0764695637915103,
+   "rate": 0.028535980148883373,
+   "ids": [
+    "supertrend_short_adx",
+    "supertrend_short",
+    "ma_cross_short"
+   ],
+   "perDay": 0.68
+  },
+  {
+   "key": "MU@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 15,
+   "testPF": 1.8962528904242792,
+   "testAvgPct": 1.2507809627659272,
+   "score": 2.2833159975289306,
+   "rate": 0.008907363420427554,
+   "ids": [
+    "supertrend_short"
+   ],
+   "perDay": 0.21
+  },
+  {
+   "key": "MRNA@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 9,
+   "testPF": 5.637792248376463,
+   "testAvgPct": 1.0024768032356945,
+   "score": 5,
+   "rate": 0.009868421052631578,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.24
+  },
+  {
+   "key": "SKHY@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 12,
+   "testPF": 1.8542085769065484,
+   "testAvgPct": 0.9449988131822668,
+   "score": 2.0654833180353696,
+   "rate": 0.01877133105802048,
+   "ids": [
+    "supertrend_short",
+    "donchian_trend_short_adx"
+   ],
+   "perDay": 0.45
+  },
+  {
+   "key": "FARTCOIN@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 30,
+   "testPF": 1.5246351777740883,
+   "testAvgPct": 0.5856509593226857,
+   "score": 2.2737825012044817,
+   "rate": 0.01141552511415525,
+   "ids": [
+    "supertrend_short"
+   ],
+   "perDay": 0.27
+  },
+  {
+   "key": "LITE@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 8,
+   "testPF": 2.991083509882573,
+   "testAvgPct": 1.2315336453452739,
+   "score": 2.8542190344129303,
+   "rate": 0.005245901639344262,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.13
+  },
+  {
+   "key": "MON@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 29,
+   "testPF": 1.554014516387167,
+   "testAvgPct": 0.5963564581151711,
+   "score": 2.2954678722983815,
+   "rate": 0.010580080262677856,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.25
+  },
+  {
+   "key": "AMD@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 9,
+   "testPF": 6.0887425237740915,
+   "testAvgPct": 1.4183544205229064,
+   "score": 5,
+   "rate": 0.003933566433566434,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.09
+  },
+  {
+   "key": "GRAM@1h",
+   "id": "donchian_trend_short",
+   "name": "20-bar breakdown (short)",
+   "testTrades": 43,
+   "testPF": 1.5911570149812777,
+   "testAvgPct": 0.3541732416842548,
+   "score": 2.6149912549807537,
+   "rate": 0.015401146131805158,
+   "ids": [
+    "donchian_trend_short"
+   ],
+   "perDay": 0.37
+  },
+  {
+   "key": "ETH@1h",
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "testTrades": 31,
+   "testPF": 1.8841306266218605,
+   "testAvgPct": 0.43880309688414565,
+   "score": 2.8358991718117643,
+   "rate": 0.011796042617960426,
+   "ids": [
+    "ma_cross_short"
+   ],
+   "perDay": 0.28
+  },
+  {
+   "key": "SAMSUNGUSD@1h",
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "testTrades": 9,
+   "testPF": 3.017534529559025,
+   "testAvgPct": 0.9370939798400921,
+   "score": 3.017534529559025,
+   "rate": 0.005042016806722689,
+   "ids": [
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.12
+  },
+  {
+   "key": "US100@1h",
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "testTrades": 17,
+   "testPF": 2.0969903624512147,
+   "testAvgPct": 0.4052308656803814,
+   "score": 2.632294345451626,
+   "rate": 0.010800508259212199,
+   "ids": [
+    "supertrend_short"
+   ],
+   "perDay": 0.26
+  },
+  {
+   "key": "GRASS@1h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 27,
+   "testPF": 1.4304730008935165,
+   "testAvgPct": 0.3335087667558429,
+   "score": 2.0701204918612577,
+   "rate": 0.0121765601217656,
+   "ids": [
+    "bollinger_dip_short",
+    "ma_cross_short_adx"
+   ],
+   "perDay": 0.29
+  },
+  {
+   "key": "BTC@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  },
+  {
+   "key": "GOOGL@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  },
+  {
+   "key": "BNB@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  },
+  {
+   "key": "XAG@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  },
+  {
+   "key": "HYPE@4h",
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "testTrades": 122,
+   "testPF": 4.956,
+   "testAvgPct": 2.2929169016101,
+   "score": 0,
+   "rate": 0.009648845302119582,
+   "ids": [
+    "bollinger_dip_short"
+   ],
+   "perDay": 0.06
+  }
+ ],
+ "strategy": {
+  "engine": null,
+  "following": [
+   {
+    "key": "SOXL@1h",
+    "symbol": "SOXL",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "DRV@1h",
+    "symbol": "DRV",
+    "tf": "1h",
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "STRK@1h",
+    "symbol": "STRK",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "NBIS@1h",
+    "symbol": "NBIS",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ZRO@1h",
+    "symbol": "ZRO",
+    "tf": "1h",
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MINIMAX@1h",
+    "symbol": "MINIMAX",
+    "tf": "1h",
+    "id": "donchian_trend_short_adx",
+    "name": "20-bar breakdown (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ZEC@1h",
+    "symbol": "ZEC",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "CBRS@1h",
+    "symbol": "CBRS",
+    "tf": "1h",
+    "id": "supertrend_short_adx",
+    "name": "Supertrend turns down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MU@1h",
+    "symbol": "MU",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MRNA@1h",
+    "symbol": "MRNA",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "SKHY@1h",
+    "symbol": "SKHY",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "FARTCOIN@1h",
+    "symbol": "FARTCOIN",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "LITE@1h",
+    "symbol": "LITE",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "MON@1h",
+    "symbol": "MON",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "AMD@1h",
+    "symbol": "AMD",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "GRAM@1h",
+    "symbol": "GRAM",
+    "tf": "1h",
+    "id": "donchian_trend_short",
+    "name": "20-bar breakdown (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "ETH@1h",
+    "symbol": "ETH",
+    "tf": "1h",
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "SAMSUNGUSD@1h",
+    "symbol": "SAMSUNGUSD",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "US100@1h",
+    "symbol": "US100",
+    "tf": "1h",
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "family": "trend",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "GRASS@1h",
+    "symbol": "GRASS",
+    "tf": "1h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "BTC@4h",
+    "symbol": "BTC",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 1,
+    "wins": 1,
+    "pnl": 0.03
+   },
+   {
+    "key": "GOOGL@4h",
+    "symbol": "GOOGL",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "BNB@4h",
+    "symbol": "BNB",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "XAG@4h",
+    "symbol": "XAG",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   },
+   {
+    "key": "HYPE@4h",
+    "symbol": "HYPE",
+    "tf": "4h",
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "family": "mean-reversion",
+    "side": "short",
+    "trades": 0,
+    "wins": 0,
+    "pnl": 0
+   }
+  ],
+  "leaning": {
+   "id": "ma_cross_short_adx",
+   "name": "20/50 average cross down (short), strong trend only",
+   "family": "trend",
+   "side": "short",
+   "share": 25,
+   "trades": 5,
+   "pnl": -4.53,
+   "of": 20
+  },
+  "next": [
+   {
+    "key": "MSFT@1h",
+    "symbol": "MSFT",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short"
+   },
+   {
+    "key": "SOXL@1h",
+    "symbol": "SOXL",
+    "tf": "1h",
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "family": "trend",
+    "side": "short"
+   },
+   {
+    "key": "TSLA@1h",
+    "symbol": "TSLA",
+    "tf": "1h",
+    "id": "supertrend_short_adx",
+    "name": "Supertrend turns down (short), strong trend only",
+    "family": "trend",
+    "side": "short"
+   }
+  ]
+ },
+ "weekend": false,
+ "lighterCrypto": true,
+ "allLighter": false,
+ "twin": {
+  "equity": 187.6140356785599,
+  "indexPct": -24.954385728576046,
+  "trades": 64,
+  "wins": 32,
+  "positions": 1
+ },
+ "kin": {
+  "kind": "angel",
+  "name": "Angel Luna II",
+  "resultPct": -10.78,
+  "trades": 13
+ },
+ "books": {
+  "difference": 0
+ },
+ "fundingPaid": -4.212,
+ "hungry": false,
+ "fired": null,
+ "strikes": 0,
+ "probes": [
+  {
+   "key": "GBPUSD@1h",
+   "id": "ma_cross_short_adx",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 1,
+   "pnl": -0.13
+  },
+  {
+   "key": "FOLKS@1h",
+   "id": "ma_cross_short_adx",
+   "since": "2026-12-24T12:51",
+   "status": "testing",
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "key": "SPCX@4h",
+   "id": "donchian_trend_short",
+   "since": "2026-12-20T16:21",
+   "status": "expired",
+   "trades": 0,
+   "pnl": 0,
+   "ended": "2026-12-24T12:51"
+  },
+  {
+   "key": "SYRUP@4h",
+   "id": "donchian_trend_short",
+   "since": "2026-12-14T23:06",
+   "status": "expired",
+   "trades": 2,
+   "pnl": -2.45,
+   "ended": "2026-12-24T12:51"
+  },
+  {
+   "key": "TENCENT@1h",
+   "id": "donchian_trend_short",
+   "since": "2026-12-14T18:50",
+   "status": "dropped",
+   "trades": 3,
+   "pnl": -0.5,
+   "ended": "2026-12-20T16:21"
+  },
+  {
+   "key": "TAO@1h",
+   "id": "donchian_trend_short",
+   "since": "2026-12-14T18:50",
+   "status": "testing",
+   "trades": 2,
+   "pnl": -0.37
+  },
+  {
+   "key": "SYRUP@5m",
+   "id": "donchian_trend_short",
+   "since": "2026-12-14T18:50",
+   "status": "dropped",
+   "trades": 3,
+   "pnl": -2.82,
+   "ended": "2026-12-14T23:06"
+  }
+ ],
+ "styleTest": {
+  "week": "2026-12-21",
+  "note": "Style test on the last 14 days: my rules made 41.4%; Risk: Careful 30.0%, Trailing stop: Tight trail 42.9%, Fast exit: Early exit 41.4%, Trailing stop: Wide trail 47.1%. I keep the mutation: Trailing stop: Wide trail.",
+  "tried": [
+   {
+    "change": "Risk: Careful",
+    "pct": 30.01
+   },
+   {
+    "change": "Trailing stop: Tight trail",
+    "pct": 42.92
+   },
+   {
+    "change": "Fast exit: Early exit",
+    "pct": 41.35
+   },
+   {
+    "change": "Trailing stop: Wide trail",
+    "pct": 47.11
+   }
+  ]
+ },
+ "lessons": [],
+ "interestPaid": 2.5,
+ "level": null,
+ "resultPct": -36.707941985318364,
+ "view": "crypto",
+ "at": "2026-12-26T18:16:33.873Z",
+ "startedAt": "2026-12-13T10:00",
+ "startEquity": 250,
+ "cash": 156.026961667169,
+ "equity": 156.2602734375395,
+ "exposure": 69.80701421365927,
+ "shortlist": {
+  "pickedAt": "2026-12-24T12:51:34.448Z",
+  "chosen": [
+   "ma_cross_short_adx",
+   "ma_cross_short",
+   "bollinger_dip_short",
+   "supertrend_short",
+   "donchian_trend_short_adx",
+   "supertrend_short_adx"
+  ],
+  "candidates": [
+   {
+    "id": "ma_cross_short_adx",
+    "name": "20/50 average cross down (short), strong trend only",
+    "side": "short",
+    "pickPass": 15,
+    "pickTested": 166,
+    "pickMedianPF": 1.9295503684105613,
+    "testTrades": 120,
+    "testPF": 1.2182720662793718,
+    "testAvgPct": 0.18961136687394395,
+    "chosen": true,
+    "why": "Passed on 15 of 166 charts in the older data and still made money in the newer data (profit factor 1.22 over 120 trades).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 7,
+      "testPF": 0.8884344295339563,
+      "testAvgPct": -0.07879302973938361,
+      "testBars": 2628
+     },
+     {
+      "key": "APT@1h",
+      "testTrades": 5,
+      "testPF": 1.364990250741506,
+      "testAvgPct": 0.4138944030814102,
+      "testBars": 2628
+     },
+     {
+      "key": "HYPE@1h",
+      "testTrades": 10,
+      "testPF": 1.8187212857605526,
+      "testAvgPct": 0.49568479557991596,
+      "testBars": 2792
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 8,
+      "testPF": 0,
+      "testAvgPct": -2.386522073695412,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 5,
+      "testPF": 1.1385763441620034,
+      "testAvgPct": 0.2707497905453334,
+      "testBars": 2628
+     },
+     {
+      "key": "SKY@1h",
+      "testTrades": 4,
+      "testPF": 0,
+      "testAvgPct": -2.545834704621951,
+      "testBars": 2628
+     },
+     {
+      "key": "MON@1h",
+      "testTrades": 5,
+      "testPF": 0,
+      "testAvgPct": -1.7235092174115045,
+      "testBars": 2741
+     },
+     {
+      "key": "VVV@1h",
+      "testTrades": 9,
+      "testPF": 0.6370097383180344,
+      "testAvgPct": -0.26881141447379653,
+      "testBars": 2628
+     },
+     {
+      "key": "AMD@1h",
+      "testTrades": 9,
+      "testPF": 6.0887425237740915,
+      "testAvgPct": 1.4183544205229064,
+      "testBars": 2288
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 5,
+      "testPF": 10.0762882239494,
+      "testAvgPct": 2.350056245025246,
+      "testBars": 1425
+     },
+     {
+      "key": "MSFT@1h",
+      "testTrades": 14,
+      "testPF": 3.661141373796616,
+      "testAvgPct": 0.48854430087742745,
+      "testBars": 2628
+     },
+     {
+      "key": "HOOD@1h",
+      "testTrades": 17,
+      "testPF": 0.4744697268444685,
+      "testAvgPct": -0.4691223445037117,
+      "testBars": 2628
+     },
+     {
+      "key": "LITE@1h",
+      "testTrades": 8,
+      "testPF": 2.991083509882573,
+      "testAvgPct": 1.2315336453452739,
+      "testBars": 1525
+     },
+     {
+      "key": "SAMSUNGUSD@1h",
+      "testTrades": 9,
+      "testPF": 3.017534529559025,
+      "testAvgPct": 0.9370939798400921,
+      "testBars": 1785
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 5,
+      "testPF": 6.27845210583407,
+      "testAvgPct": 2.714216837522515,
+      "testBars": 1324
+     }
+    ]
+   },
+   {
+    "id": "bollinger_dip_short_adx",
+    "name": "Upper Bollinger band fade (short), no strong trend",
+    "side": "short",
+    "pickPass": 13,
+    "pickTested": 166,
+    "pickMedianPF": 1.6733437090894914,
+    "testTrades": 226,
+    "testPF": 0.8824467239831537,
+    "testAvgPct": -0.11395011684294605,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.88).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 19,
+      "testPF": 2.7922383189243676,
+      "testAvgPct": 1.1868439808728923,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 18,
+      "testPF": 2.0867105161589623,
+      "testAvgPct": 0.6914238209141794,
+      "testBars": 2628
+     },
+     {
+      "key": "1000PEPE@1h",
+      "testTrades": 14,
+      "testPF": 0.4523298482527876,
+      "testAvgPct": -0.9107869510339797,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 21,
+      "testPF": 1.2393317856860937,
+      "testAvgPct": 0.2149297396607633,
+      "testBars": 2628
+     },
+     {
+      "key": "S@1h",
+      "testTrades": 20,
+      "testPF": 1.6282914534544584,
+      "testAvgPct": 0.3682887296878892,
+      "testBars": 2628
+     },
+     {
+      "key": "MON@1h",
+      "testTrades": 22,
+      "testPF": 1.2029390305601266,
+      "testAvgPct": 0.24659155471933614,
+      "testBars": 2741
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 15,
+      "testPF": 0.15804796323585055,
+      "testAvgPct": -1.181507882883694,
+      "testBars": 2792
+     },
+     {
+      "key": "RIVER@1h",
+      "testTrades": 14,
+      "testPF": 0.3444831881358859,
+      "testAvgPct": -1.086192503128845,
+      "testBars": 2419
+     },
+     {
+      "key": "BB@1h",
+      "testTrades": 26,
+      "testPF": 0.411404990514956,
+      "testAvgPct": -0.8170788326551554,
+      "testBars": 2628
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 17,
+      "testPF": 0.7937662433682128,
+      "testAvgPct": -0.23506717125899734,
+      "testBars": 1809
+     },
+     {
+      "key": "GOOGL@1h",
+      "testTrades": 20,
+      "testPF": 1.018407286604564,
+      "testAvgPct": 0.005411237912611067,
+      "testBars": 2628
+     },
+     {
+      "key": "BABA@1h",
+      "testTrades": 10,
+      "testPF": 0.33864206732795477,
+      "testAvgPct": -0.19537029111426243,
+      "testBars": 1554
+     },
+     {
+      "key": "SPCX@1h",
+      "testTrades": 10,
+      "testPF": 0.10253856044098819,
+      "testAvgPct": -0.5286703835142873,
+      "testBars": 1404
+     }
+    ]
+   },
+   {
+    "id": "ma_cross_short",
+    "name": "20/50 average cross down (short)",
+    "side": "short",
+    "pickPass": 11,
+    "pickTested": 166,
+    "pickMedianPF": 1.7833854984528643,
+    "testTrades": 231,
+    "testPF": 1.333386298346097,
+    "testAvgPct": 0.4138925209917701,
+    "chosen": true,
+    "why": "Passed on 11 of 166 charts in the older data and still made money in the newer data (profit factor 1.33 over 231 trades).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 31,
+      "testPF": 1.8841306266218605,
+      "testAvgPct": 0.43880309688414565,
+      "testBars": 2628
+     },
+     {
+      "key": "BNB@1h",
+      "testTrades": 35,
+      "testPF": 1.12171262527052,
+      "testAvgPct": 0.049792087009955986,
+      "testBars": 2628
+     },
+     {
+      "key": "ZRO@1h",
+      "testTrades": 32,
+      "testPF": 1.953767269527944,
+      "testAvgPct": 1.2715652336718297,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 33,
+      "testPF": 0.5184682614330565,
+      "testAvgPct": -0.783140494101192,
+      "testBars": 2628
+     },
+     {
+      "key": "USELESS@1h",
+      "testTrades": 31,
+      "testPF": 0.9895312545185626,
+      "testAvgPct": -0.02655180322935383,
+      "testBars": 2628
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 5,
+      "testPF": 43.17074382465176,
+      "testAvgPct": 3.7158923112059647,
+      "testBars": 555
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 20,
+      "testPF": 1.5556501493484491,
+      "testAvgPct": 0.6084717830629611,
+      "testBars": 1425
+     },
+     {
+      "key": "AAOI@1h",
+      "testTrades": 6,
+      "testPF": 1.02864924730482,
+      "testAvgPct": 0.0293241289830443,
+      "testBars": 353
+     },
+     {
+      "key": "KIOXIA@1h",
+      "testTrades": 4,
+      "testPF": 0.8255970521585204,
+      "testAvgPct": -0.14392080819268227,
+      "testBars": 359
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 17,
+      "testPF": 1.9591468506828311,
+      "testAvgPct": 1.8938266106514665,
+      "testBars": 1324
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 17,
+      "testPF": 1.2203883262592725,
+      "testAvgPct": 0.21741158169418492,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "bollinger_dip_short",
+    "name": "Upper Bollinger band fade (short)",
+    "side": "short",
+    "pickPass": 11,
+    "pickTested": 166,
+    "pickMedianPF": 1.7706399101663883,
+    "testTrades": 210,
+    "testPF": 1.2066170727149594,
+    "testAvgPct": 0.18250842927677502,
+    "chosen": true,
+    "why": "Passed on 11 of 166 charts in the older data and still made money in the newer data (profit factor 1.21 over 210 trades).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 24,
+      "testPF": 2.5584203993103127,
+      "testAvgPct": 1.084646350935255,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 25,
+      "testPF": 2.147758317662133,
+      "testAvgPct": 0.9437489089457388,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 27,
+      "testPF": 1.4304730008935165,
+      "testAvgPct": 0.3335087667558429,
+      "testBars": 2628
+     },
+     {
+      "key": "MON@1h",
+      "testTrades": 29,
+      "testPF": 1.554014516387167,
+      "testAvgPct": 0.5963564581151711,
+      "testBars": 2741
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 19,
+      "testPF": 0.09684524843200382,
+      "testAvgPct": -1.5072088089282252,
+      "testBars": 2792
+     },
+     {
+      "key": "RIVER@1h",
+      "testTrades": 24,
+      "testPF": 0.3825426689683091,
+      "testAvgPct": -0.9369729843158053,
+      "testBars": 2419
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 7,
+      "testPF": 0.7254130821502126,
+      "testAvgPct": -0.2751268779470006,
+      "testBars": 555
+     },
+     {
+      "key": "GOOGL@1h",
+      "testTrades": 24,
+      "testPF": 1.3113772857517199,
+      "testAvgPct": 0.09447973173557883,
+      "testBars": 2628
+     },
+     {
+      "key": "MRNA@1h",
+      "testTrades": 9,
+      "testPF": 5.637792248376463,
+      "testAvgPct": 1.0024768032356945,
+      "testBars": 912
+     },
+     {
+      "key": "BABA@1h",
+      "testTrades": 13,
+      "testPF": 1.1123095018095999,
+      "testAvgPct": 0.042926009359540024,
+      "testBars": 1554
+     },
+     {
+      "key": "MINIMAX@1h",
+      "testTrades": 9,
+      "testPF": 1.5328826903092634,
+      "testAvgPct": 0.40053613785343856,
+      "testBars": 1322
+     }
+    ]
+   },
+   {
+    "id": "supertrend_short",
+    "name": "Supertrend turns down (short)",
+    "side": "short",
+    "pickPass": 10,
+    "pickTested": 166,
+    "pickMedianPF": 1.664731898361091,
+    "testTrades": 168,
+    "testPF": 1.9569578974363244,
+    "testAvgPct": 1.0434690649116942,
+    "chosen": true,
+    "why": "Passed on 10 of 166 charts in the older data and still made money in the newer data (profit factor 1.96 over 168 trades).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 19,
+      "testPF": 2.662865383291073,
+      "testAvgPct": 2.3188439847888893,
+      "testBars": 2628
+     },
+     {
+      "key": "FARTCOIN@1h",
+      "testTrades": 30,
+      "testPF": 1.5246351777740883,
+      "testAvgPct": 0.5856509593226857,
+      "testBars": 2628
+     },
+     {
+      "key": "S@1h",
+      "testTrades": 25,
+      "testPF": 0.6033344419072221,
+      "testAvgPct": -0.5100317126380692,
+      "testBars": 2628
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 7,
+      "testPF": 1.786837182297993,
+      "testAvgPct": 0.6691867268595174,
+      "testBars": 555
+     },
+     {
+      "key": "MU@1h",
+      "testTrades": 15,
+      "testPF": 1.8962528904242792,
+      "testAvgPct": 1.2507809627659272,
+      "testBars": 1684
+     },
+     {
+      "key": "TSLA@1h",
+      "testTrades": 12,
+      "testPF": 2.440723134461236,
+      "testAvgPct": 0.4487966263656303,
+      "testBars": 2628
+     },
+     {
+      "key": "SKHY@1h",
+      "testTrades": 12,
+      "testPF": 1.8542085769065484,
+      "testAvgPct": 0.9449988131822668,
+      "testBars": 1172
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 12,
+      "testPF": 4.766395498445405,
+      "testAvgPct": 6.153961241562809,
+      "testBars": 1324
+     },
+     {
+      "key": "US100@1h",
+      "testTrades": 17,
+      "testPF": 2.0969903624512147,
+      "testAvgPct": 0.4052308656803814,
+      "testBars": 1574
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 19,
+      "testPF": 1.259412192498652,
+      "testAvgPct": 0.29042130584454734,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "donchian_trend_short_adx",
+    "name": "20-bar breakdown (short), strong trend only",
+    "side": "short",
+    "pickPass": 9,
+    "pickTested": 166,
+    "pickMedianPF": 1.47641425444381,
+    "testTrades": 172,
+    "testPF": 1.0817452627643618,
+    "testAvgPct": 0.08278107860730087,
+    "chosen": true,
+    "why": "Passed on 9 of 166 charts in the older data and still made money in the newer data (profit factor 1.08 over 172 trades).",
+    "charts": [
+     {
+      "key": "SOL@1h",
+      "testTrades": 26,
+      "testPF": 1.0334365883019292,
+      "testAvgPct": 0.027324088766977193,
+      "testBars": 2628
+     },
+     {
+      "key": "BCH@1h",
+      "testTrades": 25,
+      "testPF": 1.2557152921253334,
+      "testAvgPct": 0.21275632913718162,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 22,
+      "testPF": 1.0667902634855568,
+      "testAvgPct": 0.13020340666220745,
+      "testBars": 2628
+     },
+     {
+      "key": "TRUMP@1h",
+      "testTrades": 25,
+      "testPF": 0.6185768117486039,
+      "testAvgPct": -0.5419735384538954,
+      "testBars": 2628
+     },
+     {
+      "key": "DRV@1h",
+      "testTrades": 6,
+      "testPF": 1.3573504893173964,
+      "testAvgPct": 0.3439912897900304,
+      "testBars": 555
+     },
+     {
+      "key": "XAU@1h",
+      "testTrades": 24,
+      "testPF": 1.178764756636377,
+      "testAvgPct": 0.06236530763060083,
+      "testBars": 2628
+     },
+     {
+      "key": "SKHY@1h",
+      "testTrades": 10,
+      "testPF": 1.0163036029313985,
+      "testAvgPct": 0.022144037438931407,
+      "testBars": 1172
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 21,
+      "testPF": 1.113840714230102,
+      "testAvgPct": 0.061629766959976365,
+      "testBars": 2223
+     },
+     {
+      "key": "MINIMAX@1h",
+      "testTrades": 13,
+      "testPF": 1.9449745883262661,
+      "testAvgPct": 1.0628841458800151,
+      "testBars": 1322
+     }
+    ]
+   },
+   {
+    "id": "ema_pullback_short_adx",
+    "name": "Bounce to the 20-bar average (short), strong trend only",
+    "side": "short",
+    "pickPass": 9,
+    "pickTested": 166,
+    "pickMedianPF": 1.3820057582605128,
+    "testTrades": 160,
+    "testPF": 0.867172219462691,
+    "testAvgPct": -0.16401178787712895,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.87).",
+    "charts": [
+     {
+      "key": "SOL@1h",
+      "testTrades": 26,
+      "testPF": 0.5120246963826213,
+      "testAvgPct": -0.4564415946790922,
+      "testBars": 2628
+     },
+     {
+      "key": "UNI@1h",
+      "testTrades": 16,
+      "testPF": 1.1322783961081204,
+      "testAvgPct": 0.15849981107411543,
+      "testBars": 2628
+     },
+     {
+      "key": "ZK@1h",
+      "testTrades": 15,
+      "testPF": 0.0651516942011667,
+      "testAvgPct": -1.4992316564937889,
+      "testBars": 2628
+     },
+     {
+      "key": "AERO@1h",
+      "testTrades": 25,
+      "testPF": 0.5930638560256564,
+      "testAvgPct": -0.6924501595465385,
+      "testBars": 2792
+     },
+     {
+      "key": "PUMP@1h",
+      "testTrades": 18,
+      "testPF": 1.7031885734693961,
+      "testAvgPct": 0.8171185912913883,
+      "testBars": 2628
+     },
+     {
+      "key": "RIVER@1h",
+      "testTrades": 13,
+      "testPF": 0.6936658250925122,
+      "testAvgPct": -0.47565865044575134,
+      "testBars": 2419
+     },
+     {
+      "key": "MU@1h",
+      "testTrades": 15,
+      "testPF": 0.8055938290545054,
+      "testAvgPct": -0.12703089324849723,
+      "testBars": 1684
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 15,
+      "testPF": 0.0673693262847487,
+      "testAvgPct": -1.3672139187230152,
+      "testBars": 1425
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 17,
+      "testPF": 3.522110125661011,
+      "testAvgPct": 2.1634368971954503,
+      "testBars": 1809
+     }
+    ]
+   },
+   {
+    "id": "supertrend_short_adx",
+    "name": "Supertrend turns down (short), strong trend only",
+    "side": "short",
+    "pickPass": 8,
+    "pickTested": 166,
+    "pickMedianPF": 1.750508869297946,
+    "testTrades": 46,
+    "testPF": 1.4747927530021292,
+    "testAvgPct": 0.6608294454662346,
+    "chosen": true,
+    "why": "Passed on 8 of 166 charts in the older data and still made money in the newer data (profit factor 1.47 over 46 trades).",
+    "charts": [
+     {
+      "key": "ZK@1h",
+      "testTrades": 2,
+      "testPF": 8.511351191165955,
+      "testAvgPct": 5.757763378870642,
+      "testBars": 2628
+     },
+     {
+      "key": "USELESS@1h",
+      "testTrades": 8,
+      "testPF": 0,
+      "testAvgPct": -3.3730832601460796,
+      "testBars": 2628
+     },
+     {
+      "key": "INTC@1h",
+      "testTrades": 6,
+      "testPF": 1.4204668216976992,
+      "testAvgPct": 0.3012447496444503,
+      "testBars": 2288
+     },
+     {
+      "key": "TSLA@1h",
+      "testTrades": 5,
+      "testPF": 4.8925795796799205,
+      "testAvgPct": 0.8968243410324599,
+      "testBars": 2628
+     },
+     {
+      "key": "ORCL@1h",
+      "testTrades": 6,
+      "testPF": 1.0831262488563465,
+      "testAvgPct": 0.10459399076221872,
+      "testBars": 1677
+     },
+     {
+      "key": "SOXL@1h",
+      "testTrades": 6,
+      "testPF": 4.24500911148791,
+      "testAvgPct": 5.208519228903732,
+      "testBars": 1324
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 3,
+      "testPF": 0.17929794149892908,
+      "testAvgPct": -0.7689243363789141,
+      "testBars": 2223
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 10,
+      "testPF": 1.993935230566767,
+      "testAvgPct": 1.0003797302986164,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "macd_cross_short_adx",
+    "name": "MACD momentum cross down (short), strong trend only",
+    "side": "short",
+    "pickPass": 7,
+    "pickTested": 166,
+    "pickMedianPF": 1.3139726365586653,
+    "testTrades": 91,
+    "testPF": 0.7753244199409716,
+    "testAvgPct": -0.19299706756437846,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.78).",
+    "charts": [
+     {
+      "key": "ADA@1h",
+      "testTrades": 16,
+      "testPF": 0.30750794690141653,
+      "testAvgPct": -0.8990847955373773,
+      "testBars": 2628
+     },
+     {
+      "key": "AAVE@1h",
+      "testTrades": 11,
+      "testPF": 1.0334710110343897,
+      "testAvgPct": 0.033677306732664516,
+      "testBars": 2628
+     },
+     {
+      "key": "AERO@1h",
+      "testTrades": 15,
+      "testPF": 0.49505268122835083,
+      "testAvgPct": -0.6170959708763829,
+      "testBars": 2792
+     },
+     {
+      "key": "XAU@1h",
+      "testTrades": 11,
+      "testPF": 2.277781576067888,
+      "testAvgPct": 0.3213650468467099,
+      "testBars": 2628
+     },
+     {
+      "key": "AMZN@1h",
+      "testTrades": 14,
+      "testPF": 0.3470740263076858,
+      "testAvgPct": -0.3484333317030167,
+      "testBars": 2628
+     },
+     {
+      "key": "COIN@1h",
+      "testTrades": 16,
+      "testPF": 0.84303933153189,
+      "testAvgPct": -0.12861957975912602,
+      "testBars": 2628
+     },
+     {
+      "key": "ZHIPU@1h",
+      "testTrades": 8,
+      "testPF": 2.9598637095186766,
+      "testAvgPct": 1.1386971467500575,
+      "testBars": 1322
+     }
+    ]
+   },
+   {
+    "id": "rsi2_dip_short_adx",
+    "name": "Short-term spike in a downtrend (short), no strong trend",
+    "side": "short",
+    "pickPass": 6,
+    "pickTested": 166,
+    "pickMedianPF": 1.3963943351249726,
+    "testTrades": 272,
+    "testPF": 0.5800015338280986,
+    "testAvgPct": -0.23116178791412104,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.58).",
+    "charts": [
+     {
+      "key": "BTC@1h",
+      "testTrades": 57,
+      "testPF": 0.5047715302476592,
+      "testAvgPct": -0.21247326683343448,
+      "testBars": 2628
+     },
+     {
+      "key": "ETH@1h",
+      "testTrades": 50,
+      "testPF": 0.5629048208337825,
+      "testAvgPct": -0.17498501515390344,
+      "testBars": 2628
+     },
+     {
+      "key": "ADA@1h",
+      "testTrades": 61,
+      "testPF": 0.7923624935415148,
+      "testAvgPct": -0.07872790122714779,
+      "testBars": 2628
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 48,
+      "testPF": 0.30083147784295367,
+      "testAvgPct": -0.6316358823651593,
+      "testBars": 2792
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 36,
+      "testPF": 0.9659965748519747,
+      "testAvgPct": -0.027689062788057384,
+      "testBars": 1809
+     },
+     {
+      "key": "SPCX@1h",
+      "testTrades": 20,
+      "testPF": 0.37426831783257103,
+      "testAvgPct": -0.2949024378343136,
+      "testBars": 1404
+     }
+    ]
+   },
+   {
+    "id": "squeeze_break_short",
+    "name": "Breakdown after a quiet spell (short)",
+    "side": "short",
+    "pickPass": 5,
+    "pickTested": 166,
+    "pickMedianPF": 1.5785695721918382,
+    "testTrades": 37,
+    "testPF": 0.805599050381757,
+    "testAvgPct": -0.21416789274990486,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.81).",
+    "charts": [
+     {
+      "key": "BTC@1h",
+      "testTrades": 7,
+      "testPF": 1.6782616928433636,
+      "testAvgPct": 0.32490161325355615,
+      "testBars": 2628
+     },
+     {
+      "key": "ENA@1h",
+      "testTrades": 8,
+      "testPF": 3.047798230623153,
+      "testAvgPct": 1.0026918454526395,
+      "testBars": 2628
+     },
+     {
+      "key": "ZRO@1h",
+      "testTrades": 7,
+      "testPF": 0,
+      "testAvgPct": -1.8570243128016688,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 8,
+      "testPF": 1.1718061595236164,
+      "testAvgPct": 0.25126499549442094,
+      "testBars": 2628
+     },
+     {
+      "key": "AVNT@1h",
+      "testTrades": 7,
+      "testPF": 0.1776226948014805,
+      "testAvgPct": -1.0330011232123106,
+      "testBars": 2628
+     }
+    ]
+   },
+   {
+    "id": "donchian_trend_short",
+    "name": "20-bar breakdown (short)",
+    "side": "short",
+    "pickPass": 5,
+    "pickTested": 166,
+    "pickMedianPF": 1.4152172760791373,
+    "testTrades": 184,
+    "testPF": 1.078297764274346,
+    "testAvgPct": 0.07350811816705763,
+    "chosen": false,
+    "why": "Confirmed, but 6 better ones were already chosen.",
+    "charts": [
+     {
+      "key": "SOL@1h",
+      "testTrades": 52,
+      "testPF": 1.0701565608543684,
+      "testAvgPct": 0.05557465307990887,
+      "testBars": 2628
+     },
+     {
+      "key": "ZEC@1h",
+      "testTrades": 41,
+      "testPF": 1.0972959171156609,
+      "testAvgPct": 0.159378314338197,
+      "testBars": 2628
+     },
+     {
+      "key": "GRAM@1h",
+      "testTrades": 43,
+      "testPF": 1.5911570149812777,
+      "testAvgPct": 0.3541732416842548,
+      "testBars": 2792
+     },
+     {
+      "key": "AAOI@1h",
+      "testTrades": 9,
+      "testPF": 0.5547036183559466,
+      "testAvgPct": -0.5631886426593973,
+      "testBars": 353
+     },
+     {
+      "key": "WTI@1h",
+      "testTrades": 39,
+      "testPF": 0.7775977670933344,
+      "testAvgPct": -0.1553756593274643,
+      "testBars": 2223
+     }
+    ]
+   },
+   {
+    "id": "rsi2_dip_short",
+    "name": "Short-term spike in a downtrend (short)",
+    "side": "short",
+    "pickPass": 5,
+    "pickTested": 166,
+    "pickMedianPF": 1.3212100347386742,
+    "testTrades": 314,
+    "testPF": 0.9807975474173442,
+    "testAvgPct": -0.011561960342857325,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.98).",
+    "charts": [
+     {
+      "key": "ETH@1h",
+      "testTrades": 79,
+      "testPF": 0.7359725519635216,
+      "testAvgPct": -0.10106716505431228,
+      "testBars": 2628
+     },
+     {
+      "key": "GRASS@1h",
+      "testTrades": 76,
+      "testPF": 1.2490232809392798,
+      "testAvgPct": 0.14915110919743438,
+      "testBars": 2628
+     },
+     {
+      "key": "MEGA@1h",
+      "testTrades": 66,
+      "testPF": 0.5421547101968754,
+      "testAvgPct": -0.38204473922084925,
+      "testBars": 2792
+     },
+     {
+      "key": "IREN@1h",
+      "testTrades": 55,
+      "testPF": 1.5667205036799052,
+      "testAvgPct": 0.4377071240293457,
+      "testBars": 1809
+     },
+     {
+      "key": "OPENAI@1h",
+      "testTrades": 38,
+      "testPF": 0.6291575224480915,
+      "testAvgPct": -0.15369928527393467,
+      "testBars": 1455
+     }
+    ]
+   },
+   {
+    "id": "ema_pullback_short",
+    "name": "Bounce to the 20-bar average (short)",
+    "side": "short",
+    "pickPass": 4,
+    "pickTested": 166,
+    "pickMedianPF": 1.866009384330034,
+    "testTrades": 158,
+    "testPF": 0.8512789925690868,
+    "testAvgPct": -0.18158065601121806,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.85).",
+    "charts": [
+     {
+      "key": "STRK@1h",
+      "testTrades": 66,
+      "testPF": 0.8903048413116199,
+      "testAvgPct": -0.1483633684145266,
+      "testBars": 2628
+     },
+     {
+      "key": "PRL@1h",
+      "testTrades": 20,
+      "testPF": 0.8895468974924737,
+      "testAvgPct": -0.2022811254923062,
+      "testBars": 619
+     },
+     {
+      "key": "NBIS@1h",
+      "testTrades": 38,
+      "testPF": 0.5266417225002494,
+      "testAvgPct": -0.5137339243083334,
+      "testBars": 1425
+     },
+     {
+      "key": "CBRS@1h",
+      "testTrades": 34,
+      "testPF": 1.1811690108497914,
+      "testAvgPct": 0.1373455970337972,
+      "testBars": 1612
+     }
+    ]
+   },
+   {
+    "id": "macd_cross_short",
+    "name": "MACD momentum cross down (short)",
+    "side": "short",
+    "pickPass": 2,
+    "pickTested": 166,
+    "pickMedianPF": 1.2172169774500607,
+    "testTrades": 85,
+    "testPF": 0.8450395465994149,
+    "testAvgPct": -0.12297309254287361,
+    "chosen": false,
+    "why": "Lost money in the newer data it had not seen (profit factor 0.85).",
+    "charts": [
+     {
+      "key": "ADA@1h",
+      "testTrades": 48,
+      "testPF": 0.8116539014591937,
+      "testAvgPct": -0.1980114618601417,
+      "testBars": 2628
+     },
+     {
+      "key": "BNB@1h",
+      "testTrades": 37,
+      "testPF": 0.9441956869142879,
+      "testAvgPct": -0.025626018833985294,
+      "testBars": 2628
+     }
+    ]
+   }
+  ],
+  "charts": 166,
+  "testShare": 0.3
+ },
+ "exits": {
+  "mode": "ladder",
+  "tpR": [
+   1,
+   2,
+   3
+  ],
+  "fractions": [
+   0.3333,
+   0.3333,
+   0.3334
+  ],
+  "trailAtr": 3,
+  "slR": [
+   0.5,
+   0.75
+  ],
+  "slFractions": [
+   0.3333,
+   0.3333
+  ]
+ },
+ "hours": {
+  "total": 30,
+  "allDay": 30,
+  "marketHoursOnly": [],
+  "notTraded": []
+ },
+ "daily": [
+  {
+   "day": "2026-12-13",
+   "equity": 250,
+   "pnl": 0,
+   "opened": 0,
+   "closed": 0,
+   "wins": 0,
+   "losses": 0
+  },
+  {
+   "day": "2026-12-14",
+   "equity": 250,
+   "pnl": 23.66,
+   "opened": 9,
+   "closed": 6,
+   "wins": 3,
+   "losses": 3
+  },
+  {
+   "day": "2026-12-15",
+   "equity": 250,
+   "pnl": -37.92,
+   "opened": 16,
+   "closed": 18,
+   "wins": 7,
+   "losses": 11
+  },
+  {
+   "day": "2026-12-16",
+   "equity": 250,
+   "pnl": 13,
+   "opened": 5,
+   "closed": 5,
+   "wins": 2,
+   "losses": 3
+  },
+  {
+   "day": "2026-12-17",
+   "equity": 250,
+   "pnl": -30.6,
+   "opened": 4,
+   "closed": 3,
+   "wins": 0,
+   "losses": 3
+  },
+  {
+   "day": "2026-12-18",
+   "equity": 250,
+   "pnl": -21.87,
+   "opened": 4,
+   "closed": 5,
+   "wins": 2,
+   "losses": 3
+  },
+  {
+   "day": "2026-12-19",
+   "equity": 250,
+   "pnl": -3.39,
+   "opened": 6,
+   "closed": 3,
+   "wins": 1,
+   "losses": 2
+  },
+  {
+   "day": "2026-12-20",
+   "equity": 250,
+   "pnl": -3.9,
+   "opened": 2,
+   "closed": 4,
+   "wins": 0,
+   "losses": 4
+  },
+  {
+   "day": "2026-12-21",
+   "equity": 250,
+   "pnl": -1.47,
+   "opened": 5,
+   "closed": 6,
+   "wins": 2,
+   "losses": 4
+  },
+  {
+   "day": "2026-12-22",
+   "equity": 250,
+   "pnl": -18.11,
+   "opened": 7,
+   "closed": 7,
+   "wins": 2,
+   "losses": 5
+  },
+  {
+   "day": "2026-12-23",
+   "equity": 250,
+   "pnl": -11.23,
+   "opened": 9,
+   "closed": 8,
+   "wins": 1,
+   "losses": 7
+  },
+  {
+   "day": "2026-12-24",
+   "equity": 250,
+   "pnl": -3.46,
+   "opened": 2,
+   "closed": 2,
+   "wins": 0,
+   "losses": 2
+  },
+  {
+   "day": "2026-12-25",
+   "equity": 155.82,
+   "pnl": 0,
+   "opened": 1,
+   "closed": 0,
+   "wins": 0,
+   "losses": 0
+  },
+  {
+   "day": "2026-12-26",
+   "equity": 156.21,
+   "pnl": -0.39,
+   "opened": 2,
+   "closed": 3,
+   "wins": 1,
+   "losses": 2
+  }
+ ],
+ "nextCheck": "2026-12-26T18:31:00.000Z",
+ "pricesAt": "2026-12-26T18:16:33.873Z",
+ "maxLeverage": 20,
+ "riskPct": 2,
+ "maxDrawdownPct": 10,
+ "peak": 286.92000089768953,
+ "halted": null,
+ "checked": {
+  "at": "2026-12-26T18:16:33.873Z",
+  "markets": 760,
+  "withStrategy": 24,
+  "newBars": 2026,
+  "by": "PC"
+ },
+ "positions": [
+  {
+   "key": "BNB@4h",
+   "symbol": "BNB",
+   "tf": "4h",
+   "side": "short",
+   "qty": 0.050170404799022794,
+   "qty0": 0.050170404799022794,
+   "entry": 466.22672,
+   "entryDate": "2026-12-24T16:00",
+   "stop": 488.2974882236362,
+   "target": 444.90251177636384,
+   "strategyId": "bollinger_dip_short",
+   "held": 12,
+   "legs": {
+    "dir": -1,
+    "ref": 466.6,
+    "risk": 21.697488223636185,
+    "stop": 488.2974882236362,
+    "target": null,
+    "hits": 0,
+    "left": 1,
+    "best": 461.2
+   },
+   "nextStop": {
+    "px": 477.4487441118181,
+    "name": "SL1"
+   },
+   "funding": -0.06003049479498417,
+   "fundingAt": 1798308960000,
+   "lev": 3,
+   "price": 466.6,
+   "pnl": -0.018727608703380357
+  },
+  {
+   "key": "FOLKS@1h",
+   "symbol": "FOLKS",
+   "tf": "1h",
+   "side": "short",
+   "qty": 17.5754776068924,
+   "qty0": 17.5754776068924,
+   "entry": 2.6542404,
+   "entryDate": "2026-12-26T16:00",
+   "stop": 2.716287195448425,
+   "target": 2.6135128045515748,
+   "strategyId": "ma_cross_short_adx",
+   "held": 2,
+   "legs": {
+    "dir": -1,
+    "ref": 2.6649,
+    "risk": 0.05138719544842507,
+    "stop": 2.716287195448425,
+    "target": null,
+    "hits": 0,
+    "left": 1,
+    "best": 2.6515
+   },
+   "nextStop": {
+    "px": 2.690593597724212,
+    "name": "SL1"
+   },
+   "funding": -0.5169003045733869,
+   "fundingAt": 1798308960000,
+   "lev": 3,
+   "price": 2.6399,
+   "pnl": 0.2520393790738803
+  }
+ ],
+ "pending": [],
+ "trades": [
+  {
+   "symbol": "MU",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-14T01:45",
+   "exitDate": "2026-12-14T02:00",
+   "entry": 767.2361900000001,
+   "exit": 760.0342335395743,
+   "qty": 0.43441642136302244,
+   "pnl": 3.1286481523504657,
+   "retPct": 0.9386883145365954,
+   "reason": "tp1",
+   "key": "MU@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price. Sold short at 767.24, closed at 760.03 (+0.94%)."
+  },
+  {
+   "symbol": "MU",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-14T01:45",
+   "exitDate": "2026-12-14T05:15",
+   "entry": 767.2361900000001,
+   "exit": 752.0646570791487,
+   "qty": 0.43441642136302244,
+   "pnl": 6.590763038067551,
+   "retPct": 1.9774266540856789,
+   "reason": "tp2",
+   "key": "MU@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: take-profit 2: the price moved two R its way, so another part was sold and the stop moved up to the first take-profit. Sold short at 767.24, closed at 752.06 (+1.98%)."
+  },
+  {
+   "symbol": "MU",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-14T01:45",
+   "exitDate": "2026-12-14T06:10",
+   "entry": 767.2361900000001,
+   "exit": 754.7771999999999,
+   "qty": 0.43454675932322745,
+   "pnl": 5.414013728940584,
+   "retPct": 1.6238793428136167,
+   "reason": "fast-exit",
+   "funding": -0.0198,
+   "key": "MU@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: fast-exit. Sold short at 767.24, closed at 754.78 (+1.62%)."
+  },
+  {
+   "symbol": "MU",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-14T07:00",
+   "exitDate": "2026-12-14T09:30",
+   "entry": 757.131245,
+   "exit": 757.608615,
+   "qty": 1.4008310117335003,
+   "pnl": -0.6687147000711521,
+   "retPct": -0.06304983490674765,
+   "reason": "time-stop",
+   "funding": -0.0381,
+   "key": "MU@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 757.13, closed at 757.61 (-0.06%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-14T08:00",
+   "exitDate": "2026-12-14T11:00",
+   "entry": 12.4570264,
+   "exit": 12.193747199999999,
+   "qty": 42.47198554875233,
+   "pnl": 11.181990377687129,
+   "retPct": 2.1134995748263052,
+   "reason": "rule",
+   "funding": -0.4063,
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 12.46, closed at 12.19 (+2.11%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T19:30",
+   "exitDate": "2026-12-14T19:35",
+   "entry": 0.06483960000000001,
+   "exit": 0.06571806868703335,
+   "qty": 417.5721235889777,
+   "pnl": -0.3668240351509329,
+   "retPct": -1.354833600197014,
+   "reason": "sl1",
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.0648, closed at 0.0657 (-1.35%)."
+  },
+  {
+   "symbol": "ZRO",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-14T18:30",
+   "exitDate": "2026-12-14T19:30",
+   "entry": 0.6374896,
+   "exit": 0.635508,
+   "qty": 421.2076045641874,
+   "pnl": 0.8346649892044055,
+   "retPct": 0.31084428671463993,
+   "reason": "rule",
+   "funding": -0.0033,
+   "key": "ZRO@30m",
+   "tf": "30m",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.6375, closed at 0.6355 (+0.31%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T19:30",
+   "exitDate": "2026-12-14T19:50",
+   "entry": 0.06483960000000001,
+   "exit": 0.06589690303055003,
+   "qty": 417.5721235889777,
+   "pnl": -0.4415002717438321,
+   "retPct": -1.630643974592716,
+   "reason": "sl2",
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 0.0648, closed at 0.0659 (-1.63%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T19:30",
+   "exitDate": "2026-12-14T20:20",
+   "entry": 0.06483960000000001,
+   "exit": 0.0653604,
+   "qty": 417.69740775447104,
+   "pnl": -0.21753680995852348,
+   "retPct": -0.8032128514056103,
+   "reason": "time-stop",
+   "funding": -0.0003,
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 0.0648, closed at 0.0654 (-0.80%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T21:05",
+   "exitDate": "2026-12-14T21:15",
+   "entry": 0.0645408,
+   "exit": 0.06546070829226833,
+   "qty": 444.5115475754868,
+   "pnl": -0.4089098586237193,
+   "retPct": -1.4253128133960624,
+   "reason": "sl1",
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.0645, closed at 0.0655 (-1.43%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T21:05",
+   "exitDate": "2026-12-14T21:55",
+   "entry": 0.0645408,
+   "exit": 0.0650592,
+   "qty": 889.1564619519264,
+   "pnl": -0.4609387098758806,
+   "retPct": -0.8032128514056325,
+   "reason": "time-stop",
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 0.0645, closed at 0.0651 (-0.80%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T22:35",
+   "exitDate": "2026-12-14T22:35",
+   "entry": 0.0633456,
+   "exit": 0.06428212129891941,
+   "qty": 442.674351353499,
+   "pnl": -0.41457395852788737,
+   "retPct": -1.478431491562815,
+   "reason": "sl1",
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.0633, closed at 0.0643 (-1.48%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T22:35",
+   "exitDate": "2026-12-14T22:35",
+   "entry": 0.0633456,
+   "exit": 0.06449598194837912,
+   "qty": 442.674351353499,
+   "pnl": -0.5092445828075001,
+   "retPct": -1.816040811641395,
+   "reason": "sl2",
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 0.0633, closed at 0.0645 (-1.82%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T22:35",
+   "exitDate": "2026-12-14T23:25",
+   "entry": 0.0633456,
+   "exit": 0.0644568,
+   "qty": 442.80716694046373,
+   "pnl": -0.4920473239042401,
+   "retPct": -1.7541865575509519,
+   "reason": "time-stop",
+   "funding": -0.0007,
+   "key": "SYRUP@5m",
+   "tf": "5m",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 0.0633, closed at 0.0645 (-1.75%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T23:00",
+   "exitDate": "2026-12-15T01:00",
+   "entry": 44.200488,
+   "exit": 44.318643021087055,
+   "qty": 0.31947907993429797,
+   "pnl": -0.03774805742651005,
+   "retPct": -0.26731610086987434,
+   "reason": "tp1",
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price. Sold short at 44.20, closed at 44.32 (-0.27%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T23:00",
+   "exitDate": "2026-12-15T01:00",
+   "entry": 44.200488,
+   "exit": 44.081774042174104,
+   "qty": 0.31947907993429797,
+   "pnl": 0.03792662602157645,
+   "retPct": 0.2685806496658949,
+   "reason": "tp2",
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: take-profit 2: the price moved two R its way, so another part was sold and the stop moved up to the first take-profit. Sold short at 44.20, closed at 44.08 (+0.27%)."
+  },
+  {
+   "symbol": "INTC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T00:45",
+   "exitDate": "2026-12-15T03:15",
+   "entry": 52.2245455,
+   "exit": 52.482606000000004,
+   "qty": 5.334004517567185,
+   "pnl": -1.3764958728056798,
+   "retPct": -0.4941364209670507,
+   "reason": "time-stop",
+   "funding": -0.0156,
+   "key": "INTC@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 52.22, closed at 52.48 (-0.49%)."
+  },
+  {
+   "symbol": "INTC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T03:30",
+   "exitDate": "2026-12-15T05:45",
+   "entry": 52.0867525,
+   "exit": 52.541647497821664,
+   "qty": 3.589448079853425,
+   "pnl": -1.6328219764658898,
+   "retPct": -0.8733410627234983,
+   "reason": "sl1",
+   "key": "INTC@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 52.09, closed at 52.54 (-0.87%)."
+  },
+  {
+   "symbol": "INTC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T03:30",
+   "exitDate": "2026-12-15T06:00",
+   "entry": 52.0867525,
+   "exit": 52.577748500000006,
+   "qty": 7.179973101825019,
+   "pnl": -3.525338073103696,
+   "retPct": -0.9426504368841293,
+   "reason": "time-stop",
+   "funding": -0.0101,
+   "key": "INTC@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 52.09, closed at 52.58 (-0.94%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-15T06:00",
+   "exitDate": "2026-12-15T07:21",
+   "entry": 11.7495928,
+   "exit": 11.806437599999999,
+   "qty": 37.06681033154875,
+   "pnl": -2.10705541993477,
+   "retPct": -0.4838022982379231,
+   "reason": "owner-close",
+   "funding": -0.0283,
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: closed by the owner. Sold short at 11.75, closed at 11.81 (-0.48%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-15T00:00",
+   "exitDate": "2026-12-15T07:21",
+   "entry": 0.06394319999999999,
+   "exit": 0.0650592,
+   "qty": 658.81047155546,
+   "pnl": -0.7352324862558972,
+   "retPct": -1.7452989528206286,
+   "reason": "owner-close",
+   "funding": -0.0055,
+   "key": "SYRUP@4h",
+   "tf": "4h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: closed by the owner. Sold short at 0.0639, closed at 0.0651 (-1.75%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T23:00",
+   "exitDate": "2026-12-15T07:21",
+   "entry": 44.200488,
+   "exit": 44.153912,
+   "qty": 0.31957493324360925,
+   "pnl": 0.014884522090754896,
+   "retPct": 0.10537440220117489,
+   "reason": "owner-close",
+   "funding": -0.0015,
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: closed by the owner. Sold short at 44.20, closed at 44.15 (+0.11%)."
+  },
+  {
+   "symbol": "TAO",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-14T22:00",
+   "exitDate": "2026-12-15T07:21",
+   "entry": 145.88085,
+   "exit": 144.11585000000002,
+   "qty": 0.2899242897742213,
+   "pnl": 0.5117163714514966,
+   "retPct": 1.2098914970676278,
+   "reason": "owner-close",
+   "funding": 0.0139,
+   "key": "TAO@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: closed by the owner. Sold short at 145.88, closed at 144.12 (+1.21%)."
+  },
+  {
+   "symbol": "SOXL",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-14T18:00",
+   "exitDate": "2026-12-15T07:21",
+   "entry": 32.174240000000005,
+   "exit": 31.485167999999998,
+   "qty": 7.551929380235936,
+   "pnl": 5.203823081897987,
+   "retPct": 2.1416885060843938,
+   "reason": "owner-close",
+   "funding": -0.0981,
+   "key": "SOXL@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: closed by the owner. Sold short at 32.17, closed at 31.49 (+2.14%)."
+  },
+  {
+   "symbol": "ZRO",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T07:30",
+   "exitDate": "2026-12-15T08:30",
+   "entry": 0.5935248,
+   "exit": 0.6054828045524593,
+   "qty": 151.69831219518386,
+   "pnl": -1.8140091078304041,
+   "retPct": -2.014743874638314,
+   "reason": "sl1",
+   "key": "ZRO@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.5935, closed at 0.6055 (-2.01%)."
+  },
+  {
+   "symbol": "EIGEN",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T09:00",
+   "exitDate": "2026-12-15T09:00",
+   "entry": 0.06194475000000001,
+   "exit": 0.06313716132746931,
+   "qty": 4158.014101343135,
+   "pnl": -4.958063114218661,
+   "retPct": -1.9249594638275358,
+   "reason": "sl1",
+   "key": "EIGEN@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.0619, closed at 0.0631 (-1.92%)."
+  },
+  {
+   "symbol": "ZRO",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T07:30",
+   "exitDate": "2026-12-15T09:00",
+   "entry": 0.5935248,
+   "exit": 0.610986606828689,
+   "qty": 303.4421384354308,
+   "pnl": -5.298648005043808,
+   "retPct": -2.942051760716491,
+   "reason": "sl2",
+   "funding": -0.0087,
+   "key": "ZRO@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 0.5935, closed at 0.6110 (-2.94%)."
+  },
+  {
+   "symbol": "ZRO",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-15T10:00",
+   "exitDate": "2026-12-15T11:00",
+   "entry": 0.6304952,
+   "exit": 0.6204959999999999,
+   "qty": 409.3212818025219,
+   "pnl": 4.092885360999817,
+   "retPct": 1.5859280134091547,
+   "reason": "rule",
+   "funding": -0.0276,
+   "key": "ZRO@30m",
+   "tf": "30m",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.6305, closed at 0.6205 (+1.59%)."
+  },
+  {
+   "symbol": "EIGEN",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T11:00",
+   "exitDate": "2026-12-15T12:30",
+   "entry": 0.062443500000000006,
+   "exit": 0.06385925,
+   "qty": 4169.400439420182,
+   "pnl": -5.902828672109124,
+   "retPct": -2.2672495936326476,
+   "reason": "rule",
+   "funding": -0.0039,
+   "key": "EIGEN@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: the strategy's own exit signal fired. Sold short at 0.0624, closed at 0.0639 (-2.27%)."
+  },
+  {
+   "symbol": "ZRO",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-15T12:30",
+   "exitDate": "2026-12-15T13:30",
+   "entry": 0.6354912,
+   "exit": 0.6335063999999999,
+   "qty": 403.30477753973196,
+   "pnl": 0.8004793224609084,
+   "retPct": 0.31232533196370316,
+   "reason": "rule",
+   "funding": -0.0092,
+   "key": "ZRO@30m",
+   "tf": "30m",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.6355, closed at 0.6335 (+0.31%)."
+  },
+  {
+   "symbol": "EIGEN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-15T13:00",
+   "exitDate": "2026-12-15T15:30",
+   "entry": 0.0640395,
+   "exit": 0.06295699999999999,
+   "qty": 4011.60459074057,
+   "pnl": 4.342561969476724,
+   "retPct": 1.6903629790988584,
+   "reason": "rule",
+   "funding": 0.0241,
+   "key": "EIGEN@30m",
+   "tf": "30m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.0640, closed at 0.0630 (+1.69%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-15T15:00",
+   "exitDate": "2026-12-15T16:00",
+   "entry": 11.872494399999999,
+   "exit": 12.204142550994877,
+   "qty": 11.406234370576804,
+   "pnl": -3.7828565388160267,
+   "retPct": -2.793415939576094,
+   "reason": "sl1",
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 11.87, closed at 12.20 (-2.79%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-15T15:00",
+   "exitDate": "2026-12-15T16:00",
+   "entry": 11.872494399999999,
+   "exit": 12.356302326492317,
+   "qty": 11.406234370576804,
+   "pnl": -5.518426599914174,
+   "retPct": -4.075031835705212,
+   "reason": "sl2",
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 11.87, closed at 12.36 (-4.08%)."
+  },
+  {
+   "symbol": "BTC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T16:30",
+   "exitDate": "2026-12-15T18:00",
+   "entry": 44867.365751000005,
+   "exit": 45306.26755821913,
+   "qty": 0.012462067615365871,
+   "pnl": -5.469623998071009,
+   "retPct": -0.9782205838757996,
+   "reason": "sl1",
+   "funding": -0.0151,
+   "key": "BTC@15m",
+   "tf": "15m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 44867.37, closed at 45306.27 (-0.98%)."
+  },
+  {
+   "symbol": "SOL",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-15T15:30",
+   "exitDate": "2026-12-15T18:00",
+   "entry": 55.28234500000001,
+   "exit": 55.93802078107043,
+   "qty": 16.65517294003088,
+   "pnl": -10.92039352631769,
+   "retPct": -1.1860491465592204,
+   "reason": "sl1",
+   "funding": -0.0821,
+   "key": "SOL@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 55.28, closed at 55.94 (-1.19%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-15T15:00",
+   "exitDate": "2026-12-15T20:00",
+   "entry": 11.872494399999999,
+   "exit": 11.971931000000001,
+   "qty": 11.409656583109232,
+   "pnl": -1.134537457792027,
+   "retPct": -0.8375375607673652,
+   "reason": "rule",
+   "funding": -0.0527,
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 11.87, closed at 11.97 (-0.84%)."
+  },
+  {
+   "symbol": "EIGEN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-15T19:30",
+   "exitDate": "2026-12-15T21:30",
+   "entry": 0.064638,
+   "exit": 0.06365875,
+   "qty": 1815.8742928144882,
+   "pnl": 1.7781949012385894,
+   "retPct": 1.5149757108821493,
+   "reason": "rule",
+   "funding": -0.0042,
+   "key": "EIGEN@30m",
+   "tf": "30m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.0646, closed at 0.0637 (+1.51%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-15T22:00",
+   "exitDate": "2026-12-16T03:00",
+   "entry": 43.456476,
+   "exit": 43.53189046362199,
+   "qty": 0.5442403711277858,
+   "pnl": -0.04104359567003425,
+   "retPct": -0.17354021900439776,
+   "reason": "tp1",
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price. Sold short at 43.46, closed at 43.53 (-0.17%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-15T22:00",
+   "exitDate": "2026-12-16T04:00",
+   "entry": 43.456476,
+   "exit": 43.875804,
+   "qty": 1.0886440306957539,
+   "pnl": -0.4564989241035892,
+   "retPct": -0.9649378840566936,
+   "reason": "trail",
+   "funding": -0.0041,
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: rising stop: after the first take-profit the stop followed the price, and the price came back to it, keeping the profit. Sold short at 43.46, closed at 43.88 (-0.96%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-16T04:00",
+   "exitDate": "2026-12-16T10:00",
+   "entry": 12.083847,
+   "exit": 12.155205500000001,
+   "qty": 28.44662252235846,
+   "pnl": -2.029908313261732,
+   "retPct": -0.5905279998993818,
+   "reason": "rule",
+   "funding": -0.5152,
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 12.08, closed at 12.16 (-0.59%)."
+  },
+  {
+   "symbol": "SPX",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-16T04:00",
+   "exitDate": "2026-12-16T12:00",
+   "entry": 0.24532515,
+   "exit": 0.2382742,
+   "qty": 940.6956901351651,
+   "pnl": 6.6327982763585425,
+   "retPct": 2.8741244018397616,
+   "reason": "rule",
+   "funding": -0.238,
+   "key": "SPX@4h",
+   "tf": "4h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.2453, closed at 0.2383 (+2.87%)."
+  },
+  {
+   "symbol": "LDO",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-16T00:00",
+   "exitDate": "2026-12-16T12:00",
+   "entry": 0.18322475000000002,
+   "exit": 0.18377525,
+   "qty": 1469.0900096108262,
+   "pnl": -0.8087340502907328,
+   "retPct": -0.300450676014008,
+   "reason": "rule",
+   "funding": -0.3286,
+   "key": "LDO@4h",
+   "tf": "4h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.1832, closed at 0.1838 (-0.30%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-16T14:00",
+   "exitDate": "2026-12-16T14:00",
+   "entry": 12.4542905,
+   "exit": 12.7569269986542,
+   "qty": 12.120929341278567,
+   "pnl": -3.6682356162794862,
+   "retPct": -2.429977834981445,
+   "reason": "sl1",
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 12.45, closed at 12.76 (-2.43%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-16T14:00",
+   "exitDate": "2026-12-16T15:00",
+   "entry": 12.4542905,
+   "exit": 11.9028275,
+   "qty": 24.24549532502376,
+   "pnl": 13.37049358842358,
+   "retPct": 4.427895752070343,
+   "reason": "rule",
+   "funding": -0.0034,
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 12.45, closed at 11.90 (+4.43%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-16T21:00",
+   "exitDate": "2026-12-17T02:00",
+   "entry": 12.2426085,
+   "exit": 12.718957417260917,
+   "qty": 7.505315533032623,
+   "pnl": -3.575148927861637,
+   "retPct": -3.890910317526841,
+   "reason": "sl1",
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 12.24, closed at 12.72 (-3.89%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-16T23:00",
+   "exitDate": "2026-12-17T02:00",
+   "entry": 641.55906,
+   "exit": 662.7437407024636,
+   "qty": 0.15924162567402186,
+   "pnl": -3.3734829944453733,
+   "retPct": -3.3020624324849424,
+   "reason": "sl1",
+   "key": "ZEC@1h",
+   "tf": "1h",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 641.56, closed at 662.74 (-3.30%)."
+  },
+  {
+   "symbol": "SOL",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-17T02:00",
+   "exitDate": "2026-12-17T06:00",
+   "entry": 55.18239500000001,
+   "exit": 55.88474258846181,
+   "qty": 4.8311691668082855,
+   "pnl": -3.393160013758828,
+   "retPct": -1.2727747472029982,
+   "reason": "sl1",
+   "key": "SOL@30m",
+   "tf": "30m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 55.18, closed at 55.88 (-1.27%)."
+  },
+  {
+   "symbol": "SOL",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-17T02:00",
+   "exitDate": "2026-12-17T07:00",
+   "entry": 55.18239500000001,
+   "exit": 55.98798,
+   "qty": 9.663787829316185,
+   "pnl": -7.785002518479616,
+   "retPct": -1.4598587103731075,
+   "reason": "time-stop",
+   "funding": -0.189,
+   "key": "SOL@30m",
+   "tf": "30m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 55.18, closed at 55.99 (-1.46%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-16T21:00",
+   "exitDate": "2026-12-17T07:00",
+   "entry": 12.2426085,
+   "exit": 12.7220545,
+   "qty": 15.012882885907143,
+   "pnl": -7.197866648116653,
+   "retPct": -3.916207889846368,
+   "reason": "rule",
+   "funding": -0.3605,
+   "key": "IREN@1h",
+   "tf": "1h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 12.24, closed at 12.72 (-3.92%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-16T23:00",
+   "exitDate": "2026-12-17T09:00",
+   "entry": 641.55906,
+   "exit": 658.1288999999999,
+   "qty": 0.3185310286134725,
+   "pnl": -5.278008179160625,
+   "retPct": -2.5827458503976164,
+   "reason": "time-stop",
+   "funding": -0.1361,
+   "key": "ZEC@1h",
+   "tf": "1h",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 641.56, closed at 658.13 (-2.58%)."
+  },
+  {
+   "symbol": "SPX",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-17T20:00",
+   "exitDate": "2026-12-18T00:00",
+   "entry": 0.241504725,
+   "exit": 0.23440455,
+   "qty": 437.7504827485349,
+   "pnl": 3.108105033849085,
+   "retPct": 2.9399735346792966,
+   "reason": "rule",
+   "funding": -0.0062,
+   "key": "SPX@4h",
+   "tf": "4h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.2415, closed at 0.2344 (+2.94%)."
+  },
+  {
+   "symbol": "BTC",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-18T00:15",
+   "exitDate": "2026-12-18T02:30",
+   "entry": 45300.075899,
+   "exit": 44488.372139743835,
+   "qty": 0.00173085309688598,
+   "pnl": 1.4049399654625307,
+   "retPct": 1.7918375259810215,
+   "reason": "tp1",
+   "key": "BTC@15m",
+   "tf": "15m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price. Sold short at 45300.08, closed at 44488.37 (+1.79%)."
+  },
+  {
+   "symbol": "BTC",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-18T00:15",
+   "exitDate": "2026-12-18T06:15",
+   "entry": 45300.075899,
+   "exit": 45068.224382903514,
+   "qty": 0.003462225501631812,
+   "pnl": 0.8027222316212624,
+   "retPct": 0.5118126437876569,
+   "reason": "trail",
+   "funding": -0.0055,
+   "key": "BTC@15m",
+   "tf": "15m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: rising stop: after the first take-profit the stop followed the price, and the price came back to it, keeping the profit. Sold short at 45300.08, closed at 45068.22 (+0.51%)."
+  },
+  {
+   "symbol": "BERA",
+   "side": "short",
+   "strategyId": "rsi2_dip_short_adx",
+   "entryDate": "2026-12-17T04:00",
+   "exitDate": "2026-12-18T12:00",
+   "entry": 0.06264839999999999,
+   "exit": 0.06425600000000001,
+   "qty": 3135.0606583018525,
+   "pnl": -5.039923514286103,
+   "retPct": -2.5660671302060623,
+   "reason": "rule",
+   "funding": 0.7804,
+   "key": "BERA@4h",
+   "tf": "4h",
+   "explain": "Opened by Short-term spike in a downtrend (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 0.0626, closed at 0.0643 (-2.57%)."
+  },
+  {
+   "symbol": "JUP",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-18T07:00",
+   "exitDate": "2026-12-18T14:30",
+   "entry": 0.19281035,
+   "exit": 0.195703544190001,
+   "qty": 752.1585965494669,
+   "pnl": -2.176140881496226,
+   "retPct": -1.5005388403687814,
+   "reason": "sl1",
+   "key": "JUP@30m",
+   "tf": "30m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.1928, closed at 0.1957 (-1.50%)."
+  },
+  {
+   "symbol": "JUP",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-18T07:00",
+   "exitDate": "2026-12-18T14:30",
+   "entry": 0.19281035,
+   "exit": 0.19686049128500147,
+   "qty": 752.1585965494669,
+   "pnl": -3.0463485847537632,
+   "retPct": -2.100582922546157,
+   "reason": "sl2",
+   "key": "JUP@30m",
+   "tf": "30m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 0.1928, closed at 0.1969 (-2.10%)."
+  },
+  {
+   "symbol": "JUP",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-18T07:00",
+   "exitDate": "2026-12-18T15:00",
+   "entry": 0.19281035,
+   "exit": 0.1952925,
+   "qty": 752.3842666954465,
+   "pnl": -1.8675306075781148,
+   "retPct": -1.2873530907443698,
+   "reason": "time-stop",
+   "funding": -0.0679,
+   "key": "JUP@30m",
+   "tf": "30m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 0.1928, closed at 0.1953 (-1.29%)."
+  },
+  {
+   "symbol": "GRAM",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-18T12:00",
+   "exitDate": "2026-12-18T14:00",
+   "entry": 0.7358945,
+   "exit": 0.7504124814760269,
+   "qty": 242.8198340287436,
+   "pnl": -3.5252538524412254,
+   "retPct": -1.9728346218142567,
+   "reason": "sl1",
+   "key": "GRAM@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.7359, closed at 0.7504 (-1.97%)."
+  },
+  {
+   "symbol": "GRAM",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-18T12:00",
+   "exitDate": "2026-12-18T14:00",
+   "entry": 0.7358945,
+   "exit": 0.7565659722140403,
+   "qty": 242.8198340287436,
+   "pnl": -5.019443452143053,
+   "retPct": -2.809026594714359,
+   "reason": "sl2",
+   "key": "GRAM@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 0.7359, closed at 0.7566 (-2.81%)."
+  },
+  {
+   "symbol": "GRAM",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-18T12:00",
+   "exitDate": "2026-12-18T19:00",
+   "entry": 0.7358945,
+   "exit": 0.7627194629520537,
+   "qty": 242.89268726427585,
+   "pnl": -6.51558733718897,
+   "retPct": -3.6452185676144833,
+   "reason": "sl3",
+   "funding": -0.0571,
+   "key": "GRAM@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: full stop: the price reached the stop-loss set at the entry. Sold short at 0.7359, closed at 0.7627 (-3.65%)."
+  },
+  {
+   "symbol": "SPX",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-19T00:00",
+   "exitDate": "2026-12-19T04:00",
+   "entry": 0.25166925,
+   "exit": 0.26210696987664256,
+   "qty": 130.63696889145442,
+   "pnl": -1.363552086822668,
+   "retPct": -4.147395788974029,
+   "reason": "sl1",
+   "key": "SPX@4h",
+   "tf": "4h",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.2517, closed at 0.2621 (-4.15%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-19T11:05",
+   "exitDate": "2026-12-19T11:20",
+   "entry": 676.8614000000001,
+   "exit": 680.0380801639174,
+   "qty": 0.12130003093161415,
+   "pnl": -0.3853314021430063,
+   "retPct": -0.4693250588550635,
+   "reason": "sl1",
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 676.86, closed at 680.04 (-0.47%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-19T11:05",
+   "exitDate": "2026-12-19T12:00",
+   "entry": 676.8614000000001,
+   "exit": 672.5396396721655,
+   "qty": 0.12130003093161415,
+   "pnl": 0.524229661445356,
+   "retPct": 0.6385000426726295,
+   "reason": "tp1",
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price. Sold short at 676.86, closed at 672.54 (+0.64%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-19T11:05",
+   "exitDate": "2026-12-19T13:30",
+   "entry": 676.8614000000001,
+   "exit": 667.540679344331,
+   "qty": 0.12130003093161415,
+   "pnl": 1.1306037038375976,
+   "retPct": 1.3770501103577693,
+   "reason": "tp2",
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: take-profit 2: the price moved two R its way, so another part was sold and the stop moved up to the first take-profit. Sold short at 676.86, closed at 667.54 (+1.38%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-19T11:05",
+   "exitDate": "2026-12-19T15:05",
+   "entry": 676.8614000000001,
+   "exit": 668.5617411255158,
+   "qty": 0.000036393648644356125,
+   "pnl": 0.0003020548689459936,
+   "retPct": 1.226197693425024,
+   "reason": "trail",
+   "funding": -0.0029,
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: rising stop: after the first take-profit the stop followed the price, and the price came back to it, keeping the profit. Sold short at 676.86, closed at 668.56 (+1.23%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-19T15:20",
+   "exitDate": "2026-12-19T15:25",
+   "entry": 666.6665,
+   "exit": 669.8687489418944,
+   "qty": 0.24793076737301054,
+   "pnl": -0.7939360374832817,
+   "retPct": -0.4803374613685296,
+   "reason": "sl1",
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 666.67, closed at 669.87 (-0.48%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-19T15:20",
+   "exitDate": "2026-12-19T16:10",
+   "entry": 666.6665,
+   "exit": 667.03335,
+   "qty": 0.49593592141489984,
+   "pnl": -0.18193409277105574,
+   "retPct": -0.055027513756877866,
+   "reason": "time-stop",
+   "funding": -0.004,
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 666.67, closed at 667.03 (-0.06%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-19T18:15",
+   "exitDate": "2026-12-19T19:05",
+   "entry": 673.8629000000001,
+   "exit": 675.3375,
+   "qty": 0.7404645400943736,
+   "pnl": -1.091889010823086,
+   "retPct": -0.21882789511040723,
+   "reason": "time-stop",
+   "funding": -0.0359,
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 673.86, closed at 675.34 (-0.22%)."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-19T20:00",
+   "exitDate": "2026-12-19T21:30",
+   "entry": 140.395767,
+   "exit": 141.0608545297115,
+   "qty": 1.8483816900412642,
+   "pnl": -1.2293356121934844,
+   "retPct": -0.4737233493026016,
+   "reason": "sl1",
+   "key": "NVDA@30m",
+   "tf": "30m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 140.40, closed at 141.06 (-0.47%)."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-19T20:00",
+   "exitDate": "2026-12-20T01:00",
+   "entry": 140.395767,
+   "exit": 140.646288,
+   "qty": 3.6973179500465374,
+   "pnl": -0.9262557901635791,
+   "retPct": -0.1784391405475816,
+   "reason": "time-stop",
+   "funding": -0.0421,
+   "key": "NVDA@30m",
+   "tf": "30m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 140.40, closed at 140.65 (-0.18%)."
+  },
+  {
+   "symbol": "ZEC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-20T04:05",
+   "exitDate": "2026-12-20T05:40",
+   "entry": 662.4686,
+   "exit": 663.1313999999999,
+   "qty": 0.3713499376432657,
+   "pnl": -0.24613073866989477,
+   "retPct": -0.10005002501247695,
+   "reason": "time-stop",
+   "funding": -0.0029,
+   "key": "ZEC@5m",
+   "tf": "5m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 662.47, closed at 663.13 (-0.10%)."
+  },
+  {
+   "symbol": "CRCL",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-18T16:00",
+   "exitDate": "2026-12-20T08:00",
+   "entry": 45.681375,
+   "exit": 46.762038000000004,
+   "qty": 2.104387989301754,
+   "pnl": -2.2741342376828038,
+   "retPct": -2.3656533981299743,
+   "reason": "time-stop",
+   "funding": -0.8964,
+   "key": "CRCL@4h",
+   "tf": "4h",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 45.68, closed at 46.76 (-2.37%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-20T15:00",
+   "exitDate": "2026-12-20T15:00",
+   "entry": 43.79025,
+   "exit": 43.885054643858645,
+   "qty": 0.22086018110821412,
+   "pnl": -0.020938570812519965,
+   "retPct": -0.21649715144043125,
+   "reason": "tp1",
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price. Sold short at 43.79, closed at 43.89 (-0.22%)."
+  },
+  {
+   "symbol": "SPX",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-19T00:00",
+   "exitDate": "2026-12-20T16:00",
+   "entry": 0.25166925,
+   "exit": 0.25331170000000003,
+   "qty": 261.31313279307733,
+   "pnl": -0.42919375495599443,
+   "retPct": -0.6526224399683311,
+   "reason": "time-stop",
+   "funding": -0.3694,
+   "key": "SPX@4h",
+   "tf": "4h",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 0.2517, closed at 0.2533 (-0.65%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-20T15:00",
+   "exitDate": "2026-12-20T23:00",
+   "entry": 43.79025,
+   "exit": 43.760359287717286,
+   "qty": 0.22086018110821412,
+   "pnl": 0.006601668128213858,
+   "retPct": 0.06825882995121768,
+   "reason": "tp2",
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: take-profit 2: the price moved two R its way, so another part was sold and the stop moved up to the first take-profit. Sold short at 43.79, closed at 43.76 (+0.07%)."
+  },
+  {
+   "symbol": "TENCENT",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-20T15:00",
+   "exitDate": "2026-12-21T00:00",
+   "entry": 43.79025,
+   "exit": 43.903484999999996,
+   "qty": 0.22092644578901469,
+   "pnl": -0.02501660608891819,
+   "retPct": -0.25858495898059,
+   "reason": "trail",
+   "funding": -0.0031,
+   "key": "TENCENT@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: rising stop: after the first take-profit the stop followed the price, and the price came back to it, keeping the profit. Sold short at 43.79, closed at 43.90 (-0.26%)."
+  },
+  {
+   "symbol": "UNI",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-21T00:55",
+   "exitDate": "2026-12-21T01:50",
+   "entry": 4.3764255,
+   "exit": 4.3935805,
+   "qty": 66.40305744332645,
+   "pnl": -1.1391444504402526,
+   "retPct": -0.39198656529169096,
+   "reason": "time-stop",
+   "funding": -0.0105,
+   "key": "UNI@5m",
+   "tf": "5m",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 4.3764, closed at 4.3936 (-0.39%)."
+  },
+  {
+   "symbol": "COIN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-19T04:00",
+   "exitDate": "2026-12-21T04:00",
+   "entry": 96.1785155,
+   "exit": 94.295231,
+   "qty": 1.1740864840148428,
+   "pnl": 2.211138877004654,
+   "retPct": 1.9581135040496633,
+   "reason": "rule",
+   "funding": 0.2091,
+   "key": "COIN@4h",
+   "tf": "4h",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 96.18, closed at 94.30 (+1.96%)."
+  },
+  {
+   "symbol": "ZRO",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-21T05:00",
+   "exitDate": "2026-12-21T07:30",
+   "entry": 0.6874495999999999,
+   "exit": 0.6722471282529064,
+   "qty": 93.87976906511406,
+   "pnl": 1.427204536836053,
+   "retPct": 2.2114307357358864,
+   "reason": "tp1",
+   "key": "ZRO@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price. Sold short at 0.6874, closed at 0.6722 (+2.21%)."
+  },
+  {
+   "symbol": "ZRO",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-21T05:00",
+   "exitDate": "2026-12-21T11:55",
+   "entry": 0.6874495999999999,
+   "exit": 0.6635304,
+   "qty": 187.78770487762242,
+   "pnl": 4.491731670508811,
+   "retPct": 3.4794114361256345,
+   "reason": "fast-exit",
+   "funding": -0.0447,
+   "key": "ZRO@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: fast-exit. Sold short at 0.6874, closed at 0.6635 (+3.48%)."
+  },
+  {
+   "symbol": "INTC",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-21T19:30",
+   "exitDate": "2026-12-21T20:30",
+   "entry": 58.1994032,
+   "exit": 58.76087138446791,
+   "qty": 6.813391001683011,
+   "pnl": -3.825502275784973,
+   "retPct": -0.9647318590852993,
+   "reason": "sl1",
+   "funding": -0.0016,
+   "key": "INTC@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 58.20, closed at 58.76 (-0.96%)."
+  },
+  {
+   "symbol": "ENA",
+   "side": "short",
+   "strategyId": "macd_cross_short_adx",
+   "entryDate": "2026-12-21T20:30",
+   "exitDate": "2026-12-21T21:00",
+   "entry": 0.119904,
+   "exit": 0.12129696,
+   "qty": 3311.7632944332377,
+   "pnl": -4.613153798613718,
+   "retPct": -1.1617293835068043,
+   "reason": "rule",
+   "funding": -0.0048,
+   "key": "ENA@30m",
+   "tf": "30m",
+   "explain": "Opened by MACD momentum cross down (short), strong trend only. Why it closed: the strategy's own exit signal fired. Sold short at 0.1199, closed at 0.1213 (-1.16%)."
+  },
+  {
+   "symbol": "ETH",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-21T23:30",
+   "exitDate": "2026-12-22T02:00",
+   "entry": 1481.165517,
+   "exit": 1493.9042224625887,
+   "qty": 0.16198525006757974,
+   "pnl": -2.063482389894686,
+   "retPct": -0.8600460459267323,
+   "reason": "sl1",
+   "key": "ETH@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 1481.17, closed at 1493.90 (-0.86%)."
+  },
+  {
+   "symbol": "ETH",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-21T23:30",
+   "exitDate": "2026-12-22T02:30",
+   "entry": 1481.165517,
+   "exit": 1496.138707,
+   "qty": 0.32401910057022326,
+   "pnl": -4.851599556467113,
+   "retPct": -1.0109059269977738,
+   "reason": "rule",
+   "funding": -0.0433,
+   "key": "ETH@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: the strategy's own exit signal fired. Sold short at 1481.17, closed at 1496.14 (-1.01%)."
+  },
+  {
+   "symbol": "COIN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-22T04:00",
+   "exitDate": "2026-12-22T08:00",
+   "entry": 98.49303850000001,
+   "exit": 96.027826,
+   "qty": 1.2166770667523725,
+   "pnl": 2.9993675134212916,
+   "retPct": 2.502930702051609,
+   "reason": "rule",
+   "funding": -0.0126,
+   "key": "COIN@4h",
+   "tf": "4h",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 98.49, closed at 96.03 (+2.50%)."
+  },
+  {
+   "symbol": "ETH",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-22T05:30",
+   "exitDate": "2026-12-22T10:30",
+   "entry": 1468.769237,
+   "exit": 1474.84232,
+   "qty": 0.23567883982529111,
+   "pnl": -1.4312971556026977,
+   "retPct": -0.4134810865459304,
+   "reason": "time-stop",
+   "funding": -0.0745,
+   "key": "ETH@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 1468.77, closed at 1474.84 (-0.41%)."
+  },
+  {
+   "symbol": "BTC",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-22T09:30",
+   "exitDate": "2026-12-22T11:30",
+   "entry": 45598.366385,
+   "exit": 45540.778136,
+   "qty": 0.015948987928697693,
+   "pnl": 0.9184742881358428,
+   "retPct": 0.12629454422503628,
+   "reason": "rule",
+   "funding": -0.0868,
+   "key": "BTC@15m",
+   "tf": "15m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: the strategy's own exit signal fired. Sold short at 45598.37, closed at 45540.78 (+0.13%)."
+  },
+  {
+   "symbol": "DRV",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-22T08:00",
+   "exitDate": "2026-12-22T18:00",
+   "entry": 0.308246935,
+   "exit": 0.30947351500000003,
+   "qty": 299.76724490698206,
+   "pnl": -0.36768850725801583,
+   "retPct": -0.3979212315606828,
+   "reason": "time-stop",
+   "funding": -0.0494,
+   "key": "DRV@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 0.3082, closed at 0.3095 (-0.40%)."
+  },
+  {
+   "symbol": "NEAR",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-22T16:30",
+   "exitDate": "2026-12-22T19:30",
+   "entry": 2.0713416,
+   "exit": 2.1079104507559814,
+   "qty": 73.14451143109088,
+   "pnl": -2.674810722142752,
+   "retPct": -1.7654669203757356,
+   "reason": "sl1",
+   "key": "NEAR@30m",
+   "tf": "30m",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 2.0713, closed at 2.1079 (-1.77%)."
+  },
+  {
+   "symbol": "NEAR",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-22T16:30",
+   "exitDate": "2026-12-22T20:00",
+   "entry": 2.0713416,
+   "exit": 2.1245364761339722,
+   "qty": 146.31096841016588,
+   "pnl": -7.78299384162033,
+   "retPct": -2.5681363293226234,
+   "reason": "sl2",
+   "funding": -0.0307,
+   "key": "NEAR@30m",
+   "tf": "30m",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 2.0713, closed at 2.1245 (-2.57%)."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-22T16:00",
+   "exitDate": "2026-12-22T21:30",
+   "entry": 135.35029100000003,
+   "exit": 135.795864,
+   "qty": 5.166938018827877,
+   "pnl": -2.302248073863026,
+   "retPct": -0.32919988328652394,
+   "reason": "time-stop",
+   "funding": -0.0391,
+   "key": "NVDA@30m",
+   "tf": "30m",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 135.35, closed at 135.80 (-0.33%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-21T00:00",
+   "exitDate": "2026-12-22T20:00",
+   "entry": 0.0636444,
+   "exit": 0.06730409199827132,
+   "qty": 151.48840658282623,
+   "pnl": -0.5544009094020415,
+   "retPct": -5.750218398274343,
+   "reason": "sl1",
+   "key": "SYRUP@4h",
+   "tf": "4h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.0636, closed at 0.0673 (-5.75%)."
+  },
+  {
+   "symbol": "SYRUP",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-21T00:00",
+   "exitDate": "2026-12-23T00:00",
+   "entry": 0.0636444,
+   "exit": 0.0674688,
+   "qty": 303.0222642327341,
+   "pnl": -1.1588783473316657,
+   "retPct": -6.009012576126094,
+   "reason": "rule",
+   "funding": -0.0802,
+   "key": "SYRUP@4h",
+   "tf": "4h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: the strategy's own exit signal fired. Sold short at 0.0636, closed at 0.0675 (-6.01%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-23T05:15",
+   "exitDate": "2026-12-23T07:15",
+   "entry": 12.2561872,
+   "exit": 12.37130224522642,
+   "qty": 4.57650954819466,
+   "pnl": -0.5268251036195765,
+   "retPct": -0.9392402657363297,
+   "reason": "sl1",
+   "key": "IREN@15m",
+   "tf": "15m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 12.26, closed at 12.37 (-0.94%)."
+  },
+  {
+   "symbol": "NEAR",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-23T02:30",
+   "exitDate": "2026-12-23T07:30",
+   "entry": 2.1442832,
+   "exit": 2.1527207999999995,
+   "qty": 67.10596632298925,
+   "pnl": -0.5662133014468348,
+   "retPct": -0.39349279983165175,
+   "reason": "time-stop",
+   "funding": -0.0261,
+   "key": "NEAR@30m",
+   "tf": "30m",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 2.1443, closed at 2.1527 (-0.39%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-23T05:15",
+   "exitDate": "2026-12-23T07:45",
+   "entry": 12.2561872,
+   "exit": 12.416925599999999,
+   "qty": 9.154392186562795,
+   "pnl": -1.4714623530406017,
+   "retPct": -1.311487801034894,
+   "reason": "time-stop",
+   "funding": -0.0384,
+   "key": "IREN@15m",
+   "tf": "15m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 12.26, closed at 12.42 (-1.31%)."
+  },
+  {
+   "symbol": "TAO",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-23T03:00",
+   "exitDate": "2026-12-23T07:00",
+   "entry": 158.56180000000003,
+   "exit": 163.19160072959215,
+   "qty": 0.052383387543424836,
+   "pnl": -0.24252464586705505,
+   "retPct": -2.9198714504957257,
+   "reason": "sl1",
+   "key": "TAO@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 158.56, closed at 163.19 (-2.92%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-23T08:00",
+   "exitDate": "2026-12-23T10:30",
+   "entry": 12.401071199999999,
+   "exit": 12.4539552,
+   "qty": 13.115290443749645,
+   "pnl": -0.6935890198272641,
+   "retPct": -0.4264470314467639,
+   "reason": "time-stop",
+   "funding": -0.0352,
+   "key": "IREN@15m",
+   "tf": "15m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 12.40, closed at 12.45 (-0.43%)."
+  },
+  {
+   "symbol": "TAO",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-23T03:00",
+   "exitDate": "2026-12-23T10:00",
+   "entry": 158.56180000000003,
+   "exit": 165.26830109438825,
+   "qty": 0.052383387543424836,
+   "pnl": -0.3513092458877407,
+   "retPct": -4.229581837736585,
+   "reason": "sl2",
+   "key": "TAO@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: stepped stop 2: the loss reached three quarters of the risk, so another part was sold. Sold short at 158.56, closed at 165.27 (-4.23%)."
+  },
+  {
+   "symbol": "GRAM",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-23T03:00",
+   "exitDate": "2026-12-23T12:00",
+   "entry": 0.7149260000000001,
+   "exit": 0.7320441792374177,
+   "qty": 74.27883365933438,
+   "pnl": -1.2715183881268173,
+   "retPct": -2.394398754195204,
+   "reason": "sl1",
+   "key": "GRAM@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 0.7149, closed at 0.7320 (-2.39%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-23T12:00",
+   "exitDate": "2026-12-23T13:45",
+   "entry": 12.4420384,
+   "exit": 12.315844799999999,
+   "qty": 13.00139846617894,
+   "pnl": 1.6406932774816063,
+   "retPct": 1.01425181262903,
+   "reason": "rule",
+   "funding": -0.0171,
+   "key": "IREN@15m",
+   "tf": "15m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: the strategy's own exit signal fired. Sold short at 12.44, closed at 12.32 (+1.01%)."
+  },
+  {
+   "symbol": "GRAM",
+   "side": "short",
+   "strategyId": "supertrend_short_adx",
+   "entryDate": "2026-12-23T03:00",
+   "exitDate": "2026-12-23T13:00",
+   "entry": 0.7149260000000001,
+   "exit": 0.727089,
+   "qty": 148.57995319735443,
+   "pnl": -1.8071779707394107,
+   "retPct": -1.7012949591985738,
+   "reason": "time-stop",
+   "funding": -0.0322,
+   "key": "GRAM@1h",
+   "tf": "1h",
+   "explain": "Opened by Supertrend turns down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 0.7149, closed at 0.7271 (-1.70%)."
+  },
+  {
+   "symbol": "TAO",
+   "side": "short",
+   "strategyId": "donchian_trend_short",
+   "entryDate": "2026-12-23T03:00",
+   "exitDate": "2026-12-23T13:00",
+   "entry": 158.56180000000003,
+   "exit": 164.14585000000002,
+   "qty": 0.05239910413134666,
+   "pnl": -0.2925992174246458,
+   "retPct": -3.521686812334357,
+   "reason": "time-stop",
+   "funding": 0.0044,
+   "key": "TAO@1h",
+   "tf": "1h",
+   "explain": "Opened by 20-bar breakdown (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 158.56, closed at 164.15 (-3.52%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-23T16:45",
+   "exitDate": "2026-12-23T19:15",
+   "entry": 12.330128,
+   "exit": 12.443947199999998,
+   "qty": 26.595301793663058,
+   "pnl": -3.027055973913247,
+   "retPct": -0.9230982841378355,
+   "reason": "time-stop",
+   "funding": -0.0078,
+   "key": "IREN@15m",
+   "tf": "15m",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 12.33, closed at 12.44 (-0.92%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-23T21:00",
+   "exitDate": "2026-12-23T21:00",
+   "entry": 12.6089048,
+   "exit": 12.78152156321078,
+   "qty": 8.455238610602573,
+   "pnl": -1.45951592113704,
+   "retPct": -1.3690067928086913,
+   "reason": "sl1",
+   "key": "IREN@15m",
+   "tf": "15m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: stepped stop 1: the loss reached half the risk, so a part was sold to keep the loss small. Sold short at 12.61, closed at 12.78 (-1.37%)."
+  },
+  {
+   "symbol": "IREN",
+   "side": "short",
+   "strategyId": "bollinger_dip_short_adx",
+   "entryDate": "2026-12-23T21:00",
+   "exitDate": "2026-12-23T23:30",
+   "entry": 12.6089048,
+   "exit": 12.740184,
+   "qty": 16.913014046470856,
+   "pnl": -2.2203269536094536,
+   "retPct": -1.041162591694711,
+   "reason": "time-stop",
+   "funding": -0.0163,
+   "key": "IREN@15m",
+   "tf": "15m",
+   "explain": "Opened by Upper Bollinger band fade (short), no strong trend. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 12.61, closed at 12.74 (-1.04%)."
+  },
+  {
+   "symbol": "ADA",
+   "side": "short",
+   "strategyId": "ema_pullback_short_adx",
+   "entryDate": "2026-12-23T04:00",
+   "exitDate": "2026-12-24T04:00",
+   "entry": 0.12549951999999998,
+   "exit": 0.12770207999999997,
+   "qty": 563.0104657859683,
+   "pnl": -1.240064331521538,
+   "retPct": -1.7550346009291395,
+   "reason": "rule",
+   "funding": -0.0118,
+   "key": "ADA@4h",
+   "tf": "4h",
+   "explain": "Opened by Bounce to the 20-bar average (short), strong trend only. Why it closed: the strategy's own exit signal fired. Sold short at 0.1255, closed at 0.1277 (-1.76%)."
+  },
+  {
+   "symbol": "CBRS",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-25T12:00",
+   "exitDate": "2026-12-26T12:00",
+   "entry": 129.555375,
+   "exit": 129.7944,
+   "qty": 1.1982351782199445,
+   "pnl": -0.2864081634740199,
+   "retPct": -0.18449639777584625,
+   "reason": "time-stop",
+   "funding": 0.1416,
+   "key": "CBRS@1h",
+   "tf": "1h",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 129.56, closed at 129.79 (-0.18%)."
+  },
+  {
+   "symbol": "BTC",
+   "side": "short",
+   "strategyId": "bollinger_dip_short",
+   "entryDate": "2026-12-24T16:00",
+   "exitDate": "2026-12-26T12:00",
+   "entry": 49356.008754,
+   "exit": 49297.634855,
+   "qty": 0.0004735578017313082,
+   "pnl": 0.02764341528892807,
+   "retPct": 0.11827110917933537,
+   "reason": "time-stop",
+   "funding": -0.0451,
+   "key": "BTC@4h",
+   "tf": "4h",
+   "explain": "Opened by Upper Bollinger band fade (short). Why it closed: too long at a loss: no progress after the maximum number of bars. Sold short at 49356.01, closed at 49297.63 (+0.12%)."
+  },
+  {
+   "symbol": "GBPUSD",
+   "side": "short",
+   "strategyId": "ma_cross_short_adx",
+   "entryDate": "2026-12-26T06:00",
+   "exitDate": "2026-12-26T13:00",
+   "entry": 1.275204,
+   "exit": 1.282448125,
+   "qty": 18.43541600437573,
+   "pnl": -0.13354845796269713,
+   "retPct": -0.5680757745427423,
+   "reason": "rule",
+   "funding": -0.0003,
+   "key": "GBPUSD@1h",
+   "tf": "1h",
+   "explain": "Opened by 20/50 average cross down (short), strong trend only. Why it closed: the strategy's own exit signal fired. Sold short at 1.2752, closed at 1.2824 (-0.57%)."
+  }
+ ],
+ "equityCurve": [
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:34",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:35",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:36",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:37",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:38",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:39",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:40",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:41",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:42",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:43",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:44",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:45",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:46",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:47",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:48",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:49",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:50",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:51",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:52",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:53",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:54",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:55",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:56",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:57",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:58",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T14:59",
+   "equity": 156
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:00",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:01",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:02",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:03",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:04",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 155.51
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:05",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:06",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 155.51
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:07",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:08",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:09",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 155.51
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:10",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 155.52
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:11",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 155.52
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:12",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:13",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:14",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:15",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:16",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:17",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:18",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 155.46
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:19",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 155.44
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:20",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 155.43
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:21",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 155.44
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:22",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 155.44
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:23",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 155.45
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:24",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 155.45
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:25",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 155.45
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:26",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 155.45
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:27",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 155.45
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:28",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 155.46
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:29",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 155.45
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:30",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 155.45
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:31",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 155.44
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:32",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 155.46
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:33",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 155.46
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:34",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:35",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 155.46
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:36",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:37",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:38",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:39",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:40",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:41",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:42",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:43",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:44",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:45",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:46",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:47",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:48",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:49",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:50",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:51",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:52",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:53",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:54",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:55",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:56",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:57",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:58",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T15:59",
+   "equity": 156.01
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:00",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:01",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:02",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:03",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:04",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:05",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:06",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 155.47
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:07",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:08",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:09",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 155.49
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:10",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:11",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:12",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 155.48
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:13",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:14",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:15",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 155.5
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:16",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:17",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 155.32
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:18",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 155.3
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:19",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 155.29
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:20",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 155.28
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:21",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 155.28
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:22",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 155.28
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:23",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 155.29
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:24",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:25",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:26",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:27",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:28",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 155.32
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:29",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 155.32
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:30",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 155.31
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:31",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:32",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:33",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:34",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:35",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:36",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:37",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:38",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:39",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:40",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:41",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:42",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:43",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:44",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:45",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:46",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:47",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:48",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:49",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:50",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:51",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 155.37
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:52",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:53",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:54",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:55",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:56",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:57",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:58",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 155.34
+  },
+  {
+   "d": "2026-12-26T16:59",
+   "equity": 156.03
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:00",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 155.33
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T17:01",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 155.35
+  },
+  {
+   "d": "2026-12-26T17:02",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T17:03",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 155.36
+  },
+  {
+   "d": "2026-12-26T17:04",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 155.37
+  },
+  {
+   "d": "2026-12-26T17:05",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 155.37
+  },
+  {
+   "d": "2026-12-26T17:06",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 155.59
+  },
+  {
+   "d": "2026-12-26T17:07",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 155.59
+  },
+  {
+   "d": "2026-12-26T17:08",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 155.58
+  },
+  {
+   "d": "2026-12-26T17:09",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 155.58
+  },
+  {
+   "d": "2026-12-26T17:10",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 155.58
+  },
+  {
+   "d": "2026-12-26T17:11",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 155.58
+  },
+  {
+   "d": "2026-12-26T17:12",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 155.59
+  },
+  {
+   "d": "2026-12-26T17:13",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 155.58
+  },
+  {
+   "d": "2026-12-26T17:14",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 155.58
+  },
+  {
+   "d": "2026-12-26T17:15",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 155.58
+  },
+  {
+   "d": "2026-12-26T17:16",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:17",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:18",
+   "equity": 156.05
+  },
+  {
+   "d": "2026-12-26T17:19",
+   "equity": 156.04
+  },
+  {
+   "d": "2026-12-26T17:20",
+   "equity": 156.2
+  },
+  {
+   "d": "2026-12-26T17:21",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:22",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:23",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:24",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T17:25",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T17:26",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:27",
+   "equity": 156.24
+  },
+  {
+   "d": "2026-12-26T17:28",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T17:29",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T17:30",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:31",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:32",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T17:33",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T17:34",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T17:35",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T17:36",
+   "equity": 156.24
+  },
+  {
+   "d": "2026-12-26T17:37",
+   "equity": 156.28
+  },
+  {
+   "d": "2026-12-26T17:38",
+   "equity": 156.28
+  },
+  {
+   "d": "2026-12-26T17:39",
+   "equity": 156.27
+  },
+  {
+   "d": "2026-12-26T17:40",
+   "equity": 156.27
+  },
+  {
+   "d": "2026-12-26T17:41",
+   "equity": 156.27
+  },
+  {
+   "d": "2026-12-26T17:42",
+   "equity": 156.28
+  },
+  {
+   "d": "2026-12-26T17:43",
+   "equity": 156.27
+  },
+  {
+   "d": "2026-12-26T17:44",
+   "equity": 156.27
+  },
+  {
+   "d": "2026-12-26T17:45",
+   "equity": 156.27
+  },
+  {
+   "d": "2026-12-26T17:46",
+   "equity": 156.27
+  },
+  {
+   "d": "2026-12-26T17:47",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:48",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:49",
+   "equity": 156.25
+  },
+  {
+   "d": "2026-12-26T17:50",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:51",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:52",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:53",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:54",
+   "equity": 156.25
+  },
+  {
+   "d": "2026-12-26T17:55",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:56",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:57",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:58",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T17:59",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 156.26
+  },
+  {
+   "d": "2026-12-26T18:00",
+   "equity": 156.24
+  },
+  {
+   "d": "2026-12-26T18:01",
+   "equity": 156.24
+  },
+  {
+   "d": "2026-12-26T18:02",
+   "equity": 156.24
+  },
+  {
+   "d": "2026-12-26T18:03",
+   "equity": 156.23
+  },
+  {
+   "d": "2026-12-26T18:04",
+   "equity": 156.24
+  },
+  {
+   "d": "2026-12-26T18:05",
+   "equity": 156.22
+  },
+  {
+   "d": "2026-12-26T18:06",
+   "equity": 156.17
+  },
+  {
+   "d": "2026-12-26T18:07",
+   "equity": 156.19
+  },
+  {
+   "d": "2026-12-26T18:08",
+   "equity": 156.19
+  },
+  {
+   "d": "2026-12-26T18:09",
+   "equity": 156.19
+  },
+  {
+   "d": "2026-12-26T18:10",
+   "equity": 156.18
+  },
+  {
+   "d": "2026-12-26T18:11",
+   "equity": 156.2
+  },
+  {
+   "d": "2026-12-26T18:12",
+   "equity": 156.21
+  },
+  {
+   "d": "2026-12-26T18:13",
+   "equity": 156.21
+  },
+  {
+   "d": "2026-12-26T18:14",
+   "equity": 156.21
+  },
+  {
+   "d": "2026-12-26T18:15",
+   "equity": 156.21
+  },
+  {
+   "d": "2026-12-26T18:16",
+   "equity": 156.21
+  },
+  {
+   "d": "2026-12-26T18:20",
+   "equity": 156.26
+  }
+ ],
+ "log": [
+  {
+   "d": "2026-12-26T16:00",
+   "msg": "FOLKS 1h: sold short 17.5755 at 2.65 at 3x (margin 15.55), stop 2.72, first take-profit 2.61 (20/50 average cross down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-26T13:00",
+   "msg": "GBPUSD 1h: closed at 1.28 (rule), -0.13."
+  },
+  {
+   "d": "2026-12-26T12:00",
+   "msg": "BTC 4h: closed at 49297.63 (time-stop), +0.03."
+  },
+  {
+   "d": "2026-12-26T12:00",
+   "msg": "CBRS 1h: closed at 129.79 (time-stop), -0.29."
+  },
+  {
+   "d": "2026-12-26T06:00",
+   "msg": "GBPUSD 1h: sold short 18.4354 at 1.28 at 3x (margin 7.84), stop 1.29, first take-profit 1.27 (20/50 average cross down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-25T12:00",
+   "msg": "CBRS 1h: sold short 1.1982 at 129.56 at 10x (margin 15.52), stop 131.69, first take-profit 127.81 (20/50 average cross down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-24T16:00",
+   "msg": "BTC 4h: sold short 0.0005 at 49356.01 at 3x (margin 7.79), stop 52168.33, first take-profit 46573.31 (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T16:00",
+   "msg": "BNB 4h: sold short 0.0502 at 466.23 at 3x (margin 7.80), stop 488.30, first take-profit 444.90 (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Now watching 25 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), STRK 1h (Upper Bollinger band fade (short)), NBIS 1h (20/50 average cross down (short), strong trend only), ZRO 1h (20/50 average cross down (short)), MINIMAX 1h (20-bar breakdown (short), strong trend only), ZEC 1h (Upper Bollinger band fade (short)), CBRS 1h (Supertrend turns down (short), strong trend only), MU 1h (Supertrend turns down (short)), MRNA 1h (Upper Bollinger band fade (short)), SKHY 1h (Supertrend turns down (short)), FARTCOIN 1h (Supertrend turns down (short)), LITE 1h (20/50 average cross down (short), strong trend only), MON 1h (Upper Bollinger band fade (short)), AMD 1h (20/50 average cross down (short), strong trend only), GRAM 1h (20-bar breakdown (short)), ETH 1h (20/50 average cross down (short)), SAMSUNGUSD 1h (20/50 average cross down (short), strong trend only), US100 1h (Supertrend turns down (short)), GRASS 1h (Upper Bollinger band fade (short)), BTC 4h (Upper Bollinger band fade (short)), GOOGL 4h (Upper Bollinger band fade (short)), BNB 4h (Upper Bollinger band fade (short)), XAG 4h (Upper Bollinger band fade (short)), HYPE 4h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: 20/50 average cross down (short), strong trend only on GBPUSD 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T12:51",
+   "msg": "Probe started: 20/50 average cross down (short), strong trend only on FOLKS 1h (not proven yet, so half the usual risk)."
+  },
+  {
+   "d": "2026-12-24T11:17",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), IREN 15m (20/50 average cross down (short), strong trend only), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), AERO 1h (Supertrend turns down (short)), COIN 4h (Upper Bollinger band fade (short)), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), LDO 4h (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), ADA 4h (Supertrend turns down (short)), CBRS 1h (Supertrend turns down (short)), STRK 15m (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), TRUMP 4h (MACD momentum cross down (short))."
+  },
+  {
+   "d": "2026-12-24T04:00",
+   "msg": "ADA 4h: closed at 0.13 (rule), -1.24."
+  },
+  {
+   "d": "2026-12-23T23:30",
+   "msg": "IREN 15m: closed at 12.74 (time-stop), -2.22."
+  },
+  {
+   "d": "2026-12-23T21:00",
+   "msg": "IREN 15m: sold 8.4552 (part) at 12.78 (sl1), -1.46."
+  },
+  {
+   "d": "2026-12-23T21:00",
+   "msg": "IREN 15m: sold short 25.3683 at 12.61 at 10x (margin 31.99), stop 12.92, first take-profit 12.31 (Upper Bollinger band fade (short), no strong trend)."
+  },
+  {
+   "d": "2026-12-23T19:15",
+   "msg": "IREN 15m: closed at 12.44 (time-stop), -3.03."
+  },
+  {
+   "d": "2026-12-23T18:21",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short)), SKHY 1h (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-23T17:51",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short)), SKHY 1h (Supertrend turns down (short)), EIGEN 30m (Upper Bollinger band fade (short), no strong trend)."
+  },
+  {
+   "d": "2026-12-23T16:45",
+   "msg": "IREN 15m: sold short 26.5953 at 12.33 at 10x (margin 32.79), stop 12.66, first take-profit 12.02 (20/50 average cross down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-23T13:00",
+   "msg": "TAO 1h: closed at 164.15 (time-stop), -0.29."
+  },
+  {
+   "d": "2026-12-23T13:00",
+   "msg": "GRAM 1h: closed at 0.73 (time-stop), -1.81."
+  },
+  {
+   "d": "2026-12-23T13:45",
+   "msg": "IREN 15m: closed at 12.32 (rule), +1.64."
+  },
+  {
+   "d": "2026-12-23T12:00",
+   "msg": "GRAM 1h: sold 74.2788 (part) at 0.73 (sl1), -1.27."
+  },
+  {
+   "d": "2026-12-23T12:00",
+   "msg": "IREN 15m: sold short 13.0014 at 12.44 at 10x (margin 16.18), stop 12.62, first take-profit 12.29 (Upper Bollinger band fade (short), no strong trend)."
+  },
+  {
+   "d": "2026-12-23T10:00",
+   "msg": "TAO 1h: sold 0.0524 (part) at 165.27 (sl2), -0.35."
+  },
+  {
+   "d": "2026-12-23T10:30",
+   "msg": "IREN 15m: closed at 12.45 (time-stop), -0.69."
+  },
+  {
+   "d": "2026-12-23T07:00",
+   "msg": "TAO 1h: sold 0.0524 (part) at 163.19 (sl1), -0.24."
+  },
+  {
+   "d": "2026-12-23T08:00",
+   "msg": "IREN 15m: sold short 13.1153 at 12.40 at 10x (margin 16.26), stop 12.57, first take-profit 12.26 (Upper Bollinger band fade (short), no strong trend)."
+  },
+  {
+   "d": "2026-12-23T07:45",
+   "msg": "IREN 15m: closed at 12.42 (time-stop), -1.47."
+  },
+  {
+   "d": "2026-12-23T07:30",
+   "msg": "NEAR 30m: closed at 2.15 (time-stop), -0.57."
+  },
+  {
+   "d": "2026-12-23T07:51",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short)), SKHY 1h (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-23T07:15",
+   "msg": "IREN 15m: sold 4.5765 (part) at 12.37 (sl1), -0.53."
+  },
+  {
+   "d": "2026-12-23T07:21",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), TRUMP 4h (MACD momentum cross down (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short))."
+  },
+  {
+   "d": "2026-12-23T04:00",
+   "msg": "ADA 4h: sold short 563.0105 at 0.13 at 4.2x (margin 16.82), stop 0.14, first take-profit 0.11 (Bounce to the 20-bar average (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-23T05:15",
+   "msg": "IREN 15m: sold short 13.7309 at 12.26 at 10x (margin 16.83), stop 12.46, first take-profit 12.08 (20/50 average cross down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-23T03:00",
+   "msg": "TAO 1h: sold short 0.1572 at 158.56 at 3x (margin 8.31), stop 167.09, first take-profit 150.51 (20-bar breakdown (short))."
+  },
+  {
+   "d": "2026-12-23T03:00",
+   "msg": "GRAM 1h: sold short 222.8588 at 0.71 at 9.5x (margin 16.77), stop 0.75, first take-profit 0.69 (Supertrend turns down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-23T02:30",
+   "msg": "NEAR 30m: sold short 67.1060 at 2.14 at 8.5x (margin 16.93), stop 2.25, first take-profit 2.05 (Supertrend turns down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-23T01:51",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short)), UNI 5m (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-23T01:36",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), MON 1h (Upper Bollinger band fade (short)), UNI 5m (Supertrend turns down (short)), SKHY 1h (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-23T00:00",
+   "msg": "SYRUP 4h: closed at 0.07 (rule), -1.16."
+  },
+  {
+   "d": "2026-12-22T20:00",
+   "msg": "SYRUP 4h: sold 151.4884 (part) at 0.07 (sl1), -0.55."
+  },
+  {
+   "d": "2026-12-22T21:30",
+   "msg": "NVDA 30m: closed at 135.80 (time-stop), -2.30."
+  },
+  {
+   "d": "2026-12-22T21:21",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short)), UNI 5m (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-22T20:00",
+   "msg": "NEAR 30m: closed at 2.12 (sl2), -7.78."
+  },
+  {
+   "d": "2026-12-22T20:36",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), MON 1h (Upper Bollinger band fade (short)), UNI 5m (Supertrend turns down (short)), SKHY 1h (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-22T19:30",
+   "msg": "NEAR 30m: sold 73.1445 (part) at 2.11 (sl1), -2.67."
+  },
+  {
+   "d": "2026-12-22T18:00",
+   "msg": "DRV 1h: closed at 0.31 (time-stop), -0.37."
+  },
+  {
+   "d": "2026-12-22T16:30",
+   "msg": "NEAR 30m: sold short 219.4555 at 2.07 at 12.4x (margin 36.66), stop 2.14, first take-profit 2.01 (Supertrend turns down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-22T16:00",
+   "msg": "NVDA 30m: sold short 5.1669 at 135.35 at 19x (margin 36.81), stop 138.26, first take-profit 132.57 (Bounce to the 20-bar average (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-22T11:30",
+   "msg": "BTC 15m: closed at 45540.78 (rule), +0.92."
+  },
+  {
+   "d": "2026-12-22T10:30",
+   "msg": "ETH 30m: closed at 1474.84 (time-stop), -1.43."
+  },
+  {
+   "d": "2026-12-22T10:15",
+   "msg": "UNI 5m: short sale skipped, already 2 short positions in \"Lighter crypto\" (they tend to move together)."
+  },
+  {
+   "d": "2026-12-22T09:30",
+   "msg": "BTC 15m: sold short 0.0159 at 45598.37 at 20x (margin 36.36), stop 46243.67, first take-profit 44980.43 (20/50 average cross down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-22T08:00",
+   "msg": "DRV 1h: sold short 299.7672 at 0.31 at 5x (margin 18.48), stop 0.32, first take-profit 0.30 (Supertrend turns down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-22T08:00",
+   "msg": "COIN 4h: closed at 96.03 (rule), +3.00."
+  },
+  {
+   "d": "2026-12-22T05:30",
+   "msg": "ETH 30m: sold short 0.2357 at 1468.77 at 19x (margin 18.22), stop 1496.57, first take-profit 1441.85 (Bounce to the 20-bar average (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-22T04:00",
+   "msg": "COIN 4h: sold short 1.2167 at 98.49 at 6.6x (margin 18.16), stop 104.57, first take-profit 92.72 (Upper Bollinger band fade (short), no strong trend)."
+  },
+  {
+   "d": "2026-12-22T02:30",
+   "msg": "ETH 30m: closed at 1496.14 (rule), -4.85."
+  },
+  {
+   "d": "2026-12-22T02:00",
+   "msg": "ETH 30m: sold 0.1620 (part) at 1493.90 (sl1), -2.06."
+  },
+  {
+   "d": "2026-12-21T23:30",
+   "msg": "ETH 30m: sold short 0.4860 at 1481.17 at 19x (margin 37.89), stop 1505.30, first take-profit 1457.92 (Bounce to the 20-bar average (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-21T21:00",
+   "msg": "ENA 30m: closed at 0.12 (rule), -4.61."
+  },
+  {
+   "d": "2026-12-21T20:30",
+   "msg": "INTC 30m: closed at 58.76 (sl1), -3.83."
+  },
+  {
+   "d": "2026-12-21T20:30",
+   "msg": "ENA 30m: sold short 3311.7633 at 0.12 at 10x (margin 39.71), stop 0.12, first take-profit 0.12 (MACD momentum cross down (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-21T19:30",
+   "msg": "INTC 30m: sold short 6.8134 at 58.20 at 10x (margin 39.65), stop 59.18, first take-profit 57.31 (Bounce to the 20-bar average (short), strong trend only)."
+  },
+  {
+   "d": "2026-12-21T18:46",
+   "msg": "Interest: $2.50 (1% of the $250.00 still owed) paid to the bank."
+  },
+  {
+   "d": "2026-12-21T18:51",
+   "msg": "Now watching 20 charts: SOXL 1h (Supertrend turns down (short)), DRV 1h (20/50 average cross down (short)), ENA 30m (20/50 average cross down (short)), NVDA 30m (20/50 average cross down (short)), BTC 15m (Bounce to the 20-bar average (short)), NEAR 30m (20/50 average cross down (short)), SPX 4h (Upper Bollinger band fade (short)), GRAM 1h (20/50 average cross down (short)), COIN 4h (Upper Bollinger band fade (short)), IREN 15m (Upper Bollinger band fade (short), no strong trend), ZHIPU 4h (MACD momentum cross down (short)), INTC 30m (Bounce to the 20-bar average (short)), CRCL 4h (Upper Bollinger band fade (short)), STRK 15m (Supertrend turns down (short)), ADA 4h (Supertrend turns down (short)), ETH 30m (Bounce to the 20-bar average (short)), OP 4h (Upper Bollinger band fade (short), no strong trend), BERA 4h (Supertrend turns down (short)), MON 1h (Upper Bollinger band fade (short)), UNI 5m (Supertrend turns down (short))."
+  },
+  {
+   "d": "2026-12-21T11:55",
+   "msg": "ZRO 30m: fast exit at the 5-minute open, taking the profit before the drop."
+  },
+  {
+   "d": "2026-12-21T11:55",
+   "msg": "ZRO 30m: closed at 0.66 (fast-exit), +4.49."
+  },
+  {
+   "d": "2026-12-21T11:30",
+   "msg": "ZRO 30m: stop moved to 0.68 (protecting the profit)."
+  },
+  {
+   "d": "2026-12-21T11:50",
+   "msg": "ZRO 30m: the 5-minute chart turned (close 0.66 crossed its 20-bar average) with the trade 1R or more in profit; it closes at the next 5-minute open."
+  },
+  {
+   "d": "2026-12-21T11:00",
+   "msg": "ZRO 30m: stop moved to 0.68 (protecting the profit)."
+  },
+  {
+   "d": "2026-12-21T10:30",
+   "msg": "ZRO 30m: stop moved to 0.69 (protecting the profit)."
+  },
+  {
+   "d": "2026-12-21T10:00",
+   "msg": "ZRO 30m: stop moved to 0.69 (protecting the profit)."
+  },
+  {
+   "d": "2026-12-21T09:30",
+   "msg": "ZRO 30m: stop moved to 0.69 (protecting the profit)."
+  },
+  {
+   "d": "2026-12-21T09:00",
+   "msg": "ZRO 30m: stop moved to 0.69 (protecting the profit)."
+  },
+  {
+   "d": "2026-12-21T07:30",
+   "msg": "ZRO 30m: stop moved to 0.69 (protecting the profit)."
+  },
+  {
+   "d": "2026-12-21T07:30",
+   "msg": "ZRO 30m: sold 93.8798 (part) at 0.67 (tp1), +1.43."
+  },
+  {
+   "d": "2026-12-21T05:00",
+   "msg": "ZRO 30m: sold short 281.6675 at 0.69 at 5x (margin 38.73), stop 0.70, first take-profit 0.67 (Bounce to the 20-bar average (short), strong trend only)."
+  }
+ ]
+}
