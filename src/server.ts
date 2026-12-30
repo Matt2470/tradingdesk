@@ -1,3 +1,4 @@
+import { FAN_VIEW, fanCards, fanDetail, pastOf } from "./desk/fanatics";
 import { readdirSync } from "node:fs";
 // Local dashboard server. Listens on 127.0.0.1 only: nothing here is reachable from the network.
 import { join, normalize } from "node:path";
@@ -65,6 +66,11 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
     const orders = Object.entries(readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {})).filter(([k, x]) => x.answer === "yes" && /^(payout|close|fire|unfire|rehire)-/.test(k)).map(([k, x]) => ({ key: k, at: x.at }));
     return { ...o, approvals: [...list].sort((x, y) => (x.at < y.at ? 1 : -1)), orders, checking: checkingSince() }; },
   "/api/twins": () => readJson(TWINS(), null),
+  // The Chart Fanatics guild: the ranking (?n=12 adds that player's trades, log and curves). The cards are config/fanatics.json.
+  "/api/fanatics": u => { const v = readJson<{ players: { n: number; open: { symbol: string; side: string; qty: number; entry: number; now: number; pnl: number }[] }[] } | null>(FAN_VIEW(), null); const n = Number(u.searchParams.get("n")) || null;
+    if (!v) return { players: null, why: settings().competition.fanatics ? "The guild opens at the next check, in a few minutes." : "The guild is switched off in config/settings.json (competition.fanatics)." };
+    const cards = new Map(fanCards().map(c => [c.n, c])); const players = v.players.filter(p => cards.has(p.n)).map(p => { const c = cards.get(p.n)!; return { ...p, ...c, past: pastOf(c.test) }; });
+    return { ...v, players, ...(n ? { detail: fanDetail(n) } : {}) }; },
   // Every player's open trades in one small list (owner, 2026-12-02: "a list with all the active trades of the players"),
   // read from the players' screen files the check writes, so it costs nothing to ask every 30 seconds.
   "/api/positions": () => {

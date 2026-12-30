@@ -181,6 +181,14 @@ export function loadCached(symbol: string, tf: Timeframe = "1d", cls: AssetClass
   const older = (y?.bars ?? []).filter(b => barStartMs(b.d) < from);
   return { symbol, source: `${older.length ? "yahoo until " + L[0].d.slice(0, 10) + ", then " : ""}lighter ${tf}`, fetchedAt: y?.fetchedAt ?? new Date().toISOString(), meta: { gmtoffset: 0, regularEnd: null, price: L.at(-1)!.c, currency: "USD" }, bars: [...older, ...L], clock: "utc" };
 }
+/** Bars for the Chart Fanatics guild: daily bars from the exchange (real opens and volumes, five years), and around-the-clock
+ *  intraday bars from Binance (crypto) or Lighter (everything else), the prices these players could trade. */
+export function loadGuildBars(symbol: string, tf: Timeframe, cls: AssetClass): Cached | null {
+  if (tf === "1d") return loadYahoo(symbol, "1d", cls);
+  if (cls === "crypto") { const b = loadBinance(symbol, tf); if (b) return b; }
+  const res: LighterRes = tf === "15m" || tf === "30m" ? "15m" : "1h"; const c = readJson<LighterCache | null>(lighterPath(symbol, res), null); if (!c || c.bars.length < LIGHTER_ONLY_MIN_BARS) return null;
+  return { ...c, source: `lighter ${tf}`, bars: tf === "30m" ? aggregateUtc(c.bars, 30) : tf === "4h" ? aggregateUtc(c.bars, 240) : c.bars, clock: "utc" };
+}
 function loadYahoo(symbol: string, tf: Timeframe, cls: AssetClass): Cached | null {
   if (tf === "4h") { const h = loadYahoo(symbol, "1h", cls); return h ? { ...h, source: h.source + " (4h built from 1h)", bars: aggregate4h(h.bars, cls, h.meta.gmtoffset) } : null; }
   const c = readJson<Cached | null>(cachePath(symbol, tf), null);
@@ -232,7 +240,7 @@ async function fetchIntraday(s: Sym, tf: "15m" | "30m" | "1h"): Promise<FetchSta
  * Stocks and gold are not downloaded again while their market is closed if the last download was also made while it was closed.
  * Benchmarks (class "index") get daily bars only.
  */
-export async function refreshPrices(list: Sym[], force = false, now = Date.now(), extras: Sym[] = [], scalp: Sym[] = [], scalpTfs: ("1m" | "5m")[] = [], opt: { slowMarket?: boolean } = {}): Promise<FetchStatus[]> {
+export async function refreshPrices(list: Sym[], force = false, now = Date.now(), extras: Sym[] = [], scalp: Sym[] = [], scalpTfs: ("1m" | "5m")[] = [], opt: { slowMarket?: boolean; /** Lighter-only markets that also need 15-minute candles (the Chart Fanatics guild). */ fifteen?: Sym[]; /** Series that only need daily bars (the VIX). */ dailyOnly?: Sym[] } = {}): Promise<FetchStatus[]> {
   const out: FetchStatus[] = []; const tfs = settings().timeframes.filter(t => t !== "4h") as ("15m" | "30m" | "1h" | "1d")[];
   const useBinance = settings().binance15m !== false;
   // Crypto from Binance first (its own, much larger request limit), 6 coins at a time: every intraday timeframe of the
@@ -250,6 +258,9 @@ export async function refreshPrices(list: Sym[], force = false, now = Date.now()
   const snap = extras.length || scalp.length ? readJson<LighterSnapshot | null>(lighterFile(), null) : null;
   for (const res of scalpTfs) for (const s of scalp) { if (s.class === "crypto" && onBinance(s.symbol)) continue; const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, res, m.marketId, now, budget, force, slow(s) ? 3600e3 : 0)); }
   for (const s of extras) { if (s.class === "crypto" && onBinance(s.symbol)) continue; const m = snap?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, "1h", m.marketId, now, budget, force, slow(s) ? 3600e3 : 0)); }
+  const snap15 = opt.fifteen?.length ? readJson<LighterSnapshot | null>(lighterFile(), null) : null;
+  for (const s of opt.fifteen ?? []) { const m = snap15?.markets[s.symbol]; if (m && Number.isFinite(m.marketId)) out.push(await fetchLighter(s, "15m", m.marketId, now, budget, force)); }
+  for (const s of opt.dailyOnly ?? []) { const old = readJson<Cached | null>(cachePath(s.symbol), null); const quiet = old && !maybeOpen(s.class, now) && !maybeOpen(s.class, Date.parse(old.fetchedAt)); if (!force && old && (now - Date.parse(old.fetchedAt) < 30 * 60000 || quiet)) continue; out.push(await fetchDaily(s)); }
   const ordered = [...list.filter(s => s.class === "crypto"), ...list.filter(s => s.class !== "crypto")];
   for (const tf of tfs) for (const s of ordered) {
     if (tf !== "1d" && s.class === "index") continue;

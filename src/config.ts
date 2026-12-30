@@ -134,6 +134,9 @@ export interface Competition {
   approvals: { hire: boolean; realMoney: boolean };
   bots: CompetitionBot[];
   /** Bots copied from public sources, on trial with their own loan. */ guests?: GuestBot[];
+  /** The Chart Fanatics guild (src/desk/fanatics.ts): one trial player per video, on its own pretend money, beside the desk. */
+  fanatics?: { /** Starting account of each player. */ grant: number; /** Risk per trade at the stop, % of the account. */ riskPct: number; /** Largest single trade and largest total, in accounts. */ maxX: number; grossX: number;
+    /** A trade is skipped when its stop is nearer than this many round-trip costs. */ costGate: number; /** A player leaves when its account falls to this share of the grant. */ stopAt: number; /** Trades before a verdict. */ minTrades: number } | null;
 }
 /** The owner's ceilings (2026-12-01): never more than 20 players working and 30 people in the guild. */
 export const MAX_PLAYERS_CEILING = 20, MAX_GUILD_CEILING = 30;
@@ -214,6 +217,8 @@ export function settings(): Settings {
   const co = c.core; if (co && !(co.sleeves.length && co.sleeves.every(q => q.name && q.ids.length && ["1h", "4h", "1d"].includes(q.tf) && ["ladder", "single"].includes(q.exits) && q.riskPct > 0 && q.riskPct <= 3 && q.maxCostBps > 0) && co.grossX > 0 && co.grossX <= 5 && co.maxGene >= 1 && co.maxGene <= 2 && co.days >= 14 && co.minPF >= 0.5 && co.weakScale > 0 && co.weakScale <= 1 && co.labCharts >= 0 && co.labScale > 0 && co.labScale <= 1 && co.labMaxCostBps > 0 && Number.isFinite(Date.parse(co.from + ":00Z")))) throw new Error("config/settings.json: competition.core needs sleeves (name, ids, tf 1h, 4h or 1d, exits ladder or single, riskPct up to 3, maxCostBps), grossX up to 5, maxGene 1-2, days of at least 14, minPF, weakScale and labScale up to 1, labCharts, labMaxCostBps and from (YYYY-MM-DDTHH:MM, UTC)");
   const gs = c.guests ?? []; if (gs.some(g => !(/^[a-z0-9-]{2,30}$/.test(g.id ?? "") && g.name && g.kind === "cross-basket" && g.sym && ["market", "crypto"].includes(g.view) && g.from?.who && /^https:\/\//.test(g.from?.url ?? "") && Array.isArray(g.tests))) || new Set(gs.map(g => g.id)).size !== gs.length)
     throw new Error("config/settings.json: competition.guests needs, for each, its own id (a-z, 0-9, -), name, kind \"cross-basket\", sym, view, from (who, channel, title, url with https, date) and tests");
+  const fa = c.fanatics; if (fa && !(fa.grant >= 50 && fa.riskPct > 0 && fa.riskPct <= 5 && fa.maxX > 0 && fa.grossX >= fa.maxX && fa.grossX <= PAPER_LEVERAGE_CEILING && fa.costGate >= 0 && fa.costGate <= 20 && fa.stopAt > 0 && fa.stopAt < 1 && fa.minTrades >= 10))
+    throw new Error(`config/settings.json: competition.fanatics needs grant >= 50, riskPct up to 5, 0 < maxX <= grossX <= ${PAPER_LEVERAGE_CEILING}, costGate 0-20, stopAt between 0 and 1 and minTrades of at least 10`);
   if (!(c.maxSlipAtr >= 0 && c.maxSlipAtr <= 10)) throw new Error("config/settings.json: competition.maxSlipAtr must be 0-10 (0 = off)");
   if (!(Number.isInteger(c.maxPlayers) && c.maxPlayers >= c.bots.length && c.maxPlayers <= MAX_PLAYERS_CEILING)) throw new Error(`config/settings.json: competition.maxPlayers must be ${c.bots.length}-${MAX_PLAYERS_CEILING}`);
   if (!(Number.isInteger(c.maxGuild) && c.maxGuild >= 9 && c.maxGuild <= MAX_GUILD_CEILING)) throw new Error(`config/settings.json: competition.maxGuild must be 9-${MAX_GUILD_CEILING}`);

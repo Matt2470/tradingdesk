@@ -31,3 +31,4 @@ Back to [[00 TradingDesk - Home]]
 | 2026-12-25 | Profiles show the money in each trade: the whole position, the player's own part and the leverage; closed trades show their position too. |
 | 2026-12-30 | A bug in the tests and the bots is fixed: a bar that touched several stops counted only the first part. New base system for every player: the 4-hour fade and the one-month trend, small trades sized by risk. Own ideas are now a small lab. New panels: Day by day, The base system. |
 | 2026-12-30 | First guest on trial: Ayago Bot, built from Ignacio Ayago's YouTube video, playing on SOL with its own $250 loan (see [[44 Ayago Bot 2026-12-30]]). Stopped players no longer hold one of the 20 places. |
+| 2026-12-30 (Chart Fanatics) | A second guild opens: one trial player for each of the 59 videos of the Chart Fanatics channel, tagged with its video, on its own pretend money beside the desk (see [[45 Chart Fanatics guild 2026-12-30]]). The 18 players stay. |

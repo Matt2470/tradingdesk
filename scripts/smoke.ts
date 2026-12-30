@@ -76,6 +76,9 @@ try {
   ok(comp.bots.every((b: any) => Number.isFinite(b.fame) && b.eras?.length === 4 && b.eras.every((e: any) => e.medallions.length === 8) && b.eras[0].unlocked) && Array.isArray(comp.deeds), "every participant has era stars, fame and deeds");
   const hire = (b: unknown) => fetch(base + "/api/hire", { method: "POST", body: JSON.stringify(b) }).then(r => r.json());
   ok((await hire({ key: "nope", yes: true })).error && (await hire({ key: "hire-devil-crypto-bull-1-1", yes: true })).answer === "yes" && (await hire({ key: "hire-devil-crypto-bull-1-1", yes: false })).answer === "no", "hiring a devil: the owner's order is kept and can be taken back");
+  const cf = await (await fetch(base + "/api/fanatics")).json(), cf12 = await (await fetch(base + "/api/fanatics?n=12")).json();
+  ok(cf.players?.length === 59 && cf.totals.purse === 14750 && cf.players.every((p: any) => p.equity === 250 && p.id && p.title && p.guest && p.about && ["both", "one", "none", "few"].includes(p.past) && p.verdict === "early") && cf12.detail && Array.isArray(cf12.detail.trades) && cf12.detail.markets.includes("NVDA"), "the Chart Fanatics guild opens with 59 tagged players on 250 USD each");
+  ok((await fetch(base + "/fanatics.js").then(r => r.text())).includes("fanaticsScreen"), "the guild's screen is served");
   const gd = await (await fetch(base + "/api/guild")).json();
   ok(gd && gd.bank && gd.grant === 250 && Array.isArray(gd.ordered) && Array.isArray(gd.hired), "the Players Guild answers (candidates, bank, orders, hires)");
   ok(gd.guild?.candidates.length > 0 && gd.guild.candidates.every((c: any) => (c.parents || c.invented ? c.style?.length > 0 : c.style?.[0] === "style-risk-bold") && c.gen === gd.guild.gen) && gd.guild.fresh === "2026-12-24 taught by the record", "a fresh, bold guild (settings guildBold and guildFresh): every candidate is new and born bold, or brings its parents' genes or invented ones");

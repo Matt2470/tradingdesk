@@ -23,7 +23,7 @@ import { runBacktest } from "./core/backtest";
 import { barsPerYear } from "./core/rank";
 import { DEFAULT_EXITS, type ExitPlan } from "./core/exits";
 import { refreshLighter, aggregateUtc } from "./data/lighter";
-import { lighterIds, lighterCryptoExtras, lighterOtherExtras, loadLighterOnly, barEndMs, lighterScalpable, loadScalp, loadBinanceOnly, normKey } from "./data/prices";
+import { lighterIds, lighterCryptoExtras, lighterOtherExtras, loadLighterOnly, barEndMs, lighterScalpable, loadScalp, loadBinanceOnly, normKey, loadGuildBars, liquidOnLighter } from "./data/prices";
 import { twinStrategy, twinId, unitHash } from "./bot/bot";
 import { syncPull, syncPush } from "./data/sync";
 import { newDesk, deskCheck, playerCheck, correlation, correlationBlock, tierBps, type DeskState } from "./bot/desk";
@@ -37,6 +37,7 @@ import { writeBoard } from "./desk/board";
 import { TAPE, extendTape, insideHours, tapeOpts, type Tape } from "./desk/tape";
 import { BOOKS, keepBooks, COMPETITION, DESK, FiredRecord, GENOMES, GUILD, LEAGUE, MEMORY, ROSTER, RUNS, STATUS, TWINS, View, activeHires, bankOf, botFiles, builderStyle, competitors, deskFull, evalFile, evilBot, files, firedNotes, goodName, goodRecord, nextMondayMadrid, participants, readRoster, rulesOf } from "./desk/roster";
 import { leagueDuties, rewardDuties, writeCompetition } from "./desk/scoreboard";
+import { stepFanatics, fanCharts, withVix, FAN_STATE, FAN_VIEW, type FanEnv } from "./desk/fanatics";
 import { Hours, botView, explainTrade, madridDay, wholeTrades } from "./desk/views";
 // The parts split out by the audit (2026-12-01) stay importable from here, so nothing else had to change.
 export * from "./desk/roster";
@@ -47,7 +48,7 @@ export * from "./desk/tape";
 /** Files the GitHub run publishes on its data branch, by path on that branch -> local path. */
 export function publishedFiles(st: Settings = settings()): [string, string][] {
   return [...competitors(st).flatMap(b => [[`bot/state-${b.id}.json`, botFiles(b.id).state], [`derived/bot-${b.id}.json`, botFiles(b.id).view], [`derived/shortlist-${b.id}.json`, botFiles(b.id).shortlist]] as [string, string][]),
-    ["derived/competition.json", COMPETITION()], ["bot/roster.json", ROSTER()], ["bot/league.json", LEAGUE()], ["bot/runs.json", RUNS()], ["bot/desk.json", DESK()], ["bot/approvals.json", APPROVALS()], ["bot/guild.json", GUILD()], ["bot/genes.json", GENOMES()], ["bot/memory.json", MEMORY()], ["bot/books.json", BOOKS()], ...activeHires().map(h => [`bot/tape-${h.id}.json`, TAPE(h.id)] as [string, string])];
+    ["derived/competition.json", COMPETITION()], ["bot/roster.json", ROSTER()], ["bot/league.json", LEAGUE()], ["bot/runs.json", RUNS()], ["bot/desk.json", DESK()], ["bot/approvals.json", APPROVALS()], ["bot/guild.json", GUILD()], ["bot/genes.json", GENOMES()], ["bot/memory.json", MEMORY()], ["bot/books.json", BOOKS()], ...(st.competition.fanatics ? [["bot/state-fanatics.json", FAN_STATE()], ["derived/fanatics.json", FAN_VIEW()]] as [string, string][] : []), ...activeHires().map(h => [`bot/tape-${h.id}.json`, TAPE(h.id)] as [string, string])];
 }
 export function logRun(by: string, tookMs: number, symbols: number, failed: number, phases?: Record<string, number>) {
   const runs = readJson<{ at: string; by: string; tookMs: number; symbols: number; failed: number; phases?: Record<string, number> }[]>(RUNS(), []);
@@ -198,6 +199,10 @@ export function resumeBot(id: string): boolean {
   return true;
 }
 
+/** What the Chart Fanatics guild needs that nobody else downloads: 15-minute candles of Lighter-only markets (indexes, oil,
+ *  the euro) and the VIX's daily close. */
+const VIX: Sym = { symbol: "VIX", yahoo: "^VIX", class: "index", group: "Benchmarks", traded: false };
+function fanDownloads(uni: Sym[]): { fifteen: Sym[]; dailyOnly: Sym[] } { const known = new Set(uni.map(s => s.symbol)); const extra = new Map(lighterOtherExtras(uni).map(s => [s.symbol, s])); const need = [...new Set(fanCharts().filter(c => c.tf === "15m" || c.tf === "30m").map(c => c.sym))]; return { fifteen: need.filter(s => !known.has(s) && extra.has(s)).map(s => extra.get(s)!), dailyOnly: [VIX] }; }
 async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number }): Promise<RefreshResult> {
   const t0 = Date.now(); const clock = phaseClock(); const st = settings(); const uni = universe(); const now = opts.now ?? Date.now(); const at = new Date(now).toISOString(); const tfs = timeframes(st);
   // Lighter's market list first (public data only): it says which stocks and gold get Lighter's around-the-clock candles.
@@ -208,7 +213,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     : await refreshPrices(uni, opts.force, now, [...((st.competition.allMarkets !== false || competitors(st).some(b => b.lighterCrypto)) ? lighterCryptoExtras(uni) : []), ...((st.competition.allMarkets !== false || competitors(st).some(b => b.allLighter)) ? lighterOtherExtras(uni) : [])],
       // Every crypto the bots may scalp, Lighter-only coins included (Binance serves their 1m and 5m since 2026-12-01).
       [...lighterScalpable(uni.filter(x => x.traded)), ...((st.competition.allMarkets !== false || competitors(st).some(b => b.lighterCrypto)) ? lighterCryptoExtras(uni) : [])], st.competition.scalpTimeframes,
-      { slowMarket: !participants(st).some(b => b.view === "market") });
+      { slowMarket: !participants(st).some(b => b.view === "market"), ...(st.competition.fanatics ? fanDownloads(uni) : {}) });
   // Remote mode: the bots live on GitHub. Bring their latest state here; this PC only shows it (and evaluates charts for the screens).
   // Shared mode (settings.remote): take the newest bot state from GitHub's bot-data branch (commit = lease). If that works
   // and remote.trade is not false, this PC trades the bots too and pushes the result back with the lease (src/data/sync.ts).
@@ -865,6 +870,19 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
     if (answersUsed) writeJson(ANSWERS(), answers);
   }
   clock.lap("hired twins");
+  // The Chart Fanatics guild (src/desk/fanatics.ts): 59 trial players, one per video, on their own pretend money. It reads the
+  // same prices and costs as the desk and changes nothing in it.
+  if (trading && st.competition.fanatics) {
+    const snap = readJson<LighterSnapshot | null>(lighterFile(), null)?.markets ?? {}; const views = new Map<string, MarketView | null>();
+    const cls = (sym: string) => allSyms[sym]?.class ?? (sym === "VIX" ? "index" as const : "stock" as const);
+    const view: FanEnv["view"] = (sym, tf) => { const key = `${sym}@${tf}`; if (views.has(key)) return views.get(key)!; const [main, extra] = sym.split("+"); const c = loadGuildBars(main, tf, cls(main)); let v: MarketView | null = null;
+      if (c) { let bars = tf === "1d" ? c.bars : guardWicks(c.bars); if (extra) { const x = loadGuildBars(extra, "1d", "index"); bars = x ? withVix(bars, x.bars) : []; }
+        if (bars.length) { const { complete, partial } = splitComplete(bars, c.clock === "utc" ? "crypto" : cls(main), c.meta, now, tf); v = { cls: cls(main), group: allSyms[main]?.group, tf, complete, partial, ...(c.clock ? { clock: c.clock } : {}) }; } }
+      views.set(key, v); return v; };
+    try { stepFanatics(st, now, { view, cls, cost: sym => tierBps(OI[sym], st.competition.costTiers) ?? st.costBps[cls(sym)], funding: sym => (fundingRates[sym] ?? 0) / st.competition.fundingPeriodHours, liquid: sym => liquidOnLighter(snap[sym]), live: sym => live.prices[sym]?.price, by: process.env.TD_ENGINE === "1" ? "GitHub" : "PC" }); }
+    catch (e) { console.error("Chart Fanatics guild:", (e as Error).message); } // the desk's check goes on without it
+    clock.lap("chart fanatics guild");
+  }
   writeJson(TWINS(), { at: new Date(now).toISOString(), bots: participants(st).filter(b => !b.kin || b.kin === "devil").map(b => {
     const s = readJson<BotState | null>(botFiles(b.id).state, null); const v = readJson<any>(botFiles(b.id).view, null); if (!s || !v) return null;
     const drop = (c: { equity: number }[]) => { let pk = -Infinity, w = 0; for (const p of c) { pk = Math.max(pk, p.equity); if (pk > 0) w = Math.min(w, (p.equity / pk - 1) * 100); } return +w.toFixed(2); };

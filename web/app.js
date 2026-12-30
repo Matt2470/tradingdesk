@@ -7,14 +7,16 @@ const $main = document.getElementById("main"), $tip = document.getElementById("t
 $main.innerHTML = `<div id="scene" class="pixel-scene" hidden></div><div id="screen"><p class="empty">Loading…</p></div>`;
 const $scene = document.getElementById("scene"), $screen = document.getElementById("screen");
 const SCENES = { competition: { src: "/cozy/office.html?embed=1", title: "The office: the players in the Dubai tower", link: "Open the office full size" },
-  guild: { src: "/cozy/guild.html?embed=1", title: "The guild's break room: the candidates on their lunch break; click one to jump to its card", link: "Open the break room full size" } };
-function showScene(name) { const s = OFFICE_ON ? null : SCENES[name];
+  guild: { src: "/cozy/guild.html?embed=1", title: "The guild's break room: the candidates on their lunch break; click one to jump to its card", link: "Open the break room full size" },
+  fanatics: { src: "/cozy/fanatics.html?embed=1", title: "The Chart Fanatics guild: 59 players at their desks; click one to see its page", link: "Open the hall full size" } };
+function showScene(name) { const s = OFFICE_ON ? null : SCENES[name === "fanatics" && location.hash.includes("/") ? "" : name];
   if (!s) { if (!$scene.hidden) { $scene.hidden = true; $scene.innerHTML = ""; $scene.dataset.src = ""; } return; }
   $scene.hidden = false; if ($scene.dataset.src === s.src) return; $scene.dataset.src = s.src;
-  $scene.innerHTML = `<iframe class="office-frame" src="${s.src}" title="${esc(s.title)}"></iframe><p class="small"><a href="${s.src.replace("?embed=1", "")}">${esc(s.link)}</a></p>`; }
+  $scene.innerHTML = `<iframe class="office-frame${name === "fanatics" ? " hall-frame" : ""}" src="${s.src}" title="${esc(s.title)}"></iframe><p class="small"><a href="${s.src.replace("?embed=1", "")}">${esc(s.link)}</a></p>`; }
 // A hire from inside the break room refreshes the Guild screen at once.
 addEventListener("message", e => { if (e.origin !== location.origin) return;
   if (e.data === "guild-changed" && location.hash.startsWith("#guild")) render();
+  if (e.data?.fan) { location.hash = `#fanatics/${Number(e.data.fan)}`; return; }
   // A candidate clicked in the break room: its card on the Guild screen, with its stats and the Hire button.
   if (e.data?.pick) { const el = document.getElementById(`cand-${e.data.pick}`); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } } });
 const C = { strategy: "#009490", bench: "#C2611F" }; // validated pair, see CLAUDE.md "Charts"
@@ -836,6 +838,8 @@ const screens = {
       <section class="ev-hist"><h2>How the genome grew</h2>${g.picks.length ? `<ol>${[...g.picks].reverse().map(p => { const x = T.genes.find(y => y.id === p.id); return `<li><strong>${esc(x?.name ?? p.id)}</strong> <span class="small">${esc(bar(p.at))} · ${p.by === "owner" ? "your plan" : "its own choice"}: ${esc(p.why)}</span></li>`; }).join("")}</ol>` : `<p class="empty">No genes yet: they are chosen at the next trading check.</p>`}
       <p class="small"><strong>Devil:</strong> ${esc(T.devil)} <strong>Angel:</strong> ${esc(T.angel)} Leverage never goes over 3x for anyone.</p></section></div>`;
   },
+  /** The Chart Fanatics guild (web/fanatics.js). */
+  fanatics: arg => window.fanaticsScreen(arg),
   async guild() {
     await loadBots(); const g = await api("/api/guild");
     if (!g?.guild) return `<div class="game"><h1>The Players Guild</h1><p class="empty">The first generation of candidates is trained at the next check.</p></div>`;
@@ -1121,7 +1125,7 @@ $main.addEventListener("change", e => { if (e.target.id === "pick") location.has
 function alertMsg(m) { const d = document.createElement("div"); d.className = "notice"; d.textContent = "That did not work: " + m; $main.prepend(d); }
 render();
 // Today and the bots refresh themselves every 30 seconds; screens where you type or choose are left alone.
-setInterval(() => { const name = location.hash.slice(1).split("/")[0] || "competition"; if (document.visibilityState === "visible" && (name === "today" || name === "bot" || name === "competition" || name === "accountant" || name === "twins" || name === "profile" || name === "players" || name === "guild" || name === "evolution") && !document.querySelector("#refresh:disabled") && !(document.getElementById("fails") && !document.getElementById("fails").hidden)) render(); }, 30000);
+setInterval(() => { const name = location.hash.slice(1).split("/")[0] || "competition"; if (document.visibilityState === "visible" && (name === "today" || name === "bot" || name === "competition" || name === "accountant" || name === "twins" || name === "profile" || name === "players" || name === "guild" || name === "fanatics" || name === "evolution") && !document.querySelector("#refresh:disabled") && !(document.getElementById("fails") && !document.getElementById("fails").hidden)) render(); }, 30000);
 
 // Full screen (owner, 2026-12-04: "I want all the UI fullscreen"): the app window opens full screen; this button (and F11)
 // switches it on and off. The browser only allows it after a click or key press.

@@ -6,7 +6,7 @@
 import { buildCtx, I, type Bar, type Strategy } from "./strategies";
 import { openLegs, onBar, onClose, nextTarget, type ExitPlan, type Legs } from "./exits";
 
-export interface Trade { entryDate: string; exitDate: string; entry: number; exit: number; retPct: number; bars: number; side: "long" | "short"; reason: "rule" | "stop" | "target" | "time-stop" | "weekend" | "tp1" | "tp2" | "tp3" | "sl1" | "sl2" | "sl3" | "trail"; /** Take-profits that filled before the last part closed (ladder exits). */ partials?: number }
+export interface Trade { entryDate: string; exitDate: string; entry: number; exit: number; retPct: number; bars: number; side: "long" | "short"; reason: "rule" | "stop" | "target" | "time-stop" | "weekend" | "tp1" | "tp2" | "tp3" | "sl1" | "sl2" | "sl3" | "trail"; /** Take-profits that filled before the last part closed (ladder exits). */ partials?: number; /** Distance from the entry to the first stop, in % of the price. */ riskPct?: number }
 export interface Metrics {
   trades: number; winRate: number; avgWinPct: number; avgLossPct: number; profitFactor: number; expectancyPct: number;
   totalReturnPct: number; cagrPct: number; maxDrawdownPct: number; exposurePct: number;
@@ -18,7 +18,11 @@ export interface EndState { inPosition: boolean; pendingEntry: boolean; pendingE
 export interface BacktestResult { trades: Trade[]; equity: number[]; buyHold: number[]; dates: string[]; metrics: Metrics; end: EndState; firstIndex: number }
 export interface BtOpts { costBps: number; maxLosingBars: number; /** 252 for daily stocks, 365 for daily crypto, 8760 for hourly crypto. */ barsPerYear?: number; /** How positions are closed; default "single" (one stop, the strategy's own target). */ exits?: ExitPlan;
   /** One flag per bar: true while trading is paused (the competition's weekend). A position open when a pause starts closes at that bar's open; nothing opens during it. */
-  paused?: boolean[] }
+  paused?: boolean[];
+  /** Skip a trade whose stop is nearer than this many round-trip costs (the Chart Fanatics guild uses 4: costs may take a quarter of the risk). */ minRiskCosts?: number }
+
+/** A trade whose target is nearer than this many times its risk at the open is not taken (backtester and bots). */
+export const MIN_TARGET_R = 0.2;
 
 export function maxDrawdownPct(eq: number[]): number {
   let peak = -Infinity, dd = 0;
@@ -33,7 +37,7 @@ export function runBacktest(bars: Bar[], s: Strategy, opt: BtOpts): BacktestResu
   const trades: Trade[] = []; const equity: number[] = []; const buyHold: number[] = []; const dates: string[] = [];
   let realized = 1; let pendingEntry = false; let pendingExit: Trade["reason"] | null = null; let inBars = 0;
   // banked: return already locked in by partial closes, as a fraction of the starting size. pxSum: frac-weighted exit prices.
-  let pos: { i: number; px: number; legs: Legs; held: number; eq0: number; banked: number; pxSum: number; partials: number; /** Part still to be closed. legs.left already counts every fill of the bar, so it cannot tell which fill is the last. */ open: number } | null = null; let pendingStop = NaN;
+  let pos: { i: number; px: number; legs: Legs; held: number; eq0: number; banked: number; pxSum: number; partials: number; /** Part still to be closed. legs.left already counts every fill of the bar, so it cannot tell which fill is the last. */ open: number } | null = null; let pendingStop = NaN; let pendingTarget: number | undefined;
   const dir = s.side === "short" ? -1 : 1;
   // A long buys at price*(1+cost) and sells at price*(1-cost); a short does the reverse.
   const sell = (i: number, rawPx: number, frac: number, reason: Trade["reason"]) => {
@@ -41,7 +45,7 @@ export function runBacktest(bars: Bar[], s: Strategy, opt: BtOpts): BacktestResu
     p.banked += frac * dir * (px / p.px - 1); p.pxSum += frac * px; p.open -= frac;
     if (p.open > 1e-9) { p.partials++; return; }
     realized = p.eq0 * (1 + p.banked);
-    trades.push({ entryDate: x.d[p.i], exitDate: x.d[i], entry: p.px, exit: p.pxSum, retPct: p.banked * 100, bars: p.held, reason, side: s.side, ...(p.partials ? { partials: p.partials } : {}) });
+    trades.push({ entryDate: x.d[p.i], exitDate: x.d[i], entry: p.px, exit: p.pxSum, retPct: p.banked * 100, bars: p.held, reason, side: s.side, riskPct: (p.legs.risk / p.legs.ref) * 100, ...(p.partials ? { partials: p.partials } : {}) });
     pos = null;
   };
   const closeAll = (i: number, rawPx: number, reason: Trade["reason"]) => { const f = pos!.legs.left; pos!.legs.left = 0; sell(i, rawPx, f, reason); };
@@ -53,7 +57,9 @@ export function runBacktest(bars: Bar[], s: Strategy, opt: BtOpts): BacktestResu
     if (pendingEntry && !pos) {
       const stop = isNaN(pendingStop) ? x.o[i] - dir * s.stopAtr * a[i - 1] : pendingStop; const risk = dir * (x.o[i] - stop);
       // If the open is already beyond the stop there is no trade to take.
-      if (risk > 0) pos = { i, px: x.o[i] * (1 + dir * cost), legs: openLegs(plan, dir as 1 | -1, x.o[i], stop, s.targetR), held: 0, eq0: realized, banked: 0, pxSum: 0, partials: 0, open: 1 };
+      // A target price is turned into a multiple of the risk; an open already at (or almost at) the target is no trade either.
+      const tR = pendingTarget === undefined ? s.targetR : (dir * (pendingTarget - x.o[i])) / risk;
+      if (risk > 0 && risk / x.o[i] >= 2 * cost * (opt.minRiskCosts ?? 0) && (pendingTarget === undefined || tR! > MIN_TARGET_R)) pos = { i, px: x.o[i] * (1 + dir * cost), legs: openLegs(plan, dir as 1 | -1, x.o[i], stop, tR), held: 0, eq0: realized, banked: 0, pxSum: 0, partials: 0, open: 1 };
     }
     pendingEntry = false;
     if (pos) {
@@ -64,7 +70,7 @@ export function runBacktest(bars: Bar[], s: Strategy, opt: BtOpts): BacktestResu
         if (s.exit(x, i, pos.held)) pendingExit = "rule";
         else if (opt.maxLosingBars > 0 && pos.held >= opt.maxLosingBars && pos.legs.hits === 0 && dir * (x.c[i] - pos.px) < 0) pendingExit = "time-stop";
       }
-    } else if (!halt && s.entry(x, i)) { pendingEntry = true; pendingStop = s.stopPrice ? s.stopPrice(x, i) : NaN; }
+    } else if (!halt && s.entry(x, i)) { pendingEntry = true; pendingStop = s.stopPrice ? s.stopPrice(x, i) : NaN; pendingTarget = s.targetPrice?.(x, i); }
     const p = pos as typeof pos;
     equity.push(p ? Math.max(p.eq0 * (1 + p.banked + p.legs.left * dir * (x.c[i] / p.px - 1)), 1e-9) : realized);
     buyHold.push(x.c[i] / x.c[start]);

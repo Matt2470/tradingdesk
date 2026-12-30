@@ -12,6 +12,7 @@ import { buildCtx, I, strategyById, type Bar, type Strategy } from "../core/stra
 import { barEndMs, type Timeframe } from "../data/prices";
 import type { Settings, AssetClass, TradeLeverage } from "../config";
 import { decide, settle, track, countTrade, accrue, weekendPaused, madridDay, payOut, DEFAULT_RULES, type Accountant } from "./accountant";
+import { MIN_TARGET_R } from "../core/backtest";
 import { DEFAULT_EXITS, openLegs, onBar, onClose, nextTarget, nextStop, type Legs } from "../core/exits";
 
 export interface BotPosition { side: "long" | "short"; qty: number; entry: number; entryDate: string; stop: number; target?: number | null; strategyId: string; held: number;
@@ -19,8 +20,8 @@ export interface BotPosition { side: "long" | "short"; qty: number; entry: numbe
   /** Opened by the desk's base system (BotOpts.core): it keeps the exits that were tested, whatever the player's genes say. */ core?: boolean;
   /** The 5-minute bar that signalled a fast exit (it closes at the next 5-minute open). */ fastAt?: string;
   /** Size at entry; qty shrinks as take-profits fill. */ qty0?: number; /** Profit of the parts already closed. */ realized?: number; /** Funding paid (+) or received (-) so far, and when it was last charged (ms). */ funding?: number; fundingAt?: number; /** Next price where part of it closes at a loss, and its name (SL1, SL2, SL3, rising stop). */ nextStop?: { px: number; name: string }; /** Exit engine state (stop, take-profits filled, trailing). */ legs?: Legs; /** Pyramid gene: already added to once. */ added?: boolean }
-export interface BotPending { type: "entry" | "exit"; signalDate: string; strategyId: string; stopDist?: number; stopPrice?: number; reason?: string; /** Entry signals: the signal bar's close and ATR (14), for the slippage cap. */ signalPx?: number; atr?: number }
-export interface BotTrade { symbol: string; side: "long" | "short"; strategyId: string; entryDate: string; exitDate: string; entry: number; exit: number; qty: number; pnl: number; retPct: number; reason: string; /** Funding paid over the whole trade (on its last part only); already in cash, not in pnl. */ funding?: number; /** In words: why it closed (ready-made bots write their own). */ explain?: string }
+export interface BotPending { type: "entry" | "exit"; signalDate: string; strategyId: string; stopDist?: number; stopPrice?: number; reason?: string; /** Entry signals: the signal bar's close and ATR (14), for the slippage cap. */ signalPx?: number; atr?: number; /** Take-profit price known at the signal (strategies with targetPrice). */ targetPrice?: number }
+export interface BotTrade { symbol: string; side: "long" | "short"; strategyId: string; entryDate: string; exitDate: string; entry: number; exit: number; qty: number; pnl: number; retPct: number; reason: string; /** Funding paid over the whole trade (on its last part only); already in cash, not in pnl. */ funding?: number; /** In words: why it closed (ready-made bots write their own). */ explain?: string; /** Result in multiples of what the whole trade risked at its stop (the Chart Fanatics guild). */ r?: number }
 export interface BotState {
   startedAt: string; startEquity: number; cash: number; peak?: number; halted?: { at: string; reason: string } | null;
   positions: Record<string, BotPosition>; pending: Record<string, BotPending>; last: Record<string, string>;
@@ -96,7 +97,9 @@ export interface BotOpts { costBps?: number | ((key: string) => number); now?: n
   /** The desk's base system (competition.core): on these charts and strategies the size comes from the risk to the stop, not
    *  from the leverage, all of them together stay under grossX times the account, and the tested exits are used as they are.
    *  Its trades do not count for (or wait for) the position, group and correlation limits: it is one basket on purpose. */
-  core?: { charts: Record<string, { ids: string[]; riskPct: number; exits: NonNullable<Settings["exits"]> }>; grossX: number };
+  core?: { charts: Record<string, { ids: string[]; riskPct: number; exits: NonNullable<Settings["exits"]>; /** Largest single trade, in accounts (default 1). */ maxX?: number }>; grossX: number };
+  /** Skip an entry whose stop is nearer than this many round-trip costs (the Chart Fanatics guild: 4). */ minRiskCosts?: number;
+  /** Write each trade's result in multiples of its risk. */ writeR?: boolean;
   /** The weekend pause (default on; the competition turned it off on 2026-12-01: "24/7 365 days"). */ weekendPause?: boolean;
   /** The day-end rule (default on; off for the competition since 2026-12-01). */ dayEnd?: boolean }
 type Px = (key: string) => number | undefined;
@@ -162,16 +165,19 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     if (!core && same >= st.bot.maxPerGroup) return note(d, `${label(k)}: ${word} skipped, already ${same} ${strat.side} positions in "${g}" (they tend to move together).`);
     const stop = p.stopPrice ?? open - dir * p.stopDist!; const dist = dir * (open - stop);
     if (!(dist > 0)) return note(d, `${label(k)}: ${word} skipped, the open was already beyond the stop.`);
+    if (o.minRiskCosts && dist / open < 2 * cost * o.minRiskCosts) return note(d, `${label(k)}: ${word} skipped, costs would take more than a quarter of the risk (stop ${((dist / open) * 100).toFixed(2)}% away, costs ${(2 * cost * 100).toFixed(2)}%).`);
+    const targetR = p.targetPrice === undefined ? strat.targetR : (dir * (p.targetPrice - open)) / dist;
+    if (p.targetPrice !== undefined && !(targetR! > MIN_TARGET_R)) return note(d, `${label(k)}: ${word} skipped, the open was already at the target.`);
     const eq = equityOf(s, px); const fill = open * (1 + dir * cost);
     const room = st.bot.maxLeverage * eq - exposureOf(s, px); const scale = o.riskScale?.(k) ?? 1;
     // Paper competition: margin x leverage (owner, 2026-12-03); everyone else: the risk-based size under the 3:1 cap.
     const lev = core ? st.bot.lev?.min ?? 0 : st.bot.lev ? tradeLeverage(st.bot.lev, s.playbook, k, dist / open, scale < 1) : 0;
     // The base system: the loss at the stop is riskPct of the account, never more than one account in one trade.
     const coreRoom = core ? o.core!.grossX * eq - Object.entries(s.positions).filter(([, x]) => x.core).reduce((t, [q, x]) => t + x.qty * (px(q) ?? x.entry), 0) : 0;
-    const qty = core ? Math.min((eq * core.riskPct) / 100 / dist, eq / fill, coreRoom / fill, room / fill) : lev ? Math.min(lev * eq * st.bot.lev!.marginPct / 100 * (st.bot.riskPctPerTrade / (st.bot.lev!.baseRisk ?? st.bot.riskPctPerTrade)) * scale / fill, room / fill)
+    const qty = core ? Math.min((eq * core.riskPct) / 100 / dist, ((core.maxX ?? 1) * eq) / fill, coreRoom / fill, room / fill) : lev ? Math.min(lev * eq * st.bot.lev!.marginPct / 100 * (st.bot.riskPctPerTrade / (st.bot.lev!.baseRisk ?? st.bot.riskPctPerTrade)) * scale / fill, room / fill)
       : Math.min((eq * st.bot.riskPctPerTrade * scale) / 100 / dist, (eq * st.bot.maxPositionPct) / 100 / fill, room / fill);
     if (!(eq > 0 && qty * fill >= 20)) return note(d, `${label(k)}: ${word} skipped, no room left under the ${core ? o.core!.grossX : st.bot.maxLeverage}:1 exposure limit${core ? " of the base system" : ""}.`);
-    const pl = core ? core.exits : plan; const legs = openLegs(pl, dir as 1 | -1, open, stop, strat.targetR); const target = nextTarget(legs, pl);
+    const pl = core ? core.exits : plan; const legs = openLegs(pl, dir as 1 | -1, open, stop, targetR); const target = nextTarget(legs, pl);
     s.positions[k] = { side: strat.side, qty, qty0: qty, entry: fill, entryDate: d, stop, target, strategyId: p.strategyId, held: 0, legs, nextStop: nextStop(legs, pl), ...(core ? { core: true } : {}), funding: 0, fundingAt: Date.parse(d.length === 10 ? d + "T00:00:00Z" : d.slice(0, 16) + ":00Z"), ...(lev ? { lev } : {}) };
     note(d, `${label(k)}: ${dir > 0 ? "bought" : "sold short"} ${qty.toFixed(4)} at ${fill.toFixed(2)}${lev ? ` at ${lev}x (margin ${(qty * fill / lev).toFixed(2)})` : ""}, stop ${stop.toFixed(2)}${target ? `, first take-profit ${target.toFixed(2)}` : ""} (${strat.name}).`);
   };
@@ -190,7 +196,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     s.cash += pnl; p.qty -= q; const all = p.qty <= (p.qty0 ?? q) * 1e-6; p.realized = (p.realized ?? 0) + pnl;
     if (all) { delete s.positions[k]; delete s.pending[k]; }
     if (s.accountant) countTrade(s.accountant, d, pnl, all, p.realized - (p.funding ?? 0));
-    s.trades.push({ symbol: k, side: p.side, strategyId: p.strategyId, entryDate: p.entryDate, exitDate: d, entry: p.entry, exit: fill, qty: q, pnl, retPct: dir * (fill / p.entry - 1) * 100, reason, ...(all && p.funding ? { funding: +p.funding.toFixed(4) } : {}) });
+    s.trades.push({ symbol: k, side: p.side, strategyId: p.strategyId, entryDate: p.entryDate, exitDate: d, entry: p.entry, exit: fill, qty: q, pnl, retPct: dir * (fill / p.entry - 1) * 100, reason, ...(all && p.funding ? { funding: +p.funding.toFixed(4) } : {}), ...(o.writeR && p.legs && p.legs.risk > 0 ? { r: +(pnl / (p.legs.risk * (p.qty0 ?? q))).toFixed(3) } : {}) });
     note(d, `${label(k)}: ${all ? "closed" : `sold ${q.toFixed(4)} (part)`} at ${fill.toFixed(2)} (${reason}), ${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}.`);
   };
   // An entry waiting for the next open is dropped if its strategy is no longer allowed on that chart (e.g. the weekly short list changed).
@@ -246,7 +252,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
       if (firing && firing.length === 1) note(d, `${label(k)}: ${strategyById(firing[0])!.name} signalled, but the second opinion did not agree; no trade.`);
       for (const id of agreed ? ids : []) {
         const strat = strategyById(id);
-        if (strat && i >= strat.warmup && strat.entry(x, i)) { const atr = I.atr(x, 14)[i]; s.pending[k] = { type: "entry", signalDate: d, strategyId: strat.id, stopDist: strat.stopAtr * atr, signalPx: x.c[i], ...(atr > 0 ? { atr } : {}), ...(strat.stopPrice ? { stopPrice: strat.stopPrice(x, i) } : {}) }; break; }
+        if (strat && i >= strat.warmup && strat.entry(x, i)) { const atr = I.atr(x, 14)[i]; s.pending[k] = { type: "entry", signalDate: d, strategyId: strat.id, stopDist: strat.stopAtr * atr, signalPx: x.c[i], ...(atr > 0 ? { atr } : {}), ...(strat.stopPrice ? { stopPrice: strat.stopPrice(x, i) } : {}), ...(strat.targetPrice?.(x, i) !== undefined ? { targetPrice: strat.targetPrice(x, i) } : {}) }; break; }
       }
     }
     // Fast exit on the 5-minute chart of a symbol held on a slower chart (see BotOpts.fastExit).
@@ -322,7 +328,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
   if (o.flatten && !s.fired) {
     const open = Object.keys(s.positions); const when = new Date(o.now ?? Date.now()).toISOString().slice(0, 16);
     for (const q of open) closePos(q, when, px(q) ?? s.positions[q].entry, o.flatten, market[q] ? costOf(q) : 0);
-    if (open.length || Object.keys(s.pending).length) { note(when, o.flatten === "player-stop" ? `Daily stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (I hit my daily loss limit). Trading starts again tomorrow.` : `Desk stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (the desk hit its daily loss limit). Trading starts again tomorrow.`); s.pending = {};
+    if (open.length || Object.keys(s.pending).length) { note(when, o.flatten === "guild-stop" ? `Account at half: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled.` : o.flatten === "player-stop" ? `Daily stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (I hit my daily loss limit). Trading starts again tomorrow.` : `Desk stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (the desk hit its daily loss limit). Trading starts again tomorrow.`); s.pending = {};
       const eq = equityOf(s, px); if (s.accountant) track(s.accountant, when, eq); s.equityCurve.push({ d: when, equity: +eq.toFixed(2) }); }
   }
   // Orders waiting for "the next open" fill as soon as the current (unfinished) bar exists (never during the weekend pause).

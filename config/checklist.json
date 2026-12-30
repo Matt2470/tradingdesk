@@ -202,5 +202,23 @@
     "screen": "Players",
     "title": "Ayago Bot is on the desk",
     "how": "Open Players and choose 'Ayago Bot' (guest on trial). Its page shows the video it comes from, what our tests said, and 'Skill or luck?'. It opens a basket only when its averages cross while SOL is trending, so its first trade can take a few days."
+  },
+  {
+    "id": "fanatics-guild",
+    "screen": "Chart Fanatics",
+    "title": "The Chart Fanatics guild is open",
+    "how": "Choose 'Chart Fanatics' in the menu. 59 players sit in the hall, one per video, each with 250 dollars of pretend money. The ranking below shows each one with its video, its result and its random twin."
+  },
+  {
+    "id": "fanatics-player",
+    "screen": "Chart Fanatics",
+    "title": "One player's page",
+    "how": "Click a player in the hall or its name in the ranking. Its page shows the video with a link, what it does, what we changed, what the old prices said, and its trades."
+  },
+  {
+    "id": "fanatics-watch",
+    "screen": "Chart Fanatics",
+    "title": "The ones to watch",
+    "how": "'The ones to watch' shows the four players whose rules made money in both of our old tests: Runaway, Super Stock, Stage Two and Loud Close. Verdicts appear after 30 finished trades."
   }
 ]

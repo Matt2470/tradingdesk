@@ -56,6 +56,7 @@ language. They will read the screens, not the code.
 | `bun run engine` | The headless run GitHub uses (one tick, one refresh); `--publish <dir>` copies the bots' public files. Refuses to run with `remote` set. |
 | `bun run doctor` | Check this machine: config, folders, and three live price downloads. |
 | `bun run research` | Print every strategy's pooled results over all cached daily prices. Changes nothing. |
+| `bun run fanatics` | Test the Chart Fanatics guild's rules on the saved prices, against random entries. Changes nothing. |
 | `bun test` | Unit tests. No network, no real data. |
 | `bun run smoke` | Start the real server on synthetic data in a temp folder and check every route. |
 | `bun run check:docs` | Verify this file against the project. |
@@ -78,6 +79,8 @@ see "Stop and ask".
 | `src/core/select.ts` | The weekly short list: picks 3-4 strategies per bot on older data and confirms them on newer data. | strategies, backtest |
 | `src/core/robust.ts` | Stress tests for passing strategies: luck test (bootstrap of trades) and settings test. | strategies, backtest |
 | `src/feedback.ts` | Reads `config/checklist.json`; saves the owner's answers and notes to `data/feedback.json`. | config |
+| `src/core/session.ts` | New York clock, trading days and sessions, volume profile, average price, swings and gaps, from plain bars. Pure. | strategies (types) |
+| `src/core/fanatics.ts` | The Chart Fanatics guild's 59 rules, one per video, and their markets. Pure. | strategies, session |
 | `src/core/regime.ts` | Describes a symbol's current behaviour in words. | strategies |
 | `src/core/rank.ts` | Runs all strategies on one symbol and timeframe, picks the best passing one from the short list, ranks; `slim` makes the compact row. | core, prices (types and `barStartMs`) |
 | `src/data/prices.ts` | The only module that calls market-data servers. Bars for every timeframe (4h built from 1h), bar keys and close times, market hours, live prices. | config |
@@ -98,9 +101,10 @@ see "Stop and ask".
 | `src/desk/views.ts` | What one bot's screen shows: `botView`, `dailyRows`, `liveCurve`, `explainTrade`, `strategyOf`, `wholeTrades`, `madridDay`. | roster |
 | `src/desk/scoreboard.ts` | `writeCompetition` (also the `feed` for "While you were away" and the `gaps` without a check), `writeOffice`, duels, league duties, locker room. | roster, views, pipeline |
 | `src/desk/tape.ts` | The append-only price tape of a hired engine and the prices inside each hour. | config |
+| `src/desk/fanatics.ts` | The Chart Fanatics guild: 59 trial accounts and their random twins, the cards, verdicts and the screen's file. | config, core, bot |
 | `src/desk/board.ts` | `tick()` and `writeBoard()` for Today. | roster, views, pipeline |
 | `src/server.ts` | HTTP server: JSON routes, static files in `web/`, and the minute loop. | pipeline, feedback |
-| `web/index.html`, `web/app.js`, `web/app.css` | The dashboard. Plain JS, no libraries, works offline. | the API only |
+| `web/index.html`, `web/app.js`, `web/app.css`, `web/fanatics.js` | The dashboard (`fanatics.js`: the Chart Fanatics guild's screens). Plain JS, no libraries, works offline. | the API only |
 | `web/portraits.js` | The participants' portraits: original chibi "Silicon Valley tech kids" (owner, 2026-11-27) drawn as SVG in code, redrawn after the owner's reference sheet (2026-11-29: "redesign them all; the kids must have these dimensions and style"): the build of a squat satyr (a huge boxy head as wide as the body, no neck, a short square body with a belt, very short legs, short arms at the sides, dot eyes under one heavy scowl) on plain parchment, the kids are new designs on the satyr template (owner: "use the satyr as the template ... not your original pictures"): wild spiky hair, pointed ears, sideburns, a sleeveless tunic in the seat colour, a leather cross-strap, a studded belt, wristbands, ragged fur shorts; a devil is a red demon (curled black horns, pointed ears, a bat wing, a tail), a hired devil (`hired: true`) a succubus (lilac skin, white ponytail, red horns, tiara), an angel a griffin (feathered head, yellow beak, tan wing, talons); no weapons or gadgets; a picture the owner puts in `web/portraits/` (named `stocks-bull.jpg`, `crypto-bear-evil.png`, `stocks-bull-2.webp`, ...) replaces the drawing. | nothing |
 | `scripts/engine.ts` | Headless run for GitHub Actions: one tick and one refresh, then copies the bots' public files for the bot-data branch. | pipeline |
 | `.github/workflows/bots.yml` (copied from `deploy/github-workflow-bots.yml` by `github-update.bat`) | The GitHub workflow: one run of about 5.5 hours that runs `scripts/github-loop.sh` (a check every 15 minutes, skipped when the PC just checked, then it starts the next run); the hourly schedule only restarts the chain. | — |
@@ -108,6 +112,7 @@ see "Stop and ask".
 | `scripts/doctor.ts`, `scripts/smoke.ts`, `scripts/check-claude-md.ts`, `scripts/make-fixtures.ts`, `scripts/research.ts`, `scripts/compare-exits.ts` | Checks, synthetic test data, and research scripts that only print. | src |
 | `config/settings.json`, `config/universe.json` | Everything the owner may tune: costs, gate, bot sizing, risk limits, symbol list. | — |
 | `config/lighter-crypto.json` | Crypto tickers on Lighter that Catalina may trade (only while liquid there). The owner may edit it. | — |
+| `config/fanatics.json` | The Chart Fanatics guild's cards: each player's video, rules in words and past tests. | — |
 | `config/checklist.json` | The list of things the owner is asked to test on the Test and feedback screen. | — |
 | `docs/BRIEF_TASK.md` | The old morning brief contract. Unused since 2026-11-22. | — |
 | `setup.bat`, `start.vbs`, `remove-from-startup.bat` | Windows install, hidden launcher, uninstall from startup. | — |
@@ -118,15 +123,15 @@ only as the `now` argument in `src/pipeline.ts` and `splitComplete` in `src/data
 Data folders (created at run time, never edited by hand except `imports`):
 `data/cache/bars` price cache (`SYMBOL.json` daily, `SYMBOL.15m.json`, `SYMBOL.30m.json`, `SYMBOL.1h.json`),
 `data/derived` what the dashboard reads (`board.json`, `today*.json`, `indicators*.json`, `bot-<id>.json`,
-`competition.json`, `office.json`, `twins.json`, `live.json`, `status.json`, `shortlist-<id>.json`, `lighter.json`, `remote.json`, `evals/<view>/SYMBOL@tf.json`),
-`data/bot/tape-<id>.json` a hired engine's price tape (shared), `data/bot/books.json` the bank's books (shared), `data/bot/memory.json` what the desk learned from its closed trades (shared), `data/bot/desk.json` the desk guard, `data/bot/approvals.json` decisions asked of the owner (both shared through bot-data),
+`competition.json`, `fanatics.json`, `office.json`, `twins.json`, `live.json`, `status.json`, `shortlist-<id>.json`, `lighter.json`, `remote.json`, `evals/<view>/SYMBOL@tf.json`),
+`data/bot/tape-<id>.json` a hired engine's price tape (shared), `data/bot/books.json` the bank's books (shared), `data/bot/memory.json` what the desk learned from its closed trades (shared), `data/bot/state-fanatics.json` the Chart Fanatics guild's accounts, `data/bot/desk.json` the desk guard, `data/bot/approvals.json` decisions asked of the owner (both shared through bot-data),
 `data/owner-answers.json` the owner's answers (this PC only, never published), `data/bot/state-<id>.json` the competition bots' ledgers (ids in `settings.competition.bots`); `data/bot/state.json`,
 `state-crypto.json` and `data/derived/bot.json`, `bot-crypto.json`, `shortlist.json`, `shortlist-crypto.json` belong to the two retired
 bots (kept, never stepped, never deleted), `data/briefs/YYYY-MM-DD.json` morning briefs,
 `data/feedback.json` the owner's test answers, `data/imports` the owner's CSV exports.
 
 API routes: `/api/ping`, `/api/board`, `/api/today`, `/api/eval`, `/api/indicators`, `/api/strategies`,
-`/api/bot`, `/api/bots`, `/api/competition`, `/api/books`, `/api/office`, `/api/twins`, `/api/positions`, `/api/portraits`, `/api/hire` (POST `{key, yes}`), `/api/approve` (POST `{id, yes}`), `/api/lighter`, `/api/resume` (POST), `/api/feedback` (GET and POST), `/api/status`, `/api/refresh` (POST).
+`/api/bot`, `/api/bots`, `/api/competition`, `/api/fanatics` (`?n=12` adds one player's trades), `/api/books`, `/api/office`, `/api/twins`, `/api/positions`, `/api/portraits`, `/api/hire` (POST `{key, yes}`), `/api/approve` (POST `{id, yes}`), `/api/lighter`, `/api/resume` (POST), `/api/feedback` (GET and POST), `/api/status`, `/api/refresh` (POST).
 `/api/today`, `/api/eval` and `/api/indicators` take `?view=market` (default) or `?view=crypto`; `/api/eval` also takes `key=SYMBOL@tf`.
 `/api/bot` and `/api/resume` take `?bot=<id>` (`/api/bot?view=crypto` gives that world's first bot).
 
@@ -816,13 +821,44 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    What the tests said, with our costs: 15 of 35 Lighter markets up in 2026, -9% on average; the year before 6 of 7 down,
    -29% on average; ahead of the same baskets opened at random hours about half the time. His +147% and +130% were made with
    spread, commission and slippage at 0 (his test screen, minute 11:44). SOL was the only one of the 7 markets up in both
-   years (+24%, +45%), so it plays there: a choice made after seeing the results, so expect less. A basket wins about 0.3%
+   years (+24%, +44%), so it plays there: a choice made after seeing the results, so expect less. A basket wins about 0.3%
    and a stopped one loses 20%: about 67 wins pay for one stop. Its profile shows the source, these tests, and "Skill or
    luck?": the same baskets at random hours (`randomEntries`, at the pace of `basketRate`) and its rules without the filter.
    Same day: only working players count for the 20 places (`workingPlayers`); three stopped players waiting for a recruit
    were holding seats. A recruit is hired only while there is room.
    To add another guest: read the source, write down every rule and what is not shown, build or reuse an engine with fixed
    numbers, test it with costs on both years against random entries, and put the results, good or bad, in `tests`.
+8zx. **The Chart Fanatics guild** (owner, 2026-12-30: "I want ONE PLAYER THAT REPRESENTS EACH VIDEO, tag every player with the video
+   description ... We will add a new office called CHART FANATICS GUILD, and we will test all of them as we are doing with our
+   players ... the idea is to find the good players"; answers: keep all 18 players). `competition.fanatics`, `src/desk/fanatics.ts`.
+   - **59 trial players**, one per long video of youtube.com/@chart-fanatics on 30 Dec 2026, numbered from the oldest (1) to the newest (59).
+     All 59 transcripts were gone through for their setups, entries, stops and targets (not word by word); the rules are in `src/core/fanatics.ts` (one scan per video, on `src/core/session.ts`: the New York clock,
+     trading days from 18:00, yesterday's volume profile, average price, swings, gaps) and the tags in `config/fanatics.json`:
+     video id, title, date, guest, `about` (the video in our words), `does`, `changed` (what a chart cannot show and what we used
+     instead) and `test`. Never quote a transcript at length; a player's name is its setup, not the guest's, and its page says that the
+     guest has nothing to do with it. Numbers come from the video or are textbook values: never tune them.
+   - **A league beside the desk.** Each player has 250 USD of its own pretend purse (59 x 250), apart from the bank's books, the accountant
+     and the 20 seats. `stepFanatics` runs `step` for each player and for its random twin (`fanTwin`: same charts, hours, side, usual
+     stop and target, entries by hash) after the desk's bots, about half a second per check. Size: `riskPct` (2%) of the account at the
+     stop, one trade at most `maxX` (3) accounts, all of them `grossX` (6). House rule `costGate`: no trade when a round trip of
+     costs is more than a quarter of the risk. Out for good at half (`stopAt`); a star per 250 USD earned; no loan, interest, strikes,
+     genes or duels. A failure here never stops the desk's check.
+   - **Charts.** 1 to 5-minute videos are played on 15-minute charts: at our costs a 1-minute trade is lost before it starts. Daily
+     charts use the exchange's own bars (`loadGuildBars`), the rest Binance or Lighter. New downloads: 15-minute candles of US100, US500,
+     WTI and EURUSD, and the VIX (`^VIX`, daily; the chart `SPY+VIX` carries the VIX's close in the volume column).
+   - **Engine additions, for these players only**: `Strategy.targetPrice` (a take-profit at a price), `minRiskCosts` and `writeR` (each trade
+     in multiples of its risk) in `BotOpts`, `maxX` in `BotOpts.core`. The other players' trades did not change (47 files compared).
+   - **What the old prices said** (`test` on each card; the app's own backtester, our costs, 20 random versions of each rule). Old: index,
+     gold, oil, euro and bitcoin 2015 to 2020, and 476 US stocks 2013 to 2018 (public files, not kept here). New: this app's prices to
+     Dec 2026. Only four made money in both: 10 Runaway (+0.57 and +0.09 of the risk per trade; mostly bitcoin), 12 Loud Close (+0.08, +0.43), 38 Stage
+     Two (+0.09, +1.81) and 51 Super Stock (+0.02, +0.47). The intraday rules are close to zero before costs over five years, so costs sink
+     them. The new stock figures are flattered: those stocks were chosen knowing that they rose. Players 10 and 12 were
+     checked with a second program written from the rule texts: same number of trades, same average.
+   - **Screens**: `web/fanatics.js` (`#fanatics` the ranking, `#fanatics/<n>` one player with its video, rules, tests, twin and trades). Labels:
+     `verdictOf` (30 trades before any verdict; "Good so far" also needs to beat the twin) and `pastOf`. The hall with the 59 desks is
+     `web/cozy/fanatics.html` on the owner's PC only (the Cozy Starter pack is not redistributed); without it the frame is empty.
+   - `bun run fanatics [n ...]` repeats the test on the saved prices. A new video: add a rule with the next number, its card with
+     both tests, good or bad, and the state file opens its account at the next check. Bringing a player to the desk is not built yet.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

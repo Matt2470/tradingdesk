@@ -1,0 +1,24 @@
+// The Chart Fanatics guild on the prices saved on this PC: every rule with our costs, against the same trades moved to random
+// moments (same hour of the day, side, stop and target). Prints a table and changes nothing. Run with: bun run fanatics [n ...]
+import { settings, universe, readJson, lighterCryptoList } from "../src/config";
+import { RULES, GROUPS, fanStrategy, kitFor, type Kit, type Rule, type Sig } from "../src/core/fanatics";
+import { buildCtx, type Bar } from "../src/core/strategies";
+import { runBacktest } from "../src/core/backtest";
+import { loadGuildBars, splitComplete } from "../src/data/prices";
+import { lighterFile, type LighterSnapshot } from "../src/data/lighter";
+import { tierBps } from "../src/bot/desk";
+import { fanCards, withVix } from "../src/desk/fanatics";
+
+const st = settings(), F = st.competition.fanatics, only = process.argv.slice(2).map(Number).filter(n => n > 0), RUNS = 20; if (!F) { console.log("competition.fanatics is off in config/settings.json"); process.exit(0); }
+const uni = new Map(universe().map(s => [s.symbol, s.class])), coins = new Set(lighterCryptoList()), oi = readJson<LighterSnapshot | null>(lighterFile(), null)?.markets ?? {}; const cls = (s: string) => uni.get(s) ?? (coins.has(s) ? "crypto" as const : "stock" as const);
+const load = (sym: string, tf: Rule["tf"]): Bar[] => { const [main, extra] = sym.split("+"), c = loadGuildBars(main, tf, cls(main)); if (!c) return []; const x = extra ? loadGuildBars(extra, "1d", "index") : null; return splitComplete(extra ? withVix(c.bars, x?.bars ?? []) : c.bars, c.clock === "utc" ? "crypto" : cls(main), c.meta, Date.now(), tf).complete; };
+const cost = (sym: string) => { const s = sym.split("+")[0]; return tierBps(oi[s]?.openInterestUsd, st.competition.costTiers) ?? st.costBps[cls(s)]; };
+const rng = (seed: number) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+/** The trades of one chart in multiples of the risk; `sig` replaces the rule's own signals. */
+function trades(bars: Bar[], r: Rule, bps: number, sig?: Sig): number[] { const x = buildCtx(bars), k: Kit = sig ? { ...kitFor(x, r), S: sig } : kitFor(x, r); return r.sides.flatMap(side => { const d = side === "short" ? -1 : 1, s = { ...fanStrategy(r, side), entry: (_: unknown, i: number) => k.S.dir[i] === d, stopPrice: (_: unknown, i: number) => k.S.stop[i], targetPrice: (_: unknown, i: number) => (Number.isFinite(k.S.tgt[i]) ? k.S.tgt[i] : undefined), exit: (_: unknown, i: number, h: number) => !!r.out && r.out(k, i, i - h + 1, d as 1 | -1) }; return runBacktest(bars, s, { costBps: bps, maxLosingBars: 0, minRiskCosts: F!.costGate }).trades.map(t => t.retPct / t.riskPct!); }); }
+function shuffled(bars: Bar[], r: Rule, rand: () => number): Sig { const x = buildCtx(bars), k = kitFor(x, r), n = x.n, pools = new Map<number, number[]>(); for (let i = 60; i < n; i++) { const m = k.C.m[i]; (pools.get(m) ?? pools.set(m, []).get(m)!).push(i); } const S: Sig = { dir: new Int8Array(n), stop: new Float64Array(n).fill(NaN), tgt: new Float64Array(n).fill(NaN), kind: new Uint8Array(n) };
+  for (let i = 0; i < n; i++) { const d = k.S.dir[i]; if (!d) continue; const pool = pools.get(k.C.m[i]) ?? []; for (let t = 0; t < 20; t++) { const j = pool[Math.floor(rand() * pool.length)]; if (j === undefined || j < r.warmup || S.dir[j] || !(k.a[j] > 0)) continue; const q = k.a[j] / k.a[i]; S.dir[j] = d; S.stop[j] = x.c[j] - (x.c[i] - k.S.stop[i]) * q; if (Number.isFinite(k.S.tgt[i])) S.tgt[j] = x.c[j] + (k.S.tgt[i] - x.c[i]) * q; S.kind[j] = k.S.kind[i]; break; } } return S; }
+const avg = (a: number[]) => (a.length ? a.reduce((t, v) => t + v, 0) / a.length : 0); const names = new Map(fanCards().map(c => [c.n, c.name]));
+console.log("player".padEnd(22), "chart", "markets", "trades", " won", "avg R", "   PF", "random", "beats");
+for (const r of RULES) { if (only.length && !only.includes(r.n)) continue; const sets = GROUPS[r.group].map(s => [load(s, r.tf), cost(s)] as const).filter(q => q[0].length >= 300); const R = sets.flatMap(([b, c]) => trades(b, r, c)), rand = rng(11); const luck = Array.from({ length: RUNS }, () => avg(sets.flatMap(([b, c]) => trades(b, r, c, shuffled(b, r, rand))))); const up = R.filter(v => v > 0).reduce((t, v) => t + v, 0), dn = -R.filter(v => v < 0).reduce((t, v) => t + v, 0);
+  console.log(`${r.n} ${names.get(r.n)}`.padEnd(22), r.tf.padEnd(5), String(sets.length).padStart(7), String(R.length).padStart(6), `${R.length ? Math.round((100 * R.filter(v => v > 0).length) / R.length) : 0}%`.padStart(4), avg(R).toFixed(2).padStart(5), (dn ? up / dn : 0).toFixed(2).padStart(5), avg(luck).toFixed(2).padStart(6), `${Math.round((100 * luck.filter(v => v < avg(R)).length) / RUNS)}%`.padStart(5)); }

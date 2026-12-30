@@ -12,6 +12,7 @@
     "check:docs": "bun run scripts/check-claude-md.ts",
     "check": "bun test && bun run scripts/smoke.ts && bun run scripts/check-claude-md.ts",
     "research": "bun run scripts/research.ts",
+    "fanatics": "bun run scripts/fanatics.ts",
     "engine": "bun run scripts/engine.ts"
   }
 }

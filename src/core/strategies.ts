@@ -41,7 +41,8 @@ export const I = {
 };
 
 type P = Record<string, number>;
-interface Rule { warmup: number; entry(x: Ctx, i: number): boolean; exit(x: Ctx, i: number, barsHeld: number): boolean; stopPrice?(x: Ctx, i: number): number }
+interface Rule { warmup: number; entry(x: Ctx, i: number): boolean; exit(x: Ctx, i: number, barsHeld: number): boolean; stopPrice?(x: Ctx, i: number): number;
+  /** Optional: a take-profit at this price (the other side of a range, an old high), known at the signal bar. Undefined = none. */ targetPrice?(x: Ctx, i: number): number | undefined }
 export interface Strategy extends Rule {
   id: string; name: string; family: "trend" | "mean-reversion";
   /** "long" profits when price rises, "short" when it falls. Short ids end in _short. */

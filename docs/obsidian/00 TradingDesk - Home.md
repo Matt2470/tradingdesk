@@ -25,6 +25,7 @@ money lent by an accountant; you watch, hire, fire and plan their genes. **It ne
 - [[16 Twins, devils, angels and Goods]]: the evolution family
 - [[17 Genes]]: the gene tree and what each gene does
 - [[18 The Players Guild]]: candidates, hiring, rehiring the fired ones
+- [[45 Chart Fanatics guild 2026-12-30]]: one trial player per video, and what their old tests said
 
 ## Reference
 - [[20 Safety rules]]: what can never happen
