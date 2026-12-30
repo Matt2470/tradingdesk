@@ -324,7 +324,8 @@ main{max-width:none}
 .pl-card{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:6px;background:rgba(18,32,44,.85);border:1px solid rgba(216,183,106,.28);border-radius:6px;color:var(--ink);text-align:left}
 .pl-card svg,.pl-card img{display:block;width:100%;aspect-ratio:3/4;height:auto;border-radius:4px}
 .pl-card.on{outline:2px solid #F1DCA0;outline-offset:1px}
-.pl-kind{font:600 11px/1.2 var(--text);letter-spacing:.05em;color:var(--muted)}.k-evil .pl-kind,.k-hired .pl-kind{color:#FF7B72}.k-angel .pl-kind{color:#F2C94C}.k-participant .pl-kind{color:#8CC2FF}
+.pl-kind{font:600 11px/1.2 var(--text);letter-spacing:.05em;color:var(--muted)}.k-evil .pl-kind,.k-hired .pl-kind{color:#FF7B72}.k-angel .pl-kind{color:#F2C94C}.k-participant .pl-kind{color:#8CC2FF}.k-guest .pl-kind,.guestname{color:#6FD6B0}
+.guestname{font:600 12px/1.2 var(--text)}.pf-strat.guest ul{margin:6px 0 10px;padding-left:20px}.pf-strat.guest li{margin:4px 0}
 .pl-name{font:600 15px/1.2 var(--serif);font-variant:small-caps;color:#F1DCA0}.pl-num{font-size:12.5px}
 .pl-detail h3{font-size:17px;margin:16px 0 8px}
 /* the players guild */

@@ -68,7 +68,8 @@ export function pickShortlist(markets: SelectMarket[], gate: { minTrades: number
 
 export interface PlaybookPair { key: string; id: string; name: string; testTrades: number; testPF: number; testAvgPct: number; score: number; /** Signals per bar in the newer data: how often the random twin enters on this chart. */ rate: number;
   /** Compete mode: every strategy of the short list that made money on this chart (the bot enters on any of them). */ ids?: string[];
-  /** Compete mode: expected trades per day on this chart (all its strategies together). */ perDay?: number }
+  /** Compete mode: expected trades per day on this chart (all its strategies together). */ perDay?: number;
+  /** A chart of the desk's base system (competition.core), with how often each of its strategies signals. */ core?: boolean; rates?: Record<string, number> }
 /** Bars in a day per timeframe (crypto clock; stock charts have fewer, which only lowers their estimate). */
 export const BARS_PER_DAY: Record<string, number> = { "1m": 1440, "5m": 288, "15m": 96, "30m": 48, "1h": 24, "4h": 6, "1d": 1 };
 /** Compete mode (owner, 2026-12-01: "they should be competing, not waiting for the best set up"): order pairs so the

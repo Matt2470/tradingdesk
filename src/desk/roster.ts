@@ -5,7 +5,7 @@ import { P, settings, readJson, writeJson, type Settings, type CompetitionBot } 
 import { type Accountant, type AccountantRules } from "../bot/accountant";
 import { type BotState } from "../bot/bot";
 import { openBooks, post, postDeposits, readBooks, rollWeek, type Books, type PlayerMoney } from "../bot/books";
-import { EVIL_PLAIN, EVIL_NAMES, type EvilKind } from "../bot/evil";
+import { ENGINE_PLAIN, EVIL_NAMES, type EngineKind, type EvilKind } from "../bot/evil";
 import { describeStrategist, type Guild, type StrategistGenes } from "../bot/guild";
 import { wholeTrades } from "./views";
 export type View = "market" | "crypto";
@@ -45,13 +45,17 @@ export const GUILD = () => join(P.bot, "guild.json");
 /** Every player's genome (src/bot/genes.ts): the genes it chose, when and why. Shared through bot-data. */
 export const GENOMES = () => join(P.bot, "genes.json");
 /** Evil twins the owner hired (owner, 2026-11-26): extra players with their own loan, kept in data/bot/roster.json. */
-export const activeHires = () => (readRoster().evil ?? []).filter(h => !h.firedAt);
-export const evilBot = (h: EvilHire, st: Settings): CompetitionBot => { const of = st.competition.bots.find(b => b.id === h.of);
-  return { id: h.id, name: h.name, view: h.view ?? of?.view ?? "crypto", side: h.kind === "short-grid" || h.kind === "dca-short" ? "short" : "both", motto: h.good ? `The Good of ${h.good.from} and ${h.good.angel}: the angel's improved ${EVIL_NAMES[h.kind].toLowerCase()} engine, re-tuned every week, on ${h.sym}.` : EVIL_PLAIN[h.kind], evil: { kind: h.kind, sym: h.sym, of: h.of, good: !!h.good } }; };
+/** Every player whose account is replayed by one of our engines: hired evil twins and Goods, then the guests. */
+export const activeHires = () => { const r = readRoster(); return [...(r.evil ?? []), ...(r.guests ?? [])].filter(h => !h.firedAt); };
+export const evilBot = (h: EvilHire, st: Settings): CompetitionBot => { const of = st.competition.bots.find(b => b.id === h.of); const g = h.guest ? (st.competition.guests ?? []).find(x => x.id === h.guest) : null;
+  return { id: h.id, name: h.name, view: h.view ?? of?.view ?? "crypto", side: h.kind === "short-grid" || h.kind === "dca-short" ? "short" : "both", motto: h.good ? `The Good of ${h.good.from} and ${h.good.angel}: the angel's improved ${EVIL_NAMES[h.kind as EvilKind].toLowerCase()} engine, re-tuned every week, on ${h.sym}.` : ENGINE_PLAIN[h.kind], evil: { kind: h.kind, sym: h.sym, of: h.of, good: !!h.good, ...(g ? { guest: { id: g.id, from: g.from, tests: g.tests } } : {}) } }; };
 /** Everyone with a loan: the participants, then the hired evil twins. */
 export const competitors = (st: Settings = settings()) => [...participants(st), ...activeHires().map(h => evilBot(h, st))];
-/** The desk is full (owner, 2026-12-01: at most competition.maxPlayers working, never more than 20): no hire or rehire. */
-export const deskFull = (st: Settings = settings()) => competitors(st).length >= st.competition.maxPlayers;
+/** Players working now. A stopped one waiting for a recruit does not count: on 2026-12-30 three empty chairs (Lucas, Catalina
+ *  and Valeria, stopped) were holding 3 of the 20 places. */
+export const workingPlayers = (st: Settings = settings()) => competitors(st).filter(b => !acctOf(botFiles(b.id).state)?.fired).length;
+/** The desk is full (owner, 2026-12-01: at most competition.maxPlayers working, never more than 20): no hire, rehire or recruit. */
+export const deskFull = (st: Settings = settings()) => workingPlayers(st) >= st.competition.maxPlayers;
 export const botById = (id: string | null, st: Settings = settings()) => competitors(st).find(b => b.id === id) ?? competitors(st)[0];
 /** Who checked the bots, when: the newest 200 checks (GitHub's runs and the PC's), shared through bot-data. */
 export const RUNS = () => join(P.bot, "runs.json");
@@ -66,10 +70,11 @@ export const rulesOf = (st: Settings): AccountantRules => ({ graceDays: st.compe
 /** League records: which month's prize went to whom (never paid twice). */
 export const LEAGUE = () => join(P.bot, "league.json");
 /** Everyone who has worked in the competition: names used, bots fired, and chart-strategy pairs each seat has already tried. */
-export interface EvilHire { id: string; key: string; of: string; kind: EvilKind; sym: string; name: string; hiredAt: string; firedAt?: string; /** "angel": a guild bot builder (the improved, weekly re-tuned bot). */ style?: "angel"; view?: View; /** When its account started (with its participant, or after the previous twin was hired): a hired twin keeps its account. */ since?: string; gen?: number;
+export interface EvilHire { id: string; key: string; of: string; kind: EngineKind; /** A guest: its id in competition.guests. */ guest?: string; sym: string; name: string; hiredAt: string; firedAt?: string; /** "angel": a guild bot builder (the improved, weekly re-tuned bot). */ style?: "angel"; view?: View; /** When its account started (with its participant, or after the previous twin was hired): a hired twin keeps its account. */ since?: string; gen?: number;
   /** The owner's orders (close, payout, fire), applied by every replay at their time. */ actions?: { at: string; kind: "close" | "payout" | "fire" }[];
   /** A Good: this hired evil twin and its angel joined their forces (owner, 2026-11-30); from `at` it trades the angel's improved engine. */ good?: { at: string; from: string; angel: string } }
-export interface Roster { used: string[]; fired: FiredRecord[]; banned: Record<string, string[]>; /** Seats left empty by the owner after their player was fired (settings competition.emptySeats). */ closed?: string[]; /** Hired evil twins and guild bot builders. */ evil?: EvilHire[]; /** Traders hired from the guild with their own seat. */ guild?: GuildHire[] }
+export interface Roster { used: string[]; fired: FiredRecord[]; banned: Record<string, string[]>; /** Seats left empty by the owner after their player was fired (settings competition.emptySeats). */ closed?: string[]; /** Hired evil twins and guild bot builders. */ evil?: EvilHire[];
+  /** Guests on trial (competition.guests). Kept apart from `evil`: a GitHub run still on older code leaves them alone. */ guests?: EvilHire[]; /** Traders hired from the guild with their own seat. */ guild?: GuildHire[] }
 export interface FiredRecord { slot: string; name: string; recruit: number; hiredAt: string; firedAt: string; badges: number; bestStreak: number; tier: string; trades: number; returnPct: number;
   /** Paid back over its whole time (including what was recovered when it was fired). */ repaid: number; /** Loan the accountant lost. */ debtLeft: number; recovered?: number; interestCharged?: number; prizes?: number; /** Money above the loan handed back when replaced. */ returned?: number; /** Why it was fired, its last trade's result, the profit it delivered to the bank, the genes it traded with (for a rehire). */ why?: string; lastPnl?: number; delivered?: number; genes?: StrategistGenes; /** Rehired from the guild (owner, 2026-12-01). */ rehired?: string; file: string }
 /** What the Guild shows of a fired player (owner 2026-12-01: "only fired with good record ... last profit and why it was fired"). */
@@ -78,7 +83,7 @@ export function firedNotes(b: CompetitionBot, trades: { key?: string; symbol: st
   return { why: reason ?? "", lastPnl: +(last?.pnl ?? 0).toFixed(2), delivered: +(a.delivered ?? 0).toFixed(2), genes: b.guild ?? { world: b.view, side: b.side, family: "any", adx: "any", speed: "any" } as StrategistGenes };
 }
 /** A fired player with a good record: it delivered a profit to the bank at least once. */
-export const goodRecord = (f: FiredRecord) => f.badges > 0 || (f.delivered ?? 0) > 0.005;
+export const goodRecord = (f: FiredRecord) => !f.slot?.startsWith("guest-") && (f.badges > 0 || (f.delivered ?? 0) > 0.005);
 export const ROSTER = () => join(P.bot, "roster.json");
 export const readRoster = (): Roster => ({ used: [], fired: [], banned: {}, ...readJson<Partial<Roster>>(ROSTER(), {}) });
 /** Monday 00:00 Madrid after a moment (UTC "YYYY-MM-DDTHH:MM"). */

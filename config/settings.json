@@ -81,6 +81,13 @@
     "books": { "id": "2026-12-24", "bankUsd": 100000, "weeklyUsd": 5000 },
     "guildBold": true, "guildFresh": "2026-12-24 taught by the record",
     "ownMoney": { "size": 1.5, "leverage": 1.25 },
+    "core": {
+      "sleeves": [
+        { "name": "4-hour fade", "ids": ["bollinger_dip_short"], "tf": "4h", "exits": "ladder", "riskPct": 1.5, "maxCostBps": 15 },
+        { "name": "one-month trend", "ids": ["month_trend", "month_trend_short"], "tf": "1d", "exits": "single", "riskPct": 1.5, "maxCostBps": 15, "symbols": ["BTC", "ETH", "SOL", "NEAR", "ADA", "QNT"] }
+      ],
+      "grossX": 3, "maxGene": 1.5, "days": 120, "minPF": 1, "weakScale": 0.5, "labCharts": 4, "labScale": 0.25, "labMaxCostBps": 8, "from": "2026-12-30T08:00"
+    },
     "entryTimeframes": ["1h"],
     "fade": { "id": "bollinger_dip_short", "tf": "4h", "charts": 18, "share": 5, "days": 120, "minPF": 1.1 }, "deposits": [{ "at": "2026-12-03T18:52", "usd": 1000, "why": "more money to hire recruits" }, { "at": "2026-12-16T06:55", "usd": 2000, "why": "more money to hire trainees" }],
     "tiers": [
@@ -169,7 +176,30 @@
     "alwaysOpenFrom": "2026-12-01T19:00",
     "dayEndRule": false,
     "interestPctWeek": 1,
-    "probes": 3
+    "probes": 3,
+    "guests": [
+      {
+        "id": "ayago",
+        "name": "Ayago Bot",
+        "kind": "cross-basket",
+        "sym": "SOL",
+        "view": "crypto",
+        "from": {
+          "who": "Ignacio Ayago",
+          "channel": "Ignacio Ayago | Trading con Bots",
+          "title": "Cómo crear un bot de trading profesional rentable con Claude de forma diferente",
+          "url": "https://www.youtube.com/watch?v=wd-idGANtIM",
+          "date": "2026-12-28"
+        },
+        "tests": [
+          "The video shows +130% in six years on EURUSD, but its test screen has the spread, the commission and the slippage at 0.",
+          "With our costs, the same rules made money on 15 of 35 Lighter markets in 2026, and lost 9% on average.",
+          "The year before, they lost on 6 of 7 markets, 29% on average.",
+          "They did no better than the same baskets opened at random hours: ahead about half the time.",
+          "SOL was the only one of those 7 that gained in both years (+24% and +45%), so it plays there. Picking the best of several is partly luck: expect less."
+        ]
+      }
+    ]
   },
   "remote": {
     "repo": "Matt2470/tradingdesk",

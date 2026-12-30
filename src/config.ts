@@ -47,7 +47,7 @@ export interface Settings {
 export interface CompetitionBot { id: string; name: string; view: "market" | "crypto";
   /** "long" bullish, "short" bearish, "both" free to choose. */ side: "long" | "short" | "both"; motto?: string;
   /** Also trades every liquid crypto on Lighter listed in config/lighter-crypto.json (owner, 2026-11-23, for Catalina). */ lighterCrypto?: boolean;
-  /** Also trades every liquid non-crypto perp on Lighter listed in config/lighter-other.json: more stocks, indices, commodities, currencies, pre-IPO (owner, 2026-11-24, for Nico and Lucas). */ allLighter?: boolean ; /** A hired evil twin (src/bot/evil.ts): replayed, not stepped. */ evil?: { kind: string; sym: string; of: string; good?: boolean }; /** A trader hired from the Players Guild (src/bot/guild.ts): its genes. */ guild?: { side: "long" | "short" | "both"; family: "trend" | "mean-reversion" | "any"; adx: "only" | "never" | "any"; speed: "scalp" | "intraday" | "swing" | "any"; world: "crypto" | "market"; fade?: boolean }; /** A hired devil or angel: trades with its genome (src/bot/genes.ts). */ kin?: "devil" | "angel" | "good"; kinOf?: string }
+  /** Also trades every liquid non-crypto perp on Lighter listed in config/lighter-other.json: more stocks, indices, commodities, currencies, pre-IPO (owner, 2026-11-24, for Nico and Lucas). */ allLighter?: boolean ; /** A hired evil twin (src/bot/evil.ts): replayed, not stepped. */ evil?: { kind: string; sym: string; of: string; good?: boolean; /** A guest (Competition.guests): where its rules come from and how they did in our tests. */ guest?: Pick<GuestBot, "id" | "from" | "tests"> | null }; /** A trader hired from the Players Guild (src/bot/guild.ts): its genes. */ guild?: { side: "long" | "short" | "both"; family: "trend" | "mean-reversion" | "any"; adx: "only" | "never" | "any"; speed: "scalp" | "intraday" | "swing" | "any"; world: "crypto" | "market"; fade?: boolean }; /** A hired devil or angel: trades with its genome (src/bot/genes.ts). */ kin?: "devil" | "angel" | "good"; kinOf?: string }
 /** Paper competition leverage (owner, 2026-12-03: "they also can trade between 3 and 20x", answer "1": paper only, the 3:1
  *  ceiling stays for anything real). Each trade gets min..max by how well its chart and strategy did on the newer data,
  *  never more than the Lighter market allows and never so much that the liquidation price comes before the stop. */
@@ -55,6 +55,11 @@ export interface TradeLeverage { min: number; max: number; /** The competition's
 /** The two-week reward (owner, 2026-12-03: "everyone must do at least 25 dollars a day, and after 2 weeks we give them the
  *  bonus"; "a bad day can be made up later"). */
 export interface Reward { from: string; days: number; perDay: number; bonus: number; behindExtraCharts: number }
+/** A guest (owner, 2026-12-30: "analyse this video ... create a bot with the name of its creator or channel, we will try it
+ *  in our system"): a bot copied from a public source, run by one of our own replayed engines (src/bot/evil.ts) on one
+ *  market with its own loan, to see how its idea does under our costs. It joins once, at the first trading check with room
+ *  on the desk and money in the hiring budget. `tests`: what we measured before it joined, in plain words. */
+export interface GuestBot { id: string; name: string; kind: "cross-basket"; sym: string; view: "market" | "crypto"; from: { who: string; channel: string; title: string; url: string; date: string }; tests: string[] }
 export interface Competition {
   startGrant: number; /** Risk per trade for competition bots (% of the account). */ riskPctPerTrade: number;
   /** Days after hiring before the first weekly activity check. */ graceDays: number;
@@ -93,10 +98,20 @@ export interface Competition {
    *  others together made 110). Open trades on other charts are managed to their exit. Missing = every timeframe. */
   entryTimeframes?: string[];
   /** The desk's 4-hour fade (audit, 2026-12-24): one strategy traded on the most liquid markets together, because it held up
-   *  over all of them (45 weeks: +1.0% a trade after costs, profit factor 1.90). It rests while its own trades of the last
+   *  over all of them (45 weeks: profit factor 1.90 as measured then, about 1.4 with the backtester corrected on 2026-12-30). Since the base
+   *  system (`core`) it is only used for the guild's fade specialists. It rests while its own trades of the last
    *  `days` days have a profit factor under minPF. Every player that may trade its side gets `share` of its charts at half
    *  risk; a fade specialist from the guild trades all of them at full risk. */
   fade?: { id: string; tf: string; charts: number; share: number; days: number; minPF: number } | null;
+  /** The base system every player trades (owner, 2026-12-30: "create an effective system so the players are profitable").
+   *  `sleeves`: engines that make money on different days. Each trades its strategies on `tf` charts of Lighter crypto that
+   *  costs at most `maxCostBps` a side (only `symbols` when given; those are left out of the other sleeves), risks
+   *  `riskPct` of the account per trade down to the stop, and closes with the ladder (stepped) or single (one stop and the
+   *  rule's own exit). All of them together stay under `grossX` times the account. While a sleeve's own trades of the last
+   *  `days` days have a profit factor under minPF it trades at `weakScale` size. A player's risk genes move its size by at
+   *  most `maxGene`. Everything else a player trades is its lab: `labCharts` charts at `labScale` size, only where a trade
+   *  costs at most `labMaxCostBps`. `from`: when it started (its live record). */
+  core?: { sleeves: { name: string; ids: string[]; tf: string; exits: "ladder" | "single"; riskPct: number; maxCostBps: number; symbols?: string[] }[]; grossX: number; maxGene: number; days: number; minPF: number; weakScale: number; labCharts: number; labScale: number; labMaxCostBps: number; from: string } | null;
   /** Every player may pick from every Lighter market, both worlds (owner, 2026-12-11; default true). */ allMarkets?: boolean;
   /** The books open now (src/bot/books.ts; owner, 2026-12-24): a new `id` closes the old books and opens new ones with `bankUsd` in the bank and `weeklyUsd` a week for the accountant to hire with. */ books?: { id: string; bankUsd: number; weeklyUsd: number };
   /** Money the owner added to the accountant after the start (ISO time in UTC, USD, why). */ deposits?: { at: string; usd: number; why: string }[];
@@ -118,6 +133,7 @@ export interface Competition {
   /** Decisions that wait for the owner's yes or no on the Accountant screen: hiring a recruit, and a bot asking for real money. */
   approvals: { hire: boolean; realMoney: boolean };
   bots: CompetitionBot[];
+  /** Bots copied from public sources, on trial with their own loan. */ guests?: GuestBot[];
 }
 /** The owner's ceilings (2026-12-01): never more than 20 players working and 30 people in the guild. */
 export const MAX_PLAYERS_CEILING = 20, MAX_GUILD_CEILING = 30;
@@ -195,6 +211,9 @@ export function settings(): Settings {
   if (c.ownMoney && !(c.ownMoney.size >= 1 && c.ownMoney.size <= 2 && c.ownMoney.leverage >= 1 && c.ownMoney.leverage <= 2)) throw new Error("config/settings.json: competition.ownMoney needs size and leverage between 1 and 2");
   if (c.entryTimeframes && !(c.entryTimeframes.length && c.entryTimeframes.every(t => ["1m", "5m", "15m", "30m", "1h", "4h", "1d"].includes(t)))) throw new Error("config/settings.json: competition.entryTimeframes may hold 1m, 5m, 15m, 30m, 1h, 4h and 1d");
   const fd = c.fade; if (fd && !(typeof fd.id === "string" && ["15m", "30m", "1h", "4h", "1d"].includes(fd.tf) && fd.charts >= 1 && fd.charts <= 30 && fd.share >= 0 && fd.share <= fd.charts && fd.days >= 14 && fd.minPF >= 1)) throw new Error("config/settings.json: competition.fade needs id, tf, charts 1-30, share up to charts, days of at least 14 and minPF of at least 1");
+  const co = c.core; if (co && !(co.sleeves.length && co.sleeves.every(q => q.name && q.ids.length && ["1h", "4h", "1d"].includes(q.tf) && ["ladder", "single"].includes(q.exits) && q.riskPct > 0 && q.riskPct <= 3 && q.maxCostBps > 0) && co.grossX > 0 && co.grossX <= 5 && co.maxGene >= 1 && co.maxGene <= 2 && co.days >= 14 && co.minPF >= 0.5 && co.weakScale > 0 && co.weakScale <= 1 && co.labCharts >= 0 && co.labScale > 0 && co.labScale <= 1 && co.labMaxCostBps > 0 && Number.isFinite(Date.parse(co.from + ":00Z")))) throw new Error("config/settings.json: competition.core needs sleeves (name, ids, tf 1h, 4h or 1d, exits ladder or single, riskPct up to 3, maxCostBps), grossX up to 5, maxGene 1-2, days of at least 14, minPF, weakScale and labScale up to 1, labCharts, labMaxCostBps and from (YYYY-MM-DDTHH:MM, UTC)");
+  const gs = c.guests ?? []; if (gs.some(g => !(/^[a-z0-9-]{2,30}$/.test(g.id ?? "") && g.name && g.kind === "cross-basket" && g.sym && ["market", "crypto"].includes(g.view) && g.from?.who && /^https:\/\//.test(g.from?.url ?? "") && Array.isArray(g.tests))) || new Set(gs.map(g => g.id)).size !== gs.length)
+    throw new Error("config/settings.json: competition.guests needs, for each, its own id (a-z, 0-9, -), name, kind \"cross-basket\", sym, view, from (who, channel, title, url with https, date) and tests");
   if (!(c.maxSlipAtr >= 0 && c.maxSlipAtr <= 10)) throw new Error("config/settings.json: competition.maxSlipAtr must be 0-10 (0 = off)");
   if (!(Number.isInteger(c.maxPlayers) && c.maxPlayers >= c.bots.length && c.maxPlayers <= MAX_PLAYERS_CEILING)) throw new Error(`config/settings.json: competition.maxPlayers must be ${c.bots.length}-${MAX_PLAYERS_CEILING}`);
   if (!(Number.isInteger(c.maxGuild) && c.maxGuild >= 9 && c.maxGuild <= MAX_GUILD_CEILING)) throw new Error(`config/settings.json: competition.maxGuild must be 9-${MAX_GUILD_CEILING}`);

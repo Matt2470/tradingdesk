@@ -100,3 +100,16 @@ export function adx(h: Series, l: Series, c: Series, p: number): Series {
   }
   return out;
 }
+
+/** Hurst exponent at bar i from the last n log returns of the closes, by rescaled range (R/S) over equal chunks: about 0.5
+ *  or a little more for a random walk, higher when moves keep going, lower when they turn back. NaN without enough data. */
+export function hurst(c: Series, i: number, n = 200, sizes: number[] = [10, 20, 40, 50, 100, 200]): number {
+  if (i < n) return NaN; const r = Array.from({ length: n }, (_, k) => Math.log(c[i - n + 1 + k] / c[i - n + k])); const xs: number[] = [], ys: number[] = [];
+  for (const m of sizes) { if (m > n) continue; let sum = 0, k = 0;
+    for (let a = 0; a + m <= n; a += m) { const w = r.slice(a, a + m); const mean = w.reduce((t, x) => t + x, 0) / m; let cum = 0, hi = -Infinity, lo = Infinity, v = 0;
+      for (const x of w) { cum += x - mean; v += (x - mean) ** 2; hi = Math.max(hi, cum); lo = Math.min(lo, cum); }
+      const sd = Math.sqrt(v / m); if (sd > 1e-15) { sum += (Math.max(hi, 0) - Math.min(lo, 0)) / sd; k++; } }
+    if (k && sum > 0) { xs.push(Math.log(m)); ys.push(Math.log(sum / k)); } }
+  if (xs.length < 2) return NaN; const mx = xs.reduce((t, x) => t + x, 0) / xs.length, my = ys.reduce((t, y) => t + y, 0) / ys.length;
+  return xs.reduce((t, x, k) => t + (x - mx) * (ys[k] - my), 0) / xs.reduce((t, x) => t + (x - mx) ** 2, 0);
+}

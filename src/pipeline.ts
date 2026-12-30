@@ -21,7 +21,7 @@ import { pickShortlist, busyOrder, type Shortlist, type PickMemo } from "./core/
 import { STRATEGIES, type Bar } from "./core/strategies";
 import { runBacktest } from "./core/backtest";
 import { barsPerYear } from "./core/rank";
-import { DEFAULT_EXITS } from "./core/exits";
+import { DEFAULT_EXITS, type ExitPlan } from "./core/exits";
 import { refreshLighter, aggregateUtc } from "./data/lighter";
 import { lighterIds, lighterCryptoExtras, lighterOtherExtras, loadLighterOnly, barEndMs, lighterScalpable, loadScalp, loadBinanceOnly, normKey } from "./data/prices";
 import { twinStrategy, twinId, unitHash } from "./bot/bot";
@@ -29,7 +29,7 @@ import { syncPull, syncPush } from "./data/sync";
 import { newDesk, deskCheck, playerCheck, correlation, correlationBlock, tierBps, type DeskState } from "./bot/desk";
 import { readApprovals, mergeAnswers, ask, mondayOf, APPROVALS, ANSWERS } from "./bot/office";
 import { lighterFile, type LighterSnapshot } from "./data/lighter";
-import { runEvil, runAngel, runRandom, angelName, evilMarket, hireKey, EVIL_FOR, type EvilSpec } from "./bot/evil";
+import { runEvil, runAngel, runRandom, basketRate, angelName, evilMarket, hireKey, EVIL_FOR, type EvilKind, type EvilResult, type EvilSpec } from "./bot/evil";
 import { DEVIL_TEXT, ANGEL_TEXT, mutate, neighbours, expression, styleOf, styleMutations, restoreBorn, GENES, type GeneStore } from "./bot/genes";
 import { remember, winners, mistakes, type Memory } from "./bot/memory";
 import { breed, strategistTryout, heirsOf, type Heir, strategyFits, chartFits, type Guild, type StrategistGenes, type BuilderGenes, type Tryout, type ScoutedBot } from "./bot/guild";
@@ -122,9 +122,9 @@ function freshBot(b: CompetitionBot, st: Settings, stamp: string, name: string, 
 /** The free trading day's end (ISO) while it lasts, else null (see Competition.freeTradingUntil). */
 export const freeTrading = (st: Settings, now: number): string | null => { const u = st.competition.freeTradingUntil; return u && now < Date.parse(u) ? u : null; };
 function notePlaybook(s: BotState, d: string) {
-  const list = (s.playbook ?? []).map(p => `${p.key.replace("@", " ")} (${STRATEGIES.find(x => x.id === p.id)?.name ?? p.id})`);
+  const base = (s.playbook ?? []).filter(p => (p as PlaybookPair).core).length; const list = [...(base ? [`the desk's base system on ${base} coins`] : []), ...(s.playbook ?? []).filter(p => !(p as PlaybookPair).core).map(p => `${p.key.replace("@", " ")} (${STRATEGIES.find(x => x.id === p.id)?.name ?? p.id})`)];
   const sig = list.join("|"); if (sig === s.playbookSig) return; s.playbookSig = sig;
-  s.log.push({ d, msg: list.length ? `Now watching ${list.length} chart${list.length === 1 ? "" : "s"}: ${list.join(", ")}.` : "Now watching no charts (its short list found nothing that passed the test)." }); if (s.log.length > 300) s.log.shift();
+  s.log.push({ d, msg: list.length ? `Now watching ${(s.playbook ?? []).length} chart${(s.playbook ?? []).length === 1 ? "" : "s"}: ${list.join(", ")}.` : "Now watching no charts (its short list found nothing that passed the test)." }); if (s.log.length > 300) s.log.shift();
 }
 export function loadBot(b: CompetitionBot, st: Settings, now: number): BotState {
   const stamp = new Date(now).toISOString().slice(0, 16); const g = st.competition.startGrant;
@@ -165,10 +165,10 @@ function replaceFired(b: CompetitionBot, s: BotState, st: Settings, now: number)
 // Since the owner's review of 2026-12-01 the competition trades 24/7: the backtests have no pause unless weekendPause is on.
 const pausedBars = (bars: { d: string }[], tf: Timeframe, cls: Sym["class"], clock?: "utc") => settings().competition.weekendPause ? bars.map(x => inWeekendPause(barEndMs(x.d, tf, clock === "utc" ? "crypto" : cls))) : undefined;
 /** The desk's fade over some charts together, in the last `fade.days` days: trades, profit factor, average trade (%). */
-export function fadeRecord(st: Settings, charts: { key: string; bars: Bar[]; costBps: number }[], now: number): { n: number; pf: number; avg: number; bars: number } {
-  const f = st.competition.fade!; const strat = STRATEGIES.find(x => x.id === f.id)!; const from = new Date(now - f.days * 864e5).toISOString().slice(0, 16); let w = 0, l = 0, n = 0, sum = 0, bars = 0;
-  for (const c of charts) { bars += c.bars.filter(b => b.d >= from).length; for (const t of runBacktest(c.bars, strat, { costBps: c.costBps, maxLosingBars: st.backtest.maxLosingBars, exits: st.exits ?? DEFAULT_EXITS }).trades) { if (t.entryDate < from) continue; n++; sum += t.retPct; if (t.retPct > 0) w += t.retPct; else l -= t.retPct; } }
-  return { n, pf: l > 0 ? w / l : w > 0 ? 9 : 0, avg: n ? sum / n : 0, bars };
+export function fadeRecord(st: Settings, charts: { key: string; bars: Bar[]; costBps: number }[], now: number, f: { id: string; days: number } = st.competition.fade!, exits: ExitPlan = st.exits ?? DEFAULT_EXITS): { n: number; pf: number; avg: number; bars: number; won: number; lost: number } {
+  const strat = STRATEGIES.find(x => x.id === f.id)!; const from = new Date(now - f.days * 864e5).toISOString().slice(0, 16); let w = 0, l = 0, n = 0, sum = 0, bars = 0;
+  for (const c of charts) { bars += c.bars.filter(b => b.d >= from).length; for (const t of runBacktest(c.bars, strat, { costBps: c.costBps, maxLosingBars: st.backtest.maxLosingBars, exits }).trades) { if (t.entryDate < from) continue; n++; sum += t.retPct; if (t.retPct > 0) w += t.retPct; else l -= t.retPct; } }
+  return { n, pf: l > 0 ? w / l : w > 0 ? 9 : 0, avg: n ? sum / n : 0, bars, won: w, lost: l };
 }
 let readOnly = false;
 function shortlistFor(b: CompetitionBot, st: Settings, markets: { s: Sym; tf: Timeframe; complete: { d: string }[]; c?: { clock?: "utc" } | null }[], now: number, memo?: PickMemo): Shortlist & { sig?: string } {
@@ -295,7 +295,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
     const realTraders = (): Heir[] => { const gs = readJson<GeneStore>(GENOMES(), { genomes: {} }); const styleIds = (id: string) => (gs.genomes[id]?.picks ?? []).map(p => p.id).filter(x => GENES.find(g => g.id === x)?.branch === "style");
       const lineOf = (slot: string) => (roster0.guild ?? []).find(h => h.id === slot)?.line ?? 1;
       const now1 = participants(st).map(b => { const s = readJson<BotState | null>(botFiles(b.id).state, null); return s?.accountant && !s.fired ? { name: s.persona?.name ?? b.name, genes: (b.guild ?? { side: b.side, family: "any", adx: "any", speed: "any", world: b.view }) as StrategistGenes, style: styleIds(b.id), line: lineOf(b.id), returnPct: s.accountant.index - 100, trades: wholeTrades(s.trades).length } : null; }).filter((x): x is Heir => !!x);
-      const gone = roster0.fired.filter(f => f.genes && !f.slot.startsWith("evil-")).map(f => ({ name: f.name, genes: f.genes as StrategistGenes, style: styleIds(f.slot), line: lineOf(f.slot), returnPct: f.returnPct, trades: f.trades }));
+      const gone = roster0.fired.filter(f => f.genes && !/^(evil|guest)-/.test(f.slot)).map(f => ({ name: f.name, genes: f.genes as StrategistGenes, style: styleIds(f.slot), line: lineOf(f.slot), returnPct: f.returnPct, trades: f.trades }));
       return heirsOf([...now1, ...gone].filter(h => !h.genes.fade)); };
     const sls = (w: View) => participants(st).filter(b => b.view === w).map(b => readJson<Shortlist | null>(botFiles(b.id).shortlist, null)).filter((x): x is Shortlist => !!x);
     const regen = (refill = false) => {
@@ -405,6 +405,17 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
       .sort((a, b) => (OI[b.s.symbol] ?? 0) - (OI[a.s.symbol] ?? 0) || (a.s.symbol < b.s.symbol ? -1 : 1)).slice(0, f.charts);
     const { n, pf, avg, bars } = fadeRecord(st, charts.map(m => ({ key: m.s.symbol, bars: m.complete as Bar[], costBps: botCost(st, m.s, m.tf) })), now); if (n < 20 || pf < f.minPF) return { ...none, pf, trades: n };
     const rate = bars ? n / bars : 0; return { pf, trades: n, pairs: charts.map(m => ({ key: `${m.s.symbol}@${f.tf}`, id: f.id, name: strat.name, testTrades: n, testPF: +pf.toFixed(3), testAvgPct: avg, score: 0, rate, ids: [f.id], perDay: +(rate * 6).toFixed(2) })) }; })();
+  // The desk's base system (competition.core): each sleeve on every Lighter crypto that is cheap enough to trade, and its own
+  // record there over the last months, which decides its size (never whether one chart may trade: that is mostly luck).
+  const core = (() => { const c = st.competition.core; const all = [...worlds.crypto.tradable, ...worlds.crypto.extraCharts]; const own = new Set((c?.sleeves ?? []).flatMap(q => q.symbols ?? []));
+    const sleeves = (c?.sleeves ?? []).map(q => { const seenSym = new Set<string>(); const exits: ExitPlan = q.exits === "single" ? { mode: "single", tpR: [], fractions: [], trailAtr: 0 } : st.exits ?? DEFAULT_EXITS;
+      const charts = all.filter(m => m.tf === q.tf && m.s.class === "crypto" && m.complete.length >= 300 && (q.symbols ? q.symbols.includes(m.s.symbol) : !own.has(m.s.symbol)) && botCost(st, m.s, m.tf) <= q.maxCostBps && !seenSym.has(m.s.symbol) && seenSym.add(m.s.symbol)).sort((a, b) => (a.s.symbol < b.s.symbol ? -1 : 1));
+      const input = charts.map(m => ({ key: m.s.symbol, bars: m.complete as Bar[], costBps: botCost(st, m.s, m.tf) })); const rec = q.ids.map(id => ({ id, r: fadeRecord(st, input, now, { id, days: c!.days }, exits) }));
+      const n = rec.reduce((t, x) => t + x.r.n, 0), won = rec.reduce((t, x) => t + x.r.won, 0), lost = rec.reduce((t, x) => t + x.r.lost, 0); const pf = lost > 0 ? won / lost : won > 0 ? 9 : 0; const rates = Object.fromEntries(rec.map(x => [x.id, x.r.bars ? x.r.n / x.r.bars : 0]));
+      return { q, exits, pf, trades: n, scale: n >= 20 && pf < c!.minPF ? c!.weakScale : 1, pairs: charts.map(m => ({ key: `${m.s.symbol}@${q.tf}`, id: q.ids[0], name: STRATEGIES.find(x => x.id === q.ids[0])?.name ?? q.ids[0], testTrades: n, testPF: +pf.toFixed(3), testAvgPct: n ? (won - lost) / n : 0, score: 0, rate: rates[q.ids[0]], rates, ids: q.ids, core: true })) }; });
+    return { sleeves, on: sleeves.some(x => x.pairs.length) }; })();
+  const coreSyms = new Set(core.sleeves.flatMap(x => x.pairs.map(p => underlying(p.key))));
+  if (core.on && trading) { const d = readJson<DeskState | null>(DESK(), null); if (d) { d.core = { at: stamp, sleeves: core.sleeves.map(x => ({ name: x.q.name, charts: x.pairs.length, trades: x.trades, pf: +x.pf.toFixed(2), scale: x.scale })) }; writeJson(DESK(), d); } }
   clock.lap("load charts");
   const pickMemo: PickMemo = new Map(); // backtests shared by every bot that re-picks its short list in this check
   for (const v of ["market", "crypto"] as View[]) {
@@ -535,6 +546,10 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       const pools = [b.id, ...seats(v), ...(x.global ? seats(ov) : [])].map(slOf).filter((q): q is Shortlist => !!q);
       const seen = new Set<string>(); const pairs = pools.flatMap(sl => rankPairs(sl)).filter(p => { const k = `${p.key}|${p.id}`; if (seen.has(k)) return false; seen.add(k); return true; })
         .filter(p => sides.includes(side(p.id) ?? "") && mayEnter(p.key) && !!mk[p.key] && !!byKey[underlying(p.key)]).sort((p, q) => q.score - p.score);
+      // With the base system on, these are the player's lab: not on its coins, and only where a trade is cheap (audit 2026-12-30:
+      // entering at random lost 0.32% a trade over all markets and nothing where a side costs 8 bps or less).
+      const C = core.on ? st.competition.core! : null;
+      if (C) pairs.splice(0, pairs.length, ...pairs.filter(p => !coreSyms.has(underlying(p.key)) && botCost(st, byKey[underlying(p.key)], tfOf(p.key)) <= C.labMaxCostBps));
       // A guild trader plays the family of strategies it was hired for (audit, 2026-12-24: every hire drew the same shared
       // list, so they all held the same trades and lost together), as long as that leaves it six markets.
       if (b.guild && !b.kin) { const own = pairs.filter(p => strategyFits(p.id, { ...b.guild!, adx: b.guild!.adx === "only" ? "any" : b.guild!.adx })); if (new Set(own.map(p => underlying(p.key))).size >= 6) pairs.splice(0, pairs.length, ...own); }
@@ -543,7 +558,7 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       if (desksWins.length) { const w = (p: PlaybookPair) => (p.ids ?? [p.id]).some(id => desksWins.some(x => x.what === id)); pairs.splice(0, pairs.length, ...pairs.filter(w), ...pairs.filter(p => !w(p))); }
       const sty = styleOf(ids, !!s.accountant && debtFree(s.accountant));
       if (sty.scalpFirst) pairs.splice(0, pairs.length, ...pairs.filter(p => /@(1m|5m)$/.test(p.key)), ...pairs.filter(p => !/@(1m|5m)$/.test(p.key)));
-      const n = st.competition.maxCharts + x.extraCharts + (free ? st.competition.freeExtraCharts ?? 4 : 0) + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (behind.has(b.id) ? behindN : 0); const unique = (list: PlaybookPair[], k: number) => { const out: PlaybookPair[] = []; const syms = new Set<string>(); for (const p of list) { const u = underlying(p.key); if (syms.has(u)) continue; syms.add(u); out.push(p); if (out.length >= k) break; } return out; };
+      const n = (C ? C.labCharts : st.competition.maxCharts + (free ? st.competition.freeExtraCharts ?? 4 : 0)) + x.extraCharts + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (behind.has(b.id) ? behindN : 0); const unique = (list: PlaybookPair[], k: number) => { const out: PlaybookPair[] = []; const syms = new Set<string>(); for (const p of list) { const u = underlying(p.key); if (syms.has(u)) continue; syms.add(u); out.push(p); if (out.length >= k) break; } return out; };
       let playbook = unique(pairs, n);
       // Scalper's keyboard: two more charts, for 1- and 5-minute scalping only (everyone may scalp since 2026-12-01).
       if (x.scalp) { const held = new Set(playbook.map(p => underlying(p.key))); for (const p of pairs) { if (playbook.length >= n + 2) break; if (/@(1m|5m)$/.test(p.key) && !held.has(underlying(p.key))) { playbook.push(p); held.add(underlying(p.key)); } } }
@@ -568,19 +583,28 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       // The desk's 4-hour fade: a specialist trades it on every liquid market of its world and nothing else while it works;
       // everyone else who may trade its side gets a few of its charts at half risk (a different few for each player).
       const fadeHalf = new Set<string>();
-      if (fade.pairs.length && sides.includes(side(fade.pairs[0].id) ?? "")) {
+      if (!C && fade.pairs.length && sides.includes(side(fade.pairs[0].id) ?? "")) {
         const here = fade.pairs.filter(p => mk[p.key] && byKey[underlying(p.key)]);
         const mine = b.guild?.fade ? here.filter(p => (byKey[underlying(p.key)].class === "crypto") === (b.guild!.world === "crypto"))
           : [...here].sort((p, q) => unitHash(`${b.id}|fade|${p.key}`) - unitHash(`${b.id}|fade|${q.key}`)).slice(0, st.competition.fade!.share);
         if (b.guild?.fade && mine.length) { for (const k of Object.keys(allowed)) delete allowed[k]; playbook = []; }
         for (const p of mine) { if (playbook.some(q => underlying(q.key) === underlying(p.key))) continue; playbook = [...playbook, p]; allowed[p.key] = [p.id]; if (!b.guild?.fade) fadeHalf.add(p.key); }
       }
+      // The desk's base system: every player trades every sleeve, on the sides it may trade. A fade specialist trades nothing else.
+      const gset = geneSettings(ids, base, s); const coreCharts: NonNullable<BotOpts["core"]>["charts"] = {};
+      if (C) { if (b.guild?.fade) { for (const k of Object.keys(allowed)) delete allowed[k]; playbook = []; }
+        // Its risk genes, own money and a guard's halving move the size of the base system too, within maxGene.
+        const gene = Math.max(0.5, Math.min(C.maxGene, gset.bot.riskPctPerTrade / st.competition.riskPctPerTrade));
+        for (const sl of core.sleeves) { const mineIds = sl.q.ids.filter(id => sides.includes(side(id) ?? "")); if (!mineIds.length) continue;
+          const add = sl.pairs.filter(p => mk[p.key] && byKey[underlying(p.key)]).map(p => ({ ...p, id: mineIds[0], ids: mineIds, name: STRATEGIES.find(q => q.id === mineIds[0])?.name ?? mineIds[0], rate: p.rates[mineIds[0]] })); playbook = [...add, ...playbook];
+          for (const p of add) { allowed[p.key] = mineIds; coreCharts[p.key] = { ids: mineIds, riskPct: sl.q.riskPct * sl.scale * gene, exits: sl.exits }; } } }
       // Probes (owner review 2026-12-01): untested chart-and-strategy pairs at half risk; the ones that made money are kept.
       const pr = s.accountant ? probesFor(b, s, mk, playbook, sides) : { add: {}, half: new Set<string>() };
-      for (const [k, list] of Object.entries(pr.add)) allowed[k] = [...new Set([...(allowed[k] ?? []), ...list])];
+      for (const [k, list] of Object.entries(pr.add)) if (!C || !coreSyms.has(underlying(k))) allowed[k] = [...new Set([...(allowed[k] ?? []), ...list])];
       // Learning from mistakes: a chart whose every strategy here has been losing on the desk trades at half size until it recovers.
-      const careful = new Set(Object.keys(allowed).filter(k => allowed[k].length > 0 && allowed[k].every(id => desksMistakes.has(`${k}|${id}`))));
-      return { mk, allowed, playbook, careful, settings: geneSettings(ids, base, s), opts: { agree: x.agree, pyramid: x.pyramid, fastR: sty.fastR, fastExit: sty.fastExit, ...(sty.slipAtr != null && !free ? { maxSlipAtr: sty.slipAtr } : {}), ...(pr.half.size || fadeHalf.size || careful.size ? { riskScale: (k: string) => (pr.half.has(k) || fadeHalf.has(k) || careful.has(k) ? 0.5 : 1) } : {}) } as Partial<BotOpts> };
+      const careful = new Set(Object.keys(allowed).filter(k => !coreCharts[k] && allowed[k].length > 0 && allowed[k].every(id => desksMistakes.has(`${k}|${id}`))));
+      const labScale = C?.labScale ?? 1;
+      return { mk, allowed, playbook, careful, settings: gset, opts: { ...(C && Object.keys(coreCharts).length ? { core: { charts: coreCharts, grossX: C.grossX } } : {}), agree: x.agree, pyramid: x.pyramid, fastR: sty.fastR, fastExit: sty.fastExit, ...(sty.slipAtr != null && !free ? { maxSlipAtr: sty.slipAtr } : {}), ...(C || pr.half.size || fadeHalf.size || careful.size ? { riskScale: (k: string) => (coreCharts[k] ? 1 : labScale * (pr.half.has(k) || fadeHalf.has(k) || careful.has(k) ? 0.5 : 1)) } : {}) } as Partial<BotOpts> };
     };
     const freshLife = () => ({ ...newState(st.competition.startGrant, stamp), weekends: true });
     const ROM = ["", "", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"];
@@ -730,10 +754,11 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       const pick = (s: BotState) => { s.hungry = hungry.has(b.id); s.playbook = pickPlaybook(shortlist, st.competition.maxCharts + (hungry.has(b.id) ? st.competition.hungryExtraCharts : 0) + (behind.has(b.id) ? behindN : 0) + (free ? st.competition.freeExtraCharts ?? 4 : 0), new Set([...(readRoster().banned[b.id] ?? []), ...(b.side === "both" ? taken : [])]), 5, compete).filter(p => (b.side === "both" || side(p.id) === b.side) && tradable(p.key)).map(p => p.ids ? { ...p, ids: p.ids.filter(id => b.side === "both" || side(id) === b.side) } : p); notePlaybook(s, stamp); };
       const allowedFor = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, p.ids?.length ? p.ids : [p.id]]));
       // The random twin trades the same charts with the same rules, entering at random as often as the real strategy did.
-      const twinAllowed = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(p => [p.key, [twinId(p.key, p.id, (p as PlaybookPair).rate ?? 0)]]));
+      const twinAllowed = (s: BotState) => Object.fromEntries((s.playbook ?? []).map(q => q as PlaybookPair).map(p => [p.key, p.core ? (p.ids ?? [p.id]).map(id => twinId(p.key, id, p.rates?.[id] ?? 0)) : [twinId(p.key, p.id, p.rate ?? 0)]]));
       const newTwin = (s: BotState) => ({ ...newState(st.competition.startGrant, s.startedAt), weekends: true });
       // Every player trades with its genes since the owner's review (2026-12-01): "I'd like the participants' genes to really trade too".
-      const playGenes = (s: BotState, o: Partial<BotOpts> = {}) => { if (!s.fired) { styleWeek(b, s, mk); noteOwn(s); } const gp = genePlan(b, genomeOf(b.id), s, mk, stDeskOf(b.id)); s.hungry = hungry.has(b.id); s.playbook = gp.playbook; notePlaybook(s, stamp); if (!s.fired) learn(s, gp); run(gp.settings, s, gp.mk, gp.allowed, b, { ...gp.opts, ...o }); };
+      let twinOpts: Partial<BotOpts> = {}; // the twin sizes the base system's and the lab's charts like its player
+      const playGenes = (s: BotState, o: Partial<BotOpts> = {}) => { if (!s.fired) { styleWeek(b, s, mk); noteOwn(s); } const gp = genePlan(b, genomeOf(b.id), s, mk, stDeskOf(b.id)); s.hungry = hungry.has(b.id); s.playbook = gp.playbook; notePlaybook(s, stamp); if (!s.fired) learn(s, gp); twinOpts = { ...(gp.opts.core ? { core: gp.opts.core } : {}), ...(gp.opts.riskScale ? { riskScale: gp.opts.riskScale } : {}) }; run(gp.settings, s, gp.mk, gp.allowed, b, { ...gp.opts, ...o }); };
       playGenes(state, orders);
       used();
       // A stopped bot (bust line, no award to rescue it) waits for the end of the week; one replaced for quiet weeks goes at
@@ -759,14 +784,14 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
           approvalsChanged = true;
         }
         const ok = !st.competition.approvals.hire || approvals.find(a => a.id === hireId)?.status === "yes";
-        if (due && ok) { state = replaceFired(b, state, st, now); playGenes(state); x.state = state; }
+        if (due && ok && !deskFull(st)) { state = replaceFired(b, state, st, now); playGenes(state); x.state = state; }
       }
       // A bot that reaches the top tier asks for real money. A yes is recorded only: real orders are not built (and will be asked again).
       if (!state.fired && st.competition.approvals.realMoney && state.accountant && tierOf(state.accountant, rulesOf(st)) >= 3) {
         const who = state.persona ?? { name: b.name, recruit: 1, slot: b.id }; const id = `real-${b.id}-${who.recruit}`;
         if (!approvals.some(a => a.id === id)) { ask(approvals, { id, kind: "real-money", slot: b.id, at: stamp, title: `${who.name} is an Experienced trader: move to real money?`, detail: `${who.name} has ${state.accountant.badges} stars. A yes is recorded only: real orders on Lighter are not built yet, and before any real money the stops and take-profits must sit on Lighter as real orders. You will be asked again before anything real happens.` }); approvalsChanged = true; }
       }
-      if (!state.fired) { state.twin ??= newTwin(state); delete state.twin.twin; run(stBot, state.twin, mk, twinAllowed(state));
+      if (!state.fired) { state.twin ??= newTwin(state); delete state.twin.twin; run(stBot, state.twin, allMarkets ? { ...mk, ...otherMarket(v) } : mk, twinAllowed(state), undefined, twinOpts);
         // The devil or the angel (src/bot/genes.ts): grown from this participant's genes, trading its charts with its own genes.
         if (!b.kin || b.kin === "devil") lineage(b, state, mk);
       }
@@ -789,12 +814,19 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
   // The Twins screen: every participant against its random twin and its evil twin (replayed, so watching works too).
   // Hiring an evil twin: the owner's "Hire" (kept on this PC with the other answers) becomes an extra player with its own loan.
   if (trading) {
-    const roster = readRoster(); roster.evil ??= [];
+    const roster = readRoster(); roster.evil ??= []; roster.guests ??= [];
+    // Guests (owner, 2026-12-30: a bot copied from a YouTube video, "we will try it in our system"; competition.guests): each
+    // joins once, with its own loan, when there is room on the desk, money in the budget and enough history on its market.
+    for (const q of st.competition.guests ?? []) {
+      if (roster.guests.some(h => h.guest === q.id) || deskFull(st) || bankOf(st).available < st.competition.startGrant || hourBars(q.sym).length < 600) continue;
+      roster.guests.push({ id: `guest-${q.id}`, key: `guest-${q.id}`, of: "guest", guest: q.id, kind: q.kind, sym: q.sym, name: q.name, view: q.view, hiredAt: stamp, since: stamp });
+      if (!roster.used.includes(q.name)) roster.used.push(q.name); writeJson(ROSTER(), roster);
+    }
     // A twin hired before 27 Nov started again from 250; it keeps the account it had built since its participant's hire.
     for (const h of roster.evil) if (!h.since) { const ps = readJson<BotState | null>(botFiles(h.of).state, null); h.since = ps?.accountant?.hiredAt.slice(0, 16) ?? h.hiredAt; writeJson(ROSTER(), roster); } const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); let changed = false; let answersUsed = false;
     // (Participants' Pionex-style evil twins were replaced by devils grown from genes on 27 Nov; earlier hires keep playing.)
     // Each hired twin: replayed from its hire with the accountant running its books; fired twins leave like fired recruits.
-    for (const h of roster.evil.filter(x => !x.firedAt)) {
+    for (const h of [...roster.evil, ...roster.guests].filter(x => !x.firedAt)) {
       // The owner's orders from this PC (close, send profits, fire, join forces) are kept with the hire, so every replay
       // (on this PC or on GitHub) applies them at the same moment.
       // Its price tape (src/desk/tape.ts): new hours are added, old ones never change. A tape started today takes the
@@ -805,12 +837,14 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       if (trading) { const at = bars.at(-1)?.d.slice(0, 16) ?? stamp; // from the latest bar, so it is done in this check
         for (const [k, x] of Object.entries(answers)) { if (x.answer !== "yes") continue; let kind: "close" | "payout" | "fire" | null = null;
           if (k.startsWith(`close-${h.id}-1-`)) kind = "close"; else if (k === `payout-${h.id}-1`) kind = "payout"; else if (k === `fire-${h.id}-1`) kind = "fire";
-          else if (k === `fuse-${h.id}` && !h.good) { h.good = { at, from: h.name, angel: angelName(h.name) }; h.name = goodName(h.kind, h.of); delete answers[k]; answersUsed = true; changed = true; continue; }
+          else if (k === `fuse-${h.id}` && !h.good && !h.guest) { h.good = { at, from: h.name, angel: angelName(h.name) }; h.name = goodName(h.kind as EvilKind, h.of); delete answers[k]; answersUsed = true; changed = true; continue; }
           if (kind) { (h.actions ??= []).push({ at, kind }); delete answers[k]; answersUsed = true; changed = true; } } }
       // The account runs from when the twin started (it keeps what it built before the hire), on a 250 loan from the bank.
-      const since = h.since ?? h.hiredAt; const b = evilBot(h, st); const g = st.competition.startGrant; const a = newAccountant(g, since, rulesOf(st));
+      const since = h.since ?? h.hiredAt; const b = evilBot(h, st); const g = st.competition.startGrant;
+      // A guest plays the rules it came with: a quiet week is part of what is being tested, so it gets no strikes for it.
+      const rules = h.guest ? { ...rulesOf(st), minTradesPerWeek: 0 } : rulesOf(st); const a = newAccountant(g, since, rules);
       a.events.push({ d: since, kind: "hired", badges: 0, msg: since === h.hiredAt ? `${h.name} hired with a ${g} USD loan.` : `${h.name}'s account, started on ${since.replace("T", " ")} with a ${g} USD loan; hired by the owner on ${h.hiredAt.replace("T", " ")}.` });
-      const eo = { grant: g, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: syT ? botCost(st, syT, "1h") : 5, ...tapeOpts(tape), dayEnd: !!st.competition.dayEndRule, paused: (end: number) => weekendPaused(end - 1, st.competition), accountant: { a, rules: rulesOf(st) }, actions: h.actions };
+      const eo = { grant: g, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: syT ? botCost(st, syT, "1h") : 5, ...tapeOpts(tape), dayEnd: !!st.competition.dayEndRule, paused: (end: number) => weekendPaused(end - 1, st.competition), accountant: { a, rules }, actions: h.actions };
       const spec = { kind: h.kind, sym: h.sym, since, recruit: 1 };
       const r = h.good ? runAngel(bars, spec, eo, h.good.from, h.good.at) : h.style === "angel" ? runAngel(bars, spec, eo) : runEvil(bars, spec, eo);
       if (h.good) a.events.push({ d: h.good.at, kind: "active", badges: a.badges, msg: `${h.good.from} and ${h.good.angel} joined their forces: ${h.name} keeps ${h.good.from}'s account and trades ${h.good.angel}'s improved engine.` });
@@ -818,7 +852,7 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       // balance to the cent (audit 2026-12-01: Evil Catalina's books were off by the open position's entry cost).
       const fee = Math.abs(r.position) > 1e-12 ? (r.openFee ?? 0) : 0; const entryEff = Math.abs(r.position) > 1e-12 ? r.avgEntry + Math.sign(r.position) * fee / Math.abs(r.position) : r.avgEntry;
       const key = `${h.sym}@1h`; const s: BotState = { ...newState(g, since), cash: r.cash + r.position * r.avgEntry + fee, accountant: a, side: b.side, persona: { name: h.name, recruit: 1, slot: h.id }, playbook: [],
-        positions: Math.abs(r.position) > 1e-12 ? { [key]: { side: r.position > 0 ? "long" : "short", qty: Math.abs(r.position), entry: entryEff, entryDate: r.closed.at(-1)?.exitDate ?? h.hiredAt, stop: 0, strategyId: h.kind, held: 0 } } : {},
+        positions: Math.abs(r.position) > 1e-12 ? { [key]: { side: r.position > 0 ? "long" : "short", qty: Math.abs(r.position), entry: entryEff, entryDate: r.basket?.since ?? r.closed.at(-1)?.exitDate ?? h.hiredAt, stop: r.basket?.stop ?? 0, ...(r.basket ? { target: r.basket.target } : {}), strategyId: h.kind, held: 0 } } : {},
         trades: r.closed.map(t => ({ ...t, strategyId: h.kind, retPct: t.entry > 0 ? ((t.exit / t.entry - 1) * 100 * (t.side === "short" ? -1 : 1)) : 0 })), equityCurve: r.curve, log: r.notes.map(n => ({ d: n.d, msg: n.msg })).reverse(),
         fundingPaid: r.fundingPaid, fired: r.fired, checked: { at: stamp, markets: 1, withStrategy: 1, newBars: 0, by: process.env.TD_ENGINE === "1" ? "GitHub" : "PC" }, evil: { kind: h.kind, sym: h.sym, since, recruit: 1 } };
       writeJson(botFiles(h.id).state, s);
@@ -854,7 +888,14 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       .concat((readRoster().guild ?? []).filter(h => h.kin === "good" && h.good && !h.firedAt).map(h => { const v = readJson<any>(botFiles(h.id).view, null); const s = readJson<BotState | null>(botFiles(h.id).state, null); if (!v || !s) return null;
         const tw = s.twin; return { id: h.id, name: h.name, from: h.good!.from, angel: h.good!.angel, at: h.good!.at, of: h.of ?? "", kind: "genes", sym: `${(s.playbook ?? []).length} charts`, equity: +v.equity.toFixed(2), resultPct: +v.resultPct.toFixed(2), curve: (v.equityCurve ?? []).slice(-600),
           random: tw ? { equity: +v.twin.equity.toFixed(2), resultPct: +v.twin.indexPct.toFixed(2), trades: v.twin.trades, wins: wholeTrades(tw.trades).filter(t => t.pnl > 0).length, curve: tw.equityCurve.slice(-600) } : { equity: 250, resultPct: 0, trades: 0, wins: 0, curve: [] } }; }) as never[]).filter(Boolean),
-    hires: activeHires().filter(h => h.style !== "angel" && !h.good).map(h => {
+    // Each guest against the same baskets opened at random hours (is its signal better than luck?) and against its rules
+    // without their trend filter, on the same price tape and costs.
+    guests: activeHires().filter(h => h.guest).map(h => { const v = readJson<any>(botFiles(h.id).view, null), tape = readJson<Tape | null>(TAPE(h.id), null); if (!v || !tape) return null; const bars = tape.bars as Bar[], since = h.since ?? h.hiredAt; const sy = allSyms[h.sym];
+      const o = { grant: st.competition.startGrant, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: sy ? botCost(st, sy, "1h") : 5, ...tapeOpts(tape), dayEnd: !!st.competition.dayEndRule, paused: (end: number) => weekendPaused(end - 1, st.competition) }; const spec = { kind: h.kind, sym: h.sym, since, recruit: 1 };
+      const slim = (r: EvilResult) => ({ equity: r.equity, resultPct: r.resultPct, trades: r.trades, wins: r.wins, stops: r.stops, badges: r.badges, worstDropPct: r.worstDropPct, curve: r.curve.slice(-600) });
+      return { id: h.id, name: h.name, sym: h.sym, since, equity: +v.equity.toFixed(2), resultPct: +v.resultPct.toFixed(2), curve: (v.equityCurve ?? []).slice(-600),
+        random: slim(runEvil(bars, spec, { ...o, randomEntries: { seed: h.id, rate: basketRate(bars, since) } })), noFilter: slim(runEvil(bars, spec, { ...o, noFilter: true })) }; }).filter(Boolean),
+    hires: activeHires().filter(h => h.style !== "angel" && !h.good && !h.guest).map(h => {
       const s = readJson<BotState | null>(botFiles(h.id).state, null); const v = readJson<any>(botFiles(h.id).view, null); if (!s || !v) return null;
       const sy = allSyms[h.sym]; const since = h.since ?? h.hiredAt;
       const angel = runAngel(hourBars(h.sym), { kind: h.kind, sym: h.sym, since, recruit: 1 }, { grant: st.competition.startGrant, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: sy ? botCost(st, sy, "1h") : 5,

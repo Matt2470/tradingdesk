@@ -33,13 +33,13 @@ export function runBacktest(bars: Bar[], s: Strategy, opt: BtOpts): BacktestResu
   const trades: Trade[] = []; const equity: number[] = []; const buyHold: number[] = []; const dates: string[] = [];
   let realized = 1; let pendingEntry = false; let pendingExit: Trade["reason"] | null = null; let inBars = 0;
   // banked: return already locked in by partial closes, as a fraction of the starting size. pxSum: frac-weighted exit prices.
-  let pos: { i: number; px: number; legs: Legs; held: number; eq0: number; banked: number; pxSum: number; partials: number } | null = null; let pendingStop = NaN;
+  let pos: { i: number; px: number; legs: Legs; held: number; eq0: number; banked: number; pxSum: number; partials: number; /** Part still to be closed. legs.left already counts every fill of the bar, so it cannot tell which fill is the last. */ open: number } | null = null; let pendingStop = NaN;
   const dir = s.side === "short" ? -1 : 1;
   // A long buys at price*(1+cost) and sells at price*(1-cost); a short does the reverse.
   const sell = (i: number, rawPx: number, frac: number, reason: Trade["reason"]) => {
     const p = pos!; const px = rawPx * (1 - dir * cost);
-    p.banked += frac * dir * (px / p.px - 1); p.pxSum += frac * px;
-    if (p.legs.left > 1e-9) { p.partials++; return; }
+    p.banked += frac * dir * (px / p.px - 1); p.pxSum += frac * px; p.open -= frac;
+    if (p.open > 1e-9) { p.partials++; return; }
     realized = p.eq0 * (1 + p.banked);
     trades.push({ entryDate: x.d[p.i], exitDate: x.d[i], entry: p.px, exit: p.pxSum, retPct: p.banked * 100, bars: p.held, reason, side: s.side, ...(p.partials ? { partials: p.partials } : {}) });
     pos = null;
@@ -53,7 +53,7 @@ export function runBacktest(bars: Bar[], s: Strategy, opt: BtOpts): BacktestResu
     if (pendingEntry && !pos) {
       const stop = isNaN(pendingStop) ? x.o[i] - dir * s.stopAtr * a[i - 1] : pendingStop; const risk = dir * (x.o[i] - stop);
       // If the open is already beyond the stop there is no trade to take.
-      if (risk > 0) pos = { i, px: x.o[i] * (1 + dir * cost), legs: openLegs(plan, dir as 1 | -1, x.o[i], stop, s.targetR), held: 0, eq0: realized, banked: 0, pxSum: 0, partials: 0 };
+      if (risk > 0) pos = { i, px: x.o[i] * (1 + dir * cost), legs: openLegs(plan, dir as 1 | -1, x.o[i], stop, s.targetR), held: 0, eq0: realized, banked: 0, pxSum: 0, partials: 0, open: 1 };
     }
     pendingEntry = false;
     if (pos) {

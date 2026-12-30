@@ -12,7 +12,7 @@ import { thoughtOf, tauntOf, characterOf, CHARACTER_TEXT } from "../bot/voice";
 import { xpOf, erasOf, deedsOf, DEED_FAME } from "../bot/fame";
 import { DEVIL_TEXT, ANGEL_TEXT, BRANCHES, evolve, pointsOf, spentOf, preference, canTake, GENES, type GeneStats, type GeneStore } from "../bot/genes";
 import { loadBot, refresh, timeframes, freeTrading } from "../pipeline";
-import { COMPETITION, DESK, GENOMES, LEAGUE, OFFICE, RUNS, Roster, TWINS, bankOf, botFiles, competitors, deskFull, participants, readRoster, rulesOf } from "./roster";
+import { COMPETITION, DESK, GENOMES, LEAGUE, OFFICE, RUNS, Roster, TWINS, bankOf, botFiles, competitors, deskFull, participants, readRoster, rulesOf, workingPlayers } from "./roster";
 import { botView, madridDay, wholeTrades } from "./views";
 /** Month standings from the bots' own ledgers (badges, then % return, then fewest saves). */
 function monthTable(states: { b: CompetitionBot; s: BotState }[], month: string) {
@@ -208,7 +208,7 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
     const w = weeks[i]; const ev = twins?.bots.find(x => x.id === b.id)?.kin ?? null;
     const wk = b.report.trades.filter(t => madridDay(t.exitDate.length === 10 ? t.exitDate + "T12:00" : t.exitDate.slice(0, 16)) >= mon).sort((x, y) => y.pnl - x.pnl);
     const thought = thoughtOf({ id: b.id, name: b.name, week: mon, trades: w?.trades ?? 0, wins: w?.wins ?? 0, pnl: w?.pnl ?? 0, returnPct: w?.returnPct ?? 0,
-      rank: order.findIndex(x => x.b.id === b.id) + 1, of: order.length, leader: order[0]?.b.name, equity: b.equity, grant: b.grant, minTrades: st.competition.minTradesPerWeek, badges: b.badges, streak: b.streak,
+      rank: order.findIndex(x => x.b.id === b.id) + 1, of: order.length, leader: order[0]?.b.name, equity: b.equity, grant: b.grant, minTrades: b.evilHire?.guest ? 0 : st.competition.minTradesPerWeek, badges: b.badges, streak: b.streak,
       best: wk[0] ? { sym: underlying(wk[0].key), pnl: wk[0].pnl } : null, worst: wk.at(-1) ? { sym: underlying(wk.at(-1)!.key), pnl: wk.at(-1)!.pnl } : null,
       evil: ev ? { name: ev.name, resultPct: ev.resultPct, kind: ev.kind } : (() => { const h = tw0?.hires?.find(x => x.id === b.id); return h ? { name: h.angelName, resultPct: h.angel.resultPct, kind: "angel" } : null; })(), resultPct: b.totalReturnPct, stopped: !!b.stopped, weekend: !!st.competition.weekendPause && inWeekendPause(now), graced: now - Date.parse(b.hiredAt + ":00Z") < st.competition.graceDays * 864e5 });
     const isGood = !!(b.evilHire?.good || b.kin === "good");
@@ -251,6 +251,7 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
     ...deskLog.map(e => ({ d: e.d, id: null, who: "The desk", kind: "desk", msg: e.msg })),
     ...(roster.guild ?? []).map(h => ({ d: h.hiredAt, id: h.id, who: h.name, kind: "hired", msg: `${h.name} joined the desk from the Players Guild.` })),
     ...(roster.evil ?? []).map(h => ({ d: h.since, id: h.id, who: h.name, kind: "hired", msg: `${h.name} was hired.` })),
+    ...(roster.guests ?? []).map(h => ({ d: h.hiredAt, id: h.id, who: h.name, kind: "hired", msg: `${h.name} joined the desk as a guest on trial, with its own loan.` })),
     ...roster.fired.map(f => ({ d: f.firedAt, id: null, who: f.name, kind: "fired", msg: `${f.name} left the desk${f.why ? `: ${f.why}` : "."}` })),
   ].filter(e => e.d && e.d >= since).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 40);
   // The two-week reward: where everyone stands in the current period, and the finished periods with who won and was paid.
@@ -259,11 +260,19 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
     rows: rp ? participants(st).map(b => ({ b, s: loadBot(b, st, now) })).filter(x => !x.s.fired).map(x => ({ id: x.b.id, name: x.b.name, ...rewardRow(rw, x.s, rp.start, rp.end, rp.today, now) })).sort((x, y) => y.made - x.made) : [],
     past: Object.entries(readJson<{ rewards?: RewardLedger }>(LEAGUE(), {}).rewards ?? {}).sort((x, y) => (x[0] < y[0] ? 1 : -1)).map(([start, p]) => ({ start, ...p })) } : null;
   writeJson(COMPETITION(), { at: new Date(now).toISOString(), month, duels, reward, locker, checks, feed, freeTrading: freeTrading(st, now), freeExtraCharts: st.competition.freeExtraCharts ?? 4, weekend: !!st.competition.weekendPause && inWeekendPause(now), startGrant: st.competition.startGrant, riskPct: st.competition.riskPctPerTrade,
+    // The base system (competition.core): its state at the last check and its live record, each trade counted once however
+    // many players took it.
+    core: st.competition.core ? (() => { const c = st.competition.core!; const from = c.from.slice(0, 16); const now1 = (readJson<DeskState | null>(DESK(), null)?.core?.sleeves ?? []); const seen = new Map<string, { sleeve: string; pnl: number; size: number }>();
+      for (const b of participants(st)) { const s = readJson<BotState | null>(botFiles(b.id).state, null); if (!s) continue; const open = new Set(Object.entries(s.positions).map(([k, p]) => `${k}|${p.entryDate}`)); const mine = new Map<string, { sleeve: string; pnl: number; size: number }>();
+        for (const t of s.trades) { const q = c.sleeves.find(x => x.ids.includes(t.strategyId) && t.symbol.endsWith(`@${x.tf}`)); if (!q || t.entryDate.padEnd(16, "T00:00".slice(t.entryDate.length - 10)) < from || open.has(`${t.symbol}|${t.entryDate}`)) continue; const k = `${t.symbol}|${t.strategyId}|${t.entryDate}`; const w = mine.get(k) ?? { sleeve: q.name, pnl: 0, size: 0 }; w.pnl += t.pnl; w.size += t.qty * t.entry; mine.set(k, w); }
+        for (const [k, w] of mine) if (!seen.has(k)) seen.set(k, w); }
+      return { from, grossX: c.grossX, labCharts: c.labCharts, labScale: c.labScale, sleeves: c.sleeves.map(q => { const v = [...seen.values()].filter(x => x.sleeve === q.name && x.size > 0).map(x => x.pnl / x.size * 100); const w = v.filter(x => x > 0).reduce((t, x) => t + x, 0), l = -v.filter(x => x < 0).reduce((t, x) => t + x, 0);
+        return { name: q.name, tf: q.tf, riskPct: q.riskPct, ids: q.ids, ...(now1.find(x => x.name === q.name) ?? { charts: 0, trades: 0, pf: 0, scale: 1 }), live: { trades: v.length, won: v.filter(x => x > 0).length, pf: l > 0 ? +(w / l).toFixed(2) : null, avg: v.length ? +(v.reduce((t, x) => t + x, 0) / v.length).toFixed(2) : null } }; }) }; })() : null,
     rules: { ...rules, entry: st.competition.entryTimeframes ?? null, ownMoney: st.competition.ownMoney ?? null, fade: st.competition.fade ? { tf: st.competition.fade.tf } : null, maxCharts: st.competition.maxCharts, tierNames: TIER_NAMES }, bots: bots.map(({ months: _m, allEvents: _e, bigTrades: _t, report: _r, ...b }) => ({ ...b, ...voices[b.id], ...fameOf[b.id], evilHire: b.evilHire })), months, ladder, deeds, genes, geneTree: { branches: BRANCHES, genes: GENES, devil: DEVIL_TEXT, angel: ANGEL_TEXT },
     // The accountant's own books: loans (lent = repaid + lost + still owed) and the bank (start - lent + repaid - prizes = available).
     books: (() => { const k = bankOf(st); return { ...k, funding: +bots.reduce((t, b) => t + b.fundingPaid, 0).toFixed(2),
       difference: +(k.carried + k.lent - k.repaid - k.lost - k.owed).toFixed(2), statements: k.week ? null : bankStatements(st, bots.map(b => ({ id: b.id, name: b.name, hiredAt: b.hiredAt, events: b.allEvents, grant: b.grant })), roster, k.available) }; })(),
-    experienced: bots.filter(b => b.tier >= 3).length, recruitsTried: competitors(st).length + roster.fired.length, seats: { players: competitors(st).length, maxPlayers: st.competition.maxPlayers, maxGuild: st.competition.maxGuild, full: deskFull(st) }, fired: [...roster.fired].reverse() });
+    experienced: bots.filter(b => b.tier >= 3).length, recruitsTried: competitors(st).length + roster.fired.length, seats: { players: workingPlayers(st), maxPlayers: st.competition.maxPlayers, maxGuild: st.competition.maxGuild, full: deskFull(st) }, fired: [...roster.fired].reverse() });
   writeOffice(st, bots.map(b => b.report), months, now);
 }
 /** The Accountant screen: decisions waiting for the owner, the accountant's daily and weekly reports, every bot's weekly report. */

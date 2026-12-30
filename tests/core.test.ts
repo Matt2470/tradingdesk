@@ -142,8 +142,8 @@ describe("the strategies added on 2026-11-22", () => {
     const d = supertrend(c.map(v => v + 1), c.map(v => v - 1), c, 10, 3);
     expect(d[55]).toBe(1); expect(d[115]).toBe(-1);
   });
-  test("there are 16 rules, 8 long and 8 short, and no SMC rules", () => {
-    expect(S).toHaveLength(30); expect(S.filter((x: any) => x.side === "short")).toHaveLength(15); expect(S.filter((x: any) => x.id.endsWith("_adx"))).toHaveLength(14); expect(S.some((x: any) => x.id.startsWith("smc_"))).toBe(false);
+  test("there are 18 rules, 9 long and 9 short, their ADX versions, and no SMC rules", () => {
+    expect(S).toHaveLength(32); expect(S.filter((x: any) => x.side === "short")).toHaveLength(16); expect(S.filter((x: any) => x.id.endsWith("_adx"))).toHaveLength(14); expect(S.some((x: any) => x.id.startsWith("smc_"))).toBe(false);
   });
 });
 

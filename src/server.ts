@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 // Local dashboard server. Listens on 127.0.0.1 only: nothing here is reachable from the network.
 import { join, normalize } from "node:path";
 import { ROOT, DATA, P, settings, readJson, writeJson, universe } from "./config";
-import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition, goodRecord, deskFull } from "./pipeline";
+import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition, goodRecord, deskFull, workingPlayers } from "./pipeline";
 import { readBooks } from "./bot/books";
 import { readBooksFile, playersMoney } from "./desk/roster";
 import { answer, ANSWERS, readApprovals, mergeAnswers } from "./bot/office";
@@ -59,7 +59,7 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   // only at the next check, so an answer did not show until then).
   // The bank's books (src/bot/books.ts): every line, one sheet per player, one row per week, the checks and the closed books.
   "/api/books": () => { const st = settings(), b = readBooksFile(st); if (!b) return { open: false, bank: bankOf(st) }; const v = readBooks(b, playersMoney(st));
-    return { open: true, bank: bankOf(st), openedAt: b.openedAt, lines: [...b.lines].reverse().slice(0, 1000), count: b.lines.length, ...v, previous: b.previous, seats: { players: competitors(st).length, max: st.competition.maxPlayers }, grant: st.competition.startGrant }; },
+    return { open: true, bank: bankOf(st), openedAt: b.openedAt, lines: [...b.lines].reverse().slice(0, 1000), count: b.lines.length, ...v, previous: b.previous, seats: { players: workingPlayers(st), max: st.competition.maxPlayers }, grant: st.competition.startGrant }; },
   "/api/office": () => { const o = readJson<Record<string, unknown> | null>(OFFICE(), null); if (!o) return null; const list = readApprovals(); mergeAnswers(list);
     // The owner's orders not carried out yet (they leave the answers file when the check does them): shown as "on its way".
     const orders = Object.entries(readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {})).filter(([k, x]) => x.answer === "yes" && /^(payout|close|fire|unfire|rehire)-/.test(k)).map(([k, x]) => ({ key: k, at: x.at }));
@@ -86,7 +86,7 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
     const g = g0 ? { ...g0, candidates: (g0.candidates ?? []).filter(c => !hiredKeys.has(`hire-guild-${c.id}`)) } : null;
     return { guild: g, bank: bankOf(), grant: settings().competition.startGrant, ordered: Object.keys(answers).filter(k => k.startsWith("hire-guild-") && answers[k].answer === "yes").map(k => k.slice(11)),
       // Fired players with a good record (they delivered a profit to the bank): their last trade, why they were fired, and a Rehire button.
-      players: competitors(settings()).length, maxPlayers: settings().competition.maxPlayers, deskFull: deskFull(), maxGuild: settings().competition.maxGuild,
+      players: workingPlayers(), maxPlayers: settings().competition.maxPlayers, deskFull: deskFull(), maxGuild: settings().competition.maxGuild,
       fired: newest(r.fired.filter(f => goodRecord(f) && !f.rehired), settings().competition.maxGuild - ((g as { candidates?: unknown[] } | null)?.candidates?.length ?? 0)).map(f => { let why = f.why, lastPnl = f.lastPnl;
         if (why == null && f.file) { const old = readJson<{ fired?: { reason?: string }; trades?: { exitDate: string; pnl: number; symbol: string; entryDate: string }[] } | null>(join(P.bot, f.file), null);
           why = old?.fired?.reason ?? ""; const byTrade = new Map<string, { exitDate: string; pnl: number }>(); for (const t of old?.trades ?? []) { const k = `${t.symbol}|${t.entryDate}`; const w = byTrade.get(k); byTrade.set(k, { exitDate: w && w.exitDate > t.exitDate ? w.exitDate : t.exitDate, pnl: (w?.pnl ?? 0) + t.pnl }); }

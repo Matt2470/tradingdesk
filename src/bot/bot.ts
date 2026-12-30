@@ -16,6 +16,7 @@ import { DEFAULT_EXITS, openLegs, onBar, onClose, nextTarget, nextStop, type Leg
 
 export interface BotPosition { side: "long" | "short"; qty: number; entry: number; entryDate: string; stop: number; target?: number | null; strategyId: string; held: number;
   /** Paper competition: the leverage it was opened with (margin = value / lev). */ lev?: number;
+  /** Opened by the desk's base system (BotOpts.core): it keeps the exits that were tested, whatever the player's genes say. */ core?: boolean;
   /** The 5-minute bar that signalled a fast exit (it closes at the next 5-minute open). */ fastAt?: string;
   /** Size at entry; qty shrinks as take-profits fill. */ qty0?: number; /** Profit of the parts already closed. */ realized?: number; /** Funding paid (+) or received (-) so far, and when it was last charged (ms). */ funding?: number; fundingAt?: number; /** Next price where part of it closes at a loss, and its name (SL1, SL2, SL3, rising stop). */ nextStop?: { px: number; name: string }; /** Exit engine state (stop, take-profits filled, trailing). */ legs?: Legs; /** Pyramid gene: already added to once. */ added?: boolean }
 export interface BotPending { type: "entry" | "exit"; signalDate: string; strategyId: string; stopDist?: number; stopPrice?: number; reason?: string; /** Entry signals: the signal bar's close and ATR (14), for the slippage cap. */ signalPx?: number; atr?: number }
@@ -92,6 +93,10 @@ export interface BotOpts { costBps?: number | ((key: string) => number); now?: n
   /** The owner sends the profit above the grant to the accountant (the loan first, then the bank). */ payout?: boolean;
   /** Fast exit threshold in R (default 1; a style gene can make it 0.5). */ fastR?: number;
   /** Size multiplier per chart (probe charts trade at half risk). */ riskScale?: (key: string) => number;
+  /** The desk's base system (competition.core): on these charts and strategies the size comes from the risk to the stop, not
+   *  from the leverage, all of them together stay under grossX times the account, and the tested exits are used as they are.
+   *  Its trades do not count for (or wait for) the position, group and correlation limits: it is one basket on purpose. */
+  core?: { charts: Record<string, { ids: string[]; riskPct: number; exits: NonNullable<Settings["exits"]> }>; grossX: number };
   /** The weekend pause (default on; the competition turned it off on 2026-12-01: "24/7 365 days"). */ weekendPause?: boolean;
   /** The day-end rule (default on; off for the competition since 2026-12-01). */ dayEnd?: boolean }
 type Px = (key: string) => number | undefined;
@@ -135,9 +140,11 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
   const lastPx: Record<string, number> = {}; const symPx: Record<string, { t: number; c: number }> = {};
   const seen = (k: string, t: number, c: number) => { lastPx[k] = c; const u = underlying(k); if (!symPx[u] || t >= symPx[u].t) symPx[u] = { t, c }; };
   const px: Px = k => symPx[underlying(k)]?.c ?? lastPx[k]; const plan = st.exits ?? DEFAULT_EXITS;
+  const coreOf = (k: string, id: string) => { const c = o.core?.charts[k]; return c?.ids.includes(id.startsWith("random|") ? id.split("|")[2] : id) ? c : undefined; };
+  const planOf = (k: string, p: BotPosition) => (p.core ? o.core?.charts[k]?.exits ?? plan : plan);
   // Positions opened before the exit engine existed get its state now, measured from their entry and current stop.
   for (const p of Object.values(s.positions)) if (!p.legs) { p.qty0 = p.qty; p.legs = openLegs(plan, sign(p) as 1 | -1, p.entry, p.stop, strategyById(p.strategyId)?.targetR); if (!(p.legs.risk > 0)) p.legs.risk = Math.abs(p.entry) * 0.01; p.target = nextTarget(p.legs, plan); }
-  for (const p of Object.values(s.positions)) if (p.legs) { p.nextStop = nextStop(p.legs, plan); p.target = nextTarget(p.legs, plan); }
+  for (const [k, p] of Object.entries(s.positions)) if (p.legs) { p.nextStop = nextStop(p.legs, planOf(k, p)); p.target = nextTarget(p.legs, planOf(k, p)); }
   const costOf = (k: string) => (typeof o.costBps === "function" ? o.costBps(k) : o.costBps ?? st.costBps[market[k].cls]) / 1e4;
   const note = (d: string, msg: string) => { s.log.push({ d, msg }); if (s.log.length > 300) s.log.shift(); };
   const label = (k: string) => (k.includes("@") ? `${underlying(k)} ${tfOf(k)}` : k);
@@ -146,23 +153,26 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     const dir = strat.side === "short" ? -1 : 1; const word = dir > 0 ? "buy" : "short sale";
     if (o.maxSlipAtr && p.signalPx && p.atr && p.atr > 0 && Math.abs(open - p.signalPx) > o.maxSlipAtr * p.atr)
       return note(d, `${label(k)}: ${word} cancelled, the price ran away (open ${open.toFixed(2)} is ${(Math.abs(open - p.signalPx) / p.atr).toFixed(2)} ATR from the signal close ${p.signalPx.toFixed(2)}, limit ${o.maxSlipAtr}).`);
-    const why = o.blocked?.(k, strat.side); if (why) return note(d, `${label(k)}: ${word} skipped, ${why} (the desk's correlation cap).`);
+    const core = coreOf(k, p.strategyId); const why = core ? null : o.blocked?.(k, strat.side); if (why) return note(d, `${label(k)}: ${word} skipped, ${why} (the desk's correlation cap).`);
     const held = Object.keys(s.positions).find(q => underlying(q) === underlying(k));
     if (held) return note(d, `${label(k)}: ${word} skipped, already holding ${underlying(k)} on ${tfOf(held)}.`);
-    if (Object.keys(s.positions).length >= st.bot.maxPositions) return note(d, `${label(k)}: ${word} skipped, already holding ${st.bot.maxPositions} positions.`);
-    const g = market[k]?.group; const same = Object.entries(s.positions).filter(([q, x]) => x.side === strat.side && g && market[q]?.group === g).length;
-    if (same >= st.bot.maxPerGroup) return note(d, `${label(k)}: ${word} skipped, already ${same} ${strat.side} positions in "${g}" (they tend to move together).`);
+    const lab = Object.entries(s.positions).filter(([, x]) => !x.core); // the base system has its own limits
+    if (!core && lab.length >= st.bot.maxPositions) return note(d, `${label(k)}: ${word} skipped, already holding ${st.bot.maxPositions} positions.`);
+    const g = market[k]?.group; const same = lab.filter(([q, x]) => x.side === strat.side && g && market[q]?.group === g).length;
+    if (!core && same >= st.bot.maxPerGroup) return note(d, `${label(k)}: ${word} skipped, already ${same} ${strat.side} positions in "${g}" (they tend to move together).`);
     const stop = p.stopPrice ?? open - dir * p.stopDist!; const dist = dir * (open - stop);
     if (!(dist > 0)) return note(d, `${label(k)}: ${word} skipped, the open was already beyond the stop.`);
     const eq = equityOf(s, px); const fill = open * (1 + dir * cost);
     const room = st.bot.maxLeverage * eq - exposureOf(s, px); const scale = o.riskScale?.(k) ?? 1;
     // Paper competition: margin x leverage (owner, 2026-12-03); everyone else: the risk-based size under the 3:1 cap.
-    const lev = st.bot.lev ? tradeLeverage(st.bot.lev, s.playbook, k, dist / open, scale < 1) : 0;
-    const qty = lev ? Math.min(lev * eq * st.bot.lev!.marginPct / 100 * (st.bot.riskPctPerTrade / (st.bot.lev!.baseRisk ?? st.bot.riskPctPerTrade)) * scale / fill, room / fill)
+    const lev = core ? st.bot.lev?.min ?? 0 : st.bot.lev ? tradeLeverage(st.bot.lev, s.playbook, k, dist / open, scale < 1) : 0;
+    // The base system: the loss at the stop is riskPct of the account, never more than one account in one trade.
+    const coreRoom = core ? o.core!.grossX * eq - Object.entries(s.positions).filter(([, x]) => x.core).reduce((t, [q, x]) => t + x.qty * (px(q) ?? x.entry), 0) : 0;
+    const qty = core ? Math.min((eq * core.riskPct) / 100 / dist, eq / fill, coreRoom / fill, room / fill) : lev ? Math.min(lev * eq * st.bot.lev!.marginPct / 100 * (st.bot.riskPctPerTrade / (st.bot.lev!.baseRisk ?? st.bot.riskPctPerTrade)) * scale / fill, room / fill)
       : Math.min((eq * st.bot.riskPctPerTrade * scale) / 100 / dist, (eq * st.bot.maxPositionPct) / 100 / fill, room / fill);
-    if (!(eq > 0 && qty * fill >= 20)) return note(d, `${label(k)}: ${word} skipped, no room left under the ${st.bot.maxLeverage}:1 exposure limit.`);
-    const legs = openLegs(plan, dir as 1 | -1, open, stop, strat.targetR); const target = nextTarget(legs, plan);
-    s.positions[k] = { side: strat.side, qty, qty0: qty, entry: fill, entryDate: d, stop, target, strategyId: p.strategyId, held: 0, legs, nextStop: nextStop(legs, plan), funding: 0, fundingAt: Date.parse(d.length === 10 ? d + "T00:00:00Z" : d.slice(0, 16) + ":00Z"), ...(lev ? { lev } : {}) };
+    if (!(eq > 0 && qty * fill >= 20)) return note(d, `${label(k)}: ${word} skipped, no room left under the ${core ? o.core!.grossX : st.bot.maxLeverage}:1 exposure limit${core ? " of the base system" : ""}.`);
+    const pl = core ? core.exits : plan; const legs = openLegs(pl, dir as 1 | -1, open, stop, strat.targetR); const target = nextTarget(legs, pl);
+    s.positions[k] = { side: strat.side, qty, qty0: qty, entry: fill, entryDate: d, stop, target, strategyId: p.strategyId, held: 0, legs, nextStop: nextStop(legs, pl), ...(core ? { core: true } : {}), funding: 0, fundingAt: Date.parse(d.length === 10 ? d + "T00:00:00Z" : d.slice(0, 16) + ":00Z"), ...(lev ? { lev } : {}) };
     note(d, `${label(k)}: ${dir > 0 ? "bought" : "sold short"} ${qty.toFixed(4)} at ${fill.toFixed(2)}${lev ? ` at ${lev}x (margin ${(qty * fill / lev).toFixed(2)})` : ""}, stop ${stop.toFixed(2)}${target ? `, first take-profit ${target.toFixed(2)}` : ""} (${strat.name}).`);
   };
   /** Funding at every full hour a position was open, at its value then (Lighter pays funding hourly). Taken from cash. */
@@ -219,18 +229,19 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     if (pend && pend.signalDate < d) { if (pend.type === "entry" && !s.positions[k]) fillEntry(k, d, x.o[i], pend, cost); else if (pend.type === "exit" && s.positions[k]) closePos(k, d, x.o[i], pend.reason ?? "rule", cost); else delete s.pending[k]; }
     const p = s.positions[k];
     if (p) {
-      const strat = strategyById(p.strategyId); const dir = sign(p); const L = p.legs!; const q0 = p.qty0 ?? p.qty;
-      for (const f of onBar(L, plan, x.o[i], x.h[i], x.l[i])) { closePos(k, d, f.px, f.reason, cost, L.left === 0 ? undefined : f.frac * q0); if (!s.positions[k]) break;
-        if (o.pyramid && f.reason === "tp1" && !p.added) { // Pyramid: buy back what was sold, at the take-profit price, if the exposure limit allows
+      const strat = strategyById(p.strategyId); const dir = sign(p); const L = p.legs!; const q0 = p.qty0 ?? p.qty; const pl = planOf(k, p);
+      const fills = onBar(L, pl, x.o[i], x.h[i], x.l[i]); // every fill at its own price; only the last one takes what is left (audit 2026-12-30)
+      for (const [fi, f] of fills.entries()) { closePos(k, d, f.px, f.reason, cost, L.left === 0 && fi === fills.length - 1 ? undefined : f.frac * q0); if (!s.positions[k]) break;
+        if (o.pyramid && !p.core && f.reason === "tp1" && !p.added) { // Pyramid: buy back what was sold, at the take-profit price, if the exposure limit allows
           const fillAdd = f.px * (1 + dir * cost); const room = st.bot.maxLeverage * equityOf(s, px) - exposureOf(s, px); const add = Math.min(f.frac * q0, room / fillAdd);
           if (add * fillAdd >= 20) { p.entry = (p.qty * p.entry + add * fillAdd) / (p.qty + add); p.qty += add; p.added = true; note(d, `${label(k)}: pyramid, added ${add.toFixed(4)} at ${fillAdd.toFixed(2)} after the first take-profit (new average ${p.entry.toFixed(2)}).`); } } }
-      if (s.positions[k]) { p.held++; const before = p.stop; onClose(L, plan, x.c[i], I.atr(x, 14)[i]); p.stop = L.stop; p.target = nextTarget(L, plan); p.nextStop = nextStop(L, plan);
+      if (s.positions[k]) { p.held++; const before = p.stop; onClose(L, pl, x.c[i], I.atr(x, 14)[i]); p.stop = L.stop; p.target = nextTarget(L, pl); p.nextStop = nextStop(L, pl);
         if (p.stop !== before) note(d, `${label(k)}: stop moved to ${p.stop.toFixed(2)}${L.hits ? " (protecting the profit)" : ""}.`);
         if (strat?.exit(x, i, p.held)) s.pending[k] = { type: "exit", signalDate: d, strategyId: p.strategyId, reason: "rule" };
         else if (st.backtest.maxLosingBars > 0 && p.held >= st.backtest.maxLosingBars && L.hits === 0 && dir * (x.c[i] - p.entry) < 0) s.pending[k] = { type: "exit", signalDate: d, strategyId: p.strategyId, reason: "time-stop" };
       }
     } else if (!s.pending[k] && !s.halted && !o.flatten && events[e].end >= hired - 30 * 60e3) { // never act on a bar that closed before the bot was hired
-      const ids = allowed[k] ?? []; const firing = o.agree && ids.length >= 2 ? ids.filter(id => { const q = strategyById(id); return q && i >= q.warmup && q.entry(x, i); }) : null;
+      const ids = allowed[k] ?? []; const firing = o.agree && !o.core?.charts[k] && ids.length >= 2 ? ids.filter(id => { const q = strategyById(id); return q && i >= q.warmup && q.entry(x, i); }) : null;
       const agreed = !firing || (firing.length >= 2 && new Set(firing.map(id => strategyById(id)!.side)).size === 1);
       if (firing && firing.length === 1) note(d, `${label(k)}: ${strategyById(firing[0])!.name} signalled, but the second opinion did not agree; no trade.`);
       for (const id of agreed ? ids : []) {
@@ -241,7 +252,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
     // Fast exit on the 5-minute chart of a symbol held on a slower chart (see BotOpts.fastExit).
     if ((o.fastExit ?? true) && tfOf(k) === "5m") {
       const q = Object.keys(s.positions).find(z => underlying(z) === underlying(k) && !/@(1m|5m)$/.test(z)); const p = q ? s.positions[q] : undefined;
-      if (q && p) {
+      if (q && p && !p.core) {
         if (p.fastAt && p.fastAt < d) { closePos(q, d, x.o[i], "fast-exit", market[q] ? costOf(q) : cost); note(d, `${label(q)}: fast exit at the 5-minute open, taking the profit before the drop.`); }
         else if (!p.fastAt && i > 0 && p.legs && p.legs.risk > 0) { const dir = sign(p); const ema = I.ema(x, 20);
           if (dir * (x.c[i] - p.entry) >= (o.fastR ?? 1) * p.legs.risk && dir * (x.c[i] - ema[i]) < 0 && dir * (x.c[i - 1] - ema[i - 1]) >= 0) { p.fastAt = d; note(d, `${label(q)}: the 5-minute chart turned (close ${x.c[i].toFixed(2)} crossed its 20-bar average) with the trade 1R or more in profit; it closes at the next 5-minute open.`); } }

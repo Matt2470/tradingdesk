@@ -14,7 +14,7 @@
 // bars, so the result is the same on the PC and on GitHub. Paper only: an evil twin never sends an order.
 import type { Bar } from "../core/strategies";
 import { track, accrue, decide, settle, payOut, countTrade, madridDay, type Accountant, type AccountantRules } from "./accountant";
-import { ema as emaOf, adx as adxOf } from "../core/indicators";
+import { ema as emaOf, adx as adxOf, sma as smaOf, atr as atrOf, hurst } from "../core/indicators";
 
 export type EvilKind = "neutral-grid" | "short-grid" | "trailing" | "dca-short";
 export const EVIL_NAMES: Record<EvilKind, string> = { "neutral-grid": "Neutral grid", "short-grid": "Short grid (reverse grid)", trailing: "Trailing buy / trailing sell", "dca-short": "Martingale (DCA) short" };
@@ -24,10 +24,20 @@ export const EVIL_PLAIN: Record<EvilKind, string> = {
   trailing: "Waits for a 2% bounce from a low to buy, or a 2% fall from a high to sell short, then closes after a 3% move back from the best price. Pionex's trailing buy and trailing sell.",
   "dca-short": "Sells short, then adds 5 bigger shorts (1.5 times each) every 2% higher, and closes everything 1.5% under the average price. Pionex's martingale bot, short.",
 };
+/** A guest's engine (owner, 2026-12-30: "analyse this video ... create a bot with the name of its creator or channel, we will
+ *  try it in our system"): the moving-average cross with an averaging basket shown by Ignacio Ayago ("Ignacio Ayago |
+ *  Trading con Bots", video wd-idGANtIM, 28 Dec 2026). Every number is the one on his screen, except the distances: his 30
+ *  pips on EURUSD were 2.4 times its average hourly range (ATR 14, Aug 2020 to Mar 2022), so here a step is 2.4 ATR of the
+ *  market played, and the first order is sized so that one step is worth the basket's 0.3% target, as his 0.1 lot was. */
+export type EngineKind = EvilKind | "cross-basket";
+export const BASKET = { fast: 9, slow: 21, hurstBars: 200, trendHurst: 0.55, atr: 14, stepAtr: 2.4, widenPer1Pct: 0.1, scale: 1.5, orders: 5, target: 0.003, stop: 0.2 } as const;
+export const ENGINE_NAMES: Record<EngineKind, string> = { ...EVIL_NAMES, "cross-basket": "Average cross with an averaging basket" };
+export const ENGINE_PLAIN: Record<EngineKind, string> = { ...EVIL_PLAIN,
+  "cross-basket": "On hourly charts it buys when the 9-bar average crosses above the 21-bar average and sells short when it crosses below, only while the market is trending (Hurst exponent over 200 bars above 0.55). If the price goes against it, it adds up to 4 more orders, each 1.5 times bigger, further apart the more it is losing. It closes everything together at +0.3% of the account, or at -20%." };
 /** Which evil twin each seat faces. */
 export const EVIL_FOR: Record<string, EvilKind> = { "stocks-bull": "neutral-grid", "stocks-bear": "short-grid", "crypto-bull": "trailing", "crypto-bear": "dca-short" };
 
-export interface EvilSpec { kind: EvilKind; sym: string; since: string; recruit: number; /** 1 for the first twin; a new twin is made when one is hired. */ gen?: number }
+export interface EvilSpec { kind: EngineKind; sym: string; since: string; recruit: number; /** 1 for the first twin; a new twin is made when one is hired. */ gen?: number }
 const ROMAN = ["", "", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 /** The twin's own name: "Evil Catalina", then "Evil Catalina II" after the first one was hired, and so on. */
 export const evilName = (participant: string, gen = 1) => `Evil ${participant}${gen > 1 ? ` ${ROMAN[gen] ?? gen}` : ""}`;
@@ -58,13 +68,16 @@ export interface EvilOpts {
   /** The day-end rule (default on). The competition turned it off for everyone on 2026-12-01; honest hours follow that. */ dayEnd?: boolean;
   /** Cost per side for one hour (bps), when it is kept hour by hour (a hired engine's tape); else costBps. */
   costAt?: (d: string) => number | undefined;
+  /** The guest's basket: trade every cross, without the trend filter (the first version in the video). */ noFilter?: boolean;
+  /** The guest's random twin: the same baskets, opened at random hours with this chance per bar, in a random direction. */ randomEntries?: { seed: string; rate: number };
   rangeBars?: number; grids?: number; rebound?: number; trail?: number; dcaStep?: number; dcaScale?: number; dcaOrders?: number; dcaTp?: number;
 }
 export type EvilParams = Pick<EvilOpts, "grids" | "rangeBars" | "rebound" | "trail" | "dcaStep" | "dcaTp" | "dcaOrders" | "trendFilter" | "adxMax" | "dcaStop">;
 export interface EvilResult {
-  kind: EvilKind; name: string; sym: string; since: string; bars: number; equity: number; resultPct: number; index: number;
+  kind: EngineKind; name: string; sym: string; since: string; bars: number; equity: number; resultPct: number; index: number;
   trades: number; wins: number; pnl: number; fundingPaid: number; badges: number; stops: number; worstDropPct: number;
   position: number; positionUsd: number; avgEntry: number; cash: number; /** Costs already paid on the open position (they enter its result when it closes). */ openFee?: number;
+  /** The guest's open basket: when it opened, where it closes at a loss and at its target, where the next order goes, orders so far. */ basket?: { since: string; stop: number; target: number; next: number | null; orders: number } | null;
   /** Closed trades (hired twins keep them for their profile and the accountant's reports). */ closed: { symbol: string; side: "long" | "short"; entryDate: string; exitDate: string; entry: number; exit: number; qty: number; pnl: number; reason: string; /** In words: why it closed. */ explain?: string }[];
   /** A hired twin the accountant fired. */ fired: { at: string; reason: string } | null;
   /** Performance index at the end of each Madrid day (for duels). */ daily: Record<string, number>; curve: { d: string; equity: number }[]; notes: { d: string; msg: string }[]; plain: string;
@@ -76,6 +89,8 @@ const worstPath = (b: Bar, u: number): number[] => (u > 0 || (u === 0 && b.c < b
 /** The guess used until 24 Dec 2026: an up candle fell first and a down candle rose first. It flattered every engine that
  *  trades inside the hour (the Good on MON, 5 to 24 Dec at 1x: +144% guessed, -22% with the real 5-minute order). */
 const pathOf = (b: Bar): number[] => (b.c >= b.o ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c]);
+/** A fixed "random" number between 0 and 1 for a text, so every replay draws the same one. */
+const unit = (text: string) => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const startMs = (d: string) => Date.parse((d.length === 13 ? d + ":00" : d.slice(0, 16)) + ":00Z");
 
 /** Replay one evil twin over hourly bars. `bars` must include up to `rangeBars` bars before `spec.since` for the first ladder. */
@@ -122,6 +137,25 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
   let lines: number[] = [], q = 0, lev0 = 0, refLev = 0, built = false; // grids
   let lo = 0, hi = 0, best = 0; // trailing
   let dcaBase = 0, dcaFirst = 0, dcaNext = 0; // martingale: base notional, first entry price, safety orders placed
+  // The guest's basket (kind "cross-basket"): it is open while there is a position, so a close from anywhere ends it.
+  const B = BASKET, isBasket = spec.kind === "cross-basket"; const closes = isBasket ? bars.map(b => b.c) : [];
+  const FAST = isBasket ? smaOf(closes, B.fast) : [], SLOW = isBasket ? smaOf(closes, B.slow) : [], ATR = isBasket ? atrOf(bars.map(b => b.h), bars.map(b => b.l), closes, B.atr) : [];
+  let xStep = 0, xUsd = 0, xBal = 0, xLast = 0;
+  /** The signal at the close of bar i: +1 the fast average crossed above, -1 below, 0 nothing (or not trending). */
+  const cross = (i: number): number => {
+    if (i < B.hurstBars) return 0; const ro = o.randomEntries;
+    if (ro) return unit(`${ro.seed}|${bars[i].d}`) < ro.rate ? (unit(`${ro.seed}|side|${bars[i].d}`) < 0.5 ? 1 : -1) : 0;
+    const s = FAST[i] > SLOW[i] && FAST[i - 1] <= SLOW[i - 1] ? 1 : FAST[i] < SLOW[i] && FAST[i - 1] >= SLOW[i - 1] ? -1 : 0;
+    return s && (o.noFilter || hurst(closes, i, B.hurstBars) > B.trendHurst) ? s : 0; };
+  /** The basket's result is `g` (after every cost) at this price. */
+  const priceFor = (g: number) => { const s = Math.sign(u), n = Math.abs(u), fees = lots.reduce((t, l) => t + l.fee, 0); return (g + fees + s * n * avg) / (n * (s - cost)); };
+  /** Only the hour is known: a basket is hurt when the price goes its way first, just short of the target, and then falls
+   *  and adds (the other order would add low and then sell high in the same hour), unless the hour reaches both ends. */
+  const basketPath = (b: Bar): number[] => { if (u === 0) return worstPath(b, 0); const both = u > 0 ? b.h >= priceFor(B.target * xBal) && b.l <= priceFor(-B.stop * xBal) : b.l <= priceFor(B.target * xBal) && b.h >= priceFor(-B.stop * xBal);
+    return (u > 0) === both ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c]; };
+  /** Where the next order goes: a step from the last one, 10% wider for every 1% of the account it would be losing there. */
+  const nextAdd = (): number | null => { if (lots.length >= B.orders) return null; const s = Math.sign(u), n = Math.abs(u); const w = B.widenPer1Pct * 100 * n / xBal;
+    const d = xStep * (1 + w * s * (avg - xLast)) / Math.max(0.2, 1 - xStep * w); return xLast - s * Math.max(xStep, d); };
   // Classic grid: the line last traded has no order; a sell waits one line above and a buy one line below.
   const nearest = (p: number) => Math.max(0, Math.min(N, Math.round((p - lines[0]) / (lines[1] - lines[0]))));
   const target = (lv: number) => (spec.kind === "neutral-grid" ? q * (refLev - lv) : -q * lv);
@@ -156,6 +190,13 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
         else { lo = lo > 0 ? Math.min(lo, p) : p; hi = Math.max(hi, p); }
       } else if (u > 0) { best = Math.max(best, p); if (p <= best * (1 - tr)) { const x = sellAt(best * (1 - tr), p); explain = `Trailing sell: after buying at ${avg.toFixed(2)} the price reached ${best.toFixed(2)}, then fell ${(tr * 100).toFixed(1)}% from there, so it sold at ${x.toFixed(2)}.`; fill(0, x); explain = ""; lo = hi = x; } }
       else { best = Math.min(best, p); if (p >= best * (1 + tr)) { const x = buyAt(best * (1 + tr), p); explain = `Trailing buy-back: after selling short at ${avg.toFixed(2)} the price fell to ${best.toFixed(2)}, then rose ${(tr * 100).toFixed(1)}% from there, so it bought back at ${x.toFixed(2)}.`; fill(0, x); explain = ""; lo = hi = x; } }
+    } else if (isBasket) {
+      for (let k = 0; u !== 0 && k <= B.orders; k++) { const s = Math.sign(u); const tp = priceFor(B.target * xBal);
+        if (s * (p - tp) >= 0) { why = "target"; explain = `Basket target: ${lots.length} order${lots.length === 1 ? "" : "s"} at ${avg.toPrecision(6)} on average; at ${tp.toPrecision(6)} the whole basket was 0.3% of the account up after costs, so it closed.`; fill(0, tp); explain = ""; why = "grid"; break; }
+        const sl = priceFor(-B.stop * xBal), next = nextAdd();
+        if (next != null && s * (next - sl) >= 0 && s * (next - p) >= 0) { fill(u + s * xUsd * B.scale ** lots.length / next, next); xLast = next; continue; }
+        if (s * (sl - p) >= 0) { const x = s > 0 ? sellAt(sl, p) : buyAt(sl, p); why = "stop"; explain = `Basket stop: ${lots.length} orders at ${avg.toPrecision(6)} on average were losing 20% of the account at ${x.toPrecision(6)}, so it closed them all.`; note(d, explain); fill(0, x); explain = ""; why = "grid"; }
+        break; }
     } else {
       if (dcaBase === 0) { if (idle) return true; startDca(p); }
       if (dcaStop && u < 0 && p >= dcaFirst * (1 + dcaStop)) { const x = buyAt(dcaFirst * (1 + dcaStop), p); why = "stop"; explain = `Angel stop: the price rose ${(dcaStop * 100).toFixed(0)}% above the first short (${dcaFirst.toFixed(4)}), so it closed all the shorts at a loss instead of adding more.`; fill(0, x); explain = ""; why = "grid"; dcaBase = 0; note(d, `Angel stop: closed the shorts ${(dcaStop * 100).toFixed(0)}% above the first entry.`); return eq(x) > o.grant / 2 || (A ? (book(d, x), !firedAt) : (reset(d, x, "stop"), false)); }
@@ -210,8 +251,12 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
     if (idle && !wasIdle && (spec.kind === "neutral-grid" || spec.kind === "short-grid")) { if (u !== 0) { why = "filter"; fill(0, b.o); why = "grid"; } built = false; note(b.d, spec.kind === "neutral-grid" ? "Angel: strong trend (ADX), grid paused and closed." : "Angel: the trend turned up, short grid paused and closed."); }
     if ((spec.kind === "neutral-grid" || spec.kind === "short-grid") && !built && !idle) build(i, b.o, b.d);
     if (spec.kind === "trailing" && lo === 0) lo = hi = b.o;
+    if (isBasket) { cost = (o.costAt?.(b.d.slice(0, 16)) ?? o.costBps) / 1e4; const s = u === 0 && eq(b.o) > 0 ? cross(i - 1) : 0; const a = ATR[i - 1];
+      if (s && a > 0) { xBal = eq(b.o); xStep = B.stepAtr * a; xLast = b.o; const all = Array.from({ length: B.orders }, (_, k) => B.scale ** k).reduce((t, x) => t + x, 0);
+        xUsd = Math.min(B.target * xBal * b.o / xStep, lev * xBal / all); fill(s * xUsd / b.o, b.o);
+        note(b.d, `${s > 0 ? "Bought" : "Sold short"} ${xUsd.toFixed(0)} USD at ${b.o.toPrecision(6)}: ${o.randomEntries ? "a random hour" : `the 9-hour average crossed ${s > 0 ? "above" : "below"} the 21-hour one${o.noFilter ? "" : " in a trending market"}`}.`); } }
     honest = !o.honestFrom || b.d.slice(0, 16) >= o.honestFrom; cost = (o.costAt?.(b.d.slice(0, 16)) ?? o.costBps) / 1e4;
-    const path = (honest ? o.inside?.(b.d.slice(0, 16)) ?? worstPath(b, u) : null) ?? pathOf(b);
+    const path = (honest ? o.inside?.(b.d.slice(0, 16)) ?? (isBasket ? basketPath(b) : worstPath(b, u)) : null) ?? pathOf(b);
     for (let k = 0; k < path.length; k++) { gapOpen = k === 0; if (!at(path[k], b.d)) break; }
     const f = (o.fundingPerHour?.(end) ?? 0) * u * b.c; cash -= f; funding += f;
     // The ladder follows the price when it leaves the range (Pionex's Trailing Move).
@@ -229,9 +274,16 @@ export function runEvil(bars: Bar[], spec: EvilSpec, o: EvilOpts): EvilResult {
     curve.push({ d: b.d, equity: +eq(b.c).toFixed(2) }); daily[madridDay(b.d.length === 10 ? b.d + "T12:00" : b.d.slice(0, 16))] = +index.toFixed(4);
   }
   const last = bars.at(-1)?.c ?? 0; const e = eq(last);
-  return { kind: spec.kind, name: EVIL_NAMES[spec.kind], sym: spec.sym, since: spec.since, bars: first >= 0 ? bars.length - first : 0, equity: +e.toFixed(2), resultPct: +(index * (prevEq > 0 ? e / prevEq : 1) - 100).toFixed(2), index: +index.toFixed(4),
+  return { kind: spec.kind, name: ENGINE_NAMES[spec.kind], sym: spec.sym, since: spec.since, bars: first >= 0 ? bars.length - first : 0, equity: +e.toFixed(2), resultPct: +(index * (prevEq > 0 ? e / prevEq : 1) - 100).toFixed(2), index: +index.toFixed(4),
     trades, wins, pnl: +pnl.toFixed(2), fundingPaid: +funding.toFixed(4), badges, stops, worstDropPct: +worst.toFixed(2), position: u, positionUsd: +(u * last).toFixed(2), avgEntry: avg, cash, openFee: lots.reduce((t, l) => t + l.fee, 0), closed, fired: firedAt, daily,
-    curve: curve.slice(-600), notes: [...notes].reverse(), plain: EVIL_PLAIN[spec.kind] };
+    curve: curve.slice(-600), notes: [...notes].reverse(), plain: ENGINE_PLAIN[spec.kind],
+    ...(isBasket ? { basket: u !== 0 ? { since: lots[0].d, stop: priceFor(-B.stop * xBal), target: priceFor(B.target * xBal), next: nextAdd(), orders: lots.length } : null } : {}) };
+}
+/** How often the guest's signal came in the bars before `since` (per bar): the pace of its random twin. */
+export function basketRate(bars: Bar[], since: string): number {
+  const t0 = startMs(since); const c = bars.filter(b => startMs(b.d) < t0).map(b => b.c); const f = smaOf(c, BASKET.fast), s = smaOf(c, BASKET.slow); let n = 0;
+  for (let i = BASKET.hurstBars; i < c.length; i++) if ((f[i] > s[i] && f[i - 1] <= s[i - 1]) || (f[i] < s[i] && f[i - 1] >= s[i - 1])) if (hurst(c, i, BASKET.hurstBars) > BASKET.trendHurst) n++;
+  return c.length - BASKET.hurstBars >= 300 ? n / (c.length - BASKET.hurstBars) : 1 / 40;
 }
 
 /** The market an evil twin plays: the one its participant traded most (latest on a tie), else its first chart. */

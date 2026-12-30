@@ -51,6 +51,7 @@ const pctTxt = (x: number) => `${x > 0 ? "+" : ""}${x.toFixed(2)}%`;
 
 /** A bot's weekly reports, newest first: what the bot says, and the accountant's answer. */
 export function weeklyReports(b: ReportBot, now: number, minTrades: number, weeks = 8): WeekReport[] {
+  if (b.id.startsWith("guest-")) minTrades = 0; // a guest on trial gets no strikes for quiet weeks (competition.guests)
   const out: WeekReport[] = []; const thisMon = mondayOf(now); const firstMon = mondayOf(Date.parse(b.hiredAt.slice(0, 16) + ":00Z") || now);
   for (let mon = thisMon, n = 0; mon >= firstMon && n < weeks; mon = dayAdd(mon, -7), n++) {
     const sun = dayAdd(mon, 6); const live = mon === thisMon;
@@ -71,6 +72,7 @@ export function weeklyReports(b: ReportBot, now: number, minTrades: number, week
     else if (live && ts.length < minTrades) acc = `${minTrades - ts.length} more closed trade${minTrades - ts.length === 1 ? "" : "s"} needed before the weekly check to avoid a strike.`;
     else if (badges) acc = b.debt > 0.005 ? "Well done. A star, and part of the loan is paid back." : "Well done. A star, and from here you trade your own money: be bolder.";
     else if (saves) acc = "Noted. Your stars stay; keep the losses small.";
+    else if (!ts.length && !minTrades) acc = "Nothing closed this week. Its rules wait for their signal; there is nothing to judge yet.";
     else if (ret < 0) acc = "A losing week. Keep the risk per trade as it is and stick to your charts.";
     else acc = "Good. Keep going.";
     out.push({ week: mon, live, trades: ts.length, wins, pnl: +pnl.toFixed(2), returnPct: +ret.toFixed(2), badges, saves, strike, sent: +sent.toFixed(2), bot, accountant: acc });

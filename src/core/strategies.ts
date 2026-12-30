@@ -97,6 +97,14 @@ const LONG: Def[] = [
     indicators: ["Supertrend 10/3", "SMA 200"], floats: ["mult"],
     build: p => ({ warmup: p.trend + 2, entry: (x, i) => { const d = I.st(x, p.atr, p.mult); return d[i] === 1 && d[i - 1] === -1 && x.c[i] > I.sma(x, p.trend)[i]; }, exit: (x, i) => I.st(x, p.atr, p.mult)[i] === -1 }),
   },
+  // Added 2026-12-30 for the desk's base system: the textbook one-month trend (time-series momentum). On the six big coins,
+  // five years of daily prices, it made money in four of the five and moved on other days than the 4-hour fade.
+  {
+    id: "month_trend", name: "One-month trend up", family: "trend", stopAtr: 3, params: { look: 28 },
+    plain: "Buy when the price is higher than 28 bars ago (on daily charts, about a month); sell when it is lower than 28 bars ago.",
+    indicators: ["Price 28 bars ago"],
+    build: p => ({ warmup: p.look + 1, entry: (x, i) => x.c[i] > x.c[i - p.look], exit: (x, i) => x.c[i] < x.c[i - p.look] }),
+  },
   {
     id: "macd_cross", name: "MACD momentum cross", family: "trend", stopAtr: 3, params: { fast: 12, slow: 26, signal: 9 },
     plain: "Buy when the MACD line (12/26) crosses above its 9-bar signal line while both are above zero (rising momentum in an uptrend); sell when it crosses back below.",
@@ -149,6 +157,12 @@ const SHORT: Def[] = [
     build: p => ({ warmup: p.trend + 2, entry: (x, i) => { const d = I.st(x, p.atr, p.mult); return d[i] === -1 && d[i - 1] === 1 && x.c[i] < I.sma(x, p.trend)[i]; }, exit: (x, i) => I.st(x, p.atr, p.mult)[i] === 1 }),
   },
   {
+    id: "month_trend_short", name: "One-month trend down (short)", family: "trend", stopAtr: 3, params: { look: 28 },
+    plain: "Sell short when the price is lower than 28 bars ago (on daily charts, about a month); close when it is higher than 28 bars ago.",
+    indicators: ["Price 28 bars ago"],
+    build: p => ({ warmup: p.look + 1, entry: (x, i) => x.c[i] < x.c[i - p.look], exit: (x, i) => x.c[i] > x.c[i - p.look] }),
+  },
+  {
     id: "macd_cross_short", name: "MACD momentum cross down (short)", family: "trend", stopAtr: 3, params: { fast: 12, slow: 26, signal: 9 },
     plain: "Sell short when the MACD line (12/26) crosses below its 9-bar signal line while both are below zero (falling momentum in a downtrend); close when it crosses back above.",
     indicators: ["MACD 12/26/9"],
@@ -166,7 +180,7 @@ const BASE: (Def & { side: "long" | "short" })[] = [...LONG.map(d => ({ ...d, si
  *  trades only while the trend is strong (ADX 14 above 25), and each mean-reversion rule in a version that stops once
  *  a strong trend starts (ADX 14 at 28 or more). The breakout after a quiet spell is left as it is. They are ordinary
  *  strategies: the weekly test on unseen data decides whether a filtered or an unfiltered version is worth trading. */
-const FILTERED: (Def & { side: "long" | "short" })[] = BASE.filter(d => !d.id.startsWith("squeeze")).map(d => {
+const FILTERED: (Def & { side: "long" | "short" })[] = BASE.filter(d => !d.id.startsWith("squeeze") && !d.id.startsWith("month_trend")).map(d => {
   const trend = d.family === "trend"; const lim = trend ? 25 : 28;
   return { ...d, id: `${d.id}_adx`, name: `${d.name}, ${trend ? "strong trend only" : "no strong trend"}`,
     plain: `${d.plain} Only ${trend ? "while the trend is strong (ADX above 25)" : "while there is no strong trend (ADX below 28)"}.`,

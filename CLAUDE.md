@@ -85,7 +85,7 @@ see "Stop and ask".
 | `src/bot/bot.ts` | Paper bot state machine (`step`), markets keyed `SYMBOL@tf`, state migration. | core, prices (`barEndMs`), config types, accountant |
 | `src/bot/accountant.ts` | The competition's accountant: grants, badges, busts, the performance index, monthly standings. Pure. | nothing |
 | `src/bot/desk.ts` | The desk guard: daily loss limit, drawdown rule, correlation cap, cost tiers by Lighter open interest. Pure. | accountant |
-| `src/bot/evil.ts` | The evil twins: Pionex-style bots (neutral grid, short grid, trailing buy/sell, martingale short) replayed on hourly bars with the participants' rules. Pure. | strategies (types) |
+| `src/bot/evil.ts` | The guests' engine (`cross-basket`, 8zw) and the evil twins: Pionex-style bots (neutral grid, short grid, trailing buy/sell, martingale short) replayed on hourly bars with the participants' rules. Pure. | strategies (types) |
 | `src/bot/fame.ts` | Era stars (7 medallions x 3 stars per tier-era), fame and the desk's competitive deeds. A game layer counted from the ledgers. Pure. | nothing |
 | `src/bot/books.ts` | The bank's books: opening, the accountant's weekly hiring budget, one numbered line per movement, sheets per player, checks. Pure. | accountant |
 | `src/bot/memory.ts` | The desk's memory: every distinct whole trade the players closed, which strategies are winning and which chart-and-strategy pairs keep losing. Pure. | nothing |
@@ -725,6 +725,8 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
    - **The guild teaches the record**: bold newcomers trade both ways or short, trend or any, never ADX-only; Big targets left the birth genes
      (1h PF 1.21 with the desk's targets, 0.96 with it) and hires born with it lose it once. A hired strategist now really plays
      its family of strategies. A builder's text says that a hire trades our strategies, not the engine.
+   (Corrected on 2026-12-30: every backtest figure in 8zr and 8zs came from a backtester that forgot part of a stop-out, see
+   8zv. With it fixed the 1-hour rule has PF 0.99, not 1.21, and the fade PF 1.36, not 1.90.)
    These are results on past data, some chosen among many tests. No setting makes every week green; never tell the owner so.
 8zs. **Learning and evolution** (owner, 2026-12-24: "make them learn from their mistakes and wins and from the other traders
    too, and in the new people copy the characteristics and genes or invent them so we can follow a progress and evolve").
@@ -766,6 +768,61 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
 8zu. **Money in each trade** (owner, 2026-12-25). The profile's open trades show the position's worth now, the player's own part
    (size at entry / leverage) and the leverage; closed trades show the position's worth at entry, all parts together. A ready-made engine
    keeps no `lev`: its leverage is worked out from its one position against its account (`ownIn` in `web/app.js`).
+8zv. **The base system and the same-bar bug** (owner, 2026-12-30: "review the bots' strategies, audit the app, improve it and create
+   an effective system so the players are profitable daily").
+   - **The bug**: `onBar` returns every fill of a bar with `legs.left` already reduced by all of them. The backtester used it to know
+     whether a fill was the last one, so when two or three stops (or take-profits) filled in one bar it closed the trade at the
+     first part and forgot the rest: a full stop-out counted a third of its loss. The bots closed everything at the first price
+     touched. Both fixed (`open` in `runBacktest`; only the last fill takes what is left in `step`), tests in
+     `tests/samebar.test.ts`. Found by running `step` and `runBacktest` over the same year and comparing trade by trade: now all
+     764 common trades agree. Do that again after any change to exits. Old ledgers stay as booked (45 stop-outs were too kind).
+   - **What survived the corrected tests** (costs by Lighter's open interest; random entries with the same rules as control):
+     no 1-hour rule (the app's own weekly pick: PF 0.99, 13 of 30 weeks green); the 4-hour fade on crypto: PF 1.36 both in the year it had
+     never seen (Dec 2024 to Dec 2025, six coins) and in 2026 there, better than all 30 random controls both years, but losing on stocks and
+     metals; the one-month trend on six big coins, daily bars, five years: PF 1.50 with a single exit (0.66 against 0.97 Sharpe with the ladder),
+     four of five years up, 2025 slightly down. Rejected: the 4-hour bounce (nothing in 2025), cross-sectional momentum and reversal,
+     and "volatile against calm coins", which looked best (Sharpe 2.7) only because coins were chosen by today's liquidity.
+   - **`competition.core`**: two sleeves (settings comment in `src/config.ts`), traded by every player on the sides it may trade. Each
+     trade loses `riskPct` of the account at its stop (`BotOpts.core`, `coreOf`), all under `grossX` 3x; `BotPosition.core` marks it. Its trades
+     ignore maxPositions, maxPerGroup and the correlation cap (it is one basket on purpose) and keep their tested exits: no fast exit,
+     pyramid or style exits. Risk genes, own money and a guard's halving move its size by 0.5 to `maxGene`. A sleeve whose own last
+     120 days are under `minPF` trades at half size; it never stops, and one coin's record never decides. A coin has one sleeve.
+     The random twin trades the same baskets with random entries (and now sees the other world's charts too; it did not before).
+   - **The lab**: everything else a player trades: `labCharts` charts (plus gene and hungry extras) and probes at a quarter of the
+     size, never on the base system's coins and only where a side costs 8 bps or less (random entries lost 0.42% a trade
+     over all markets, 0.04% there). Sizes there are small, so 20x is a ceiling that is hardly used any more.
+   - **What to expect** (the app's own engine over both years): in a year like 2026 about +0.3% a day, worst fall 25%; in one like 2025 about +0.06% a
+     day. 52 to 56 green days in 100. For 90 green days in 100 a Sharpe near 24 would be needed: it does not exist. Closing the day at a
+     profit was tested: it halves the profit and adds almost no green days. The reward's 25 USD a day on a 250 loan is 10% a
+     day: far out of reach. Never promise daily profits.
+   - Screens: "Day by day" and "The base system" on Competition (`core` in `competition.json`: tests against live, each trade once);
+     Active trades shows a trade that several players hold as one row. To go back: remove `core` from the settings.
+8zw. **Guests on trial** (owner, 2026-12-30: "analyse this video ... create a bot with the name of its creator or channel, we
+   will try it in our system"). `competition.guests`: bots copied from public sources, each run by one of our replayed
+   engines (`src/bot/evil.ts`) on one market with its own 250 USD loan. A guest joins once, at the first trading check with
+   room on the desk, money in the hiring budget and 600 hourly bars on its market; it lives in `roster.guests` (apart from
+   `roster.evil`, so a GitHub run still on older code leaves it alone), keeps a price tape, is replayed at every check and
+   follows the accountant's rules (star, stop line at 125, interest), except strikes for quiet weeks: its rules are what is
+   being tested. No genes, devil, angel, duels or rehire. It does not play the base system.
+   First guest: **Ayago Bot**, from Ignacio Ayago's video of 28 Dec 2026 (youtube.com/watch?v=wd-idGANtIM). Engine kind
+   `cross-basket`, numbers in `BASKET`, all read from his screen and never tuned: 9/21 simple averages crossing on 1-hour
+   bars; only in a trending market (Hurst exponent by R/S over 200 bars above 0.55, `hurst` in `src/core/indicators.ts`; the
+   threshold is not shown in the video, 0.55 is the usual one); then a basket of up to 5 orders, each 1.5 times bigger, each
+   step 10% wider for every 1% of the account being lost; everything closes at +0.3% of the account or -20%. One change to
+   carry it from EURUSD to any market: his 30 pips were 2.4 times the average hourly range, so a step is 2.4 ATR (14) and
+   the first order is sized so that one step is worth the 0.3% target. All orders together stay under 3x. One basket at a
+   time (his could hold a buy and a sell basket together). When only the hour is known, `basketPath` takes the order of
+   prices that hurts it.
+   What the tests said, with our costs: 15 of 35 Lighter markets up in 2026, -9% on average; the year before 6 of 7 down,
+   -29% on average; ahead of the same baskets opened at random hours about half the time. His +147% and +130% were made with
+   spread, commission and slippage at 0 (his test screen, minute 11:44). SOL was the only one of the 7 markets up in both
+   years (+24%, +45%), so it plays there: a choice made after seeing the results, so expect less. A basket wins about 0.3%
+   and a stopped one loses 20%: about 67 wins pay for one stop. Its profile shows the source, these tests, and "Skill or
+   luck?": the same baskets at random hours (`randomEntries`, at the pace of `basketRate`) and its rules without the filter.
+   Same day: only working players count for the 20 places (`workingPlayers`); three stopped players waiting for a recruit
+   were holding seats. A recruit is hired only while there is room.
+   To add another guest: read the source, write down every rule and what is not shown, build or reuse an engine with fixed
+   numbers, test it with costs on both years against random entries, and put the results, good or bad, in `tests`.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all
@@ -836,6 +893,8 @@ passing long and the best passing short for a symbol (`allowed` in `src/core/ran
 | `rsi2_dip_short` | Short-term spike in a downtrend (short) | mean-reversion |
 | `bollinger_dip_short` | Upper Bollinger band fade (short) | mean-reversion |
 | `supertrend` | Supertrend turns up | trend |
+| `month_trend` | One-month trend up | trend |
+| `month_trend_short` | One-month trend down (short) | trend |
 | `macd_cross` | MACD momentum cross | trend |
 | `squeeze_break` | Breakout after a quiet spell | trend |
 | `supertrend_short` | Supertrend turns down (short) | trend |
@@ -883,7 +942,7 @@ and take-profits; with no strategy behind them they have no exit rule.
 5. The existing tests "no lookahead" and "every strategy reports sane metrics" run on the new
    strategy automatically. If the second fails, the entry rule is too rare to evaluate; say so
    instead of forcing it.
-6. Update the counts `=== 30` (strategies per row and per timeframe summary) in `scripts/smoke.ts`.
+6. Update the counts `=== 32` (strategies per row and per timeframe summary) in `scripts/smoke.ts`.
 7. Report its real results from the Strategies screen as they are, including if it fails the gate.
 
 Short selling was added on 2026-11-15 at the owner's request. Keep in mind that the owner's

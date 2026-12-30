@@ -7,7 +7,7 @@ import { equityOf, exposureOf, underlying, tfOf, type BotState } from "../bot/bo
 import { type Shortlist } from "../core/select";
 import { STRATEGIES } from "../core/strategies";
 import { DEFAULT_EXITS } from "../core/exits";
-import { EVIL_PLAIN, EVIL_NAMES, type EvilKind } from "../bot/evil";
+import { ENGINE_PLAIN, ENGINE_NAMES, type EngineKind } from "../bot/evil";
 import { rulesOf } from "./roster";
 /** Which charts a bot can trade around the clock (Lighter or crypto) and which only while their market is open. */
 export interface Hours { allDay: number; total: number; marketHoursOnly: string[]; /** Symbols the bot leaves alone because they cannot trade around the clock on Lighter. */ notTraded?: string[] }
@@ -68,9 +68,9 @@ export function explainTrade(t: { strategyId: string; reason: string; side: stri
  *  its last 20 trades), and the next pairs in line on its short list. A ready-made engine says what it does. */
 export function strategyOf(b: CompetitionBot, s: BotState, sl?: Shortlist) {
   const meta = (id: string) => { const q = STRATEGIES.find(x => x.id === id) ?? STRATEGIES.find(x => x.id === id.replace(/_adx$/, "")) as { name: string; family?: string; side?: string } | undefined; return { name: q?.name ?? id, family: q?.family ?? "", side: q?.side ?? "" }; };
-  if (b.evil) return { engine: { name: `${EVIL_NAMES[b.evil.kind as EvilKind]}${b.evil.good ? ", improved" : ""}`, sym: b.evil.sym, text: b.evil.good ? (b.motto ?? "") : EVIL_PLAIN[b.evil.kind as EvilKind] }, following: [], leaning: null, next: [] };
+  if (b.evil) return { engine: { name: `${ENGINE_NAMES[b.evil.kind as EngineKind]}${b.evil.good ? ", improved" : ""}`, sym: b.evil.sym, text: b.evil.good ? (b.motto ?? "") : ENGINE_PLAIN[b.evil.kind as EngineKind] }, following: [], leaning: null, next: [] };
   const whole = wholeTrades(s.trades);
-  const following = (s.playbook ?? []).map(p => { const mine = whole.filter(t => t.strategyId === p.id && t.key === p.key); return { key: p.key, symbol: underlying(p.key), tf: tfOf(p.key), id: p.id, ...meta(p.id), trades: mine.length, wins: mine.filter(t => t.pnl > 0).length, pnl: +mine.reduce((x, t) => x + t.pnl, 0).toFixed(2) }; });
+  const following = (s.playbook ?? []).map(p => { const mine = whole.filter(t => t.strategyId === p.id && t.key === p.key); return { key: p.key, ...((p as { core?: boolean }).core ? { core: true } : {}), symbol: underlying(p.key), tf: tfOf(p.key), id: p.id, ...meta(p.id), trades: mine.length, wins: mine.filter(t => t.pnl > 0).length, pnl: +mine.reduce((x, t) => x + t.pnl, 0).toFixed(2) }; });
   const recent = whole.filter(t => t.strategyId).sort((x, y) => (x.exitDate < y.exitDate ? -1 : 1)).slice(-20); const count = new Map<string, { n: number; pnl: number }>();
   for (const t of recent) { const c = count.get(t.strategyId) ?? { n: 0, pnl: 0 }; c.n++; c.pnl += t.pnl; count.set(t.strategyId, c); }
   const top = [...count.entries()].sort((x, y) => y[1].n - x[1].n || y[1].pnl - x[1].pnl)[0];

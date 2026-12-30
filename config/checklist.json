@@ -184,5 +184,23 @@
     "screen": "Profile",
     "title": "The money in each trade",
     "how": "Open a player with an open trade: 'Position' is the whole trade in dollars, 'Own money in it' is the part that is not borrowed. Closed trades show the position too."
+  },
+  {
+    "id": "base-system",
+    "screen": "Competition",
+    "title": "The base system",
+    "how": "Open Competition: 'The base system' shows two engines with their test results and their live results. Within a day or two the players hold small trades on several coins."
+  },
+  {
+    "id": "day-by-day",
+    "screen": "Competition",
+    "title": "Day by day",
+    "how": "'Day by day' shows each player's result for the last seven days and its green days since the base system started."
+  },
+  {
+    "id": "guest-ayago",
+    "screen": "Players",
+    "title": "Ayago Bot is on the desk",
+    "how": "Open Players and choose 'Ayago Bot' (guest on trial). Its page shows the video it comes from, what our tests said, and 'Skill or luck?'. It opens a basket only when its averages cross while SOL is trending, so its first trade can take a few days."
   }
 ]

@@ -17,6 +17,7 @@ export interface DeskState {
   /** Risk per trade halved (desk too far under its best). */ halved?: boolean;
   /** Desk index at the end of each Madrid day. */ daily: Record<string, number>;
   log: { d: string; msg: string }[];
+  /** The base system at the last check: coins, its own trades and profit factor over the last months, and the size it trades at. */ core?: { at: string; sleeves: { name: string; charts: number; trades: number; pf: number; scale: number }[] };
   /** The free trading day already announced in the log (its end time). */ freeNoted?: string;
   /** One-time corrections already applied to the desk's best (e.g. "wick-2026-12-01"). */ rebased?: string;
   /** The guard of each player (owner review 2026-12-01: "the desk guard must evaluate the candidate position, if he is more
