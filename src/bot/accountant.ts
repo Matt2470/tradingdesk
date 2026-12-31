@@ -93,12 +93,17 @@ export type Decision = { kind: "milestone" | "save" | "fired" | "level"; why?: "
 /** A player that repaid its loan: the next level that earns a badge (it keeps the money). */
 export const nextLevel = (a: Pick<Accountant, "level" | "grant">) => a.level ?? 2 * a.grant;
 export const debtFree = (a: Pick<Accountant, "debt" | "badges" | "repaid" | "startGrant">) => a.debt <= 1e-9 && a.repaid >= a.startGrant - 0.01;
+/** The account value at which a player stops. The accountant's line, half the grant, protects its loan. A player that repaid
+ *  the loan risks its own money, so the accountant does not stop it there (owner, 2026-12-31: "it wasn't the accountant's
+ *  money, was his own"): it plays on until too little is left to trade with, a tenth of the grant. */
+export const OWN_FLOOR = 0.1;
+export const stopLine = (a: Pick<Accountant, "debt" | "badges" | "repaid" | "startGrant" | "grant">) => a.grant * (debtFree(a) ? OWN_FLOOR : 0.5);
 /** What the accountant does at this account value: nothing, a milestone, a save from the award, or firing the bot. */
 export function decide(a: Accountant, equity: number, rules: AccountantRules = DEFAULT_RULES): Decision {
   if (rules.maxStrikes && (a.strikes ?? 0) >= rules.maxStrikes) return { kind: "fired", why: "strikes" };
   if (debtFree(a)) { if (equity >= nextLevel(a)) return { kind: "level" }; }
   else if (equity >= 2 * a.grant) return { kind: "milestone" };
-  if (equity <= a.grant / 2) return a.award >= a.grant - equity ? { kind: "save" } : { kind: "fired" };
+  if (equity <= stopLine(a)) return a.award >= a.grant - equity ? { kind: "save" } : { kind: "fired" };
   return null;
 }
 
@@ -134,10 +139,10 @@ export function settle(a: Accountant, d: string, equity: number, dec: NonNullabl
   }
   // Fired: what is left in the account and in the award goes back to the accountant against the loan; the rest is a loss to the accountant.
   // Anything above the loan (a bot replaced for quiet weeks may still hold profits) goes to the accountant's bank too.
-  a.streak = 0; const pool = equity + a.award; const back = Math.min(pool, a.debt);
+  const own = debtFree(a); a.streak = 0; const pool = equity + a.award; const back = Math.min(pool, a.debt);
   a.recovered = back; a.repaid += back; monthRow(a, d).repaid += back; a.debt -= back; a.writtenOff = a.debt; a.award = 0; a.debt = 0;
   const extra = pool - back; a.returned = (a.returned ?? 0) + extra;
-  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +(back + extra).toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : dec.why === "owner" ? "Fired by the owner" : `Stopped: ${money(equity)} is half the grant`}. ${money(back + extra)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}.${dec.why === "owner" ? "" : ` A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.`}` });
+  log(a, { d, kind: "fired", equity: +equity.toFixed(2), amount: +(back + extra).toFixed(2), badges: a.badges, msg: `${dec.why === "strikes" ? "Replaced: too many quiet weeks in a row" : dec.why === "owner" ? "Fired by the owner" : own ? `Stopped: ${money(equity)} of its own money is too little to trade with` : `Stopped: ${money(equity)} is half the grant`}. ${money(back + extra)} went back to the accountant${a.writtenOff > 0.005 ? `; ${money(a.writtenOff)} of the loan is lost` : ""}.${dec.why === "owner" ? "" : ` A recruit takes this seat${dec.why === "strikes" ? "" : " at the end of the week"}.`}` });
   a.lastEquity = 0; return 0;
 }
 

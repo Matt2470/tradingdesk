@@ -47,7 +47,9 @@ describe("the accountant", () => {
     expect(cash).toBe(250); expect(a.debt).toBe(0); expect(debtFree(a)).toBe(true); expect(nextLevel(a)).toBe(500);
     expect(decide(a, 499, rules)).toBeNull(); const d = decide(a, 520, rules); expect(d?.kind).toBe("level");
     cash = settle(a, "2026-12-03T10:00", 520, d!); expect(cash).toBe(520); expect(a.badges).toBe(2); expect(nextLevel(a)).toBe(750);
-    expect(decide(a, 600, rules)).toBeNull(); expect(decide(a, 120, rules)?.kind).toBe("fired");
+    expect(decide(a, 600, rules)).toBeNull();
+    // Its own money (owner, 2026-12-31): half the grant no longer stops it; only too little to trade with does.
+    expect(decide(a, 120, rules)).toBeNull(); expect(decide(a, 25, rules)?.kind).toBe("fired"); expect(decide(newAccountant(250, "2026-12-01T20:00", rules), 120, rules)?.kind).toBe("fired");
   });
 });
 

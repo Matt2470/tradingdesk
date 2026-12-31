@@ -78,6 +78,8 @@ try {
   ok((await hire({ key: "nope", yes: true })).error && (await hire({ key: "hire-devil-crypto-bull-1-1", yes: true })).answer === "yes" && (await hire({ key: "hire-devil-crypto-bull-1-1", yes: false })).answer === "no", "hiring a devil: the owner's order is kept and can be taken back");
   const cf = await (await fetch(base + "/api/fanatics")).json(), cf12 = await (await fetch(base + "/api/fanatics?n=12")).json();
   ok(cf.players?.length === 59 && cf.totals.purse === 14750 && cf.players.every((p: any) => p.equity === 250 && p.id && p.title && p.guest && p.about && ["both", "one", "none", "few"].includes(p.past) && p.verdict === "early") && cf12.detail && Array.isArray(cf12.detail.trades) && cf12.detail.markets.includes("NVDA"), "the Chart Fanatics guild opens with 59 tagged players on 250 USD each");
+  const cfOrder = async (yes: boolean) => { await hire({ key: "hire-cf-10", yes }); return (await (await fetch(base + "/api/fanatics")).json()).players.find((p: any) => p.n === 10); };
+  const on = await cfOrder(true), offAgain = await cfOrder(false); ok(on.ordered === true && on.seat === null && offAgain.ordered === false && cf.bank === 3750 && cf.deskFull === false && cf.seats.players === 5, "a guild player can be ordered to the desk and the order taken back");
   ok((await fetch(base + "/fanatics.js").then(r => r.text())).includes("fanaticsScreen"), "the guild's screen is served");
   const gd = await (await fetch(base + "/api/guild")).json();
   ok(gd && gd.bank && gd.grant === 250 && Array.isArray(gd.ordered) && Array.isArray(gd.hired), "the Players Guild answers (candidates, bank, orders, hires)");

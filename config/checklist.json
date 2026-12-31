@@ -220,5 +220,17 @@
     "screen": "Chart Fanatics",
     "title": "The ones to watch",
     "how": "'The ones to watch' shows the four players whose rules made money in both of our old tests: Runaway, Super Stock, Stage Two and Loud Close. Verdicts appear after 30 finished trades."
+  },
+  {
+    "id": "fanatics-bring",
+    "screen": "Chart Fanatics",
+    "title": "Bring to the desk",
+    "how": "Open a player's page and find 'Bring to the desk'. The page says what the player has shown so far. If you click it, the player leaves its trial and appears in Players and Competition at the next check, with a 250 dollar loan. 'Ready for the desk' on the ranking lists the players who have proved themselves."
+  },
+  {
+    "id": "good-is-back",
+    "screen": "Players",
+    "title": "The Good of Trailing Bulls is back",
+    "how": "Open Players and choose 'The Good of Trailing Bulls'. It has its $120.65, its two stars and its old trades. 'How it trades' lists the guild rules it plays this week. Its stop line is now $25, because it plays with its own money. The Bank shows the $120.65 going back to it."
   }
 ]

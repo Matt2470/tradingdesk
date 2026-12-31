@@ -2,15 +2,19 @@
 // doing with our players"): the rules see no future, their cards are complete, and the league keeps its own money.
 import { test, expect, describe } from "bun:test";
 import "./tmpdata";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { RULES, GROUPS, fanId, fanStrategy, kitFor, ruleOf } from "../src/core/fanatics";
 import { cal, nyOffset, profile, roundStep, swings, vwap, gapAt, between } from "../src/core/session";
 import { buildCtx, type Bar, type Strategy } from "../src/core/strategies";
 import { runBacktest } from "../src/core/backtest";
-import { step, newState, equityOf, type MarketView } from "../src/bot/bot";
+import { step, newState, equityOf, type BotState, type MarketView } from "../src/bot/bot";
+import { decide, newAccountant, reconcile, settle, stopLine } from "../src/bot/accountant";
+import { characterOf } from "../src/bot/voice";
+import { fanBot, fanRuleName } from "../src/desk/fancards";
+import { explainTrade } from "../src/desk/views";
 import { settings, readJson, writeJson, P } from "../src/config";
-import { fanCards, stepFanatics, recordOf, verdictOf, pastOf, even, fanTwin, slim, withVix, FAN_STATE, FAN_VIEW, type FanEnv, type FanState } from "../src/desk/fanatics";
-import { BOOKS, ROSTER, publishedFiles } from "../src/pipeline";
+import { MAX_RULES, bringToDesk, chooseRules, comeBack, leftDesk, scoreOf, stepDeskFan, fanCards, stepFanatics, recordOf, verdictOf, pastOf, even, fanTwin, slim, withVix, FAN_STATE, FAN_VIEW, type FanEnv, type FanState } from "../src/desk/fanatics";
+import { BOOKS, ROSTER, bankOf, botFiles, competitors, participants, publishedFiles, readRoster, workingPlayers } from "../src/pipeline";
 
 const rng = (seed: number) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const T0 = Date.UTC(2026, 8, 7); // a Monday
@@ -109,4 +113,86 @@ describe("what the cards say", () => {
   test("records count funding, and the twin's older trades stay in the sums", () => { const a = recordOf([{ pnl: 10, funding: 1, r: 2 }, { pnl: -4, r: -1 }]); expect(a).toEqual({ trades: 2, wins: 1, pnl: 5, pf: 2.25, avgR: 0.5 }); expect(recordOf([{ pnl: -4, r: -1 }], { trades: 1, wins: 1, up: 9, dn: 0, r: 2 })).toEqual(a); });
   test("curves are thinned to one point a day and drawn evenly in time", () => { const s = newState(250, "2026-01-01"); s.equityCurve = Array.from({ length: 960 }, (_, i) => ({ d: new Date(T0 + i * 9e5).toISOString().slice(0, 16), equity: 250 + i })); s.log = Array.from({ length: 90 }, () => ({ d: "x", msg: "y" })); slim(s, 60); expect(s.log).toHaveLength(60); expect(s.equityCurve.length).toBeLessThan(110); expect(s.equityCurve.at(-1)!.equity).toBe(1209); const e = even(s.equityCurve, 11); expect(e).toHaveLength(11); expect(e[0].equity).toBeLessThan(e[5].equity); expect(e[10].equity).toBe(1209); });
   test("the fear player reads the VIX from the volume column, only on days both have", () => { const b = (d: string, c: number): Bar => ({ d, o: c, h: c, l: c, c, v: 5 }); expect(withVix([b("2026-01-05", 600), b("2026-01-06", 603)], [b("2026-01-06", 17)])).toEqual([{ ...b("2026-01-06", 603), v: 17 }]); expect(fanId(7, "short")).toBe("cf07_short"); expect(equityOf(newState(250, "x"), () => undefined)).toBe(250); });
+});
+
+describe("from the guild to the desk", () => {
+  // A price that rises and dips so that the rule of video 58 (12-hour lows on 1-hour charts) trades; only BTC is liquid here, so it trades one market.
+  const bars = market(1400, 60, 58, 0.02); const T = (i: number) => Date.parse(bars[i].d + ":00Z") + 36e5 + 6e4;
+  const env = (i: number): FanEnv => ({ cls: () => "crypto", cost: () => 5, funding: () => 0, liquid: s => s === "BTC", live: () => undefined, by: "TEST", view: (_s, tf) => (tf === "1h" ? { cls: "crypto", tf, complete: bars.slice(0, i + 1), partial: bars[i + 1] ?? null, clock: "utc" } : null) });
+  const fresh = () => { for (const f of [FAN_STATE(), FAN_VIEW(), ROSTER(), BOOKS()]) rmSync(f, { force: true }); for (const id of ["guest-cf-58", "guest-cf-58b2", "guest-cf-10"]) rmSync(botFiles(id).state, { force: true }); };
+  const yes = { answer: "yes" }; const league = () => readJson<FanState>(FAN_STATE(), null as never); const seat = () => readRoster().fans ?? [];
+  const st = () => { const s = settings(); return { ...s, competition: { ...s.competition, guests: [] } }; };
+  const run = (from: number, to: number) => { for (let i = from; i <= to; i += 6) stepFanatics(st(), T(i), env(i)); };
+
+  test("the order closes the trial, takes a seat and a loan, and is carried out once", () => {
+    fresh(); run(700, 900); const before = league().players["58"]; expect(before.s.trades.length).toBeGreaterThan(5); const money0 = bankOf(st()).available, seats0 = workingPlayers(st());
+    expect(bringToDesk(st(), T(901), env(901), { "hire-cf-58": yes, "hire-guild-g1-1": yes })).toEqual(["hire-cf-58"]);
+    const p = league().players["58"]; expect(Object.keys(p.s.positions)).toHaveLength(0); expect(Object.keys(p.twin.positions)).toHaveLength(0); expect(p.desk).toMatchObject({ id: "guest-cf-58", equity: +p.s.cash.toFixed(2) });
+    expect(seat()).toHaveLength(1); expect(seat()[0]).toMatchObject({ id: "guest-cf-58", n: 58, name: "Turtle Soup" }); expect(seat()[0].trial!.trades).toBe(p.s.trades.length); expect(workingPlayers(st())).toBe(seats0 + 1); expect(bankOf(st()).available).toBe(money0 - 250);
+    const b = competitors(st()).find(x => x.id === "guest-cf-58")!; expect(b.evil).toMatchObject({ kind: "fan", of: "guest", fan: 58 }); expect(b.evil!.guest!.from.url).toBe("https://www.youtube.com/watch?v=" + fanCards().find(c => c.n === 58)!.id); expect(b.evil!.guest!.tests.join(" ")).toContain("On trial in the guild"); expect(participants(st()).some(x => x.id === b.id)).toBe(false);
+    const s = readJson<BotState>(botFiles(b.id).state, null as never); expect(s.cash).toBe(250); expect(s.accountant!.debt).toBe(250); expect(s.twin!.cash).toBe(250); expect(publishedFiles(st()).map(q => q[0])).toContain("bot/state-guest-cf-58.json");
+    expect(bringToDesk(st(), T(902), env(902), { "hire-cf-58": yes })).toEqual(["hire-cf-58"]); expect(seat()).toHaveLength(1); // a second click changes nothing
+    const n = p.s.trades.length; run(903, 960); expect(league().players["58"].s.trades).toHaveLength(n); const v = readJson<any>(FAN_VIEW(), null); expect(v.totals.desk).toBe(1); expect(v.totals.playing).toBe(58); expect(v.players.find((q: any) => q.n === 58).open).toEqual([]); });
+  test("at the desk it takes the trades its rule takes, never one from before it was hired, and its books balance", () => {
+    const h = seat()[0]; for (let i = 901; i <= 1300; i += 7) stepDeskFan(h, st(), T(i), env(i)); const s = stepDeskFan(h, st(), T(1300), env(1300))!; expect(s.trades.length).toBeGreaterThan(10); expect(s.trades.every(t => t.entryDate >= h.hiredAt.slice(0, 13))).toBe(true);
+    expect(Math.abs(reconcile(s.accountant!, s.cash, s.trades.reduce((t, q) => t + q.pnl, 0), s.fundingPaid ?? 0))).toBeLessThan(1e-6); expect(s.accountant!.strikes ?? 0).toBe(0); expect(s.twin!.trades.length).toBeGreaterThan(3);
+    // The same trades as a guild account opened at the same moment (until its first star moves the money).
+    const keep = readFileSync(FAN_STATE(), "utf8"); const g = JSON.parse(keep) as FanState; const like = newState(250, h.hiredAt); g.players["58"] = { ...g.players["58"], s: like, twin: newState(250, h.hiredAt), desk: null, out: null }; writeJson(FAN_STATE(), g);
+    for (let i = 901; i <= 1000; i += 9) stepFanatics(st(), T(i), env(i)); const cut = bars[995].d, pick = (ts: { symbol: string; entryDate: string; exitDate: string; reason: string }[]) => ts.filter(t => t.exitDate < cut && t.reason !== "guild-stop").map(t => [t.symbol, t.entryDate, t.exitDate, t.reason]); const mine = pick(s.trades), theirs = pick(league().players["58"].s.trades); expect(mine.length).toBeGreaterThan(3); expect(mine).toEqual(theirs); writeJson(FAN_STATE(), JSON.parse(keep)); });
+  test("the owner's orders: close one trade, send profits, fire; the seat is free again and the guild page says it left", () => {
+    const h = seat()[0]; let i = 1300, s = readJson<BotState>(botFiles(h.id).state, null as never); while (!Object.keys(s.positions).length && i < 1390) s = stepDeskFan(h, st(), T(++i), env(i))!; const key = Object.keys(s.positions)[0]; expect(key).toBeTruthy();
+    s = stepDeskFan(h, st(), T(i), env(i), { closeKeys: [key] })!; expect(s.positions[key]).toBeUndefined(); expect(s.trades.at(-1)!.reason).toBe("owner-close");
+    s.cash += 40; writeJson(botFiles(h.id).state, s); const debt = s.accountant!.debt, eq = equityOf(s, () => undefined); s = stepDeskFan(h, st(), T(i), env(i), { payout: true })!; if (eq > 251) expect(s.accountant!.debt).toBeLessThan(debt);
+    s = stepDeskFan(h, st(), T(i), env(i), { fire: true })!; expect(s.fired).toBeTruthy(); expect(s.fired!.reason).not.toContain("recruit"); expect(Object.keys(s.positions)).toHaveLength(0); expect(stepDeskFan(h, st(), T(i + 1), env(i + 1))!.trades).toHaveLength(s.trades.length);
+    const r = readRoster(); r.fans![0].firedAt = s.fired!.at; writeJson(ROSTER(), r); leftDesk(st(), env(i), r.fans![0], s.fired!.reason, s.accountant!.index - 100); expect(league().players["58"].desk!.left!.at).toBe(s.fired!.at); expect(competitors(st()).some(b => b.id === h.id)).toBe(false);
+    expect(bringToDesk(st(), T(1392), env(1392), { "hire-cf-58": yes })).toEqual(["hire-cf-58"]); expect(seat().map(x => x.id)).toEqual(["guest-cf-58", "guest-cf-58b2"]); expect(league().players["58"].desk).toMatchObject({ id: "guest-cf-58b2" }); expect(league().players["58"].desk!.left).toBeUndefined(); });
+  test("it waits for a free seat and for money; a player that is out cannot come; a taken-back order is dropped", () => {
+    fresh(); run(700, 712); const s = st(); const full = { ...s, competition: { ...s.competition, maxPlayers: workingPlayers(s) } }, poor = { ...s, competition: { ...s.competition, books: undefined, deposits: [], bankUsd: 0 } };
+    expect(bringToDesk(full as never, T(713), env(713), { "hire-cf-10": yes })).toEqual([]); expect(bringToDesk(poor as never, T(713), env(713), { "hire-cf-10": yes })).toEqual([]); expect(seat()).toHaveLength(0); expect(league().players["10"].desk).toBeUndefined();
+    expect(bringToDesk(s, T(713), env(713), { "hire-cf-10": { answer: "no" } })).toEqual(["hire-cf-10"]); const g = league(); g.players["10"].out = { at: "2026-01-01T00:00", equity: 120 }; writeJson(FAN_STATE(), g); expect(bringToDesk(s, T(713), env(713), { "hire-cf-10": yes })).toEqual(["hire-cf-10"]); expect(seat()).toHaveLength(0); });
+  test("without its account here (older code published the data) a check leaves it alone instead of starting it again", () => {
+    expect(bringToDesk(st(), T(714), env(714), { "hire-cf-58": yes })).toEqual(["hire-cf-58"]); rmSync(botFiles("guest-cf-58").state); expect(stepDeskFan(seat()[0], st(), T(715), env(715))).toBeNull(); expect(existsSync(botFiles("guest-cf-58").state)).toBe(false); fresh(); });
+  test("its own money makes its trades bigger once the loan is repaid, and its twin's too", () => {
+    fresh(); run(700, 712); bringToDesk(st(), T(713), env(713), { "hire-cf-58": yes }); const f = botFiles("guest-cf-58").state, base0 = readFileSync(f, "utf8"); const first = (free: boolean) => { const s = JSON.parse(base0) as BotState; if (free) { s.accountant!.debt = 0; s.accountant!.repaid = 250; } writeJson(f, s); let o = s; for (let i = 713; i < 900 && !o.trades.length && !Object.keys(o.positions).length; i++) o = stepDeskFan(seat()[0], st(), T(i), env(i))!; const p = Object.values(o.positions)[0]; return p ? p.qty : o.trades[0].qty; };
+    const a = first(false), b = first(true); expect(b / a).toBeGreaterThan(1.2); expect(b / a).toBeLessThanOrEqual(1.5001); fresh(); });
+  test("its trades and its profile speak plainly", () => {
+    expect(fanRuleName("cf10_long")).toBe("the rules of its video (Runaway)"); expect(fanRuleName("supertrend")).toBe("supertrend"); expect(explainTrade({ strategyId: "cf10_long", reason: "target", side: "long", entry: 10, exit: 12 })).toContain("Opened by the rules of its video (Runaway)"); expect(characterOf("guest-cf-10")).toBe("fan"); expect(characterOf("guest-ayago")).toBe("guest"); expect(fanBot({ id: "guest-cf-10", n: 10, name: "Runaway", hiredAt: "2026-01-01T00:00" }).view).toBeDefined(); });
+});
+
+describe("back with its own money, and every rule of the guild (owner, 2026-12-31: The Good of Trailing Bulls)", () => {
+  const ID = "evil-crypto-bull-1"; const bars = market(1400, 60, 58, 0.02); const T = (i: number) => Date.parse(bars[i].d + ":00Z") + 36e5 + 6e4; const at = (i: number) => new Date(T(i)).toISOString().slice(0, 16);
+  const env = (i: number): FanEnv => ({ cls: () => "crypto", cost: () => 5, funding: () => 0, liquid: s => s === "BTC", live: () => undefined, by: "TEST", view: (_s, tf) => (tf === "1h" ? { cls: "crypto", tf, complete: bars.slice(0, i + 1), partial: bars[i + 1] ?? null, clock: "utc" } : null) });
+  const st = () => { const s = settings(); return { ...s, competition: { ...s.competition, guests: [], maxPlayers: 20, comebacks: [{ id: ID, at: "2026-12-31T08:22", why: "test" }] } }; };
+  const clean = () => { for (const f of [FAN_STATE(), FAN_VIEW(), ROSTER(), BOOKS(), botFiles(ID).state]) rmSync(f, { force: true }); }; const load = () => readJson<BotState>(botFiles(ID).state, null as never);
+  /** Its file and record as the stop on 30 Dec 2026 left them: loan repaid, 2 stars, 120.65 of its own handed to the bank. */
+  const stopped = (o: { repaid?: number; recovered?: number } = {}) => { clean(); const s = newState(250, "2026-01-01T00:00"); const a = newAccountant(250, "2026-01-01T00:00"); a.debt = 0; a.repaid = o.repaid ?? 250; a.recovered = o.recovered ?? 0; a.returned = 392.53; a.badges = 2; a.index = 200.72; a.level = 500; a.lastEquity = 0;
+    a.events.push({ d: "2026-01-02T00:00", kind: "fired", equity: 120.65, amount: 120.65, badges: 2, msg: "Stopped" }); s.accountant = a; s.cash = 0; s.persona = { name: "The Good of Trailing Bulls", recruit: 1, slot: ID }; s.fired = { at: "2026-01-02T00:00", reason: "Stopped" }; s.last = { "MON@1h": bars[10].d };
+    s.trades = [{ symbol: "MON@1h", side: "long", strategyId: "trailing", entryDate: "2026-01-01T01:00", exitDate: "2026-01-01T05:00", entry: 1, exit: 2, qty: 392.53, pnl: 392.53, retPct: 1, reason: "grid" } as never]; s.equityCurve = [{ d: "2026-01-01T20:00", equity: 129 }, { d: "2026-01-02T00:00", equity: 0 }]; writeJson(botFiles(ID).state, s);
+    const good = { at: "2026-01-01T10:00", from: "Evil Catalina", angel: "Angel Catalina" }; writeJson(ROSTER(), { used: [], fired: [{ slot: ID, name: "The Good of Trailing Bulls", recruit: 1, hiredAt: "2026-01-01T00:00", firedAt: "2026-01-02T00:00", badges: 2, repaid: 250, debtLeft: 0, returned: 392.53 }], banned: {}, evil: [{ id: ID, key: "hire-" + ID, of: "crypto-bull", kind: "trailing", sym: "MON", name: "The Good of Trailing Bulls", hiredAt: "2026-01-01T00:00", since: "2026-01-01T00:00", firedAt: "2026-01-02T00:00", good }] }); };
+
+  test("its own money comes back from the bank, once, and the account goes on as it was", () => {
+    stopped(); const bank0 = bankOf(st()).bank; expect(comeBack(st(), T(900))).toEqual([ID]); const s = load(), a = s.accountant!; expect(s.fired).toBeNull(); expect(s.cash).toBe(120.65); expect(a.debt).toBe(0); expect(a.badges).toBe(2); expect(a.index).toBe(200.72); expect(a.returned).toBeCloseTo(271.88, 6); expect(s.trades).toHaveLength(1); expect(s.equityCurve.at(-1)!.equity).toBe(120.65); expect(s.twin!.cash).toBe(120.65);
+    expect(Math.abs(reconcile(a, s.cash, 392.53, 0))).toBeLessThan(1e-6); expect(bankOf(st()).bank).toBeCloseTo(bank0 - 120.65, 2); expect(bankOf(st()).owed).toBe(bankOf(st()).lent - 250); const r = readRoster(); expect(r.fired).toHaveLength(0); expect(r.fans![0]).toMatchObject({ id: ID, n: 0, name: "The Good of Trailing Bulls", hiredAt: "2026-01-01T00:00", of: "crypto-bull", free: { equity: 120.65, index: 200.72 } });
+    const b = competitors(st()).filter(x => x.id === ID); expect(b).toHaveLength(1); expect(b[0].evil).toMatchObject({ kind: "fan", fan: 0, good: true, of: "crypto-bull" }); expect(publishedFiles(st()).map(q => q[0])).toContain(`bot/state-${ID}.json`);
+    expect(comeBack(st(), T(901))).toEqual([]); expect(load().cash).toBe(120.65); });
+  test("nothing happens without its own file, for a player that still owed money, or while the desk is full", () => {
+    stopped(); const keep = readFileSync(botFiles(ID).state, "utf8"); rmSync(botFiles(ID).state); expect(comeBack(st(), T(900))).toEqual([]); expect(readRoster().fired).toHaveLength(1); writeJson(botFiles(ID).state, JSON.parse(keep));
+    expect(comeBack({ ...st(), competition: { ...st().competition, maxPlayers: workingPlayers(st()) } } as never, T(900))).toEqual([]); stopped({ repaid: 200 }); expect(comeBack(st(), T(900))).toEqual([]); stopped({ recovered: 60 }); expect(comeBack(st(), T(900))).toEqual([]); });
+  test("the rules it may use: held up in both old tests, or good in the guild with old tests above zero; never a losing one", () => {
+    expect(chooseRules(null).sort((a, b) => a - b)).toEqual(fanCards().filter(c => pastOf(c.test) === "both").map(c => c.n).sort((a, b) => a - b)); expect(chooseRules(null)[0]).toBe(10); for (const n of chooseRules(null)) expect(scoreOf(n)).toBeGreaterThan(0);
+    const rec = (pnl: number, eq: number) => { const s = newState(250, "2026-01-01T00:00"); s.trades = Array.from({ length: 40 }, (_, i) => ({ symbol: "BTC@1h", side: "long", strategyId: "x", entryDate: `2026-01-02T${String(i % 24).padStart(2, "0")}:00`, exitDate: "2026-01-03T00:00", entry: 1, exit: 1, qty: 1, pnl: i % 4 ? pnl : -pnl / 2, retPct: 0, reason: "stop", r: pnl / 5 })) as never; s.equityCurve = [{ d: "2026-01-03T00:00", equity: eq }]; return s; };
+    const f = (n: number, s: BotState, tw = newState(250, "2026-01-01T00:00")) => ({ v: 1, startedAt: "", players: { [n]: { s, twin: tw, stars: 0, best: 250, worstPct: 0 } } }) as unknown as FanState; const up = rec(2, 300), down = rec(-2, 200); const plus = fanCards().find(c => pastOf(c.test) !== "both" && scoreOf(c.n) > 0)!.n, minus = fanCards().find(c => scoreOf(c.n) < 0)!.n;
+    expect(chooseRules(f(plus, up))).toContain(plus); expect(chooseRules(f(plus, up, rec(2, 400)))).not.toContain(plus); expect(chooseRules(f(minus, up))).not.toContain(minus); expect(chooseRules(f(10, down))).not.toContain(10);
+    const mine = down.trades.map(t => ({ ...t, strategyId: "cf12_long" })); expect(chooseRules(null, mine)).not.toContain(12); expect(chooseRules(null, mine.slice(0, 20))).toContain(12); expect(chooseRules(null).length).toBeLessThanOrEqual(MAX_RULES); });
+  test("it plays the rules of the week, keeps a dropped rule's trade to its exit, and never trades the past of a chart that was away", () => {
+    stopped(); comeBack(st(), T(900)); const h = () => readRoster().fans![0]; const f0 = { v: 1, startedAt: at(900), players: {} } as FanState; writeJson(FAN_STATE(), f0);
+    let s = stepDeskFan(h(), st(), T(900), env(900))!; expect(s.guildRules!.ns).toEqual(chooseRules(null)); expect(s.log.some(l => /This week I play the rules of Runaway/.test(l.msg))).toBe(true); expect(stepDeskFan(h(), st(), T(900), env(900))!.log).toHaveLength(s.log.length); // the same check twice adds nothing
+    // This market has only hourly bars, so play Turtle Soup's rule (58) for this week.
+    const week = s.guildRules!.week; const use = (ns: number[], i: number) => { const q = load(); const d = new Date(T(i)); const mon = new Date(Date.parse(at(i).slice(0, 10) + "T00:00:00Z") - ((d.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10); q.guildRules = { week: mon, ns }; writeJson(botFiles(ID).state, q); }; expect(week).toBeTruthy();
+    let i = 900; while (i < 1300 && !Object.keys(s.positions).length) { i++; use([58], i); s = stepDeskFan(h(), st(), T(i), env(i))!; } const key = Object.keys(s.positions)[0]; expect(key).toBe("BTC@1h"); expect(s.positions[key].strategyId).toMatch(/^cf58_/); expect(s.trades.filter(t => t.strategyId !== "trailing").every(t => t.entryDate >= at(900).slice(0, 13))).toBe(true);
+    const entry = s.positions[key].entryDate; while (i < 1390 && s.positions[key]?.entryDate === entry) { i++; use([], i); s = stepDeskFan(h(), st(), T(i), env(i))!; } expect(s.trades.at(-1)).toMatchObject({ symbol: "BTC@1h", entryDate: entry }); expect(s.positions[key]).toBeUndefined(); // managed to its own exit
+    i++; use([], i); s = stepDeskFan(h(), st(), T(i), env(i))!; expect(s.last["BTC@1h"]).toBeUndefined(); const n = s.trades.length; const back = i + 40 < 1399 ? i + 40 : 1398; use([58], back); s = stepDeskFan(h(), st(), T(back), env(back))!; expect(s.trades).toHaveLength(n); expect(Object.values(s.positions).every(p => p.entryDate >= at(back).slice(0, 13))).toBe(true); });
+  test("under half the grant it plays on; with too little left it stops, and the text says it was its own money", () => {
+    stopped(); comeBack(st(), T(900)); const h = readRoster().fans![0]; let s = load(); s.cash = 60; s.accountant!.lastEquity = 60; writeJson(botFiles(ID).state, s); s = stepDeskFan(h, st(), T(900), env(900))!; const go = (i: number, cash?: number) => { const q = load(); q.guildRules = { week: "x", ns: [] }; if (cash != null) q.cash = cash; writeJson(botFiles(ID).state, q); return stepDeskFan(h, st(), T(i), env(i))!; };
+    const a = load().accountant!; expect(decide(a, 60)).toBeNull(); expect(stopLine(a)).toBe(25); expect(decide(a, 24)).toEqual({ kind: "fired" }); expect(settle(a, "2026-02-01T00:00", 24, { kind: "fired" })).toBe(0); expect(a.events.at(-1)!.msg).toContain("own money is too little"); expect(go(901).fired).toBeNull(); clean(); });
 });

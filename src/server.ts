@@ -1,11 +1,12 @@
-import { FAN_VIEW, fanCards, fanDetail, pastOf } from "./desk/fanatics";
+import { FAN_VIEW, fanCards, fanDetail, fanOrder, pastOf } from "./desk/fanatics";
+import { fanRuleName } from "./desk/fancards";
 import { readdirSync } from "node:fs";
 // Local dashboard server. Listens on 127.0.0.1 only: nothing here is reachable from the network.
 import { join, normalize } from "node:path";
 import { ROOT, DATA, P, settings, readJson, writeJson, universe } from "./config";
 import { refresh, tick, resumeBot, files, viewOf, evalFile, writeBoard, botFiles, botById, competitors, COMPETITION, checkingSince, OFFICE, TWINS, GUILD, bankOf, readRoster, participants, writeCompetition, goodRecord, deskFull, workingPlayers } from "./pipeline";
 import { readBooks } from "./bot/books";
-import { readBooksFile, playersMoney } from "./desk/roster";
+import { activeFans, readBooksFile, playersMoney } from "./desk/roster";
 import { answer, ANSWERS, readApprovals, mergeAnswers } from "./bot/office";
 import { STRATEGIES } from "./core/strategies";
 import { GENES } from "./bot/genes";
@@ -70,7 +71,8 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   "/api/fanatics": u => { const v = readJson<{ players: { n: number; open: { symbol: string; side: string; qty: number; entry: number; now: number; pnl: number }[] }[] } | null>(FAN_VIEW(), null); const n = Number(u.searchParams.get("n")) || null;
     if (!v) return { players: null, why: settings().competition.fanatics ? "The guild opens at the next check, in a few minutes." : "The guild is switched off in config/settings.json (competition.fanatics)." };
     const cards = new Map(fanCards().map(c => [c.n, c])); const players = v.players.filter(p => cards.has(p.n)).map(p => { const c = cards.get(p.n)!; return { ...p, ...c, past: pastOf(c.test) }; });
-    return { ...v, players, ...(n ? { detail: fanDetail(n) } : {}) }; },
+    const answers = readJson<Record<string, { answer: string }>>(ANSWERS(), {}); const seat = new Map(activeFans().map(h => [h.n, h.id]));
+    return { ...v, players: players.map(p => ({ ...p, seat: seat.get(p.n) ?? null, ordered: answers[fanOrder(p.n)]?.answer === "yes" })), bank: bankOf().available, deskFull: deskFull(), seats: { players: workingPlayers(), max: settings().competition.maxPlayers }, ...(n ? { detail: fanDetail(n) } : {}) }; },
   // Every player's open trades in one small list (owner, 2026-12-02: "a list with all the active trades of the players"),
   // read from the players' screen files the check writes, so it costs nothing to ask every 30 seconds.
   "/api/positions": () => {
@@ -81,7 +83,7 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
       if (v.at && (!at || v.at > at)) at = v.at;
       for (const p of v.positions ?? []) rows.push({ id: b.id, name: v.name ?? b.name, key: p.key, symbol: p.symbol, tf: p.tf, side: p.side, entry: p.entry, entryDate: p.entryDate, price: p.price ?? null,
         pnl: p.pnl ?? null, realized: p.realized ?? 0, funding: p.funding ?? 0, size: Math.abs(p.qty * (p.price ?? p.entry)), equity: v.equity ?? null, stop: p.nextStop?.px ?? p.stop, stopName: p.nextStop?.name ?? "stop",
-        tps: p.legs?.hits ?? 0, lev: p.lev ?? null, strategy: names.get(p.strategyId) ?? p.strategyId });
+        tps: p.legs?.hits ?? 0, lev: p.lev ?? null, strategy: names.get(p.strategyId) ?? fanRuleName(p.strategyId) });
     }
     return { at, rows };
   },
@@ -107,7 +109,7 @@ const routes: Record<string, (u: URL, req: Request) => unknown | Promise<unknown
   "/api/portraits": () => { try { return readdirSync(join(ROOT, "web", "portraits")).filter(f => /\.(png|jpe?g|webp)$/i.test(f)); } catch { return []; } },
   // The owner hires an evil twin (or takes the order back before the next check). Kept with the owner's answers on this PC.
   "/api/hire": async (_u, req) => { if (req.method !== "POST") return { error: "use POST" }; const b = await req.json().catch(() => null) as { key?: string; yes?: boolean } | null;
-    if (!b || typeof b.key !== "string" || !/^(hire-(evil-[a-z-]+-\d+(-g\d+)?|guild-g\d+-\d+|(devil|angel)-[a-z0-9-]+-\d+-\d+)|rehire-[a-z0-9-]+-\d+)$/.test(b.key) || typeof b.yes !== "boolean") return { error: "send {key, yes}" };
+    if (!b || typeof b.key !== "string" || !/^(hire-(cf-\d+|evil-[a-z-]+-\d+(-g\d+)?|guild-g\d+-\d+|(devil|angel)-[a-z0-9-]+-\d+-\d+)|rehire-[a-z0-9-]+-\d+)$/.test(b.key) || typeof b.yes !== "boolean") return { error: "send {key, yes}" };
     const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); answers[b.key] = { answer: b.yes ? "yes" : "no", at: new Date().toISOString().slice(0, 16) }; writeJson(ANSWERS(), answers); if (b.yes) checkSoon(); return { ok: true, key: b.key, answer: answers[b.key].answer }; },
   // Planning genes was removed in the owner's review (2026-12-01): "I don't want to plan their genes, they will do it".
   "/api/gene": async () => ({ error: "the players choose their own genes now (owner review, 2026-12-01)" }),

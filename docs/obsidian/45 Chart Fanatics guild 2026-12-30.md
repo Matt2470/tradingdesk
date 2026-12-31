@@ -12,6 +12,12 @@ One trial player for each of the 59 long videos of youtube.com/@chart-fanatics o
 - No verdict before 30 finished trades. "Good so far" also means ahead of its random twin.
 - Videos on 1 to 5-minute charts are played on 15-minute charts, because our costs would eat smaller trades.
 
+## From the guild to the desk
+Every player's page has a "Bring to the desk" button (owner, 30 Dec 2026). The player closes its trial and sits at the desk with a $250 loan
+from the accountant: a star at $500, out at $125, 1% interest a week. It plays exactly the same rules, sizes and costs. "Ready for the desk"
+on the ranking lists who has proved itself: 30 finished trades, a profit after costs and a lead over its random twin. It needs a free place
+(20 at most) and a loan left in the week's budget. A player that leaves the desk can be brought back.
+
 ## What the old prices said
 - Only **four** rules made money after costs in both periods: **Runaway**, **Loud Close**, **Stage Two** and **Super Stock**. Old results are a reason to watch, not a promise.
 - Most day-trading rules come out near zero before costs over five years, so the costs turn them into losses.

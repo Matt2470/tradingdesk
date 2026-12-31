@@ -101,7 +101,8 @@ see "Stop and ask".
 | `src/desk/views.ts` | What one bot's screen shows: `botView`, `dailyRows`, `liveCurve`, `explainTrade`, `strategyOf`, `wholeTrades`, `madridDay`. | roster |
 | `src/desk/scoreboard.ts` | `writeCompetition` (also the `feed` for "While you were away" and the `gaps` without a check), `writeOffice`, duels, league duties, locker room. | roster, views, pipeline |
 | `src/desk/tape.ts` | The append-only price tape of a hired engine and the prices inside each hour. | config |
-| `src/desk/fanatics.ts` | The Chart Fanatics guild: 59 trial accounts and their random twins, the cards, verdicts and the screen's file. | config, core, bot |
+| `src/desk/fanatics.ts` | The Chart Fanatics guild: 59 trial accounts and their random twins, verdicts and the screen's file; its players at the desk (`bringToDesk`, `stepDeskFan`). | config, core, bot, roster, fancards |
+| `src/desk/fancards.ts` | The players' cards (`config/fanatics.json`), what their old tests say, and a guild player as a desk player (`fanBot`). | config, core |
 | `src/desk/board.ts` | `tick()` and `writeBoard()` for Today. | roster, views, pipeline |
 | `src/server.ts` | HTTP server: JSON routes, static files in `web/`, and the minute loop. | pipeline, feedback |
 | `web/index.html`, `web/app.js`, `web/app.css`, `web/fanatics.js` | The dashboard (`fanatics.js`: the Chart Fanatics guild's screens). Plain JS, no libraries, works offline. | the API only |
@@ -290,7 +291,7 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
      above the grant: it repays the loan first and the rest goes to the bank (`returned`); `delivered` counts it all.
      Nothing is locked (owner, 2026-12-01: the award is given when the accountant delivers the profits; `award` is 0
      and an old locked award is released to the bank by `releaseAward` in `loadBot`). It starts again with the same grant;
-   - at half the grant: close everything (reason "bust"), `streak` back to 0. No refill (the old "save" needs an award,
+   - at half the grant, while it owes its loan (since 2026-12-31 a player that repaid it is not stopped there, see 8zz): close everything (reason "bust"), `streak` back to 0. No refill (the old "save" needs an award,
      which is now always 0): the bot STOPS: `fired` is set, it never trades again, what it holds goes back
      against its loan (and any surplus, `returned`, to the bank). Its seat is filled at Monday 00:00 Madrid
      (`nextMondayMadrid`, `fired.replaceAt`), only if `bankOf()` has a grant's worth available; then its state is
@@ -858,7 +859,43 @@ Each of these has a test. A change that breaks one is wrong even if the screen l
      `verdictOf` (30 trades before any verdict; "Good so far" also needs to beat the twin) and `pastOf`. The hall with the 59 desks is
      `web/cozy/fanatics.html` on the owner's PC only (the Cozy Starter pack is not redistributed); without it the frame is empty.
    - `bun run fanatics [n ...]` repeats the test on the saved prices. A new video: add a rule with the next number, its card with
-     both tests, good or bad, and the state file opens its account at the next check. Bringing a player to the desk is not built yet.
+     both tests, good or bad, and the state file opens its account at the next check. See 8zy for bringing a player to the desk.
+8zy. **From the guild to the desk** (owner, 2026-12-30: "yes" to a "Bring to the desk" button). Every player's page in the Chart Fanatics
+   guild has it, with what the player has shown so far; "Ready for the desk" on the ranking lists those with the verdict "Good so far"
+   (30 finished trades, a profit after costs, ahead of the random twin). The owner may bring one before that: the page says that a
+   short record is mostly luck. The order is `hire-cf-<n>` in the owner's answers (`/api/hire`); `bringToDesk` in `src/desk/fanatics.ts`
+   carries it out at the next trading check, or waits while the desk is full (20) or the week's budget has no grant left.
+   - **Its trial closes** (open trades at the latest price, reason `to-desk`; `FanPlayer.desk`), its desk in the hall is empty, and it
+     starts at the desk with 250 USD: a loan from the accountant like every hire, in the books. Its trial money stays apart.
+   - It lives in `roster.fans` (apart from `guests` and `guild`, so a GitHub run on older code leaves it alone) as
+     `guest-cf-<n>` (`guest-cf-<n>b2` when it comes back), with `evil: { kind: "fan", of: "guest", fan: n }` from `fanBot`
+     (`src/desk/fancards.ts`): for the screens a guest, without genes, devil, duels, reward or rehire.
+   - `stepDeskFan` plays exactly what it played in the guild (`kitOfPlayer`: same charts, rules, costs, sizes and random twin) with the
+     accountant's rules on top: star at 500, stop line at 125, 1% interest a week, and bigger trades once the loan is repaid
+     (`competition.ownMoney`). No strikes for quiet weeks, no daily stop and no halving: its rules are what is being tested.
+     Checked on 1 to 24 Dec 2026: the same trades as in the guild, and only the interest is different.
+   - Close, Send profits and Fire work as for everyone. When it leaves, the seat is free, its record goes to `roster.fired`, its guild
+     page says so (`leftDesk`) and the owner may bring it back with a new loan.
+   - Without its state file a check leaves it alone and never starts it again (bot-data written by a GitHub run on older code).
+8zz. **Its own money** (owner, 2026-12-31: "The Good of Trailing Bulls has been stopped but it wasn't the accountant's money, was his own.
+   He must be back as it was and continue the race ... he can use any strategy of the fanatics guild now").
+   - **The stop line protects the loan.** `stopLine` in `src/bot/accountant.ts`: half the grant while a player owes money; a tenth of the
+     grant (`OWN_FLOOR`, 25 USD: too little to trade with) once the loan is repaid (`debtFree`). For every player. The screens' "Stop line",
+     "Nearest the stop line" and "Above the stop line" follow it (`bustLine`).
+   - **Comebacks** (`competition.comebacks`, `comeBack` in `src/desk/fanatics.ts`), each carried out once at a trading check: a stopped player
+     that owed nothing takes back the money the bank took at its stop (120.65 USD; the books show it as a correction). Trades, stars and
+     index go on; the trades closed at the stop stay closed; a new random twin starts beside it. It needs a free place and the
+     player's own state file, so a machine without the file does nothing. A player that still owed anything is left as it is.
+   - The Good is now in `roster.fans` with `n: 0` and `free` (stepped by `stepDeskFan`, no longer replayed; its old entry stays in
+     `roster.evil` with `firedAt`). It keeps its name, picture, duels and `good` story. Its trailing engine on MON is retired: after the
+     fix of 24 Dec (real order inside the hour) it lost on each of its last seven days, 250 to 120.65.
+   - **Which rules** (`chooseRules`, at its return and every Monday, `BotState.guildRules`): of the 59, those that held up in both old
+     tests, or whose guild player is "Good so far" while the old tests together made money too (`scoreOf` above zero); never one whose
+     player is losing after 30 trades or out, nor one it lost money with itself over 30 trades. At most 8, best old tests first. First
+     choice: Runaway, Stage Two, Super Stock, Loud Close. Two looser versions (any rule with a few good live trades; any "Good so far"
+     rule) filled up with rules that had one good week and lost, replayed on December 2026. With these rules the replay of 1 to 30 Dec
+     went from 120.65 to 147.15 with a worst drop of 36%; that is flattered, because the recent test of those rules includes that month.
+   - A dropped rule's open trade is managed to its own exit; a chart that was away starts at its newest bar, never in its past.
 8j1. **Nico is free too** (owner, 2026-11-25: "as we are in a bearish trend"): his seat (`stocks-bull`) has `side: "both"`,
    so he picks from all 30 strategies and, as a free bot, chooses after Lucas and never copies one of Lucas's pairs.
 8j. **Catalina is free** (owner, 2026-11-23). Her seat (`crypto-bull`, `side: "both"`, `lighterCrypto: true`) picks from all

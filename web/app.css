@@ -502,7 +502,8 @@ main, .game, .pixel-scene { max-width: none }
 .fan-spark line{stroke:rgba(255,255,255,.28);stroke-dasharray:3 3}.fan-spark polyline{fill:none;stroke-width:1.8;stroke-linejoin:round}.fan-spark .up{stroke:#5FD39A}.fan-spark .down{stroke:#FF7B72}
 .fan-nums{margin:2px 0 0;display:grid;gap:5px}.fan-nums div{display:grid;grid-template-columns:92px 1fr;gap:8px}.fan-nums dt{font-size:13px;color:var(--g-mut)}.fan-nums dd{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
 .fan-pos{display:block}.fan-pos span{white-space:nowrap}
-.fan-lead h2{margin-top:0}
+.fan-lead h2{margin-top:0}.fan-lead+.fan-lead{margin-top:14px}
+.fan-bring h2{margin-top:0}.fan-bring p{max-width:80ch}.fan-bring p:last-child{margin-bottom:0}a.goldbtn{display:inline-block;padding:8px 14px;border-radius:6px;text-decoration:none}.fan-bring button:disabled{opacity:.55;cursor:default}
 .fan-watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
 .fan-watch a{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--g-line);border-radius:6px;text-decoration:none;color:var(--g-ink)}.fan-watch a:hover{border-color:var(--g-gold2)}
 .fan-watch .fan-face{width:44px;height:54px}.fan-watch a>span:last-child{display:grid;line-height:1.35}

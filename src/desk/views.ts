@@ -1,6 +1,6 @@
 // views.ts: split out of src/pipeline.ts (audit 2026-12-01), moved verbatim.
 import { type Settings, type CompetitionBot } from "../config";
-import { reconcile, tierOf, tierName, toNextTier, inWeekendPause, TIER_NAMES } from "../bot/accountant";
+import { stopLine, reconcile, tierOf, tierName, toNextTier, inWeekendPause, TIER_NAMES } from "../bot/accountant";
 import { rankPairs } from "../core/select";
 import { loadLive } from "../data/prices";
 import { equityOf, exposureOf, underlying, tfOf, type BotState } from "../bot/bot";
@@ -8,6 +8,7 @@ import { type Shortlist } from "../core/select";
 import { STRATEGIES } from "../core/strategies";
 import { DEFAULT_EXITS } from "../core/exits";
 import { ENGINE_PLAIN, ENGINE_NAMES, type EngineKind } from "../bot/evil";
+import { fanCard, fanRuleName } from "./fancards";
 import { rulesOf } from "./roster";
 /** Which charts a bot can trade around the clock (Lighter or crypto) and which only while their market is open. */
 export interface Hours { allDay: number; total: number; marketHoursOnly: string[]; /** Symbols the bot leaves alone because they cannot trade around the clock on Lighter. */ notTraded?: string[] }
@@ -49,7 +50,7 @@ function liveCurve(s: BotState, now: number) {
 export function explainTrade(t: { strategyId: string; reason: string; side: string; entry: number; exit: number; retPct?: number; explain?: string }): string {
   if (t.explain) return t.explain;
   const f = (v: number) => v.toFixed(Math.abs(v) < 10 ? 4 : 2); const rid = t.strategyId.startsWith("random|") ? t.strategyId.split("|")[2] : t.strategyId;
-  const name = STRATEGIES.find(x => x.id === rid)?.name ?? rid; const opened = t.strategyId.startsWith("random|") ? `Opened at random (the random twin, on the charts of ${name})` : `Opened by ${name}`;
+  const name = STRATEGIES.find(x => x.id === rid)?.name ?? fanRuleName(rid); const opened = t.strategyId.startsWith("random|") ? `Opened at random (the random twin, on the charts of ${name})` : `Opened by ${name}`;
   const why: Record<string, string> = {
     tp1: "take-profit 1: the price moved one R (the risk it took) its way, so a part was sold and the stop moved to the entry price",
     tp2: "take-profit 2: the price moved two R its way, so another part was sold and the stop moved up to the first take-profit",
@@ -68,6 +69,10 @@ export function explainTrade(t: { strategyId: string; reason: string; side: stri
  *  its last 20 trades), and the next pairs in line on its short list. A ready-made engine says what it does. */
 export function strategyOf(b: CompetitionBot, s: BotState, sl?: Shortlist) {
   const meta = (id: string) => { const q = STRATEGIES.find(x => x.id === id) ?? STRATEGIES.find(x => x.id === id.replace(/_adx$/, "")) as { name: string; family?: string; side?: string } | undefined; return { name: q?.name ?? id, family: q?.family ?? "", side: q?.side ?? "" }; };
+  if (b.evil?.kind === "fan" && !b.evil.fan) { // a player that may use every rule of the guild: this week's choice and its own record with each
+    const own = wholeTrades(s.trades), rules = (s.guildRules?.ns ?? []).map(n => { const mine = own.filter(t => new RegExp(`^cf${n}_`).test(t.strategyId ?? "")); return { n, name: fanCard(n)?.name ?? `Video ${n}`, does: fanCard(n)?.does ?? "", trades: mine.length, wins: mine.filter(t => t.pnl > 0).length, pnl: +mine.reduce((t, x) => t + x.pnl, 0).toFixed(2) }; });
+    return { engine: { name: "The best rules of the Chart Fanatics guild", sym: b.evil.sym, text: b.motto ?? "", rules, week: s.guildRules?.week ?? null }, following: [], leaning: null, next: [] }; }
+  if (b.evil?.fan) return { engine: { name: "The rules of its video", sym: b.evil.sym, text: b.motto ?? "" }, following: [], leaning: null, next: [] };
   if (b.evil) return { engine: { name: `${ENGINE_NAMES[b.evil.kind as EngineKind]}${b.evil.good ? ", improved" : ""}`, sym: b.evil.sym, text: b.evil.good ? (b.motto ?? "") : ENGINE_PLAIN[b.evil.kind as EngineKind] }, following: [], leaning: null, next: [] };
   const whole = wholeTrades(s.trades);
   const following = (s.playbook ?? []).map(p => { const mine = whole.filter(t => t.strategyId === p.id && t.key === p.key); return { key: p.key, ...((p as { core?: boolean }).core ? { core: true } : {}), symbol: underlying(p.key), tf: tfOf(p.key), id: p.id, ...meta(p.id), trades: mine.length, wins: mine.filter(t => t.pnl > 0).length, pnl: +mine.reduce((x, t) => x + t.pnl, 0).toFixed(2) }; });
@@ -89,7 +94,7 @@ export function botView(b: CompetitionBot, s: BotState, st: Settings, px: (k: st
     kin: s.lineage?.cur ? { kind: s.lineage.cur.kind, name: s.lineage.cur.name, resultPct: +((equityOf(s.lineage.cur.s, px) / s.lineage.cur.s.startEquity - 1) * 100).toFixed(2), trades: wholeTrades(s.lineage.cur.s.trades).length } : null,
     // The bot's books: cash + award + paid to the accountant must equal the grant + every closed trade's profit.
     books: s.accountant ? { difference: +reconcile(s.accountant, s.cash, s.trades.reduce((t, x) => t + x.pnl, 0), s.fundingPaid ?? 0).toFixed(4) } : null,
-    fundingPaid: +(s.fundingPaid ?? 0).toFixed(4), hungry: !!s.hungry, fired: s.fired ?? null, strikes: s.accountant?.strikes ?? 0,
+    fundingPaid: +(s.fundingPaid ?? 0).toFixed(4), hungry: !!s.hungry, fired: s.fired ?? null, strikes: s.accountant?.strikes ?? 0, bustLine: s.accountant ? stopLine(s.accountant) : null,
     // Probes and the weekly style test (owner review 2026-12-01): what it is trying and what its own rules are.
     probes: (s.probes ?? []).slice(-20).reverse(), styleTest: s.styleTest ?? null, lessons: (s.lessons ?? []).slice(-12).reverse(), interestPaid: +(s.accountant?.interestPaid ?? 0).toFixed(2), level: s.accountant?.level ?? null,
     // The trading result now, at live prices (the stored index only moves at bar closes).

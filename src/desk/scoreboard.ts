@@ -1,7 +1,7 @@
 // scoreboard.ts: split out of src/pipeline.ts (audit 2026-12-01), moved verbatim.
 import { join } from "node:path";
 import { P, settings, readJson, writeJson, type Settings, type CompetitionBot } from "../config";
-import { newAccountant, standings, madridMonth, addBonus, tierOf, tierName, toNextTier, isBadge, inWeekendPause, TIER_NAMES, type Accountant } from "../bot/accountant";
+import { stopLine, newAccountant, standings, madridMonth, addBonus, tierOf, tierName, toNextTier, isBadge, inWeekendPause, TIER_NAMES, type Accountant } from "../bot/accountant";
 import { type PlaybookPair } from "../core/select";
 import { underlying, type BotState } from "../bot/bot";
 import { unitHash } from "../bot/bot";
@@ -176,14 +176,14 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
       good: c.evil?.good ? true : c.kin === "good", builder: readRoster().guild?.find(h => h.id === c.id)?.builder ?? null, kin: c.kin ?? null, kinOf: c.kinOf ?? null, hiredAt: a.hiredAt, checkedAt: v?.checked?.at ?? null,
       tier: tierOf(a, rules), tierName: tierName(a, rules), streak: a.streak, bestStreak: a.bestStreak, toNext: toNextTier(a, rules),
       grant: a.grant, badges: a.badges, saves: a.saves, weekTrades: a.weekTrades ?? 0, weekCheckAt: a.nextInterestAt ?? null, award: +a.award.toFixed(2), delivered: +(a.delivered ?? 0).toFixed(2), debt: +a.debt.toFixed(2), repaid: +a.repaid.toFixed(2), interestPaid: +a.interestPaid.toFixed(2), nextInterestAt: a.nextInterestAt,
-      equity, bustLine: a.grant / 2, target: 2 * a.grant, level: a.level ?? null, index: +live.toFixed(3), totalReturnPct: +(live - 100).toFixed(2),
+      equity, bustLine: stopLine(a), target: 2 * a.grant, level: a.level ?? null, index: +live.toFixed(3), totalReturnPct: +(live - 100).toFixed(2),
       twin: v?.twin ? { returnPct: +v.twin.indexPct.toFixed(2), trades: v.twin.trades } : null, lighterCrypto: !!c.lighterCrypto,
       positions: v?.positions.length ?? 0, pending: v?.pending.length ?? 0, playbook: (v?.playbook ?? []).map((p: PlaybookPair) => ({ key: p.key, id: p.id, name: p.name })),
       month: m ? { badges: m.badges, saves: m.saves, interest: +m.interest.toFixed(2), returnPct: +((live / m.indexStart - 1) * 100).toFixed(2), trades: m.trades, wins: m.wins, pnl: +m.pnl.toFixed(2) } : null,
       events: a.events.filter(e => e.kind !== "weekend" && e.kind !== "active").slice(-12).reverse(), allEvents: a.events, daily: a.daily ?? {}, months: a.months,
       fundingPaid: v?.fundingPaid ?? 0, hungry: !!v?.hungry, strikes: a.strikes ?? 0, stopped: v?.fired ?? null, ownMoney: a.debt <= 0.005, bonuses: +(a.bonuses ?? 0).toFixed(2),
       bigTrades: wholeTrades(v?.trades ?? []).filter(t => Math.abs(t.pnl) >= st.competition.startGrant * 0.03),
-      report: { id: c.id, name: v?.name ?? c.name, hiredAt: a.hiredAt, index: live, daily: a.daily ?? {}, trades: wholeTrades(v?.trades ?? []), events: a.events, equity, grant: a.grant, award: a.award, delivered: a.delivered ?? 0, debt: a.debt, strikes: a.strikes ?? 0, tierName: tierName(a, rules), streak: a.streak, badges: a.badges, stopped: v?.fired ?? null } as ReportBot };
+      report: { id: c.id, name: v?.name ?? c.name, hiredAt: a.hiredAt, index: live, daily: a.daily ?? {}, trades: wholeTrades(v?.trades ?? []), events: a.events, equity, grant: a.grant, bustLine: stopLine(a), award: a.award, delivered: a.delivered ?? 0, debt: a.debt, strikes: a.strikes ?? 0, tierName: tierName(a, rules), streak: a.streak, badges: a.badges, stopped: v?.fired ?? null } as ReportBot };
   });
   const allMonths = [...new Set([month, ...bots.flatMap(b => Object.keys(b.months))])].sort().reverse();
   const table = (mo: string) => standings(bots.map(b => ({ id: b.id, row: mo === month && b.months[mo] ? { ...b.months[mo], indexEnd: b.index } : b.months[mo] })));
@@ -207,12 +207,12 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
   const voices = Object.fromEntries(bots.map((b, i) => {
     const w = weeks[i]; const ev = twins?.bots.find(x => x.id === b.id)?.kin ?? null;
     const wk = b.report.trades.filter(t => madridDay(t.exitDate.length === 10 ? t.exitDate + "T12:00" : t.exitDate.slice(0, 16)) >= mon).sort((x, y) => y.pnl - x.pnl);
-    const thought = thoughtOf({ id: b.id, name: b.name, week: mon, trades: w?.trades ?? 0, wins: w?.wins ?? 0, pnl: w?.pnl ?? 0, returnPct: w?.returnPct ?? 0,
+    const thought = thoughtOf({ id: b.id, name: b.name, week: mon, bust: b.bustLine, trades: w?.trades ?? 0, wins: w?.wins ?? 0, pnl: w?.pnl ?? 0, returnPct: w?.returnPct ?? 0,
       rank: order.findIndex(x => x.b.id === b.id) + 1, of: order.length, leader: order[0]?.b.name, equity: b.equity, grant: b.grant, minTrades: b.evilHire?.guest ? 0 : st.competition.minTradesPerWeek, badges: b.badges, streak: b.streak,
       best: wk[0] ? { sym: underlying(wk[0].key), pnl: wk[0].pnl } : null, worst: wk.at(-1) ? { sym: underlying(wk.at(-1)!.key), pnl: wk.at(-1)!.pnl } : null,
       evil: ev ? { name: ev.name, resultPct: ev.resultPct, kind: ev.kind } : (() => { const h = tw0?.hires?.find(x => x.id === b.id); return h ? { name: h.angelName, resultPct: h.angel.resultPct, kind: "angel" } : null; })(), resultPct: b.totalReturnPct, stopped: !!b.stopped, weekend: !!st.competition.weekendPause && inWeekendPause(now), graced: now - Date.parse(b.hiredAt + ":00Z") < st.competition.graceDays * 864e5 });
     const isGood = !!(b.evilHire?.good || b.kin === "good");
-    return [b.id, { thought, character: characterOf(b.id), characterText: isGood ? "Two bots that proved themselves, joined into one: the account of the evil, the better habits of the angel. Unique on the desk; its only twin is a random one, to check luck." : CHARACTER_TEXT[characterOf(b.id)],
+    return [b.id, { thought, character: characterOf(b.id), characterText: isGood && b.evilHire?.kind === "fan" ? "Two bots that proved themselves, joined into one. It paid its loan back, so it plays with its own money, and it may use every rule of the Chart Fanatics guild. Its only twin is a random one, to check luck." : isGood ? "Two bots that proved themselves, joined into one: the account of the evil, the better habits of the angel. Unique on the desk; its only twin is a random one, to check luck." : CHARACTER_TEXT[characterOf(b.id)],
       evil: ev ? { name: ev.name, kind: ev.kind, genes: ev.genes.length, resultPct: ev.resultPct, taunt: tauntOf(ev, { name: b.name, resultPct: b.totalReturnPct }, `${b.id}|${mon}`) } : null,
       angel: (() => { const h = tw0?.hires?.find(x => x.id === b.id); return h ? { name: h.angelName, resultPct: h.angel.resultPct, lesson: h.angel.lessons[0]?.text ?? null } : null; })() }];
   }));
@@ -252,6 +252,7 @@ export function writeCompetition(now = Date.now(), evolveGenes = false) {
     ...(roster.guild ?? []).map(h => ({ d: h.hiredAt, id: h.id, who: h.name, kind: "hired", msg: `${h.name} joined the desk from the Players Guild.` })),
     ...(roster.evil ?? []).map(h => ({ d: h.since, id: h.id, who: h.name, kind: "hired", msg: `${h.name} was hired.` })),
     ...(roster.guests ?? []).map(h => ({ d: h.hiredAt, id: h.id, who: h.name, kind: "hired", msg: `${h.name} joined the desk as a guest on trial, with its own loan.` })),
+    ...(roster.fans ?? []).map(h => ({ d: h.hiredAt, id: h.id, who: h.name, kind: "hired", msg: `${h.name} came to the desk from the Chart Fanatics guild, with its own loan.` })),
     ...roster.fired.map(f => ({ d: f.firedAt, id: null, who: f.name, kind: "fired", msg: `${f.name} left the desk${f.why ? `: ${f.why}` : "."}` })),
   ].filter(e => e.d && e.d >= since).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 40);
   // The two-week reward: where everyone stands in the current period, and the finished periods with who won and was paid.
@@ -284,7 +285,7 @@ function writeOffice(st: Settings, bots: ReportBot[], months: unknown, now: numb
   const weekly = (weeks[bots[0]?.id] ?? []).map((w, i) => { const all = bots.map(b => weeks[b.id][i]).filter(Boolean);
     return { week: w.week, live: w.live, trades: all.reduce((t, x) => t + x.trades, 0), pnl: +all.reduce((t, x) => t + x.pnl, 0).toFixed(2), badges: all.reduce((t, x) => t + x.badges, 0), saves: all.reduce((t, x) => t + x.saves, 0), strikes: all.filter(x => x.strike).length,
       best: all.some(x => x.trades || x.returnPct) ? [...all].sort((x, y) => y.returnPct - x.returnPct).map(x => bots.find(b => weeks[b.id].includes(x))?.name)[0] ?? null : null }; });
-  const risk = bots.map(b => ({ id: b.id, name: b.name, equity: +b.equity.toFixed(2), bustLine: b.grant / 2, cushion: +(b.equity - b.grant / 2).toFixed(2), award: +b.award.toFixed(2), delivered: +(b.delivered ?? 0).toFixed(2), debt: +b.debt.toFixed(2), strikes: b.strikes, tier: b.tierName, streak: b.streak, badges: b.badges, stopped: !!b.stopped,
+  const risk = bots.map(b => ({ id: b.id, name: b.name, equity: +b.equity.toFixed(2), bustLine: b.bustLine ?? b.grant / 2, cushion: +(b.equity - (b.bustLine ?? b.grant / 2)).toFixed(2), award: +b.award.toFixed(2), delivered: +(b.delivered ?? 0).toFixed(2), debt: +b.debt.toFixed(2), strikes: b.strikes, tier: b.tierName, streak: b.streak, badges: b.badges, stopped: !!b.stopped,
     // What the accountant itself can still lose on this bot: what it is owed, up to the money above the stop line (half the grant).
     accountantAtRisk: b.stopped ? 0 : +Math.min(b.debt, b.grant / 2).toFixed(2) }));
   const pending = readApprovals();

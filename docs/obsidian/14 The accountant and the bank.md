@@ -12,7 +12,8 @@ Every player trades a **250 USD grant lent by the accountant** (its `debt`). The
 |---|---|
 | **Badge** at 500 (2× the grant) | Close everything. The profit above 250 goes to the accountant: **loan first, the rest to the bank**. Counted in `delivered`. Streak +1. Back to 250. Nothing is locked. |
 | **Level badge** (loan repaid, since 1 Dec 2026) | At 500, then 750, 1,000 … a badge, +1 DNA and stars, and **nothing closes: the money stays** so the player can be bolder. You can still send its profits to the bank from the profile. |
-| **Stop line** at 125 (half) | Close everything. **Fired, no refill.** What it holds goes back against the loan; any loss of the loan is `writtenOff`. A seat gets a recruit on Monday 00:00 Madrid if the bank has 250. A fired player that delivered profit can be **rehired** from the [[18 The Players Guild|Guild]]. |
+| **Stop line** at 125 (half), only while it owes its loan | Close everything. **Fired, no refill.** What it holds goes back against the loan; any loss of the loan is `writtenOff`. A seat gets a recruit on Monday 00:00 Madrid if the bank has 250. A fired player that delivered profit can be **rehired** from the [[18 The Players Guild|Guild]]. |
+| **Its own money** (since 31 Dec 2026) | A player that repaid its loan is not stopped at 125: it is its own money. It stops only at 25, when too little is left to trade with. |
 | **Strikes** | From day 7, a week with fewer than 5 closed trades is a strike; a busy week clears them; 3 in a row → replaced. |
 | **Send profits** (owner) | Everything above 250 from cash → loan first, then bank. The index does not move. |
 | **Monthly prize** | 25 USD into the winner's account, only out of the bank's own profit. |

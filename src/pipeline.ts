@@ -35,9 +35,10 @@ import { remember, winners, mistakes, type Memory } from "./bot/memory";
 import { breed, strategistTryout, heirsOf, type Heir, strategyFits, chartFits, type Guild, type StrategistGenes, type BuilderGenes, type Tryout, type ScoutedBot } from "./bot/guild";
 import { writeBoard } from "./desk/board";
 import { TAPE, extendTape, insideHours, tapeOpts, type Tape } from "./desk/tape";
-import { BOOKS, keepBooks, COMPETITION, DESK, FiredRecord, GENOMES, GUILD, LEAGUE, MEMORY, ROSTER, RUNS, STATUS, TWINS, View, activeHires, bankOf, botFiles, builderStyle, competitors, deskFull, evalFile, evilBot, files, firedNotes, goodName, goodRecord, nextMondayMadrid, participants, readRoster, rulesOf } from "./desk/roster";
+import { BOOKS, keepBooks, COMPETITION, DESK, FiredRecord, GENOMES, GUILD, LEAGUE, MEMORY, ROSTER, RUNS, STATUS, TWINS, View, activeFans, activeHires, bankOf, botFiles, builderStyle, competitors, deskFull, evalFile, evilBot, files, firedNotes, goodName, goodRecord, nextMondayMadrid, participants, readRoster, rulesOf } from "./desk/roster";
 import { leagueDuties, rewardDuties, writeCompetition } from "./desk/scoreboard";
-import { stepFanatics, fanCharts, withVix, FAN_STATE, FAN_VIEW, type FanEnv } from "./desk/fanatics";
+import { fanBot } from "./desk/fancards";
+import { bringToDesk, comeBack, leftDesk, stepDeskFan, stepFanatics, fanCharts, withVix, FAN_STATE, FAN_VIEW, type FanEnv } from "./desk/fanatics";
 import { Hours, botView, explainTrade, madridDay, wholeTrades } from "./desk/views";
 // The parts split out by the audit (2026-12-01) stay importable from here, so nothing else had to change.
 export * from "./desk/roster";
@@ -243,7 +244,7 @@ async function doRefresh(opts: { fetch?: boolean; force?: boolean; now?: number 
   // Since the owner's review (2026-12-01) the desk index is only kept for the screens: each player has its own guard, with
   // more room the higher its tier (playerCheck, src/bot/desk.ts).
   const guard0 = trading ? deskCheck(desk, working.map(x => ({ who: `${x.b.id}#${x.s!.persona?.recruit ?? 1}`, index: x.s!.accountant!.index })), stamp, { ...st.competition.desk, dailyLossPct: 1e9, drawdownPct: 1e9, recoverPct: 1e8 }) : { stop: false, halve: false, dayPct: 0, fromHighPct: 0 };
-  const guards = new Map(working.map(x => [x.b.id, trading ? playerCheck(desk, `${x.b.id}#${x.s!.persona?.recruit ?? 1}`, x.s!.persona?.name ?? x.b.name, x.s!.accountant!.index, tierOf(x.s!.accountant!, rulesOf(st)), stamp, !!free) : { stop: false, halve: false, corr: false, dayPct: 0, fromHighPct: 0 }]));
+  const guards = new Map(working.map(x => [x.b.id, trading ? playerCheck(desk, `${x.b.id}#${x.s!.persona?.recruit ?? 1}`, x.s!.persona?.name ?? x.b.name, x.s!.accountant!.index, tierOf(x.s!.accountant!, rulesOf(st)), stamp, !!free || x.b.evil?.kind === "fan") : { stop: false, halve: false, corr: false, dayPct: 0, fromHighPct: 0 }]));
   const guardOf = (id: string) => guards.get(id) ?? { stop: false, halve: false, corr: true, dayPct: 0, fromHighPct: 0 };
   // Free trading day: no desk stop and no halving until the owner's time (the desk index is still kept).
   if (free && trading && desk.freeNoted !== free) { desk.freeNoted = free; desk.stoppedDay = null; desk.log.push({ d: stamp, msg: `Free trading until ${free.slice(0, 16)} UTC: the players' daily loss stops, the drawdown halving, the correlation cap and the slippage cap are off, and every player watches ${st.competition.freeExtraCharts ?? 4} more charts. The 3:1 leverage ceiling, stop-losses, badges, the stop line and strikes stay.` }); }
@@ -879,7 +880,18 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
       if (c) { let bars = tf === "1d" ? c.bars : guardWicks(c.bars); if (extra) { const x = loadGuildBars(extra, "1d", "index"); bars = x ? withVix(bars, x.bars) : []; }
         if (bars.length) { const { complete, partial } = splitComplete(bars, c.clock === "utc" ? "crypto" : cls(main), c.meta, now, tf); v = { cls: cls(main), group: allSyms[main]?.group, tf, complete, partial, ...(c.clock ? { clock: c.clock } : {}) }; } }
       views.set(key, v); return v; };
-    try { stepFanatics(st, now, { view, cls, cost: sym => tierBps(OI[sym], st.competition.costTiers) ?? st.costBps[cls(sym)], funding: sym => (fundingRates[sym] ?? 0) / st.competition.fundingPeriodHours, liquid: sym => liquidOnLighter(snap[sym]), live: sym => live.prices[sym]?.price, by: process.env.TD_ENGINE === "1" ? "GitHub" : "PC" }); }
+    const env: FanEnv = { view, cls, cost: sym => tierBps(OI[sym], st.competition.costTiers) ?? st.costBps[cls(sym)], funding: sym => (fundingRates[sym] ?? 0) / st.competition.fundingPeriodHours, liquid: sym => liquidOnLighter(snap[sym]), live: sym => live.prices[sym]?.price, by: process.env.TD_ENGINE === "1" ? "GitHub" : "PC" };
+    // The owner's "Bring to the desk" first (its trial closes and it gets a loan), then the guild, then its players at the desk.
+    try { const answers = readJson<Record<string, { answer: string; at: string }>>(ANSWERS(), {}); comeBack(st, now); const done = bringToDesk(st, now, env, answers); for (const k of done) delete answers[k];
+      stepFanatics(st, now, env); let used = done.length > 0;
+      for (const h of activeFans()) { const pre = `close-${h.id}-1-`; const yes = (k: string) => answers[k]?.answer === "yes"; const closeKeys = Object.keys(answers).filter(k => k.startsWith(pre) && yes(k)).map(k => k.slice(pre.length)); const payout = yes(`payout-${h.id}-1`), fire = yes(`fire-${h.id}-1`);
+        const s = stepDeskFan(h, st, now, env, { ...(fire ? { fire } : {}), ...(closeKeys.length ? { closeKeys } : {}), ...(payout ? { payout } : {}) }); if (!s?.accountant) continue;
+        for (const k of [...closeKeys.map(q => pre + q), ...(payout ? [`payout-${h.id}-1`] : []), ...(fire ? [`fire-${h.id}-1`] : [])]) { delete answers[k]; used = true; }
+        const b = fanBot(h), a = s.accountant; writeJson(botFiles(h.id).view, botView(b, s, st, k => live.prices[underlying(k).split("+")[0]]?.price ?? view(underlying(k).split("+")[0], "1h")?.complete.at(-1)?.c ?? view(underlying(k), tfOf(k) as never)?.complete.at(-1)?.c, new Date(now).toISOString()));
+        if (s.fired) { const r = readRoster(); const x = (r.fans ?? []).find(q => q.id === h.id); if (x && !x.firedAt) { x.firedAt = s.fired.at; const n = wholeTrades(s.trades).length;
+          r.fired.push({ slot: h.id, name: h.name, recruit: 1, hiredAt: h.hiredAt, firedAt: s.fired.at, badges: a.badges, bestStreak: a.bestStreak, tier: tierName(a, rulesOf(st)), trades: n, returnPct: +(a.index - 100).toFixed(2), repaid: +a.repaid.toFixed(2), debtLeft: +(a.writtenOff ?? a.debt).toFixed(2), recovered: +(a.recovered ?? 0).toFixed(2), interestCharged: +(a.interestPaid ?? 0).toFixed(2), prizes: +(a.bonuses ?? 0).toFixed(2), returned: +(a.returned ?? 0).toFixed(2), ...firedNotes(b, s.trades, s.fired.reason, a) } as FiredRecord);
+          writeJson(ROSTER(), r); leftDesk(st, env, x, s.fired.reason, a.index - 100); } } }
+      if (used) writeJson(ANSWERS(), answers); }
     catch (e) { console.error("Chart Fanatics guild:", (e as Error).message); } // the desk's check goes on without it
     clock.lap("chart fanatics guild");
   }
@@ -911,8 +923,13 @@ const genomeOf = (id: string) => (geneStore.genomes[id]?.picks ?? []).map(p => p
     guests: activeHires().filter(h => h.guest).map(h => { const v = readJson<any>(botFiles(h.id).view, null), tape = readJson<Tape | null>(TAPE(h.id), null); if (!v || !tape) return null; const bars = tape.bars as Bar[], since = h.since ?? h.hiredAt; const sy = allSyms[h.sym];
       const o = { grant: st.competition.startGrant, leverage: Math.min(st.bot.maxLeverage ?? 3, 3), costBps: sy ? botCost(st, sy, "1h") : 5, ...tapeOpts(tape), dayEnd: !!st.competition.dayEndRule, paused: (end: number) => weekendPaused(end - 1, st.competition) }; const spec = { kind: h.kind, sym: h.sym, since, recruit: 1 };
       const slim = (r: EvilResult) => ({ equity: r.equity, resultPct: r.resultPct, trades: r.trades, wins: r.wins, stops: r.stops, badges: r.badges, worstDropPct: r.worstDropPct, curve: r.curve.slice(-600) });
-      return { id: h.id, name: h.name, sym: h.sym, since, equity: +v.equity.toFixed(2), resultPct: +v.resultPct.toFixed(2), curve: (v.equityCurve ?? []).slice(-600),
+      return { id: h.id, name: h.name, sym: h.sym, since, equity: +v.equity.toFixed(2), resultPct: +v.resultPct.toFixed(2), ...((w: { pnl: number }[]) => ({ trades: w.length, wins: w.filter(t => t.pnl > 0).length }))(wholeTrades(v.trades ?? [])), curve: (v.equityCurve ?? []).slice(-600),
         random: slim(runEvil(bars, spec, { ...o, randomEntries: { seed: h.id, rate: basketRate(bars, since) } })), noFilter: slim(runEvil(bars, spec, { ...o, noFilter: true })) }; }).filter(Boolean),
+    // Each player from the Chart Fanatics guild against its random twin: the same charts, hours, stops and size, entries at random.
+    fans: activeFans().map(h => { const v = readJson<any>(botFiles(h.id).view, null), s = readJson<BotState | null>(botFiles(h.id).state, null); if (!v || !s?.twin) return null; const tw = s.twin;
+      // A player that came back is compared from its return: its earlier trades had another twin.
+      const from = h.free?.at ?? "", w = wholeTrades(s.trades.filter(t => t.entryDate >= from.slice(0, 13)));
+      return { id: h.id, n: h.n, name: h.name, since: h.free?.at ?? h.hiredAt, /** The account when this comparison began. */ start: h.free?.equity ?? st.competition.startGrant, equity: +v.equity.toFixed(2), resultPct: h.free ? +((s.accountant!.index / h.free.index - 1) * 100).toFixed(2) : +v.resultPct.toFixed(2), trades: w.length, wins: w.filter(t => t.pnl > 0).length, curve: (v.equityCurve ?? []).filter((p: { d: string }) => p.d >= from).slice(-600), random: { equity: +v.twin.equity.toFixed(2), resultPct: +v.twin.indexPct.toFixed(2), trades: v.twin.trades, wins: wholeTrades(tw.trades).filter(t => t.pnl > 0).length, curve: tw.equityCurve.slice(-600) } }; }).filter(Boolean),
     hires: activeHires().filter(h => h.style !== "angel" && !h.good && !h.guest).map(h => {
       const s = readJson<BotState | null>(botFiles(h.id).state, null); const v = readJson<any>(botFiles(h.id).view, null); if (!s || !v) return null;
       const sy = allSyms[h.sym]; const since = h.since ?? h.hiredAt;

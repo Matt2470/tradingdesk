@@ -189,6 +189,7 @@
 
   /** The portrait as an SVG string (or an <img> when the owner supplied a picture). opts: evil, angel, hired, label. */
   window.portrait = function (id, recruit = 1, opts = {}) {
+    id = String(id).replace(/^guest-cf-(\d+).*$/, "guild-cf-$1"); // a player brought from the Chart Fanatics guild keeps its face
     // A Good: the owner's picture web/portraits/<good id>.png (for example evil-crypto-bull-1.png) when there is one,
     // otherwise the angel drawing with a golden crown and a gold card.
     const files = window.PORTRAIT_FILES || []; const gpic = opts.good && opts.goodId ? files.find(f => f.replace(/\.(png|jpe?g|webp)$/i, "") === opts.goodId) : null;

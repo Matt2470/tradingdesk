@@ -89,6 +89,7 @@
       "grossX": 3, "maxGene": 1.5, "days": 120, "minPF": 1, "weakScale": 0.5, "labCharts": 4, "labScale": 0.25, "labMaxCostBps": 8, "from": "2026-12-30T08:00"
     },
     "fanatics": { "grant": 250, "riskPct": 2, "maxX": 3, "grossX": 6, "costGate": 4, "stopAt": 0.5, "minTrades": 30 },
+    "comebacks": [{ "id": "evil-crypto-bull-1", "at": "2026-12-31T08:22", "why": "The Good of Trailing Bulls had repaid its loan: the money it was stopped with was its own" }],
     "entryTimeframes": ["1h"],
     "fade": { "id": "bollinger_dip_short", "tf": "4h", "charts": 18, "share": 5, "days": 120, "minPF": 1.1 }, "deposits": [{ "at": "2026-12-03T18:52", "usd": 1000, "why": "more money to hire recruits" }, { "at": "2026-12-16T06:55", "usd": 2000, "why": "more money to hire trainees" }],
     "tiers": [

@@ -45,7 +45,7 @@ Nico (fired by you at 17:01) and Lucas (fired on your order in the review) have 
 | `crypto-bear` | Valeria | crypto | short |
 | `guild-g1-8` | Gala | crypto, trend strategies | both |
 | `guild-g2-4` | Omar | crypto, range strategies | both |
-| `evil-crypto-bull-1` | Evil Catalina (hired evil twin, trailing engine) | MON on Lighter | both |
+| `evil-crypto-bull-1` | The Good of Trailing Bulls (Evil Catalina and its angel, joined) | The best rules of the Chart Fanatics guild, since 31 Dec 2026 | both |
 
 Limits: at most **20 working players** and **30 guild candidates** (see [[30 Audit 2026-12-01]]).
 Since the review every crypto player trades every crypto Lighter lists, with Binance prices, 24/7.

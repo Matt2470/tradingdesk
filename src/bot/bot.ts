@@ -49,6 +49,7 @@ export interface BotState {
   /** The random twin: same charts, side, sizing, exits and weekends as its bot, but it enters at random as often as the
    *  bot's strategy did. If the bot cannot beat it, its results are luck. Reset when the bot is replaced. */
   twin?: BotState;
+  /** A player that may use every rule of the Chart Fanatics guild: the ones it chose for this week (Monday, Madrid). */ guildRules?: { week: string; ns: number[] };
   /** The evil and angel clones (src/bot/genes.ts): grown from this bot, the same charts and strategies, with its dark or
    *  light genes switched on. Paper previews of what the genes would do; reset when the bot is replaced. */
   clones?: { evil?: BotState; angel?: BotState };
@@ -328,7 +329,7 @@ export function step(s: BotState, market: Record<string, MarketView>, allowed: R
   if (o.flatten && !s.fired) {
     const open = Object.keys(s.positions); const when = new Date(o.now ?? Date.now()).toISOString().slice(0, 16);
     for (const q of open) closePos(q, when, px(q) ?? s.positions[q].entry, o.flatten, market[q] ? costOf(q) : 0);
-    if (open.length || Object.keys(s.pending).length) { note(when, o.flatten === "guild-stop" ? `Account at half: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled.` : o.flatten === "player-stop" ? `Daily stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (I hit my daily loss limit). Trading starts again tomorrow.` : `Desk stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (the desk hit its daily loss limit). Trading starts again tomorrow.`); s.pending = {};
+    if (open.length || Object.keys(s.pending).length) { note(when, o.flatten === "guild-stop" ? `Account at half: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled.` : o.flatten === "to-desk" ? `Leaving for the desk: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled.` : o.flatten === "player-stop" ? `Daily stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (I hit my daily loss limit). Trading starts again tomorrow.` : `Desk stop: ${open.length} position${open.length === 1 ? "" : "s"} closed and orders cancelled (the desk hit its daily loss limit). Trading starts again tomorrow.`); s.pending = {};
       const eq = equityOf(s, px); if (s.accountant) track(s.accountant, when, eq); s.equityCurve.push({ d: when, equity: +eq.toFixed(2) }); }
   }
   // Orders waiting for "the next open" fill as soon as the current (unfinished) bar exists (never during the weekend pause).

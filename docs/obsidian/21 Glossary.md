@@ -24,7 +24,7 @@ Back to [[00 TradingDesk - Home]]
 - **Profit factor**: total won ÷ total lost. Above 1 made money.
 - **R**: the risk of a trade (entry to stop). TP at 2R = twice the risk in profit.
 - **Short list**: the strategies a bot may use, re-picked weekly.
-- **Stop line**: half the grant (125): the bot is fired.
+- **Stop line**: half the grant (125): the bot is fired. A player that repaid its loan plays with its own money and stops only at 25.
 - **Style gene**: one of a player's own rules (risk, fast exit, trailing stop, take-profits, entries, scalping), found by its weekly mutation test.
 - **Strike**: a week with fewer than 5 closed trades.
 - **TP / SL**: take-profit / stop-loss.
