@@ -1,0 +1,709 @@
+{
+ "pickedAt": "2026-12-30T07:03:05.432Z",
+ "testShare": 0.3,
+ "maxStrategies": 6,
+ "charts": 165,
+ "chosen": [
+  "supertrend_short",
+  "supertrend",
+  "ma_cross_short",
+  "macd_cross",
+  "macd_cross_short"
+ ],
+ "candidates": [
+  {
+   "id": "donchian_trend",
+   "name": "20-bar breakout",
+   "side": "long",
+   "pickPass": 11,
+   "pickTested": 165,
+   "pickMedianPF": 1.4829329163657214,
+   "testTrades": 294,
+   "testPF": 0.7286075024994825,
+   "testAvgPct": -0.39385712635018233,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.73).",
+   "charts": [
+    {
+     "key": "ETH@1h",
+     "testTrades": 24,
+     "testPF": 0.5574031876522569,
+     "testAvgPct": -0.4220934003919326,
+     "testBars": 2628
+    },
+    {
+     "key": "SOL@1h",
+     "testTrades": 27,
+     "testPF": 1.1094982572835705,
+     "testAvgPct": 0.08553209606836007,
+     "testBars": 2628
+    },
+    {
+     "key": "NEAR@1h",
+     "testTrades": 35,
+     "testPF": 0.7309530864159466,
+     "testAvgPct": -0.5434472436254008,
+     "testBars": 2628
+    },
+    {
+     "key": "XRP@1h",
+     "testTrades": 30,
+     "testPF": 0.5612273615196788,
+     "testAvgPct": -0.4815598896888485,
+     "testBars": 2628
+    },
+    {
+     "key": "LINK@1h",
+     "testTrades": 23,
+     "testPF": 0.9890769351278756,
+     "testAvgPct": -0.012774842155732536,
+     "testBars": 2628
+    },
+    {
+     "key": "XLM@1h",
+     "testTrades": 24,
+     "testPF": 0.4961608021713804,
+     "testAvgPct": -0.8849918752102667,
+     "testBars": 2628
+    },
+    {
+     "key": "ENA@1h",
+     "testTrades": 29,
+     "testPF": 0.9666380030069274,
+     "testAvgPct": -0.06535615059160149,
+     "testBars": 2628
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 40,
+     "testPF": 0.7215110851404409,
+     "testAvgPct": -0.543112018049712,
+     "testBars": 2628
+    },
+    {
+     "key": "IREN@1h",
+     "testTrades": 23,
+     "testPF": 0.620240418152959,
+     "testAvgPct": -0.7357274474059395,
+     "testBars": 1845
+    },
+    {
+     "key": "KIOXIA@1h",
+     "testTrades": 7,
+     "testPF": 0.6058893099199779,
+     "testAvgPct": -0.6214582559313925,
+     "testBars": 400
+    },
+    {
+     "key": "WTI@1h",
+     "testTrades": 32,
+     "testPF": 0.5876143101229357,
+     "testAvgPct": -0.2525092302565279,
+     "testBars": 2265
+    }
+   ]
+  },
+  {
+   "id": "squeeze_break",
+   "name": "Breakout after a quiet spell",
+   "side": "long",
+   "pickPass": 8,
+   "pickTested": 165,
+   "pickMedianPF": 2.1082698520161953,
+   "testTrades": 36,
+   "testPF": 0.4214815487991461,
+   "testAvgPct": -0.7007719717355516,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.42).",
+   "charts": [
+    {
+     "key": "ETH@1h",
+     "testTrades": 5,
+     "testPF": 0.5723819669569877,
+     "testAvgPct": -0.28006682685968437,
+     "testBars": 2628
+    },
+    {
+     "key": "XRP@1h",
+     "testTrades": 5,
+     "testPF": 0.29160946869131515,
+     "testAvgPct": -0.6637584299632523,
+     "testBars": 2628
+    },
+    {
+     "key": "AVAX@1h",
+     "testTrades": 3,
+     "testPF": 0,
+     "testAvgPct": -1.8542220556214222,
+     "testBars": 2628
+    },
+    {
+     "key": "FIL@1h",
+     "testTrades": 2,
+     "testPF": 0,
+     "testAvgPct": -2.0804264203572846,
+     "testBars": 2628
+    },
+    {
+     "key": "AAVE@1h",
+     "testTrades": 5,
+     "testPF": 1.651374961051391,
+     "testAvgPct": 0.33312785326277805,
+     "testBars": 2628
+    },
+    {
+     "key": "LDO@1h",
+     "testTrades": 4,
+     "testPF": 0.8417854825523292,
+     "testAvgPct": -0.09086803201196017,
+     "testBars": 2628
+    },
+    {
+     "key": "HYPE@1h",
+     "testTrades": 5,
+     "testPF": 0.7242092275276163,
+     "testAvgPct": -0.25516718822149187,
+     "testBars": 2834
+    },
+    {
+     "key": "PUMP@1h",
+     "testTrades": 7,
+     "testPF": 0.34251978323466065,
+     "testAvgPct": -1.5444966982778467,
+     "testBars": 2628
+    }
+   ]
+  },
+  {
+   "id": "supertrend_short",
+   "name": "Supertrend turns down (short)",
+   "side": "short",
+   "pickPass": 8,
+   "pickTested": 165,
+   "pickMedianPF": 1.6106074847375966,
+   "testTrades": 139,
+   "testPF": 2.031078217217066,
+   "testAvgPct": 1.2583697942450711,
+   "chosen": true,
+   "why": "Passed on 8 of 165 charts in the older data and still made money in the newer data (profit factor 2.03 over 139 trades).",
+   "charts": [
+    {
+     "key": "FARTCOIN@1h",
+     "testTrades": 30,
+     "testPF": 1.5465135784688824,
+     "testAvgPct": 0.6823667649574651,
+     "testBars": 2628
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 10,
+     "testPF": 1.6156045339902163,
+     "testAvgPct": 0.5312889930699198,
+     "testBars": 597
+    },
+    {
+     "key": "MU@1h",
+     "testTrades": 16,
+     "testPF": 1.7118258958543309,
+     "testAvgPct": 0.9699416746432713,
+     "testBars": 1726
+    },
+    {
+     "key": "IREN@1h",
+     "testTrades": 21,
+     "testPF": 2.7303986273949374,
+     "testAvgPct": 2.350577094517348,
+     "testBars": 1845
+    },
+    {
+     "key": "SKHY@1h",
+     "testTrades": 13,
+     "testPF": 1.5599413764433112,
+     "testAvgPct": 0.6685131629918482,
+     "testBars": 1214
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 14,
+     "testPF": 3.52497744737552,
+     "testAvgPct": 4.94276423468122,
+     "testBars": 1366
+    },
+    {
+     "key": "US100@1h",
+     "testTrades": 16,
+     "testPF": 1.997282193224768,
+     "testAvgPct": 0.40337509112590614,
+     "testBars": 1615
+    },
+    {
+     "key": "CBRS@1h",
+     "testTrades": 19,
+     "testPF": 0.9960109131675041,
+     "testAvgPct": -0.00500258531371045,
+     "testBars": 1653
+    }
+   ]
+  },
+  {
+   "id": "supertrend",
+   "name": "Supertrend turns up",
+   "side": "long",
+   "pickPass": 7,
+   "pickTested": 165,
+   "pickMedianPF": 1.4623191496472348,
+   "testTrades": 93,
+   "testPF": 1.1693296694029844,
+   "testAvgPct": 0.1852768609449223,
+   "chosen": true,
+   "why": "Passed on 7 of 165 charts in the older data and still made money in the newer data (profit factor 1.17 over 93 trades).",
+   "charts": [
+    {
+     "key": "ARB@1h",
+     "testTrades": 11,
+     "testPF": 1.5500168355696258,
+     "testAvgPct": 0.4079414676464982,
+     "testBars": 2628
+    },
+    {
+     "key": "UNI@1h",
+     "testTrades": 16,
+     "testPF": 1.224628074651136,
+     "testAvgPct": 0.33907417523774697,
+     "testBars": 2628
+    },
+    {
+     "key": "WLD@1h",
+     "testTrades": 8,
+     "testPF": 0.6675747720803303,
+     "testAvgPct": -0.6277990590976721,
+     "testBars": 2628
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 13,
+     "testPF": 2.9463545135479783,
+     "testAvgPct": 2.469748642798908,
+     "testBars": 2628
+    },
+    {
+     "key": "IREN@1h",
+     "testTrades": 11,
+     "testPF": 0.5797907286975605,
+     "testAvgPct": -0.7821616856834375,
+     "testBars": 1845
+    },
+    {
+     "key": "BRENTOIL@1h",
+     "testTrades": 16,
+     "testPF": 0.08522283716196699,
+     "testAvgPct": -0.4706977458764209,
+     "testBars": 2022
+    },
+    {
+     "key": "WTI@1h",
+     "testTrades": 18,
+     "testPF": 0.6025492456009214,
+     "testAvgPct": -0.20173290483897346,
+     "testBars": 2265
+    }
+   ]
+  },
+  {
+   "id": "ma_cross",
+   "name": "20/50 average crossover",
+   "side": "long",
+   "pickPass": 6,
+   "pickTested": 165,
+   "pickMedianPF": 1.586957010261795,
+   "testTrades": 130,
+   "testPF": 0.7118373965938574,
+   "testAvgPct": -0.32687936253440353,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.71).",
+   "charts": [
+    {
+     "key": "SOL@1h",
+     "testTrades": 30,
+     "testPF": 1.107223205339525,
+     "testAvgPct": 0.08500236834776187,
+     "testBars": 2628
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 34,
+     "testPF": 0.694663529932672,
+     "testAvgPct": -0.4825996024561712,
+     "testBars": 2628
+    },
+    {
+     "key": "PRL@1h",
+     "testTrades": 8,
+     "testPF": 1.654414657325045,
+     "testAvgPct": 1.0265008274733018,
+     "testBars": 661
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 6,
+     "testPF": 0.9640608835917422,
+     "testAvgPct": -0.027423847812056628,
+     "testBars": 597
+    },
+    {
+     "key": "INTC@1h",
+     "testTrades": 29,
+     "testPF": 0.42412775946232195,
+     "testAvgPct": -0.568577191857239,
+     "testBars": 2329
+    },
+    {
+     "key": "SAMSUNGUSD@1h",
+     "testTrades": 23,
+     "testPF": 0.16499906210484777,
+     "testAvgPct": -0.8780315941499839,
+     "testBars": 1827
+    }
+   ]
+  },
+  {
+   "id": "ma_cross_short",
+   "name": "20/50 average cross down (short)",
+   "side": "short",
+   "pickPass": 6,
+   "pickTested": 165,
+   "pickMedianPF": 1.548919537025366,
+   "testTrades": 154,
+   "testPF": 1.3328536549832724,
+   "testAvgPct": 0.3821774392348935,
+   "chosen": true,
+   "why": "Passed on 6 of 165 charts in the older data and still made money in the newer data (profit factor 1.33 over 154 trades).",
+   "charts": [
+    {
+     "key": "ETH@1h",
+     "testTrades": 31,
+     "testPF": 1.5435399107003223,
+     "testAvgPct": 0.3133955858767115,
+     "testBars": 2628
+    },
+    {
+     "key": "BNB@1h",
+     "testTrades": 35,
+     "testPF": 0.9570246823526452,
+     "testAvgPct": -0.021553262110884448,
+     "testBars": 2628
+    },
+    {
+     "key": "ZRO@1h",
+     "testTrades": 31,
+     "testPF": 1.9416535769696104,
+     "testAvgPct": 1.365954875471419,
+     "testBars": 2628
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 33,
+     "testPF": 0.5212083838480868,
+     "testAvgPct": -0.7745903519391945,
+     "testBars": 2628
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 6,
+     "testPF": 3.7390099712465483,
+     "testAvgPct": 1.2681681106213303,
+     "testBars": 597
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 18,
+     "testPF": 1.6334543068084888,
+     "testAvgPct": 1.4167943591404402,
+     "testBars": 1366
+    }
+   ]
+  },
+  {
+   "id": "macd_cross",
+   "name": "MACD momentum cross",
+   "side": "long",
+   "pickPass": 5,
+   "pickTested": 165,
+   "pickMedianPF": 1.7241708108851441,
+   "testTrades": 100,
+   "testPF": 1.0636340238022641,
+   "testAvgPct": 0.06654218587447575,
+   "chosen": true,
+   "why": "Passed on 5 of 165 charts in the older data and still made money in the newer data (profit factor 1.06 over 100 trades).",
+   "charts": [
+    {
+     "key": "ADA@1h",
+     "testTrades": 22,
+     "testPF": 0.6155101562667818,
+     "testAvgPct": -0.36436982989428324,
+     "testBars": 2628
+    },
+    {
+     "key": "XRP@1h",
+     "testTrades": 28,
+     "testPF": 1.1410427174076754,
+     "testAvgPct": 0.094207013869065,
+     "testBars": 2628
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 32,
+     "testPF": 1.2069962876972973,
+     "testAvgPct": 0.23028845938406758,
+     "testBars": 2628
+    },
+    {
+     "key": "PRL@1h",
+     "testTrades": 4,
+     "testPF": 4.272445159064658,
+     "testAvgPct": 1.4576692606467077,
+     "testBars": 661
+    },
+    {
+     "key": "SOXL@1h",
+     "testTrades": 14,
+     "testPF": 0.957760950134414,
+     "testAvgPct": -0.08338209186350046,
+     "testBars": 1366
+    }
+   ]
+  },
+  {
+   "id": "donchian_trend_short",
+   "name": "20-bar breakdown (short)",
+   "side": "short",
+   "pickPass": 5,
+   "pickTested": 165,
+   "pickMedianPF": 1.2943265163470499,
+   "testTrades": 114,
+   "testPF": 0.8566348868670539,
+   "testAvgPct": -0.17511640750993296,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.86).",
+   "charts": [
+    {
+     "key": "ZEC@1h",
+     "testTrades": 40,
+     "testPF": 1.0656209231455498,
+     "testAvgPct": 0.11345452928230453,
+     "testBars": 2628
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 10,
+     "testPF": 1.1699422508153192,
+     "testAvgPct": 0.2059436819103007,
+     "testBars": 597
+    },
+    {
+     "key": "AAOI@1h",
+     "testTrades": 12,
+     "testPF": 0.48825646781604004,
+     "testAvgPct": -0.6218378589348216,
+     "testBars": 395
+    },
+    {
+     "key": "KIOXIA@1h",
+     "testTrades": 11,
+     "testPF": 0.1951638818036594,
+     "testAvgPct": -1.013291167381049,
+     "testBars": 400
+    },
+    {
+     "key": "WTI@1h",
+     "testTrades": 41,
+     "testPF": 0.7307944320164677,
+     "testAvgPct": -0.19396661702727172,
+     "testBars": 2265
+    }
+   ]
+  },
+  {
+   "id": "squeeze_break_short",
+   "name": "Breakdown after a quiet spell (short)",
+   "side": "short",
+   "pickPass": 4,
+   "pickTested": 165,
+   "pickMedianPF": 1.4479252412358798,
+   "testTrades": 30,
+   "testPF": 0.7160964115280067,
+   "testAvgPct": -0.36745191160477664,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.72).",
+   "charts": [
+    {
+     "key": "ENA@1h",
+     "testTrades": 8,
+     "testPF": 1.6944124161111,
+     "testAvgPct": 0.6115963493952847,
+     "testBars": 2628
+    },
+    {
+     "key": "ZRO@1h",
+     "testTrades": 6,
+     "testPF": 0,
+     "testAvgPct": -1.7562824528895755,
+     "testBars": 2628
+    },
+    {
+     "key": "ZEC@1h",
+     "testTrades": 8,
+     "testPF": 1.0920347385912323,
+     "testAvgPct": 0.1444323128171996,
+     "testBars": 2628
+    },
+    {
+     "key": "AVNT@1h",
+     "testTrades": 8,
+     "testPF": 0.2481186798075567,
+     "testAvgPct": -0.8167614910632155,
+     "testBars": 2628
+    }
+   ]
+  },
+  {
+   "id": "ema_pullback",
+   "name": "Pullback to the 20-bar average",
+   "side": "long",
+   "pickPass": 3,
+   "pickTested": 165,
+   "pickMedianPF": 1.8296235910806953,
+   "testTrades": 67,
+   "testPF": 0.805872993001869,
+   "testAvgPct": -0.3536325271711359,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.81).",
+   "charts": [
+    {
+     "key": "PRL@1h",
+     "testTrades": 10,
+     "testPF": 1.3929438844790358,
+     "testAvgPct": 0.4286763205491896,
+     "testBars": 661
+    },
+    {
+     "key": "USELESS@1h",
+     "testTrades": 51,
+     "testPF": 0.7831780481040399,
+     "testAvgPct": -0.4514342223268683,
+     "testBars": 2628
+    },
+    {
+     "key": "ANT@1h",
+     "testTrades": 6,
+     "testPF": 0,
+     "testAvgPct": -0.8261661978812835,
+     "testBars": 307
+    }
+   ]
+  },
+  {
+   "id": "ema_pullback_short",
+   "name": "Bounce to the 20-bar average (short)",
+   "side": "short",
+   "pickPass": 3,
+   "pickTested": 165,
+   "pickMedianPF": 1.7637888656123788,
+   "testTrades": 89,
+   "testPF": 0.7843283039121143,
+   "testAvgPct": -0.36956841493093967,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.78).",
+   "charts": [
+    {
+     "key": "PRL@1h",
+     "testTrades": 19,
+     "testPF": 0.6656083479740916,
+     "testAvgPct": -0.6558076753551636,
+     "testBars": 661
+    },
+    {
+     "key": "RIVER@1h",
+     "testTrades": 31,
+     "testPF": 1.2263716007690455,
+     "testAvgPct": 0.4384591206358163,
+     "testBars": 2460
+    },
+    {
+     "key": "NBIS@1h",
+     "testTrades": 39,
+     "testPF": 0.3836444028886882,
+     "testAvgPct": -0.872396816328611,
+     "testBars": 1467
+    }
+   ]
+  },
+  {
+   "id": "month_trend",
+   "name": "One-month trend up",
+   "side": "long",
+   "pickPass": 2,
+   "pickTested": 165,
+   "pickMedianPF": 1.6551821508122464,
+   "testTrades": 156,
+   "testPF": 0.8389826044220291,
+   "testAvgPct": -0.161052838957282,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.84).",
+   "charts": [
+    {
+     "key": "ZEC@1h",
+     "testTrades": 141,
+     "testPF": 0.7646359766537476,
+     "testAvgPct": -0.2522074399622737,
+     "testBars": 2628
+    },
+    {
+     "key": "ANT@1h",
+     "testTrades": 15,
+     "testPF": 3.111079354355488,
+     "testAvgPct": 0.6958004104896391,
+     "testBars": 307
+    }
+   ]
+  },
+  {
+   "id": "macd_cross_short",
+   "name": "MACD momentum cross down (short)",
+   "side": "short",
+   "pickPass": 1,
+   "pickTested": 165,
+   "pickMedianPF": 1.2493777558500956,
+   "testTrades": 36,
+   "testPF": 1.3840848135626898,
+   "testAvgPct": 0.20623702381343387,
+   "chosen": true,
+   "why": "Passed on 1 of 165 charts in the older data and still made money in the newer data (profit factor 1.38 over 36 trades).",
+   "charts": [
+    {
+     "key": "BNB@1h",
+     "testTrades": 36,
+     "testPF": 1.3840848135626898,
+     "testAvgPct": 0.20623702381343387,
+     "testBars": 2628
+    }
+   ]
+  },
+  {
+   "id": "month_trend_short",
+   "name": "One-month trend down (short)",
+   "side": "short",
+   "pickPass": 0,
+   "pickTested": 165,
+   "pickMedianPF": 0,
+   "testTrades": 0,
+   "testPF": 0,
+   "testAvgPct": 0,
+   "chosen": false,
+   "why": "Did not pass the quality test on any chart in the older data.",
+   "charts": []
+  }
+ ],
+ "sig": "[{\"mode\":\"ladder\",\"tpR\":[1,2,3],\"fractions\":[0.3333,0.3333,0.3334],\"trailAtr\":3,\"slR\":[0.5,0.75],\"slFractions\":[0.3333,0.3333]},{\"maxLosingBars\":10,\"minTrades\":10,\"minProfitFactor\":1.2},{\"maxStrategies\":6,\"testShare\":0.3,\"refreshDays\":7},{\"stock\":10,\"crypto\":15,\"metal\":10,\"index\":5},{\"costBps\":5},[\"15m\",\"30m\",\"1h\",\"4h\",\"1d\"],[\"donchian_trend\",\"ema_pullback\",\"ma_cross\",\"rsi2_dip\",\"bollinger_dip\",\"supertrend\",\"month_trend\",\"macd_cross\",\"squeeze_break\",\"donchian_trend_short\",\"ema_pullback_short\",\"ma_cross_short\",\"rsi2_dip_short\",\"bollinger_dip_short\",\"supertrend_short\",\"month_trend_short\",\"macd_cross_short\",\"squeeze_break_short\",\"donchian_trend_adx\",\"ema_pullback_adx\",\"ma_cross_adx\",\"rsi2_dip_adx\",\"bollinger_dip_adx\",\"supertrend_adx\",\"macd_cross_adx\",\"donchian_trend_short_adx\",\"ema_pullback_short_adx\",\"ma_cross_short_adx\",\"rsi2_dip_short_adx\",\"bollinger_dip_short_adx\",\"supertrend_short_adx\",\"macd_cross_short_adx\"],\"both\",true,false,[{\"minOiUsd\":100000000,\"bps\":3},{\"minOiUsd\":10000000,\"bps\":5},{\"minOiUsd\":2000000,\"bps\":8},{\"minOiUsd\":500000,\"bps\":15},{\"minOiUsd\":100000,\"bps\":25},{\"minOiUsd\":0,\"bps\":40}],{\"side\":\"both\",\"family\":\"trend\",\"adx\":\"never\",\"speed\":\"any\",\"world\":\"crypto\"},\"weekend-v3\",\"24/7\",[\"1h\"]]",
+ "seen": 165
+}

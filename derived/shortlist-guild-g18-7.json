@@ -1,0 +1,161 @@
+{
+ "pickedAt": "2026-12-30T07:03:05.432Z",
+ "testShare": 0.3,
+ "maxStrategies": 6,
+ "charts": 165,
+ "chosen": [],
+ "candidates": [
+  {
+   "id": "bollinger_dip_short",
+   "name": "Upper Bollinger band fade (short)",
+   "side": "short",
+   "pickPass": 6,
+   "pickTested": 165,
+   "pickMedianPF": 1.6737216961919001,
+   "testTrades": 94,
+   "testPF": 0.7667382655106455,
+   "testAvgPct": -0.2738846771839746,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.77).",
+   "charts": [
+    {
+     "key": "ZEC@1h",
+     "testTrades": 25,
+     "testPF": 1.8441813348097993,
+     "testAvgPct": 0.8083948661259022,
+     "testBars": 2628
+    },
+    {
+     "key": "GRASS@1h",
+     "testTrades": 26,
+     "testPF": 1.1223759900800445,
+     "testAvgPct": 0.11646268129337314,
+     "testBars": 2628
+    },
+    {
+     "key": "MEGA@1h",
+     "testTrades": 19,
+     "testPF": 0.04710215403400016,
+     "testAvgPct": -2.223940687221226,
+     "testBars": 2834
+    },
+    {
+     "key": "DRV@1h",
+     "testTrades": 8,
+     "testPF": 0.598089778498952,
+     "testAvgPct": -0.4273751687254551,
+     "testBars": 597
+    },
+    {
+     "key": "BABA@1h",
+     "testTrades": 14,
+     "testPF": 0.7261857295565293,
+     "testAvgPct": -0.1488515451940058,
+     "testBars": 1596
+    },
+    {
+     "key": "KIOXIA@1h",
+     "testTrades": 2,
+     "testPF": 0,
+     "testAvgPct": -0.6126324911729466,
+     "testBars": 400
+    }
+   ]
+  },
+  {
+   "id": "bollinger_dip_short_adx",
+   "name": "Upper Bollinger band fade (short), no strong trend",
+   "side": "short",
+   "pickPass": 5,
+   "pickTested": 165,
+   "pickMedianPF": 1.813698973085829,
+   "testTrades": 82,
+   "testPF": 0.5219618964092909,
+   "testAvgPct": -0.775421493151994,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.52).",
+   "charts": [
+    {
+     "key": "ZEC@1h",
+     "testTrades": 18,
+     "testPF": 1.6107792014266324,
+     "testAvgPct": 0.5034320947755175,
+     "testBars": 2628
+    },
+    {
+     "key": "1000PEPE@1h",
+     "testTrades": 15,
+     "testPF": 0.5085418026870877,
+     "testAvgPct": -0.8074014593571025,
+     "testBars": 2628
+    },
+    {
+     "key": "GRASS@1h",
+     "testTrades": 20,
+     "testPF": 0.9354979549000358,
+     "testAvgPct": -0.07315912279520143,
+     "testBars": 2628
+    },
+    {
+     "key": "MEGA@1h",
+     "testTrades": 15,
+     "testPF": 0.06997111070411824,
+     "testAvgPct": -2.077706610375185,
+     "testBars": 2834
+    },
+    {
+     "key": "RIVER@1h",
+     "testTrades": 14,
+     "testPF": 0.25258491592641125,
+     "testAvgPct": -1.99332404589532,
+     "testBars": 2460
+    }
+   ]
+  },
+  {
+   "id": "rsi2_dip_short_adx",
+   "name": "Short-term spike in a downtrend (short), no strong trend",
+   "side": "short",
+   "pickPass": 2,
+   "pickTested": 165,
+   "pickMedianPF": 1.2582468372845037,
+   "testTrades": 92,
+   "testPF": 0.7060145984897237,
+   "testAvgPct": -0.18186481489840092,
+   "chosen": false,
+   "why": "Lost money in the newer data it had not seen (profit factor 0.71).",
+   "charts": [
+    {
+     "key": "BTC@1h",
+     "testTrades": 56,
+     "testPF": 0.4689453678054097,
+     "testAvgPct": -0.239901695220521,
+     "testBars": 2628
+    },
+    {
+     "key": "IREN@1h",
+     "testTrades": 36,
+     "testPF": 0.8957123688301442,
+     "testAvgPct": -0.09158522328621405,
+     "testBars": 1845
+    }
+   ]
+  },
+  {
+   "id": "rsi2_dip_short",
+   "name": "Short-term spike in a downtrend (short)",
+   "side": "short",
+   "pickPass": 0,
+   "pickTested": 165,
+   "pickMedianPF": 0,
+   "testTrades": 0,
+   "testPF": 0,
+   "testAvgPct": 0,
+   "chosen": false,
+   "why": "Did not pass the quality test on any chart in the older data.",
+   "charts": []
+  }
+ ],
+ "sig": "[{\"mode\":\"ladder\",\"tpR\":[1,2,3],\"fractions\":[0.3333,0.3333,0.3334],\"trailAtr\":3,\"slR\":[0.5,0.75],\"slFractions\":[0.3333,0.3333]},{\"maxLosingBars\":10,\"minTrades\":10,\"minProfitFactor\":1.2},{\"maxStrategies\":6,\"testShare\":0.3,\"refreshDays\":7},{\"stock\":10,\"crypto\":15,\"metal\":10,\"index\":5},{\"costBps\":5},[\"15m\",\"30m\",\"1h\",\"4h\",\"1d\"],[\"donchian_trend\",\"ema_pullback\",\"ma_cross\",\"rsi2_dip\",\"bollinger_dip\",\"supertrend\",\"month_trend\",\"macd_cross\",\"squeeze_break\",\"donchian_trend_short\",\"ema_pullback_short\",\"ma_cross_short\",\"rsi2_dip_short\",\"bollinger_dip_short\",\"supertrend_short\",\"month_trend_short\",\"macd_cross_short\",\"squeeze_break_short\",\"donchian_trend_adx\",\"ema_pullback_adx\",\"ma_cross_adx\",\"rsi2_dip_adx\",\"bollinger_dip_adx\",\"supertrend_adx\",\"macd_cross_adx\",\"donchian_trend_short_adx\",\"ema_pullback_short_adx\",\"ma_cross_short_adx\",\"rsi2_dip_short_adx\",\"bollinger_dip_short_adx\",\"supertrend_short_adx\",\"macd_cross_short_adx\"],\"short\",true,false,[{\"minOiUsd\":100000000,\"bps\":3},{\"minOiUsd\":10000000,\"bps\":5},{\"minOiUsd\":2000000,\"bps\":8},{\"minOiUsd\":500000,\"bps\":15},{\"minOiUsd\":100000,\"bps\":25},{\"minOiUsd\":0,\"bps\":40}],{\"side\":\"short\",\"family\":\"mean-reversion\",\"adx\":\"any\",\"speed\":\"intraday\",\"world\":\"crypto\"},\"weekend-v3\",\"24/7\",[\"1h\"]]",
+ "seen": 165
+}

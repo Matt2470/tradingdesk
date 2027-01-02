@@ -1,0 +1,197 @@
+{
+ "prizes": {
+  "2026-11": "stocks-bear",
+  "2026-04": null,
+  "2026-05": null,
+  "2026-06": null,
+  "2026-07": null,
+  "2026-08": null,
+  "2026-09": null,
+  "2026-10": null,
+  "2026-12": "guild-g18-4"
+ },
+ "rewards": {
+  "2026-12-04": {
+   "end": "2026-12-17",
+   "rows": [
+    {
+     "id": "devil-stocks-bear-1-1",
+     "name": "Evil Lucas",
+     "made": 70.51,
+     "target": 350,
+     "won": false
+    },
+    {
+     "id": "guild-g9-1",
+     "name": "Finn",
+     "made": -14.23,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g1-5",
+     "name": "Luna",
+     "made": 26.72,
+     "target": 125,
+     "won": false
+    },
+    {
+     "id": "devil-guild-g1-5-1-1",
+     "name": "Evil Luna",
+     "made": -29.3,
+     "target": 125,
+     "won": false
+    },
+    {
+     "id": "guild-g3-1",
+     "name": "Ines",
+     "made": -37.37,
+     "target": 50,
+     "won": false
+    },
+    {
+     "id": "guild-g13-1",
+     "name": "Yara",
+     "made": -7.32,
+     "target": 50,
+     "won": false
+    },
+    {
+     "id": "guild-g13-7",
+     "name": "XPL Short Grid",
+     "made": -30.57,
+     "target": 50,
+     "won": false
+    },
+    {
+     "id": "guild-g13-6",
+     "name": "ZRO Short Grid",
+     "made": -19.35,
+     "target": 50,
+     "won": false
+    }
+   ],
+   "paid": [],
+   "owed": []
+  },
+  "2026-12-18": {
+   "end": "2026-12-31",
+   "rows": [
+    {
+     "id": "devil-guild-g1-5-1-1",
+     "name": "Evil Luna",
+     "made": -68.97,
+     "target": 350,
+     "won": false
+    },
+    {
+     "id": "guild-g17-3",
+     "name": "Theo 17",
+     "made": 52,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-2",
+     "name": "Theo 18",
+     "made": 50.71,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g17-1",
+     "name": "Elena 17",
+     "made": 21.22,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g17-5",
+     "name": "Aria 17",
+     "made": 8.66,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-1",
+     "name": "Hugo 18",
+     "made": -22.91,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-3",
+     "name": "Dario 18",
+     "made": -17.56,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g17-7",
+     "name": "Noa 17",
+     "made": 52.25,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-5",
+     "name": "Mila 18",
+     "made": 53.8,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-8",
+     "name": "Phemex Futures DCA",
+     "made": 2.17,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-6",
+     "name": "EIGEN Short Grid",
+     "made": 2.7,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-4",
+     "name": "Aria 18",
+     "made": 78.01,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-9",
+     "name": "Phemex Meme Grid",
+     "made": -3.91,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g18-7",
+     "name": "Bybit Martingale",
+     "made": -0.79,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g21-3",
+     "name": "Milo 21",
+     "made": -3.37,
+     "target": 200,
+     "won": false
+    },
+    {
+     "id": "guild-g24-12",
+     "name": "WLFI Short Grid",
+     "made": -13.16,
+     "target": 150,
+     "won": false
+    }
+   ],
+   "paid": [],
+   "owed": []
+  }
+ }
+}
